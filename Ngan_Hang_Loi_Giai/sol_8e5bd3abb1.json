@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_8e5bd3abb1",
+  "dapAn": "C",
+  "loiGiai": "Ta có $EG // AC$ (tính chất hình lập phương).\\\\\r\n\t\tSuy ra $(\\vec{AF}, \\vec{EG}) = (\\vec{AF}, \\vec{AC}) = \\widehat{FAC}$.\\\\\r\n\t\tXét tam giác $FAC$, ta có các cạnh $AF, FC, CA$ đều là đường chéo của các mặt hình vuông bằng nhau nên $AF = FC = CA$.\\\\\r\n\t\t$\\Rightarrow \\Delta FAC$ đều $\\Rightarrow \\widehat{FAC} = 60^\\circ$."
+}

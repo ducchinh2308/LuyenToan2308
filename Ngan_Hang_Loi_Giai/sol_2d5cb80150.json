@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2d5cb80150",
+  "dapAn": "10",
+  "loiGiai": "Đổi đơn vị $C(x)$ sang nghìn đồng (1 vạn = 10 nghìn):\\\\\r\n\t\t$C(x) = (0{,}0001x^2 - 0{,}2x + 10000) \\cdot 10 = 0{,}001x^2 - 2x + 100000$ (nghìn đồng).\\\\\r\n\t\tTổng chi phí $T(x) = C(x) + 4x = 0{,}001x^2 - 2x + 100000 + 4x = 0{,}001x^2 + 2x + 100000$ (nghìn đồng).\\\\\r\n\t\tChi phí trung bình cho một cuốn tạp chí là:\\\\\r\n\t\t$M(x) = \\dfrac{T(x)}{x} = 0{,}001x + 2 + \\dfrac{100000}{x}$ với $x \\in (0; 30000]$.\\\\\r\n\t\tTa có $M'(x) = 0{,}001 - \\dfrac{100000}{x^2}$.\\\\\r\n\t\t$M'(x) = 0 \\Leftrightarrow x^2 = \\dfrac{100000}{0{,}001} = 100\\,000\\,000 \\Rightarrow x = 10\\,000$.\\\\\r\n\t\tBảng biến thiên:\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_2d5cb80150_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tDựa vào bảng biến thiên, chi phí trung bình thấp nhất khi $x = 10\\,000$ (cuốn).\\\\\r\n\t\tQuy đổi ra đơn vị nghìn cuốn: $10$ (nghìn cuốn)."
+}

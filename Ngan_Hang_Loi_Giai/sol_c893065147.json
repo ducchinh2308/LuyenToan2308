@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_c893065147",
+  "dapAn": "13",
+  "loiGiai": "Vận tốc tức thời của chất điểm là đạo hàm của phương trình chuyển động:\\\\\r\n\t\t$v(t) = s'(t) = -3t^2 + 12t + 1$.\\\\\r\n\t\tXét hàm số $v(t)$ trên đoạn $[0; 5]$.\\\\\r\n\t\tTa có $v'(t) = -6t + 12$.\\\\\r\n\t\t$v'(t) = 0 \\Leftrightarrow -6t + 12 = 0 \\Leftrightarrow t = 2 \\in [0; 5]$.\\\\\r\n\t\tTính các giá trị:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item $v(0) = -3(0)^2 + 12(0) + 1 = 1$.\r\n\t\t\t\\item $v(2) = -3(2)^2 + 12(2) + 1 = -12 + 24 + 1 = 13$.\r\n\t\t\t\\item $v(5) = -3(5)^2 + 12(5) + 1 = -75 + 60 + 1 = -14$.\r\n\t\t\\end{itemize}\r\n\t\tSo sánh các giá trị, ta thấy vận tốc tức thời lớn nhất trong $5$ giây đầu tiên là $13\\,m/s$."
+}

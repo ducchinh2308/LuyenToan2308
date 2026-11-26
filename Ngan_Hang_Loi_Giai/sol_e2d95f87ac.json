@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_e2d95f87ac",
+  "dapAn": "C",
+  "loiGiai": "Các cạnh của tứ diện bằng nhau, các mặt của tứ diện là các tam giác đều nên các góc của chúng đều có số đo $60^\\circ$.\\\\\r\n\t\tTa có $\\vec{AB} \\cdot \\vec{CD} = \\vec{AB} \\left( \\vec{AD} - \\vec{AC} \\right) = \\vec{AB} \\cdot \\vec{AD} - \\vec{AB} \\cdot \\vec{AC}$\\\\\r\n\t\t$= AB \\cdot AD \\cdot \\cos 60^\\circ - AB \\cdot AC \\cdot \\cos 60^\\circ = 0$."
+}

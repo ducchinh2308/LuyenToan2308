@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_0173fa949d",
+  "dapAn": "87,8",
+  "loiGiai": "Đáy của khối lăng trụ là một lục giác đều có cạnh $a = 2{,}6\\,dm$.\\\\\r\n\t\tMà một lục giác đều được tạo thành từ $6$ tam giác đều có cạnh là $a$.\\\\\r\n\t\tDiện tích của một tam giác đều có cạnh $a$ là $S = \\dfrac{a^2\\sqrt{3}}{4}$.\\\\\r\n\t\tDo đó diện tích đáy $B$ của lăng trụ là $B = 6 \\cdot S = 6 \\cdot \\dfrac{a^2\\sqrt{3}}{4} = \\dfrac{3\\sqrt{3}}{2}a^2$.\\\\\r\n\t\tThay $a = 2{,}6\\,dm$ vào ta có $B = \\dfrac{3\\sqrt{3}}{2}(2{,}6)^2 = \\dfrac{3\\sqrt{3}}{2}(6{,}76) = 10{,}14\\sqrt{3}\\,(dm^2)$.\\\\\r\n\t\tKhi đó thể tích khối lăng trụ là $V = B \\cdot h = 10{,}14\\sqrt{3} \\cdot 5 \\approx 87{,}8\\,(dm^3)$."
+}

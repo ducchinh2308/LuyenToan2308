@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_35642100ef",
+  "dapAn": "99",
+  "loiGiai": "Tại $t=0$ quần thể có $20$ tế bào, suy ra $P(0) = 20$.\\\\\r\n\t\tTa có $P(0) = 20 \\Leftrightarrow \\dfrac{a}{b+1} = 20 \\Rightarrow a = 20(b+1)$.\\\\\r\n\t\tĐạo hàm: $P'(t) = \\dfrac{0{,}75a \\cdot e^{-0{,}75t}}{\\left(b+e^{-0{,}75t}\\right)^2}$.\\\\\r\n\t\tTốc độ tăng tại $t=0$ là $12$ tế bào/giờ, suy ra $P'(0) = 12$.\\\\\r\n\t\t$\\Leftrightarrow \\dfrac{0{,}75a}{(b+1)^2} = 12$.\\\\\r\n\t\tThay $a = 20(b+1)$ vào, ta có: $\\dfrac{0{,}75 \\cdot 20(b+1)}{(b+1)^2} = 12 \\Rightarrow \\dfrac{15}{b+1} = 12 \\Rightarrow b+1 = \\dfrac{15}{12} = 1{,}25 \\Rightarrow b = 0{,}25$.\\\\\r\n\t\tTừ đó suy ra $a = 20(0{,}25+1) = 25$.\\\\\r\n\t\tDo đó hàm số là $P(t) = \\dfrac{25}{0{,}25 + e^{-0{,}75t}}$.\\\\\r\n\t\tVậy số lượng của quần thể nấm tại $t=8$ là:\\\\\r\n\t\t$P(8) = \\dfrac{25}{0{,}25 + e^{-0{,}75 \\cdot 8}} = \\dfrac{25}{0{,}25 + e^{-6}} \\approx 99$ (tế bào)."
+}
