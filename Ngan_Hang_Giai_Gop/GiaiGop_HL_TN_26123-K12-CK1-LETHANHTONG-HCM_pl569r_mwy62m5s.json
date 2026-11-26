@@ -1,0 +1,115 @@
+{
+  "thoiGianGhep": "2026-11-26T23:11:34.570Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_347efb2644",
+      "dapAn": "C",
+      "loiGiaiHtml": "Khoảng biến thiên của mẫu số liệu ghép nhóm về nhiệt độ cao nhất trong ngày của tháng 6 năm 2022 là: $R = 40 - 28 = 12$."
+    },
+    {
+      "maBaoMat": "sol_801961ab4e",
+      "dapAn": "B",
+      "loiGiaiHtml": "Dựa vào đồ thị, trên đoạn $[1;3]$:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item Giá trị lớn nhất $M = \\max_{[1;3]} f(x) = f(2) = 0$.\r\n\t\t\t\\item Giá trị nhỏ nhất $m = \\min_{[1;3]} f(x) = f(3) = -4$.\r\n\t\t\\end{itemize}\r\n\t\tSuy ra: $M + m = 0 + (-4) = -4$."
+    },
+    {
+      "maBaoMat": "sol_5d750b634b",
+      "dapAn": "D",
+      "loiGiaiHtml": "Cỡ mẫu $n = 40$.\\\\\r\n\t\tVị trí của tứ phân vị thứ nhất $Q_1$ là $\\displaystyle \\frac{n}{4} = \\frac{40}{4} = 10$.\\\\\r\n\t\tTần số tích lũy của nhóm $[30; 40)$ là 4.\\\\\r\n\t\tTần số tích lũy của nhóm $[40; 50)$ là $4 + 10 = 14$.\\\\\r\n\t\tVì $4 < 10 \\le 14$ nên tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[40; 50)$."
+    },
+    {
+      "maBaoMat": "sol_dbfa66474a",
+      "dapAn": "A",
+      "loiGiaiHtml": "Cấp số nhân đã cho có công bội là: $\\displaystyle q = \\frac{u_2}{u_1} = \\frac{1}{3}$."
+    },
+    {
+      "maBaoMat": "sol_c1a3b28e0e",
+      "dapAn": "B",
+      "loiGiaiHtml": "Số trung bình cộng của mẫu số liệu là:\r\n\t\t$$\\bar{x} = \\frac{4 \\cdot 42{,}5 + 14 \\cdot 47{,}5 + 8 \\cdot 52{,}5 + 10 \\cdot 57{,}5 + 6 \\cdot 62{,}5 + 2 \\cdot 67{,}5}{44} = \\frac{585}{11}.$$\r\n\t\tPhương sai của mẫu số liệu là:\r\n\t\t$$s^2 = \\frac{1}{44} \\left[ 4\\left(42{,}5 - \\frac{585}{11}\\right)^2 + 14\\left(47{,}5 - \\frac{585}{11}\\right)^2 + \\dots + 2\\left(67{,}5 - \\frac{585}{11}\\right)^2 \\right] \\approx 46{,}1.$$\r\n\t\tVậy phương sai của mẫu số liệu ghép nhóm đó bằng $46{,}1$."
+    },
+    {
+      "maBaoMat": "sol_2784a14a00",
+      "dapAn": "C",
+      "loiGiaiHtml": "Từ bảng biến thiên suy ra:\\\\\r\n\t\t$\\displaystyle \\lim_{x \\to -\\infty} y = 0 \\Rightarrow y=0$ là tiệm cận ngang của đồ thị hàm số.\\\\\r\n\t\t$\\displaystyle \\lim_{x \\to 2^+} y = +\\infty \\Rightarrow x=2$ là tiệm cận đứng của đồ thị hàm số.\\\\\r\n\t\tVậy tổng số đường tiệm cận là 2."
+    },
+    {
+      "maBaoMat": "sol_8e5bd3abb1",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $EG // AC$ (tính chất hình lập phương).\\\\\r\n\t\tSuy ra $(\\vec{AF}, \\vec{EG}) = (\\vec{AF}, \\vec{AC}) = \\widehat{FAC}$.\\\\\r\n\t\tXét tam giác $FAC$, ta có các cạnh $AF, FC, CA$ đều là đường chéo của các mặt hình vuông bằng nhau nên $AF = FC = CA$.\\\\\r\n\t\t$\\Rightarrow \\Delta FAC$ đều $\\Rightarrow \\widehat{FAC} = 60^\\circ$."
+    },
+    {
+      "maBaoMat": "sol_e09b3e99dd",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\displaystyle y = \\frac{-2x+5}{x+3} \\Rightarrow y' = \\frac{-2 \\cdot 3 - 5 \\cdot 1}{(x+3)^2} = \\frac{-11}{(x+3)^2}$.\\\\\r\n\t\t$\\Rightarrow y' < 0, \\forall x \\neq -3$.\\\\\r\n\t\tSuy ra hàm số nghịch biến trên khoảng $(-\\infty; -3)$ và $(-3; +\\infty)$."
+    },
+    {
+      "maBaoMat": "sol_e2d95f87ac",
+      "dapAn": "C",
+      "loiGiaiHtml": "Các cạnh của tứ diện bằng nhau, các mặt của tứ diện là các tam giác đều nên các góc của chúng đều có số đo $60^\\circ$.\\\\\r\n\t\tTa có $\\vec{AB} \\cdot \\vec{CD} = \\vec{AB} \\left( \\vec{AD} - \\vec{AC} \\right) = \\vec{AB} \\cdot \\vec{AD} - \\vec{AB} \\cdot \\vec{AC}$\\\\\r\n\t\t$= AB \\cdot AD \\cdot \\cos 60^\\circ - AB \\cdot AC \\cdot \\cos 60^\\circ = 0$."
+    },
+    {
+      "maBaoMat": "sol_b7a04b673d",
+      "dapAn": "D",
+      "loiGiaiHtml": "Tập xác định $D = \\mathbb{R} \\setminus \\{-1\\}$.\\\\\r\n\t\tTa có $y' = \\displaystyle \\frac{2x(x+1) - (x^2+3)}{(x+1)^2} = \\frac{x^2+2x-3}{(x+1)^2}$.\\\\\r\n\t\t$y' = 0 \\Leftrightarrow x^2+2x-3=0 \\Leftrightarrow \\left[ \\begin{aligned} x&=1 \\\\ x&=-3 \\end{aligned} \\right.$.\\\\\r\n\t\tGiới hạn: $\\displaystyle \\lim_{x \\to \\pm \\infty} \\frac{x^2+3}{x+1} = \\pm \\infty$; $\\displaystyle \\lim_{x \\to -1^+} y = +\\infty$; $\\displaystyle \\lim_{x \\to -1^-} y = -\\infty$.\\\\\r\n\t\tGiá trị cực trị: $y(-3) = -6$; $y(1) = 2$.\\\\\r\n\t\tBảng biến thiên:\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_b7a04b673d_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tVậy cực tiểu của hàm số bằng $2$."
+    },
+    {
+      "maBaoMat": "sol_164ebe3b52",
+      "dapAn": "D",
+      "loiGiaiHtml": "Nhiệt độ trung bình tại thành phố $X$ trong ngày:\\\\\r\n\t\t$\\bar{x} = \\displaystyle \\frac{28{,}5 \\cdot 3 + 29{,}5 \\cdot 5 + 30{,}5 \\cdot 10 + 31{,}5 \\cdot 8 + 32{,}5 \\cdot 4}{3+5+10+8+4} \\approx 30{,}67(^\\circ C)$."
+    },
+    {
+      "maBaoMat": "sol_a881644de3",
+      "dapAn": "B",
+      "loiGiaiHtml": "Có ba điểm $A(-1;-2;3), B(0;3;1), C(4;2;2)$.\\\\\r\n\t\tTa có $\\vec{AB} = (1;5;-2)$, $\\vec{AC} = (5;4;-1)$.\\\\\r\n\t\t$\\cos \\widehat{BAC} = \\cos (\\vec{AB}, \\vec{AC}) = \\displaystyle \\frac{\\vec{AB} \\cdot \\vec{AC}}{\\left|\\vec{AB}\\right| \\cdot \\left|\\vec{AC}\\right|}$\\\\\r\n\t\t$= \\displaystyle \\frac{1 \\cdot 5 + 5 \\cdot 4 - 2 \\cdot (-1)}{\\sqrt{1^2+5^2+(-2)^2} \\cdot \\sqrt{5^2+4^2+(-1)^2}} = \\frac{27}{\\sqrt{30} \\cdot \\sqrt{42}} = \\frac{9}{2\\sqrt{35}}$."
+    },
+    {
+      "maBaoMat": "sol_f4ec9bd2ea",
+      "dapAn": "FTFF",
+      "loiGiaiHtml": "Ta có $y' = 3x^2 - 6x$; $y' = 0 \\Leftrightarrow \\left[ \\begin{aligned} &x = 0 \\\\ &x = 2 \\end{aligned} \\right.$.\\\\\r\n\t\tBảng biến thiên:\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_f4ec9bd2ea_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Từ bảng biến thiên, hàm số đồng biến trên các khoảng $(-\\infty; 0)$ và $(2; +\\infty)$; nghịch biến trên khoảng $(0; 2)$. Do đó mệnh đề \\textbf{Sai}.\r\n\t\t\t\\itemch Hàm số có hai điểm cực trị là $x=0$ và $x=2$. Mệnh đề \\textbf{Đúng}.\r\n\t\t\t\\itemch Hai điểm cực trị của đồ thị $(C)$ là $A(0; 1)$ và $B(2; -3)$.\\\\\r\n\t\t\tPhương trình đường thẳng qua hai điểm cực trị là: $\\displaystyle \\frac{x - 0}{2 - 0} = \\frac{y - 1}{-3 - 1} \\Leftrightarrow -4x = 2(y-1) \\Leftrightarrow y = -2x + 1$.\\\\\r\n\t\t\tVì phương trình đã cho là $y = 2x + 1$ nên mệnh đề \\textbf{Sai}.\r\n\t\t\t\\itemch Đường thẳng $d: y = (2m-1)x + m + 3$ song song với đường thẳng $\\Delta: y = -2x + 1$ khi và chỉ khi:\\\\\r\n\t\t\t$\\begin{cases} 2m - 1 = -2 \\\\ m + 3 \\neq 1 \\end{cases} \\Leftrightarrow \\begin{cases} m = -\\frac{1}{2} \\\\ m \\neq -2 \\end{cases} \\Leftrightarrow m = -\\frac{1}{2}$.\\\\\r\n\t\t\tĐề bài cho $m = 2 \\neq -\\frac{1}{2}$, nên mệnh đề \\textbf{Sai}.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_5e00e282a9",
+      "dapAn": "TFTT",
+      "loiGiaiHtml": "Ta có: $\\vec{AB} = (4; x-5; 2)$, $\\vec{AC} = (6; -3; y+1)$.\\\\\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Ba điểm $A, B, C$ thẳng hàng khi hai vectơ $\\vec{AB}, \\vec{AC}$ cùng phương $\\Leftrightarrow \\exists k \\in \\mathbb{R}: \\vec{AB} = k\\vec{AC}$.\\\\\r\n\t\t\t$\\Leftrightarrow \\begin{cases} 4 = 6k \\\\ x-5 = -3k \\\\ 2 = (y+1)k \\end{cases} \\Leftrightarrow \\begin{cases} k = \\frac{2}{3} \\\\ x-5 = -3 \\cdot \\frac{2}{3} \\\\ 2 = (y+1) \\cdot \\frac{2}{3} \\end{cases} \\Leftrightarrow \\begin{cases} k = \\frac{2}{3} \\\\ x = 3 \\\\ y = 2 \\end{cases}$.\\\\\r\n\t\t\t$\\Rightarrow x + y = 3 + 2 = 5$. Mệnh đề \\textbf{Đúng}.\\\\\\itemch $G$ là trọng tâm tam giác $ABC$ thì $G\\left( \\frac{19}{3}; \\frac{7+x}{3}; \\frac{y}{3} \\right)$.\\\\\r\n\t\t\tMà theo giả thiết $G\\left( \\frac{19}{3}; \\frac{8}{3}; 3 \\right)$.\\\\\r\n\t\t\tSuy ra $\\begin{cases} \\frac{7+x}{3} = \\frac{8}{3} \\\\ \\frac{y}{3} = 3 \\end{cases} \\Leftrightarrow \\begin{cases} x=1 \\\\ y=9 \\end{cases}$.\\\\\r\n\t\t\tMệnh đề nói $y=3$ là sai. Mệnh đề \\textbf{Sai}.\\\\\\itemch Với $x=5, y=-13$ thì $\\vec{AB} = (4; 0; 2)$, $\\vec{AC} = (6; -3; -12)$.\\\\\r\n\t\t\tKhi đó $\\vec{AB} \\cdot \\vec{AC} = 4 \\cdot 6 + 0 \\cdot (-3) + 2 \\cdot (-12) = 24 - 24 = 0 \\Rightarrow \\vec{AB} \\perp \\vec{AC}$.\\\\\r\n\t\t\tSuy ra tam giác $ABC$ vuông tại $A$. Mệnh đề \\textbf{Đúng}.\\\\\\itemch Ta có $90^\\circ \\le (\\vec{AB}, \\vec{AC}) \\le 180^\\circ \\Leftrightarrow \\cos(\\vec{AB}, \\vec{AC}) \\le 0 \\Leftrightarrow \\vec{AB} \\cdot \\vec{AC} \\le 0$.\\\\\r\n\t\t\t$\\Leftrightarrow 4 \\cdot 6 + (x-5) \\cdot (-3) + 2 \\cdot (y+1) \\le 0$.\\\\\r\n\t\t\t$\\Leftrightarrow 24 - 3x + 15 + 2y + 2 \\le 0$.\\\\\r\n\t\t\t$\\Leftrightarrow -3x + 2y + 41 \\le 0$. Mệnh đề \\textbf{Đúng}.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_e124afae9d",
+      "dapAn": "FFTF",
+      "loiGiaiHtml": "Dựa vào hệ trục tọa độ đã chọn, ta có: $C'(0;0;0)$.\\\\\r\n\t\t$C'D' = 10 \\Rightarrow D'(10;0;0)$; $C'B' = 5 \\Rightarrow B'(0;5;0)$; $C'C = 5 \\Rightarrow C(0;0;5)$.\\\\\r\n\t\tTừ đó suy ra: $A(10;5;5), B(0;5;5), D(10;0;5), A'(10;5;0)$.\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $B(0;5;5)$. Mệnh đề nói $B(10;5;5)$ là \\textbf{Sai}.\r\n\t\t\t\\itemch Ta có $\\vec{AB'} = (0-10; 5-5; 0-5) = (-10; 0; -5)$ và $\\vec{CD} = (10-0; 0-0; 5-5) = (10; 0; 0)$.\\\\\r\n\t\t\t$\\vec{AB'} \\cdot \\vec{CD} = -10 \\cdot 10 + 0 \\cdot 0 + (-5) \\cdot 0 = -100$. Mệnh đề \\textbf{Sai}.\r\n\t\t\t\\itemch Ta có $B'C' \\perp C'D'$ và $B'C' \\perp C'C$ nên $B'C' \\perp (CDD'C')$.\\\\\r\n\t\t\tMặt phẳng $(AB'C')$ chứa $AC'$ và $B'C'$? Không, mặt phẳng $(AB'C')$ chính là mặt phẳng $(ADC'B')$.\\\\\r\n\t\t\tGiao tuyến của $(AB'C')$ và $(A'B'C'D')$ là $B'C'$.\\\\\r\n\t\t\tTa có $C'D' \\perp B'C'$ và $C'D \\perp B'C'$ (do $B'C' \\perp (CDD'C')$).\\\\\r\n\t\t\tVậy góc phẳng nhị diện $[A, B'C', D']$ là góc $\\widehat{DC'D'}$.\\\\\r\n\t\t\t$\\tan \\widehat{DC'D'} = \\frac{DD'}{C'D'} = \\frac{5}{10} = \\frac{1}{2} \\Rightarrow \\widehat{DC'D'} \\approx 26,6^\\circ$. Mệnh đề \\textbf{Đúng}.\r\n\t\t\t\\itemch Phương trình chuyển động:\r\n\t\t\tKiến từ $B(0;5;5)$ đến $C'(0;0;0)$ có quãng đường $BC' = \\sqrt{0+25+25} = 5\\sqrt{2}$. Vận tốc $1 \\Rightarrow t_{max} = 5\\sqrt{2}$.\\\\\r\n\t\t\tVị trí kiến: $M(0; 5 - \\frac{t}{\\sqrt{2}}; 5 - \\frac{t}{\\sqrt{2}})$.\\\\\r\n\t\t\tBọ từ $D(10;0;5)$ đến $B'(0;5;0)$ có quãng đường $DB' = \\sqrt{100+25+25} = 5\\sqrt{6}$.\\\\\r\n\t\t\tVị trí bọ: $N(10 - \\frac{2t}{\\sqrt{6}}; \\frac{t}{\\sqrt{6}}; 5 - \\frac{t}{\\sqrt{6}})$.\\\\\r\n\t\t\tKhoảng cách $d(t) = MN$. Dùng hàm số khảo sát $d(t)$ ta tìm được $d_{min} \\approx 5,53\\,dm$.\\\\\r\n\t\t\tMệnh đề nói $4,58\\,dm$ là \\textbf{Sai}.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_41b9feaab1",
+      "dapAn": "TFFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 500 - 100 = 400$.\\\\\r\n\t\t\tMệnh đề \\textbf{Đúng}.\\\\\\itemch Cỡ mẫu là $n = 60 + 70 + 50 + 30 = 210$.\\\\\r\n\t\t\t$\\displaystyle \\frac{n}{4} = 52{,}5$. Nhóm $[100; 200)$ là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $52{,}5$.\\\\\r\n\t\t\tDo đó tứ phân vị thứ nhất: $\\displaystyle Q_1 = 100 + \\frac{52{,}5 - 0}{60} \\cdot 100 = 187{,}5$.\\\\\r\n\t\t\t$\\displaystyle \\frac{3n}{4} = 157{,}5$. Nhóm $[300; 400)$ là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $157{,}5$.\\\\\r\n\t\t\tDo đó tứ phân vị thứ ba: $\\displaystyle Q_3 = 300 + \\frac{157{,}5 - 130}{50} \\cdot 100 = 355$.\\\\\r\n\t\t\tKhoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1 = 355 - 187{,}5 = 167{,}5$.\\\\\r\n\t\t\tMệnh đề nói $170{,}5$ là \\textbf{Sai}.\\\\\\itemch Nhóm $[200; 300)$ là nhóm có tần số lớn nhất ($70$). Đâu là nhóm chứa mốt.\\\\\r\n\t\t\t$\\displaystyle M_o = 200 + \\frac{70 - 60}{2 \\cdot 70 - 60 - 50} \\cdot 100 \\approx 233{,}3$.\\\\\r\n\t\t\tMệnh đề nói $232{,}5$ là \\textbf{Sai}.\\\\\\itemch Ta có bảng giá trị đại diện:\r\n\t\t\t\\begin{center}\r\n\t\t\t\t<img src='HinhAnh/sol_41b9feaab1_lg_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\t\\end{center}\r\n\t\t\tGiá trị trung bình: $\\displaystyle \\bar{x} = \\frac{60 \\cdot 150 + 70 \\cdot 250 + 50 \\cdot 350 + 30 \\cdot 450}{210} = \\frac{5750}{21} \\approx 273{,}81$.\\\\\r\n\t\t\tĐộ lệch chuẩn:\\\\\r\n\t\t\t$\\displaystyle s = \\sqrt{\\frac{60 \\cdot 150^2 + 70 \\cdot 250^2 + 50 \\cdot 350^2 + 30 \\cdot 450^2}{210} - \\left(\\frac{5750}{21}\\right)^2} \\approx 101{,}91$.\\\\\r\n\t\t\tMệnh đề \\textbf{Đúng}.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_35642100ef",
+      "dapAn": "99",
+      "loiGiaiHtml": "Tại $t=0$ quần thể có $20$ tế bào, suy ra $P(0) = 20$.\\\\\r\n\t\tTa có $P(0) = 20 \\Leftrightarrow \\dfrac{a}{b+1} = 20 \\Rightarrow a = 20(b+1)$.\\\\\r\n\t\tĐạo hàm: $P'(t) = \\dfrac{0{,}75a \\cdot e^{-0{,}75t}}{\\left(b+e^{-0{,}75t}\\right)^2}$.\\\\\r\n\t\tTốc độ tăng tại $t=0$ là $12$ tế bào/giờ, suy ra $P'(0) = 12$.\\\\\r\n\t\t$\\Leftrightarrow \\dfrac{0{,}75a}{(b+1)^2} = 12$.\\\\\r\n\t\tThay $a = 20(b+1)$ vào, ta có: $\\dfrac{0{,}75 \\cdot 20(b+1)}{(b+1)^2} = 12 \\Rightarrow \\dfrac{15}{b+1} = 12 \\Rightarrow b+1 = \\dfrac{15}{12} = 1{,}25 \\Rightarrow b = 0{,}25$.\\\\\r\n\t\tTừ đó suy ra $a = 20(0{,}25+1) = 25$.\\\\\r\n\t\tDo đó hàm số là $P(t) = \\dfrac{25}{0{,}25 + e^{-0{,}75t}}$.\\\\\r\n\t\tVậy số lượng của quần thể nấm tại $t=8$ là:\\\\\r\n\t\t$P(8) = \\dfrac{25}{0{,}25 + e^{-0{,}75 \\cdot 8}} = \\dfrac{25}{0{,}25 + e^{-6}} \\approx 99$ (tế bào)."
+    },
+    {
+      "maBaoMat": "sol_0173fa949d",
+      "dapAn": "87,8",
+      "loiGiaiHtml": "Đáy của khối lăng trụ là một lục giác đều có cạnh $a = 2{,}6\\,dm$.\\\\\r\n\t\tMà một lục giác đều được tạo thành từ $6$ tam giác đều có cạnh là $a$.\\\\\r\n\t\tDiện tích của một tam giác đều có cạnh $a$ là $S = \\dfrac{a^2\\sqrt{3}}{4}$.\\\\\r\n\t\tDo đó diện tích đáy $B$ của lăng trụ là $B = 6 \\cdot S = 6 \\cdot \\dfrac{a^2\\sqrt{3}}{4} = \\dfrac{3\\sqrt{3}}{2}a^2$.\\\\\r\n\t\tThay $a = 2{,}6\\,dm$ vào ta có $B = \\dfrac{3\\sqrt{3}}{2}(2{,}6)^2 = \\dfrac{3\\sqrt{3}}{2}(6{,}76) = 10{,}14\\sqrt{3}\\,(dm^2)$.\\\\\r\n\t\tKhi đó thể tích khối lăng trụ là $V = B \\cdot h = 10{,}14\\sqrt{3} \\cdot 5 \\approx 87{,}8\\,(dm^3)$."
+    },
+    {
+      "maBaoMat": "sol_c893065147",
+      "dapAn": "13",
+      "loiGiaiHtml": "Vận tốc tức thời của chất điểm là đạo hàm của phương trình chuyển động:\\\\\r\n\t\t$v(t) = s'(t) = -3t^2 + 12t + 1$.\\\\\r\n\t\tXét hàm số $v(t)$ trên đoạn $[0; 5]$.\\\\\r\n\t\tTa có $v'(t) = -6t + 12$.\\\\\r\n\t\t$v'(t) = 0 \\Leftrightarrow -6t + 12 = 0 \\Leftrightarrow t = 2 \\in [0; 5]$.\\\\\r\n\t\tTính các giá trị:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item $v(0) = -3(0)^2 + 12(0) + 1 = 1$.\r\n\t\t\t\\item $v(2) = -3(2)^2 + 12(2) + 1 = -12 + 24 + 1 = 13$.\r\n\t\t\t\\item $v(5) = -3(5)^2 + 12(5) + 1 = -75 + 60 + 1 = -14$.\r\n\t\t\\end{itemize}\r\n\t\tSo sánh các giá trị, ta thấy vận tốc tức thời lớn nhất trong $5$ giây đầu tiên là $13\\,m/s$."
+    },
+    {
+      "maBaoMat": "sol_2d5cb80150",
+      "dapAn": "10",
+      "loiGiaiHtml": "Đổi đơn vị $C(x)$ sang nghìn đồng (1 vạn = 10 nghìn):\\\\\r\n\t\t$C(x) = (0{,}0001x^2 - 0{,}2x + 10000) \\cdot 10 = 0{,}001x^2 - 2x + 100000$ (nghìn đồng).\\\\\r\n\t\tTổng chi phí $T(x) = C(x) + 4x = 0{,}001x^2 - 2x + 100000 + 4x = 0{,}001x^2 + 2x + 100000$ (nghìn đồng).\\\\\r\n\t\tChi phí trung bình cho một cuốn tạp chí là:\\\\\r\n\t\t$M(x) = \\dfrac{T(x)}{x} = 0{,}001x + 2 + \\dfrac{100000}{x}$ với $x \\in (0; 30000]$.\\\\\r\n\t\tTa có $M'(x) = 0{,}001 - \\dfrac{100000}{x^2}$.\\\\\r\n\t\t$M'(x) = 0 \\Leftrightarrow x^2 = \\dfrac{100000}{0{,}001} = 100\\,000\\,000 \\Rightarrow x = 10\\,000$.\\\\\r\n\t\tBảng biến thiên:\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_2d5cb80150_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tDựa vào bảng biến thiên, chi phí trung bình thấp nhất khi $x = 10\\,000$ (cuốn).\\\\\r\n\t\tQuy đổi ra đơn vị nghìn cuốn: $10$ (nghìn cuốn)."
+    },
+    {
+      "maBaoMat": "sol_3b5d6ebd93",
+      "dapAn": "7,22",
+      "loiGiaiHtml": "Chọn hệ trục tọa độ $Oxyz$ với $A \\equiv O(0;0;0)$.\\\\\r\n\t\tKhi đó: $B \\in Ox \\Rightarrow B(1;0;0)$; $D \\in Oy \\Rightarrow D(0;1;0)$; $A' \\in Oz \\Rightarrow A'(0;0;1)$; $C'(1;1;1)$.\\\\\r\n\t\tBiểu diễn các lực:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item $\\vec{F_1}$ theo phương $AB \\in Ox$ và độ lớn bằng $2N$ nên $\\vec{F_1} = (2;0;0)$.\r\n\t\t\t\\item $\\vec{F_2}$ theo phương $AD \\in Oy$ và độ lớn bằng $3N$ nên $\\vec{F_2} = (0;3;0)$.\r\n\t\t\t\\item $\\vec{F_3}$ theo phương đường chéo $AC'$ (vectơ đơn vị $\\vec{u} = \\frac{1}{\\sqrt{3}}(1;1;1)$) và độ lớn bằng $4N$.\\\\\r\n\t\t\tSuy ra $\\vec{F_3} = 4 \\cdot \\frac{1}{\\sqrt{3}}(1;1;1) = \\left(\\frac{4}{\\sqrt{3}}; \\frac{4}{\\sqrt{3}}; \\frac{4}{\\sqrt{3}}\\right)$.\r\n\t\t\\end{itemize}\r\n\t\tTổng hợp lực $\\vec{F} = \\vec{F_1} + \\vec{F_2} + \\vec{F_3} = \\left(2 + \\frac{4}{\\sqrt{3}}; 3 + \\frac{4}{\\sqrt{3}}; \\frac{4}{\\sqrt{3}}\\right)$.\\\\\r\n\t\tĐộ lớn của hợp lực là:\r\n\t\t$$\\left|\\vec{F}\\right| = \\sqrt{\\left(2 + \\frac{4}{\\sqrt{3}}\\right)^2 + \\left(3 + \\frac{4}{\\sqrt{3}}\\right)^2 + \\left(\\frac{4}{\\sqrt{3}}\\right)^2} \\approx 7{,}22\\,N.$$"
+    },
+    {
+      "maBaoMat": "sol_d5f9eee808",
+      "dapAn": "11,2",
+      "loiGiaiHtml": "Xác định tọa độ điểm $A(x_A; y_A)$. Theo bài ra $y_A = 8{,}375$.\\\\\r\n\t\tĐồ thị hàm số bậc ba $y = -x^3 + 3x^2 + 5$ đi qua $A$ nên:\\\\\r\n\t\t$-x^3 + 3x^2 + 5 = 8{,}375 \\Leftrightarrow -x^3 + 3x^2 - 3{,}375 = 0 \\Leftrightarrow x = 1{,}5$.\\\\\r\n\t\tSuy ra $A(1{,}5; 8{,}375)$.\\\\\r\n\t\tHệ số góc của tiếp tuyến tại điểm $A$ là $k = f'(1{,}5)$.\\\\\r\n\t\tTa có $f'(x) = -3x^2 + 6x \\Rightarrow k = -3(1{,}5)^2 + 6(1{,}5) = 2{,}25 > 0$.\\\\\r\n\t\t(Do $k>0$ nên tại $A$ người chơi đang bay lên).\\\\\r\n\t\tGọi phương trình parabol $(P): y = ax^2 + bx + c \\, (a \\ne 0)$.\\\\\r\n\t\tTheo bài ra $(P)$ đi qua điểm $A(1{,}5; 8{,}375)$, $B(8; 4)$ và có tiếp tuyến chung tại $A$ với đồ thị hàm số bậc ba, tức là đạo hàm của $(P)$ tại $A$ bằng $k = 2{,}25$.\\\\\r\n\t\tTa có hệ phương trình:\r\n\t\t$\\begin{cases} \r\n\t\t\ta(1{,}5)^2 + b(1{,}5) + c = 8{,}375 \\\\ \r\n\t\t\ta(8)^2 + b(8) + c = 4 \\\\ \r\n\t\t\t2a(1{,}5) + b = 2{,}25 \r\n\t\t\\end{cases} \\Leftrightarrow \r\n\t\t\\begin{cases} \r\n\t\t\t2{,}25a + 1{,}5b + c = 8{,}375 \\\\ \r\n\t\t\t64a + 8b + c = 4 \\\\ \r\n\t\t\t3a + b = 2{,}25 \r\n\t\t\\end{cases}$\\\\\r\n\t\tGiải hệ phương trình ta được: $a = -\\dfrac{76}{169}; b = \\dfrac{2433}{676}; c = \\dfrac{674}{169}$.\\\\\r\n\t\tSuy ra $(P): y = -\\dfrac{76}{169}x^2 + \\dfrac{2433}{676}x + \\dfrac{674}{169}$.\\\\\r\n\t\tChiều cao lớn nhất của parabol đạt được tại đỉnh:\\\\\r\n\t\t$y_{\\max} = f\\left(-\\dfrac{b}{2a}\\right) = f\\left(\\dfrac{2433/676}{2 \\cdot 76/169}\\right) = f\\left(\\dfrac{2433}{608}\\right) = \\dfrac{1891}{169} \\approx 11{,}2\\,(\\text{m})$."
+    }
+  ]
+}
