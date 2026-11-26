@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4d733486c7",
+  "dapAn": "A",
+  "loiGiai": "Cỡ mẫu $n = 5+9+12+10+6 = 42$.\\\\\r\n\t\tTứ phân vị thứ nhất $Q_1$ là giá trị $x_{11}$ (do $\\displaystyle \\frac{n}{4} = 10{,}5$).\\\\\r\n\t\tTa có $cf_1 = 5$ và $cf_2 = 14$. Vì $5 < 11 \\le 14$ nên $x_{11}$ thuộc nhóm thứ hai là $[20;40)$."
+}

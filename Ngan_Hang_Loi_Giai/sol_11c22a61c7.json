@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_11c22a61c7",
+  "dapAn": "630",
+  "loiGiai": "Xét hàm số $f(x) = -x^3 + 900x^2 + 56\\,700x + 450\\,000$ trên đoạn $[0; 900]$, $x \\in \\mathbb{Z}$.\\\\\r\n\t\tTa có $f'(x) = -3x^2 + 1800x + 56\\,700$.\\\\\r\n\t\t$f'(x) = 0 \\Leftrightarrow \\left[ \\begin{aligned} &x = -30 < 0 \\\\ &x = 630. \\end{aligned} \\right.$\\\\\r\n\t\tTa có:\\\\\r\n\t\t$f(0) = 450\\,000$;\\\\\r\n\t\t$f(630) = 143\\,334\\,000$;\\\\\r\n\t\t$f(900) = 51\\,480\\,000$.\\\\\r\n\t\tVậy nhà máy cần sản xuất $630$ sản phẩm thì thu được lợi nhuận lớn nhất."
+}

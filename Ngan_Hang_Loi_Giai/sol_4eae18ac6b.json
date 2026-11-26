@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4eae18ac6b",
+  "dapAn": "B",
+  "loiGiai": "Dựa vào bảng biến thiên, ta thấy $\\displaystyle \\lim_{x \\to +\\infty} y = -\\infty$ nên hệ số của bậc cao nhất phải âm.\\\\\r\n\t\tHàm số có hai điểm cực trị $x=-1$ và $x=1$.\\\\\r\n\t\tXét hàm số $y=-x^3+3x$, ta có $y' = -3x^2+3$. $y'=0 \\Leftrightarrow x = \\pm 1$ (thỏa mãn)."
+}

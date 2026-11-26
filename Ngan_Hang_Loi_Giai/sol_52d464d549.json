@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_52d464d549",
+  "dapAn": "1,2",
+  "loiGiai": "Ta có bảng giá trị đại diện:\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_52d464d549_lg_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tSố trung bình cộng của mẫu số liệu là:\r\n\t\t$$\\bar{x} = \\frac{18 \\cdot 9{,}5 + 10 \\cdot 10{,}5 + 6 \\cdot 11{,}5 + 4 \\cdot 12{,}5 + 2 \\cdot 13{,}5}{40} = 10{,}55.$$\r\n\t\tPhương sai của mẫu số liệu là:\r\n\t\t$$s^2 = \\frac{1}{40} \\left[ 18(9{,}5 - 10{,}55)^2 + 10(10{,}5 - 10{,}55)^2 + 6(11{,}5 - 10{,}55)^2 + 4(12{,}5 - 10{,}55)^2 + 2(13{,}5 - 10{,}55)^2 \\right] = 1{,}4475.$$\r\n\t\tĐộ lệch chuẩn của mẫu số liệu là:\r\n\t\t$s = \\sqrt{s^2} = \\sqrt{1{,}4475} \\approx 1{,}2.$"
+}

@@ -1,0 +1,225 @@
+{
+  "maDe": "26127-K12-CK1-THSP-DONGNAI-2526",
+  "tenDe": "26127-K12-CK1-THSP-DONGNAI-2526",
+  "thoiGian": 90,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_711035db75",
+      "ma_goc": "2603-507",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y=f(x)$ có đạo hàm trên $\\mathbb{R}$. Đồ thị hàm số $y=f'(x)$ như hình vẽ.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_711035db75_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số $y=f(x)$ nghịch biến trên khoảng nào dưới đây?",
+      "paA": "$(-\\infty;0)$",
+      "paB": "$(0;5)$",
+      "paC": "$(-3;-2)$",
+      "paD": "$(5;+\\infty)$"
+    },
+    {
+      "id_Cau": "[2H2N2-2]",
+      "maCau": "q_19f6dd900d",
+      "ma_goc": "2603-508",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho điểm $M(1;-2;3)$. Tìm điểm $M' \\in Ox$ sao cho độ dài đoạn thẳng $MM'$ ngắn nhất.",
+      "paA": "$M'(1;0;3)$",
+      "paB": "$M'(1;-2;0)$",
+      "paC": "$M'(1;0;0)$",
+      "paD": "$M'(-1;0;0)$"
+    },
+    {
+      "id_Cau": "[1D5N2-3]",
+      "maCau": "q_95e9a34485",
+      "ma_goc": "2603-509",
+      "kieuCau": "TN",
+      "cauDan": "Khảo sát thời gian tập thể dục trong ngày của một số học sinh khối 10 thu được mẫu số liệu ghép nhóm sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_95e9a34485_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa tứ phân vị thứ nhất là",
+      "paA": "$[20;40)$",
+      "paB": "$[0;20)$",
+      "paC": "$[40;60)$",
+      "paD": "$[60;80)$"
+    },
+    {
+      "id_Cau": "[2D1H5-1]",
+      "maCau": "q_f569d81db0",
+      "ma_goc": "2603-510",
+      "kieuCau": "TN",
+      "cauDan": "Hàm số nào dưới đây có bảng biến thiên như sau?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_f569d81db0_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$y=x^3-3x$",
+      "paB": "$y=-x^3+3x$",
+      "paC": "$y=-x^2+2x$",
+      "paD": "$y=x^2-2x$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_972c2428bf",
+      "ma_goc": "2603-511",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_972c2428bf_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số nghịch biến trong khoảng nào dưới đây?",
+      "paA": "$(0;2)$",
+      "paB": "$(3;+\\infty)$",
+      "paC": "$(1;3)$",
+      "paD": "$(-\\infty;1)$"
+    },
+    {
+      "id_Cau": "[2D1N2-2]",
+      "maCau": "q_6597d1cbaa",
+      "ma_goc": "2603-512",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_6597d1cbaa_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị cực tiểu của hàm số đã cho bằng",
+      "paA": "$-4$",
+      "paB": "$3$",
+      "paC": "$0$",
+      "paD": "$2$"
+    },
+    {
+      "id_Cau": "[2H2N1-3]",
+      "maCau": "q_e70ccb4571",
+      "ma_goc": "2603-513",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai véc tơ $\\vec{BD}$ và $\\vec{B'C}$ bằng\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e70ccb4571_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$60^\\circ$",
+      "paB": "$30^\\circ$",
+      "paC": "$90^\\circ$",
+      "paD": "$45^\\circ$"
+    },
+    {
+      "id_Cau": "[2H2N2-2]",
+      "maCau": "q_315254350d",
+      "ma_goc": "2603-514",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho $\\vec{MO} = -\\vec{i} + 2\\vec{j} - 2\\vec{k}$ và $N(1;0;4)$. Tọa độ trung điểm của đoạn thẳng $MN$ là",
+      "paA": "$(0;1;1)$",
+      "paB": "$(1;0;3)$",
+      "paC": "$(1;-1;3)$",
+      "paD": "$(2;-2;6)$"
+    },
+    {
+      "id_Cau": "[2D1N3-1]",
+      "maCau": "q_71b1aa9639",
+      "ma_goc": "2603-515",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $f(x)$ liên tục trên $[-1;5]$ và có đồ thị trên đoạn $[-1;5]$ như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_71b1aa9639_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[0;5]$ bằng",
+      "paA": "$-1$",
+      "paB": "$1$",
+      "paC": "$4$",
+      "paD": "$2$"
+    },
+    {
+      "id_Cau": "[2D1H5-1]",
+      "maCau": "q_6b4d70d375",
+      "ma_goc": "2603-516",
+      "kieuCau": "TN",
+      "cauDan": "Hàm số nào trong các hàm số sau có đồ thị như hình vẽ bên dưới?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_6b4d70d375_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$y=x^3-3x+2$",
+      "paB": "$y=\\displaystyle \\frac{x+2}{x+1}$",
+      "paC": "$y=\\displaystyle \\frac{x^2+2}{x+1}$",
+      "paD": "$y=\\displaystyle \\frac{x^2+x+2}{x+1}$"
+    },
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_0232eccf01",
+      "ma_goc": "2603-517",
+      "kieuCau": "TN",
+      "cauDan": "Tiệm cận ngang của đồ thị hàm số $y = \\displaystyle \\frac{1+4x}{x-1}$ là",
+      "paA": "$y=1$",
+      "paB": "$y=4$",
+      "paC": "$y=-1$",
+      "paD": "$y=-4$"
+    },
+    {
+      "id_Cau": "[2D3N1-2]",
+      "maCau": "q_9830f4a169",
+      "ma_goc": "2603-518",
+      "kieuCau": "TN",
+      "cauDan": "Số đo cân nặng của một số học sinh lớp 12T được cho trong bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_9830f4a169_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tKhoảng biến thiên của mẫu số liệu ghép nhóm là",
+      "paA": "$30$",
+      "paB": "$5$",
+      "paC": "$10$",
+      "paD": "$16$"
+    },
+    {
+      "id_Cau": "[2H2V2-2]",
+      "maCau": "q_02c261efde",
+      "ma_goc": "2603-519",
+      "kieuCau": "DS",
+      "cauDan": "Trong không gian $Oxyz$, cho $\\vec{OA} = 3\\vec{i} - \\vec{k}$ và $B(-1;2;3)$, $C(1;4;1)$. Xét tính đúng, sai của các mệnh đề sau:",
+      "paA": "Điểm $D(a;b;c)$ là điểm đối xứng với $A$ qua $B$. Khi đó $a+b+c=6$",
+      "paB": "$A(3;0;-1)$",
+      "paC": "Điểm $M(m;n;p)$ trên mặt phẳng $(Oxy)$ sao cho $MA^2 + MB^2 + MC^2$ đạt giá trị nhỏ nhất. Khi đó $m+n+p=0$",
+      "paD": "Ba điểm $A, B, C$ thẳng hàng"
+    },
+    {
+      "id_Cau": "[2H2H1-3]",
+      "maCau": "q_e535728b36",
+      "ma_goc": "2603-520",
+      "kieuCau": "DS",
+      "cauDan": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Biết $AB=a$, $AD=2a$, cạnh bên $SA=2a$ và vuông góc với mặt đáy. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $SB$, $SD$. Xét tính đúng, sai của các mệnh đề sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e535728b36_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "Tích vô hướng $\\displaystyle \\vec{AM} \\cdot \\vec{AB} = \\frac{a^2}{2}$",
+      "paB": "Độ dài của véc tơ $\\displaystyle \\vec{AM} - \\vec{AN}$ là $\\displaystyle \\frac{a\\sqrt{3}}{2}$",
+      "paC": "Hai vectơ $\\displaystyle \\vec{AB}, \\vec{CD}$ cùng hướng",
+      "paD": "Giá trị $\\displaystyle \\tan$ của góc giữa hai vector $\\displaystyle \\vec{CS}$ và $\\displaystyle \\vec{CA}$ bằng $\\displaystyle \\frac{2\\sqrt{5}}{5}$"
+    },
+    {
+      "id_Cau": "[2D1H4-1]",
+      "maCau": "q_261491532d",
+      "ma_goc": "2603-521",
+      "kieuCau": "DS",
+      "cauDan": "Cho hàm số $\\displaystyle y = \\frac{x^2 - x + 1}{x - 1}$ có đồ thị $(C)$. Xét tính đúng, sai của các mệnh đề sau:",
+      "paA": "Hàm số đạt cực đại tại $x = 0$ và cực tiểu tại $x = 2$",
+      "paB": "Hàm số nghịch biến trên khoảng $(0; 2)$",
+      "paC": "Đồ thị $(C)$ nhận đường thẳng $x = 1$ là tiệm cận đứng",
+      "paD": "Đường tiệm cận xiên của đồ thị song song với đường thẳng $x + y + 6 = 0$"
+    },
+    {
+      "id_Cau": "[2D1H5-1]",
+      "maCau": "q_50d461ef39",
+      "ma_goc": "2603-522",
+      "kieuCau": "DS",
+      "cauDan": "Cho hàm số $\\displaystyle y = f(x) = ax^3 + bx^2 + cx + d$ có bảng biến thiên như hình vẽ sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_50d461ef39_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tXét tính đúng, sai của các mệnh đề sau:",
+      "paA": "Trên khoảng $(-\\infty; 2)$, hàm số có giá trị lớn nhất là $1$ và giá trị nhỏ nhất là $-2$",
+      "paB": "Hàm số nghịch biến trên khoảng $(0; 1)$",
+      "paC": "Phương trình $f(x) + 1 = 0$ có $3$ nghiệm thực phân biệt",
+      "paD": "Điểm cực tiểu của hàm số là $x = 2$"
+    },
+    {
+      "id_Cau": "[2D1V3-6]",
+      "maCau": "q_6ef7ff8c3e",
+      "ma_goc": "2603-523",
+      "kieuCau": "TLN",
+      "cauDan": "Một trang sách có dạng là hình chữ nhật với diện tích là $384\\,\\text{cm}^2$. Sau khi để lề trên và lề dưới đều là $3\\,\\text{cm}$, lề trái và lề phải đều là $2\\,\\text{cm}$, phần còn lại của trang sách được in chữ. Trang sách có kích thước tối ưu khi phần in chữ trên trang sách có diện tích lớn nhất. Tính chu vi của trang sách khi đạt kích thước tối ưu.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_6ef7ff8c3e_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}"
+    },
+    {
+      "id_Cau": "[2H2C2-6]",
+      "maCau": "q_1373c2a74e",
+      "ma_goc": "2603-524",
+      "kieuCau": "TLN",
+      "cauDan": "Để chuẩn bị cho một buổi triển lãm quốc tế, các trang sức có giá trị lớn được đặt bảo mật trong một khối chóp tứ giác đều $S.ABCD$ được đặt trên một hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy là hình vuông (như hình vẽ bên). Chọn hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét) sao cho $A'(0;0;0), A(0;0;1), B\\left(0;\\frac{1}{2};1\\right)$. Biết rằng ban tổ chức sự kiện định dùng các tấm kính cường lực hình tam giác cân có cạnh bên là $60\\,\\text{cm}$ để ráp lại thành khối chóp nói trên. Khi đó tọa độ điểm $S$ là $(a;b;c)$. Tính giá trị của $a+b+c$ (làm tròn kết quả đến hàng phần trăm).\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_1373c2a74e_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}"
+    },
+    {
+      "id_Cau": "[2D1H3-6]",
+      "maCau": "q_75b1ba6da1",
+      "ma_goc": "2603-525",
+      "kieuCau": "TLN",
+      "cauDan": "Một nhà máy dự định sản xuất không quá $900$ sản phẩm. Nếu nhà máy sản xuất $x$ sản phẩm ($0 \\le x \\le 900$) thì lợi nhuận nhận được khi bán hết số sản phẩm đó là $f(x) = -x^3 + 900x^2 + 56700x + 450\\,000$ (đồng). Nhà máy cần sản xuất bao nhiêu sản phẩm để lợi nhuận thu được là lớn nhất?"
+    },
+    {
+      "id_Cau": "[2D3H2-2]",
+      "maCau": "q_674053ea19",
+      "ma_goc": "2603-526",
+      "kieuCau": "TLN",
+      "cauDan": "Cự li cú nhảy 3 bước của 40 học sinh lớp 12 được ghi lại ở bảng tần số ghép nhóm sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_674053ea19_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTính độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần mười)."
+    },
+    {
+      "id_Cau": "[2H2V2-6]",
+      "maCau": "q_f1d0e5d019",
+      "ma_goc": "2603-527",
+      "kieuCau": "TLN",
+      "cauDan": "Trong không gian $Oxyz$, một cabin cáp treo ở Bà Nà Hill xuất phát từ điểm $A(-2; 1; 5)$, chuyển động đều theo đường cáp và cùng hướng với $\\vec{u} = (0; -2; 6)$ với tốc độ là $4\\,\\text{m/s}$ (đơn vị trên mỗi trục toạ độ là mét). Sau $5$ giây kể từ lúc xuất phát, cabin đến điểm $M$. Gọi tọa độ $M(a; b; c)$. Tính $a + 3b + c$."
+    },
+    {
+      "id_Cau": "[2D1C3-6]",
+      "maCau": "q_6de8a7b1d6",
+      "ma_goc": "2603-528",
+      "kieuCau": "TLN",
+      "cauDan": "Đường ray của tàu lượn siêu tốc là một dạng đường cong Spline được thiết kế với độ cong thay đổi linh hoạt, thú vị và đáp ứng được một số tiêu chí về an toàn. Một phần đường ray tàu lượn siêu tốc có dạng đồ thị hàm số bậc ba: $y = f(x) = ax^3 + bx^2 + cx + d, (a \\neq 0)$.\r\n\tTrục $Ox$ mô tả quãng đường tàu di chuyển theo chiều ngang (tính bằng mét), trục $Oy$ mô tả chiều cao của đường ray (tính bằng mét) tại mỗi vị trí $x$. Chiều cao xuất phát là $50\\,(\\text{m})$. Tàu xuống dưới mặt đất lần thứ nhất từ vị trí $x = 20\\,(\\text{m})$, tàu lên khỏi mặt đất ở vị trí $x = 50\\,(\\text{m})$ và sau đó xuống dưới mặt đất lần thứ hai ở vị trí $x = 100\\,(\\text{m})$. Xét đồ thị của hàm số đã cho khi $x \\in [0;100]$ như hình vẽ bên dưới:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_6de8a7b1d6_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tBiết điểm cao nhất của đường ray khi tàu lên khỏi mặt đất và toạ độ điểm thấp nhất của đường ray khi tàu xuống dưới mặt đất lần lượt có hoành độ là $p$ và $q$. Tính $3q + p$."
+    }
+  ]
+}

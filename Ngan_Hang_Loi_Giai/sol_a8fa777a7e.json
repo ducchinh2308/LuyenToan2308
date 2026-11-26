@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_a8fa777a7e",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\displaystyle \\lim_{x \\to \\pm \\infty} \\frac{1+4x}{x-1} = \\lim_{x \\to \\pm \\infty} \\frac{\\frac{1}{x}+4}{1-\\frac{1}{x}} = 4$.\\\\\r\n\t\tDo đó tiệm cận ngang của đồ thị hàm số là đường thẳng $y=4$."
+}

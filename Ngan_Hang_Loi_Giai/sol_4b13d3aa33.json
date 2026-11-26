@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4b13d3aa33",
+  "dapAn": "D",
+  "loiGiai": "Đồ thị hàm số có tiệm cận đứng $x = -1$. Loại phương án A.\\\\\r\n\t\tĐường tiệm cận xiên đi qua gốc tọa độ $O$ nên có phương trình $y=x$. Loại phương án B và C.\\\\\r\n\t\tThử lại với điểm $(1;2)$ thuộc đồ thị: $y(1) = \\displaystyle \\frac{1^2+1+2}{1+1} = 2$ (thỏa mãn)."
+}

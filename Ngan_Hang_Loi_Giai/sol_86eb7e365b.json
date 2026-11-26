@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_86eb7e365b",
+  "dapAn": "FTTT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Từ bảng biến thiên, ta thấy trên khoảng $(-\\infty; 2)$, hàm số có giá trị lớn nhất là $1$ và không có giá trị nhỏ nhất vì $\\displaystyle \\lim_{x \\to -\\infty} f(x) = -\\infty$.\r\n\t\t\t\\itemch Dựa vào bảng biến thiên, hàm số nghịch biến trên khoảng $(-1; 2)$ nên cũng nghịch biến trên khoảng $(0; 1)$.\r\n\t\t\t\\itemch Ta có $\\displaystyle f(x) + 1 = 0 \\Leftrightarrow f(x) = -1$. Vì $-2 < -1 < 1$ nên đường thẳng $\\displaystyle y = -1$ cắt đồ thị hàm số tại $3$ điểm phân biệt. Vậy phương trình có $3$ nghiệm thực phân biệt.\r\n\t\t\t\\itemch Từ bảng biến thiên, ta thấy hàm số đạt cực tiểu tại điểm $x = 2$.\r\n\t\t\\end{itemchoice}"
+}
