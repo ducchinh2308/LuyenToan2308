@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_8f4355b54b",
+  "dapAn": "144",
+  "loiGiai": "$\\vec{AB} = (1;-2;5)$, $\\vec{BC} = (x-1; y; -1)$.\\\\\r\n\t\tĐể ba điểm $A, B, C$ thẳng hàng thì hai vectơ $\\vec{AB}$ và $\\vec{BC}$ cùng phương, do đó:\\\\\r\n\t\t$\\frac{x-1}{1} = \\frac{y}{-2} = \\frac{-1}{5} \\Rightarrow \\begin{cases} x = \\frac{4}{5} \\\\ y = \\frac{2}{5} \\end{cases}$.\\\\\r\n\t\tSuy ra $\\frac{x}{y} = 2$. Vậy $12^{\\frac{x}{y}} = 12^2 = 144$."
+}

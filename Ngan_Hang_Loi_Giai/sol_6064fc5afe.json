@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_6064fc5afe",
+  "dapAn": "B",
+  "loiGiai": "* Xét $\\displaystyle \\frac{n}{4} = \\frac{70}{4} = 17,5$.\\\\\r\n\t\tTứ phân vị thứ nhất $Q_1 \\in [60; 70)$ và $Q_1 = 60 + \\displaystyle \\frac{17,5 - 9}{19} \\cdot 10 = \\frac{1225}{19}$.\\\\\r\n\t\t* Xét $\\displaystyle \\frac{3n}{4} = 52,5$.\\\\\r\n\t\tTứ phân vị thứ ba là $Q_3 \\in [80; 90)$ và $Q_3 = 80 + \\displaystyle \\frac{52,5 - 51}{9} \\cdot 10 = \\frac{245}{3}$.\\\\\r\n\t\tKhoảng tứ phân vị $\\Delta Q = Q_3 - Q_1 = \\displaystyle \\frac{1225}{19} - \\frac{245}{3} = \\frac{980}{57} \\approx 17$."
+}

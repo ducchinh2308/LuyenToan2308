@@ -1,0 +1,225 @@
+{
+  "maDe": "26145-K12-CK1-NTMKHAI-2526",
+  "tenDe": "26145-K12-CK1-NTMKHAI-2526",
+  "thoiGian": 60,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2D3H2-2]",
+      "maCau": "q_481d2682ec",
+      "ma_goc": "2603-573",
+      "kieuCau": "TN",
+      "cauDan": "Mỗi ngày bác Ngọc đều đi bộ để rèn luyện sức khỏe. Quãng đường đi bộ mỗi ngày (đơn vị: km) của bác Ngọc trong 20 ngày được thống kê lại ở bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_481d2682ec_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tPhương sai của mẫu số liệu ghép nhóm trên có giá trị gần nhất với giá trị nào dưới đây?",
+      "paA": "$0,12$",
+      "paB": "$0,11$",
+      "paC": "$1,14$",
+      "paD": "$0,1$"
+    },
+    {
+      "id_Cau": "[2H2N2-3]",
+      "maCau": "q_5b6eb3166e",
+      "ma_goc": "2603-574",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho $\\vec{u} = \\vec{i} + 2\\vec{k}$. Tọa độ của $\\vec{u} + \\vec{j}$ là",
+      "paA": "$\\vec{u} = (2; 1; 0)$",
+      "paB": "$\\vec{u} = (1; 1; 2)$",
+      "paC": "$\\vec{u} = (1; 2; 1)$",
+      "paD": "$\\vec{u} = (0; 2; 1)$"
+    },
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_edcbf6262b",
+      "ma_goc": "2603-575",
+      "kieuCau": "TN",
+      "cauDan": "Đường tiệm cận ngang của đồ thị hàm số $y = \\displaystyle \\frac{3 - 5x}{x - 1}$ có phương trình là",
+      "paA": "$x = -5$",
+      "paB": "$y = -5$",
+      "paC": "$y = 5$",
+      "paD": "$x = 5$"
+    },
+    {
+      "id_Cau": "[2D1H3-1]",
+      "maCau": "q_b9bea9836b",
+      "ma_goc": "2603-576",
+      "kieuCau": "TN",
+      "cauDan": "Giá trị nhỏ nhất của hàm số $y = -x^4 + 2x^2 + 3$ trên $[-1; 1]$ là",
+      "paA": "$3$",
+      "paB": "$0$",
+      "paC": "$2$",
+      "paD": "$4$"
+    },
+    {
+      "id_Cau": "[2H2H2-2]",
+      "maCau": "q_0e76a0fbcb",
+      "ma_goc": "2603-577",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho hai điểm $A(3; 2; -4)$ và $B(1; -4; 5)$. Tọa độ của điểm $K$ thỏa $\\vec{KA} = 2\\vec{KB}$ là",
+      "paA": "$(-1; 10; 14)$",
+      "paB": "$(-1; 10; -6)$",
+      "paC": "$(-1; -10; 6)$",
+      "paD": "$(-1; -10; 14)$"
+    },
+    {
+      "id_Cau": "[2H2H2-4]",
+      "maCau": "q_e1b8c6f76d",
+      "ma_goc": "2603-578",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho điểm $A(2; -3; 5)$. Khẳng định nào sau đây là \\textbf{sai}?",
+      "paA": "$\\cos(\\vec{OA}; \\vec{i} - \\vec{j}) = \\displaystyle \\frac{-1}{\\sqrt{76}}$",
+      "paB": "$\\cos(\\vec{OA}; \\vec{i}) = \\displaystyle \\frac{2}{\\sqrt{38}}$",
+      "paC": "$\\cos(\\vec{OA}; \\vec{k}) = \\displaystyle \\frac{5}{\\sqrt{38}}$",
+      "paD": "$\\cos(\\vec{OA}; \\vec{j}) = \\displaystyle \\frac{-3}{\\sqrt{38}}$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_e867867f29",
+      "ma_goc": "2603-579",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{0\\}$, có đồ thị như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e867867f29_cd_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số đã cho đồng biến trên khoảng nào dưới đây?",
+      "paA": "$(0; 1)$",
+      "paB": "$(-\\infty; -1)$",
+      "paC": "$(-\\infty; 0)$",
+      "paD": "$(0; +\\infty)$"
+    },
+    {
+      "id_Cau": "[2H2N1-2]",
+      "maCau": "q_412df797f9",
+      "ma_goc": "2603-580",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.A'B'C'D'$. Khẳng định nào sau đây là \\textbf{đúng}?",
+      "paA": "$\\vec{AB} + \\vec{AC} + \\vec{AD} = \\vec{0}$",
+      "paB": "$\\vec{AB} + \\vec{AD} + \\vec{AA'} = \\vec{0}$",
+      "paC": "$\\vec{AB} + \\vec{AD} + \\vec{AA'} = \\vec{AC'}$",
+      "paD": "$\\vec{AB} + \\vec{AD} + \\vec{AA'} = \\vec{AC}$"
+    },
+    {
+      "id_Cau": "[2H2H2-3]",
+      "maCau": "q_9c9130bbe5",
+      "ma_goc": "2603-581",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1; 4; -3)$ và trọng tâm $G(-1; 2; 5)$. Xác định tọa độ của $\\vec{AB} + \\vec{AC}$",
+      "paA": "$\\vec{AB} + \\vec{AC} = (-6; 6; -24)$",
+      "paB": "$\\vec{AB} + \\vec{AC} = (-6; 6; 24)$",
+      "paC": "$\\vec{AB} + \\vec{AC} = (-6; -6; 24)$",
+      "paD": "$\\vec{AB} + \\vec{AC} = (-6; -6; -24)$"
+    },
+    {
+      "id_Cau": "[2D1H5-3]",
+      "maCau": "q_c8a66c6148",
+      "ma_goc": "2603-582",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_c8a66c6148_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tSố nghiệm lớn hơn $-1$ của phương trình $f(x) = 1$ là",
+      "paA": "$0$",
+      "paB": "$1$",
+      "paC": "$3$",
+      "paD": "$2$"
+    },
+    {
+      "id_Cau": "[2D3H1-3]",
+      "maCau": "q_ec0804f8e3",
+      "ma_goc": "2603-583",
+      "kieuCau": "TN",
+      "cauDan": "Khảo sát mức chi tiêu (đơn vị: nghìn đồng) của 70 khách hàng khi mua bánh tại một tiệm bánh trong một ngày. Kết quả được ghi lại ở bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_ec0804f8e3_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tKhoảng tứ phân vị của mẫu số liệu ghép nhóm trên có giá trị gần nhất với giá trị nào dưới đây?",
+      "paA": "$18$",
+      "paB": "$17$",
+      "paC": "$19$",
+      "paD": "$16$"
+    },
+    {
+      "id_Cau": "[2H2H1-2]",
+      "maCau": "q_4586a629f9",
+      "ma_goc": "2603-584",
+      "kieuCau": "TN",
+      "cauDan": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AD$ và $BC$. Tổng $\\vec{AB} + \\vec{DC}$ bằng",
+      "paA": "$\\vec{MN}$",
+      "paB": "$2\\vec{AC}$",
+      "paC": "$2\\vec{MN}$",
+      "paD": "$\\vec{0}$"
+    },
+    {
+      "id_Cau": "[2D1C2-2]",
+      "maCau": "q_8ebcd6d574",
+      "ma_goc": "2603-585",
+      "kieuCau": "DS",
+      "cauDan": "Cho hàm số $y = f(x) = ax^3 + bx^2 + cx + d$ có đồ thị $(C)$ và có bảng biến thiên như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_8ebcd6d574_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$a > 0$",
+      "paB": "Tâm đối xứng $I$ của đồ thị $(C)$ có tung độ bằng $2$",
+      "paC": "$y = f(x) = x^3 - 6x^2 + 9x + 2$",
+      "paD": "Gọi $A, B$ lần lượt là điểm cực đại và điểm cực tiểu của đồ thị $(C)$ và $M, N$ là giao điểm của đồ thị $(C)$ với trục $Ox$ ($x_M < 2 < x_N$). Khi đó các điểm $A, B, M, N$ không cùng nằm trên một đường tròn"
+    },
+    {
+      "id_Cau": "[2H2V2-6]",
+      "maCau": "q_c9c2f1c416",
+      "ma_goc": "2603-586",
+      "kieuCau": "DS",
+      "cauDan": "Trong không gian $Oxyz$ (đơn vị đo trên các trục tọa độ là mét), mặt đất được coi là trùng với mặt phẳng $(Oxy)$. Một khinh khí cầu xuất phát từ $O(0;0;0)$ chuyển động thẳng đến điểm $A(-38; 5; 4)$, sau đó khinh khí cầu tiếp tục chuyển động thẳng đến điểm $B(638; -101; 426)$ với tốc độ $4 \\, \\text{m/s}$.",
+      "paA": "Khinh khí cầu ở vị trí $A$ thì nó cách vị trí xuất phát $38,54 \\, \\text{m}$ (kết quả làm tròn đến hàng phần trăm)",
+      "paB": "$\\vec{AB} = (676; -106; 428)$",
+      "paC": "Thời gian khinh khí cầu bay từ $A$ đến $B$ là 3 phút 21 giây (kết quả làm tròn đến hàng đơn vị của giây)",
+      "paD": "Khi di chuyển từ $A$ đến $B$ được một nửa đoạn đường thì khinh khí cầu cách mặt đất $215 \\, \\text{m}$"
+    },
+    {
+      "id_Cau": "[2H2C2-4]",
+      "maCau": "q_f9a546ccac",
+      "ma_goc": "2603-587",
+      "kieuCau": "DS",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho bốn điểm $A(2; -3; 7), B(0; 4; 1), C(3; 0; 5)$ và $D(3; 3; 3)$.",
+      "paA": "Tọa độ trọng tâm $G$ của tam giác $ABC$ là $G\\displaystyle\\left( \\frac{5}{3}; \\frac{1}{3}; \\frac{13}{3} \\right)$",
+      "paB": "Gọi $E, F$ lần lượt là trung điểm hai cạnh $AB$ và $CD$. Khi đó, độ dài $EF = \\sqrt{8}$",
+      "paC": "$\\widehat{ACB}$ là góc nhọn",
+      "paD": "$M(a; b; c)$ là điểm thuộc trục tung sao cho biểu thức $|\\vec{MA} + \\vec{MB} + \\vec{MC} + \\vec{MD}|$ đạt giá trị nhỏ nhất là $m$. Khi đó $\\displaystyle \\frac{a+b+c}{m} < 0,06$"
+    },
+    {
+      "id_Cau": "[2D1V4-3]",
+      "maCau": "q_9f1cc9094b",
+      "ma_goc": "2603-588",
+      "kieuCau": "DS",
+      "cauDan": "Cho hàm số $y = f(x) = \\displaystyle \\frac{2x^2 + x}{x + 1}$ có đồ thị $(C)$.",
+      "paA": "Đồ thị $(C)$ có tiệm cận đứng là đường thẳng $x = -1$",
+      "paB": "Hàm số đã cho có hai điểm cực trị",
+      "paC": "Đường thẳng đi qua hai điểm cực trị và tiệm cận đứng của đồ thị $(C)$ cắt nhau tại điểm có tung độ bằng $3$",
+      "paD": "Gọi $M$ là điểm trên đồ thị $(C)$ có hoành độ bằng $1$. Khi đó khoảng cách từ điểm $M$ đến đường thẳng tiệm cận xiên của đồ thị $(C)$ bằng $\\displaystyle \\frac{1}{2\\sqrt{5}}$"
+    },
+    {
+      "id_Cau": "[2D1H2-1]",
+      "maCau": "q_379d5280c7",
+      "ma_goc": "2603-589",
+      "kieuCau": "TLN",
+      "cauDan": "Cho hàm số $y = x^3 - 3x^2 + 4$ có đồ thị $(C)$. Tính độ dài đoạn thẳng nối hai điểm cực trị của đồ thị $(C)$ (Kết quả làm tròn đến hàng phần trăm)."
+    },
+    {
+      "id_Cau": "[2D1C3-6]",
+      "maCau": "q_2aa605f1cc",
+      "ma_goc": "2603-590",
+      "kieuCau": "TLN",
+      "cauDan": "Một cơ sở sản xuất sữa hạt chất lượng cao có thể sản xuất tối đa $300$ lít mỗi ngày. Chi phí sản xuất $x$ lít sữa mỗi ngày bao gồm: chi phí nhân công là một triệu đồng/ngày; chi phí nguyên vật liệu, đóng chai, bao bì là $35$ nghìn đồng cho một lít sữa được sản xuất; chi phí bảo dưỡng máy móc là $C_h(x) = 0,00001x^2$ (triệu đồng). Ngoài ra, nếu $x$ lít sữa sản xuất mỗi ngày vượt $200$ lít thì ngoài các chi phí nói trên còn phát sinh thêm chi phí do vận hành quá tải là $C_v(x) = 0,00003(x-200)^3$ (triệu đồng). Giá bán mỗi lít sữa là $60$ nghìn đồng. Biết cơ sở bán hết lượng sữa sản xuất trong ngày. Hỏi mỗi ngày cơ sở có lợi nhuận (đơn vị: triệu đồng) đạt được nhiều nhất là bao nhiêu (kết quả làm tròn đến hàng phần trăm)?"
+    },
+    {
+      "id_Cau": "[1D5H2-3]",
+      "maCau": "q_8b9d2f0e04",
+      "ma_goc": "2603-591",
+      "kieuCau": "TLN",
+      "cauDan": "Bảng sau thống kê tổng lượng mưa (đơn vị: mm) đo được vào tháng 7 từ năm 2002 đến 2021 tại một trạm quan trắc đặt ở Cà Mau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_8b9d2f0e04_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tChia mẫu số liệu trên thành 4 nhóm như bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_8b9d2f0e04_cd_tab_2.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTính tứ phân vị thứ nhất của mẫu số liệu ghép nhóm (kết quả làm tròn đến hàng đơn vị)."
+    },
+    {
+      "id_Cau": "[2H2H1-3]",
+      "maCau": "q_4bef12ec1f",
+      "ma_goc": "2603-592",
+      "kieuCau": "TLN",
+      "cauDan": "Cho hình chóp tứ giác đều $S.ABCD$ có độ dài cạnh bên và cạnh đáy đều bằng $10$. Tính $\\vec{AB} \\cdot \\vec{SC}$."
+    },
+    {
+      "id_Cau": "[2H2C2-6]",
+      "maCau": "q_37271738a5",
+      "ma_goc": "2603-593",
+      "kieuCau": "TLN",
+      "cauDan": "Một ngôi nhà gỗ nhỏ gồm hai phần. Phần thân nhà có dạng hình hộp chữ nhật $ABCD.OMNK$ có chiều dài $OK$ bằng $6$ m, chiều rộng $OM$ bằng $4$ m, chiều cao $3$ m. Phần mái nhà có dạng hình chóp tứ giác $S.ABCD$ có tất cả các cạnh bên bằng nhau và có chiều cao bằng $2,5$ m. Chọn hệ trục tọa độ $Oxyz$ sao cho $M$ thuộc tia $Ox$, $K$ thuộc tia $Oy$, $A$ thuộc tia $Oz$ (như hình vẽ). Tìm $\\cos \\widehat{MSK}$ (kết quả làm tròn đến hàng phần chục).\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_37271738a5_cd_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\\end{center}"
+    },
+    {
+      "id_Cau": "[2H2V2-2]",
+      "maCau": "q_7e6c64f4e4",
+      "ma_goc": "2603-594",
+      "kieuCau": "TLN",
+      "cauDan": "Trong không gian $Oxyz$, cho ba điểm $A(0;2;-3), B(1;0;2), C(x;y;1)$ thẳng hàng. Tính giá trị của $12^{\\frac{x}{y}}$."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_51abc5f474",
+  "dapAn": "C",
+  "loiGiai": "Ta có $\\vec{AB} + \\vec{DC} = \\vec{AM} + \\vec{MN} + \\vec{NB} + \\vec{DM} + \\vec{MN} + \\vec{NC}$\\\\\r\n\t\t$= 2\\vec{MN} + (\\vec{AM} + \\vec{DM}) + (\\vec{NB} + \\vec{NC})$\\\\\r\n\t\t$= 2\\vec{MN} + \\vec{0} + \\vec{0} = 2\\vec{MN}$."
+}

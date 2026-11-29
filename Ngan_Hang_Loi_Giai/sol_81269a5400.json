@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_81269a5400",
+  "dapAn": "50",
+  "loiGiai": "Ta có: $(\\vec{AB}, \\vec{SC}) = (\\vec{DC}, \\vec{SC}) = \\widehat{SCD} = 60^\\circ$.\\\\\r\n\t\t$\\vec{AB} \\cdot \\vec{SC} = \\left|\\vec{AB}\\right| \\cdot \\left|\\vec{SC}\\right| \\cdot \\cos(\\vec{AB}, \\vec{SC}) = 10 \\cdot 10 \\cdot \\cos 60^\\circ = 50$."
+}

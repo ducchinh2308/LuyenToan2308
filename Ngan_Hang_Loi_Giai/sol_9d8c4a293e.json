@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9d8c4a293e",
+  "dapAn": "269",
+  "loiGiai": "Ta có bảng số liệu ghép nhóm hoàn chỉnh như sau:\\\\\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_9d8c4a293e_lg_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTa có $n = 20$ và $\\displaystyle \\frac{1}{4} \\cdot 20 = 5$ nên tứ phân vị thứ nhất của mẫu số liệu ghép nhóm $Q_1 \\in [240; 340)$.\\\\\r\n\t\t$\\displaystyle Q_1 = 240 + \\frac{5 - 3}{7} \\cdot 100 \\approx 269$ (mm)."
+}

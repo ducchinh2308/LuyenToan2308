@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_0f296a9051",
+  "dapAn": "4,47",
+  "loiGiai": "Ta có: $y' = 3x^2 - 6x$; $y' = 0 \\Leftrightarrow \\begin{cases} x = 0 \\\\ x = 2 \\end{cases}$.\\\\\r\n\t\tVới $x = 0 \\Rightarrow y = 4$; với $x = 2 \\Rightarrow y = 0$.\\\\\r\n\t\tTừ đó ta có hai điểm cực trị của đồ thị hàm số là $A(0;4)$ và $B(2;0)$.\\\\\r\n\t\tVậy $AB = \\sqrt{(2-0)^2 + (0-4)^2} = 2\\sqrt{5} \\approx 4,47$."
+}

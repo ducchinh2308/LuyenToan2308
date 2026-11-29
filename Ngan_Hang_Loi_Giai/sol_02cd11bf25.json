@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_02cd11bf25",
+  "dapAn": "A",
+  "loiGiai": "Ta có $y' = -4x^3 + 4x$.\\\\\r\n\t\t$y' = 0 \\Leftrightarrow \\begin{cases} x = 0 \\in (-1; 1) \\\\ x = -1 \\notin (-1; 1) \\\\ x = 1 \\notin (-1; 1) \\end{cases}$.\\\\\r\n\t\t$y(-1) = 4, y(1) = 4, y(0) = 3$.\\\\\r\n\t\tVậy giá trị nhỏ nhất của hàm số $y = -x^4 + 2x^2 + 3$ trên $[-1; 1]$ là $3$."
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_deba79b858",
+  "dapAn": "TFTT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có: $OA = \\sqrt{(-38)^2 + 5^2 + 4^2} = 3\\sqrt{165} \\approx 38,54 \\, \\text{m}$.\\\\\r\n\t\t\t\\itemch $\\vec{AB} = (638 - (-38); -101 - 5; 426 - 4) = (676; -106; 422)$.\\\\\r\n\t\t\t\\itemch Ta có: $AB = \\sqrt{676^2 + (-106)^2 + 422^2} = \\sqrt{646296} \\approx 804 \\, \\text{m}$.\\\\\r\n\t\t\tThời gian bay từ $A$ đến $B$ là: $\\displaystyle \\frac{\\sqrt{646296}}{4} \\approx 201 \\text{ giây} = 3 \\text{ phút } 21 \\text{ giây}$.\\\\\r\n\t\t\t\\itemch Gọi $I$ là trung điểm của $AB$, ta có $z_I = \\displaystyle \\frac{z_A + z_B}{2} = \\frac{4 + 426}{2} = 215 \\, \\text{m}$.\\\\\r\n\t\t\tKhoảng cách từ $I$ đến mặt phẳng $(Oxy)$ bằng $z_I = 215 \\, \\text{m}$.\r\n\t\t\\end{itemchoice}"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_ad0eef1b72",
+  "dapAn": "0,4",
+  "loiGiai": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_ad0eef1b72_lg_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\\\\Ta có: $OM = 4 \\Rightarrow M(4;0;0)$, $OK = 6 \\Rightarrow K(0;6;0)$, $\\Rightarrow N(4;6;0)$.\\\\\r\n\t\tGọi $I$ là tâm hình chữ nhật $OMNK$. Khi đó, $SI = 3 + 2,5 = 5,5$.\\\\\r\n\t\tVì $I$ là trung điểm của $ON$ nên $I(2;3;0)$. Do đó $S(2;3;5,5)$.\\\\\r\n\t\t$\\vec{SM} = (2;-3;-5,5)$, $\\vec{SK} = (-2;3;-5,5)$.\\\\\r\n\t\t$\\cos \\widehat{MSK} = \\cos(\\vec{SM}, \\vec{SK}) = \\frac{\\vec{SM} \\cdot \\vec{SK}}{\\left|\\vec{SM}\\right| \\cdot \\left|\\vec{SK}\\right|} = \\frac{17,25}{\\sqrt{43,25} \\cdot \\sqrt{43,25}} = \\frac{17,25}{43,25} \\approx 0,4$."
+}

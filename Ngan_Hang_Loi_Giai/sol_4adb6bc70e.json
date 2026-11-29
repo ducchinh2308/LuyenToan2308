@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4adb6bc70e",
+  "dapAn": "TTFT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch $\\displaystyle \\lim_{x \\to -1^-} y = +\\infty$ và $\\displaystyle \\lim_{x \\to -1^+} y = -\\infty$ nên $x = -1$ là tiệm cận đứng.\\\\\r\n\t\t\t\\itemch Đạo hàm: $f'(x) = \\displaystyle \\frac{2x^2 + 4x + 1}{(x+1)^2} = 0 \\Leftrightarrow 2x^2 + 4x + 1 = 0$.\\\\\r\n\t\t\tPhương trình có $\\Delta' = 2 > 0$ nên có hai nghiệm phân biệt khác $-1$.\\\\\r\n\t\t\t\\itemch Đường thẳng $(\\Delta)$ đi qua hai điểm cực trị có dạng: $y = \\displaystyle \\frac{(2x^2+x)'}{(x+1)'} = 4x+1$.\\\\\r\n\t\t\tGiao điểm của $(\\Delta)$ và tiệm cận đứng $x = -1$ là: $y = 4(-1) + 1 = -3 \\neq 3$.\\\\\r\n\t\t\t\\itemch Tiệm cận xiên $(d) \\colon y = 2x - 1 \\Leftrightarrow 2x - y - 1 = 0$.\\\\\r\n\t\t\tVới $x = 1 \\Rightarrow M(1; 1,5)$. Khoảng cách $h = d(M, d) = \\displaystyle \\frac{|2(1) - 1,5 - 1|}{\\sqrt{2^2 + (-1)^2}} = \\frac{1}{2\\sqrt{5}}$.\r\n\t\t\\end{itemchoice}"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_689350b52a",
+  "dapAn": "B",
+  "loiGiai": "Tập xác định $D = \\mathbb{R} \\setminus \\{1\\}$.\\\\\r\n\t\tTa có $\\displaystyle \\lim_{x \\to +\\infty} y = \\lim_{x \\to +\\infty} \\frac{3-5x}{x-1} = \\lim_{x \\to +\\infty} \\frac{\\frac{3}{x}-5}{1-\\frac{1}{x}} = -5$.\\\\\r\n\t\t$\\displaystyle \\lim_{x \\to -\\infty} y = \\lim_{x \\to -\\infty} \\frac{3-5x}{x-1} = \\lim_{x \\to -\\infty} \\frac{\\frac{3}{x}-5}{1-\\frac{1}{x}} = -5$.\\\\\r\n\t\tVậy hàm số có tiệm cận ngang $y = -5$."
+}
