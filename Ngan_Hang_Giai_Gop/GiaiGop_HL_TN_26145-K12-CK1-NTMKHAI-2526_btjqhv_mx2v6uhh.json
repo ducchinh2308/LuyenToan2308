@@ -1,0 +1,115 @@
+{
+  "thoiGianGhep": "2026-11-30T06:05:47.075Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_97471614fb",
+      "dapAn": "A",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_97471614fb_lg_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTa có $\\bar{x} = \\displaystyle \\frac{2 \\cdot 2,85 + 7 \\cdot 3,15 + 5 \\cdot 3,45 + 4 \\cdot 3,75 + 2 \\cdot 4,05}{20} = 3,405$.\\\\\r\n\t\tPhương sai của mẫu số liệu ghép nhóm trên là\\\\\r\n\t\t$s^2_x = \\displaystyle \\frac{2(2,85 - 3,405)^2 + 7(3,15 - 3,405)^2 + 5(3,45 - 3,405)^2 + 4(3,75 - 3,405)^2 + 2(4,05 - 3,405)^2}{20}$\\\\\r\n\t\t$= 0,119475 \\approx 0,12$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_97b53e5bb6",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{u} + \\vec{j} = \\vec{i} + \\vec{j} + 2\\vec{k} \\Rightarrow \\vec{u} = (1; 1; 2)$."
+    },
+    {
+      "maBaoMat": "sol_689350b52a",
+      "dapAn": "B",
+      "loiGiaiHtml": "Tập xác định $D = \\mathbb{R} \\setminus \\{1\\}$.\\\\\r\n\t\tTa có $\\displaystyle \\lim_{x \\to +\\infty} y = \\lim_{x \\to +\\infty} \\frac{3-5x}{x-1} = \\lim_{x \\to +\\infty} \\frac{\\frac{3}{x}-5}{1-\\frac{1}{x}} = -5$.\\\\\r\n\t\t$\\displaystyle \\lim_{x \\to -\\infty} y = \\lim_{x \\to -\\infty} \\frac{3-5x}{x-1} = \\lim_{x \\to -\\infty} \\frac{\\frac{3}{x}-5}{1-\\frac{1}{x}} = -5$.\\\\\r\n\t\tVậy hàm số có tiệm cận ngang $y = -5$."
+    },
+    {
+      "maBaoMat": "sol_02cd11bf25",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $y' = -4x^3 + 4x$.\\\\\r\n\t\t$y' = 0 \\Leftrightarrow \\begin{cases} x = 0 \\in (-1; 1) \\\\ x = -1 \\notin (-1; 1) \\\\ x = 1 \\notin (-1; 1) \\end{cases}$.\\\\\r\n\t\t$y(-1) = 4, y(1) = 4, y(0) = 3$.\\\\\r\n\t\tVậy giá trị nhỏ nhất của hàm số $y = -x^4 + 2x^2 + 3$ trên $[-1; 1]$ là $3$."
+    },
+    {
+      "maBaoMat": "sol_4dc3381589",
+      "dapAn": "D",
+      "loiGiaiHtml": "Gọi tọa độ của điểm $K(x; y; z)$.\\\\\r\n\t\t$\\vec{KA} = 2\\vec{KB} \\Leftrightarrow \\begin{cases} 3 - x = 2(1 - x) \\\\ 2 - y = 2(-4 - y) \\\\ -4 - z = 2(5 - z) \\end{cases} \\Leftrightarrow \\begin{cases} x = -1 \\\\ y = -10 \\\\ z = 14 \\end{cases}$.\\\\\r\n\t\tVậy $K(-1; -10; 14)$."
+    },
+    {
+      "maBaoMat": "sol_46ca524df1",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có: $\\vec{OA} = (2; -3; 5) \\Rightarrow \\left|\\vec{OA}\\right| = \\sqrt{38}$.\\\\\r\n\t\t$\\vec{i} - \\vec{j} = (1; -1; 0) \\Rightarrow |\\vec{i} - \\vec{j}| = \\sqrt{2}$.\\\\\r\n\t\t$\\cos(\\vec{OA}; \\vec{i} - \\vec{j}) = \\displaystyle \\frac{\\vec{OA} \\cdot (\\vec{i} - \\vec{j})}{\\left|\\vec{OA}\\right| \\cdot |\\vec{i} - \\vec{j}|} = \\frac{2 \\cdot 1 + (-3)(-1) + 5 \\cdot 0}{\\sqrt{38} \\cdot \\sqrt{2}} = \\frac{5}{\\sqrt{76}}$.\\\\\r\n\t\tVậy khẳng định ở phương án A là sai."
+    },
+    {
+      "maBaoMat": "sol_c51fd82ee3",
+      "dapAn": "B",
+      "loiGiaiHtml": "Dựa vào đồ thị trên ta có kết luận: Hàm số đã cho đồng biến trên $(-\\infty; -1)$."
+    },
+    {
+      "maBaoMat": "sol_34714902d8",
+      "dapAn": "C",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_34714902d8_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTheo quy tắc hình hộp ta có $\\vec{AB} + \\vec{AD} + \\vec{AA'} = \\vec{AC'}$."
+    },
+    {
+      "maBaoMat": "sol_3ed36a0686",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có: $\\vec{AG} = (-2; -2; 8)$.\\\\\r\n\t\tGọi $M$ là trung điểm của $BC$.\\\\\r\n\t\t$\\vec{AB} + \\vec{AC} = 2\\vec{AM} = 2 \\cdot \\displaystyle \\frac{3}{2} \\vec{AG} = (-6; -6; 24)$."
+    },
+    {
+      "maBaoMat": "sol_ec9b42dd4c",
+      "dapAn": "D",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên\\\\\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_ec9b42dd4c_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tPhương trình $f(x) = 1$ có hai nghiệm lớn hơn $-1$."
+    },
+    {
+      "maBaoMat": "sol_6064fc5afe",
+      "dapAn": "B",
+      "loiGiaiHtml": "* Xét $\\displaystyle \\frac{n}{4} = \\frac{70}{4} = 17,5$.\\\\\r\n\t\tTứ phân vị thứ nhất $Q_1 \\in [60; 70)$ và $Q_1 = 60 + \\displaystyle \\frac{17,5 - 9}{19} \\cdot 10 = \\frac{1225}{19}$.\\\\\r\n\t\t* Xét $\\displaystyle \\frac{3n}{4} = 52,5$.\\\\\r\n\t\tTứ phân vị thứ ba là $Q_3 \\in [80; 90)$ và $Q_3 = 80 + \\displaystyle \\frac{52,5 - 51}{9} \\cdot 10 = \\frac{245}{3}$.\\\\\r\n\t\tKhoảng tứ phân vị $\\Delta Q = Q_3 - Q_1 = \\displaystyle \\frac{1225}{19} - \\frac{245}{3} = \\frac{980}{57} \\approx 17$."
+    },
+    {
+      "maBaoMat": "sol_51abc5f474",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\vec{AB} + \\vec{DC} = \\vec{AM} + \\vec{MN} + \\vec{NB} + \\vec{DM} + \\vec{MN} + \\vec{NC}$\\\\\r\n\t\t$= 2\\vec{MN} + (\\vec{AM} + \\vec{DM}) + (\\vec{NB} + \\vec{NC})$\\\\\r\n\t\t$= 2\\vec{MN} + \\vec{0} + \\vec{0} = 2\\vec{MN}$."
+    },
+    {
+      "maBaoMat": "sol_f4cf4dc966",
+      "dapAn": "TFFT",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_f4cf4dc966_lg_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\\\\\\begin{itemchoice}\r\n\t\t\t\\itemch Quan sát bảng biến thiên, nhánh cuối cùng bên phải đi lên ($\\displaystyle \\lim_{x \\to +\\infty} y = +\\infty$) nên hệ số $a > 0$.\\\\\r\n\t\t\t\\itemch Tâm đối xứng $I$ của đồ thị hàm bậc ba là trung điểm của đoạn nối hai điểm cực trị $A(1; 2)$ và $B(3; -2)$.\\\\\r\n\t\t\tTung độ điểm $I$ là: $\\displaystyle y_I = \\frac{y_A + y_B}{2} = \\frac{2 + (-2)}{2} = 0 \\neq 2$.\\\\\r\n\t\t\t\\itemch Hàm số có cực trị tại $x = 1, x = 3$ nên $f'(x) = k(x-1)(x-3)$.\\\\\r\n\t\t\tSuy ra dạng $f(x) = \\displaystyle \\frac{k}{3}x^3 - 2kx^2 + 3kx + d$.\\\\\r\n\t\t\tThay tọa độ cực trị $A(1; 2), B(3; -2)$ vào hệ: $\\begin{cases} f(1) = 2 \\\\ f(3) = -2 \\end{cases} \\Rightarrow \\begin{cases} k = 3 \\\\ d = 0 \\end{cases}$.\\\\\r\n\t\t\tVậy hàm số là $y = x^3 - 6x^2 + 9x$ (Khác với phương án cho $d = 2$).\\\\\r\n\t\t\t\\itemch Xét phương trình hoành độ giao điểm với trục $Ox$: $x^3 - 6x^2 + 9x = 0 \\Leftrightarrow x(x-3)^2 = 0 \\Rightarrow x = 0; x = 3$.\\\\\r\n\t\t\tTứ giác $AMBN$ có hai đường chéo $AB$ và $MN$ cắt nhau tại trung điểm $I(2;0)$ của mỗi đường nên là hình bình hành.\\\\\r\n\t\t\tTa có: $AB = \\sqrt{(3-1)^2 + (-2-2)^2} = \\sqrt{20}$. $MN = |x_N - x_M| = |3-0| = 3 = \\sqrt{9}$.\\\\\r\n\t\t\tVì $AB \\neq MN$ nên hình bình hành $AMBN$ không phải là hình chữ nhật, do đó 4 điểm $A, B, M, N$ không cùng thuộc một đường tròn.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_deba79b858",
+      "dapAn": "TFTT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có: $OA = \\sqrt{(-38)^2 + 5^2 + 4^2} = 3\\sqrt{165} \\approx 38,54 \\, \\text{m}$.\\\\\r\n\t\t\t\\itemch $\\vec{AB} = (638 - (-38); -101 - 5; 426 - 4) = (676; -106; 422)$.\\\\\r\n\t\t\t\\itemch Ta có: $AB = \\sqrt{676^2 + (-106)^2 + 422^2} = \\sqrt{646296} \\approx 804 \\, \\text{m}$.\\\\\r\n\t\t\tThời gian bay từ $A$ đến $B$ là: $\\displaystyle \\frac{\\sqrt{646296}}{4} \\approx 201 \\text{ giây} = 3 \\text{ phút } 21 \\text{ giây}$.\\\\\r\n\t\t\t\\itemch Gọi $I$ là trung điểm của $AB$, ta có $z_I = \\displaystyle \\frac{z_A + z_B}{2} = \\frac{4 + 426}{2} = 215 \\, \\text{m}$.\\\\\r\n\t\t\tKhoảng cách từ $I$ đến mặt phẳng $(Oxy)$ bằng $z_I = 215 \\, \\text{m}$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_e08bad8288",
+      "dapAn": "TFFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Tọa độ trọng tâm $G$ của tam giác $ABC$ là $\\displaystyle \\left( \\frac{2+0+3}{3}; \\frac{-3+4+0}{3}; \\frac{7+1+5}{3} \\right) = \\left( \\frac{5}{3}; \\frac{1}{3}; \\frac{13}{3} \\right)$.\\\\\r\n\t\t\t\\itemch $E, F$ lần lượt là trung điểm hai cạnh $AB$ và $CD \\Rightarrow E(1; \\frac{1}{2}; 4), F(3; \\frac{3}{2}; 4)$.\\\\\r\n\t\t\t$\\Rightarrow EF = \\sqrt{(3-1)^2 + (\\frac{3}{2}-\\frac{1}{2})^2 + (4-4)^2} = \\sqrt{5} \\neq \\sqrt{8}$.\\\\\r\n\t\t\t\\itemch Ta có $\\vec{CA} = (-1; -3; 2)$ và $\\vec{CB} = (-3; 4; -4)$.\\\\\r\n\t\t\t$\\Rightarrow \\vec{CA} \\cdot \\vec{CB} = -1 \\cdot (-3) - 3 \\cdot 4 + 2 \\cdot (-4) = -17 < 0 \\Rightarrow \\widehat{ACB} > 90^\\circ$ (Góc tù).\\\\\r\n\t\t\t\\itemch $M \\in Oy \\Rightarrow M(0; b; 0)$. Ta có $\\sum \\vec{MA} = (8; 4-4b; 16)$.\\\\\r\n\t\t\t$\\Rightarrow |\\sum \\vec{MA}| = \\sqrt{8^2 + (4-4b)^2 + 16^2} \\ge \\sqrt{320}$.\\\\\r\n\t\t\tDấu \"=\" xảy ra khi $4-4b = 0 \\Leftrightarrow b = 1 \\Rightarrow M(0; 1; 0)$.\\\\\r\n\t\t\tKhi đó $\\displaystyle \\frac{a+b+c}{m} = \\frac{1}{\\sqrt{320}} \\approx 0,0559 < 0,06$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_4adb6bc70e",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch $\\displaystyle \\lim_{x \\to -1^-} y = +\\infty$ và $\\displaystyle \\lim_{x \\to -1^+} y = -\\infty$ nên $x = -1$ là tiệm cận đứng.\\\\\r\n\t\t\t\\itemch Đạo hàm: $f'(x) = \\displaystyle \\frac{2x^2 + 4x + 1}{(x+1)^2} = 0 \\Leftrightarrow 2x^2 + 4x + 1 = 0$.\\\\\r\n\t\t\tPhương trình có $\\Delta' = 2 > 0$ nên có hai nghiệm phân biệt khác $-1$.\\\\\r\n\t\t\t\\itemch Đường thẳng $(\\Delta)$ đi qua hai điểm cực trị có dạng: $y = \\displaystyle \\frac{(2x^2+x)'}{(x+1)'} = 4x+1$.\\\\\r\n\t\t\tGiao điểm của $(\\Delta)$ và tiệm cận đứng $x = -1$ là: $y = 4(-1) + 1 = -3 \\neq 3$.\\\\\r\n\t\t\t\\itemch Tiệm cận xiên $(d) \\colon y = 2x - 1 \\Leftrightarrow 2x - y - 1 = 0$.\\\\\r\n\t\t\tVới $x = 1 \\Rightarrow M(1; 1,5)$. Khoảng cách $h = d(M, d) = \\displaystyle \\frac{|2(1) - 1,5 - 1|}{\\sqrt{2^2 + (-1)^2}} = \\frac{1}{2\\sqrt{5}}$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_0f296a9051",
+      "dapAn": "4,47",
+      "loiGiaiHtml": "Ta có: $y' = 3x^2 - 6x$; $y' = 0 \\Leftrightarrow \\begin{cases} x = 0 \\\\ x = 2 \\end{cases}$.\\\\\r\n\t\tVới $x = 0 \\Rightarrow y = 4$; với $x = 2 \\Rightarrow y = 0$.\\\\\r\n\t\tTừ đó ta có hai điểm cực trị của đồ thị hàm số là $A(0;4)$ và $B(2;0)$.\\\\\r\n\t\tVậy $AB = \\sqrt{(2-0)^2 + (0-4)^2} = 2\\sqrt{5} \\approx 4,47$."
+    },
+    {
+      "maBaoMat": "sol_0273a8342d",
+      "dapAn": "3,81",
+      "loiGiaiHtml": "Ta có giá bán mỗi lít sữa là $60$ nghìn đồng $= 0,06$ triệu đồng/lít. Do đó, hàm doanh thu khi bán được $x$ lít sữa là: $R(x) = 0,06x$ (triệu đồng).\\\\\r\n\t\tTheo đề bài: $0 \\le x \\le 300$. Ta xét hai trường hợp:\\\\\r\n\t\tTH1: $0 \\le x \\le 200$. Hàm chi phí là $C(x) = 1 + 0,035x + 0,00001x^2$.\\\\\r\n\t\tTH2: $200 < x \\le 300$. Hàm chi phí là $C(x) = 1 + 0,035x + 0,00001x^2 + 0,00003(x - 200)^3$.\\\\\r\n\t\tSuy ra hàm lợi nhuận trong 2 trường hợp là: $P(x) = R(x) - C(x)$.\\\\\r\n\t\t$$P(x) = R(x) - C(x) = \\begin{cases} \r\n\t\t\t-0,00001x^2 + 0,025x - 1 & \\text{khi } 0 \\le x \\le 200 \\\\\r\n\t\t\t-0,00001x^2 + 0,025x - 1 - 0,00003(x - 200)^3 & \\text{khi } 200 < x \\le 300\r\n\t\t\\end{cases}.$$\r\n\t\tĐạo hàm hàm lợi nhuận:\r\n\t\t$P'(x) = \\begin{cases} \r\n\t\t\t-0,00002x + 0,025 & \\text{khi } 0 \\le x \\le 200 \\\\\r\n\t\t\t-0,00002x + 0,025 - 0,00009(x - 200)^2 & \\text{khi } 200 < x \\le 300\r\n\t\t\\end{cases}.$\r\n\t\tVới $0 \\le x \\le 200$: $P'(x) = 0 \\Leftrightarrow x = 1250 \\notin [0; 200]$. \\\\\r\n\t\tVới $200 < x \\le 300$: $P'(x) = 0 \\Leftrightarrow \\begin{cases} x \\approx 215,1645453 \\in (200; 300] \\\\ x \\approx 184,6132325 \\notin (200; 300] \\end{cases}.$ \\\\\r\n\t\t\\textbf{Bảng biến thiên:}\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_0273a8342d_lg_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\\\\Bảng biến thiên cho thấy lợi nhuận cực đại tại $x \\approx 215,1645$ là $3,81$ triệu đồng.\\\\\r\n\t\tVậy mỗi ngày cơ sở có lợi nhuận đạt được nhiều nhất là $3,81$ triệu đồng khi sản xuất và bán được $215,1645$ lít sữa."
+    },
+    {
+      "maBaoMat": "sol_9d8c4a293e",
+      "dapAn": "269",
+      "loiGiaiHtml": "Ta có bảng số liệu ghép nhóm hoàn chỉnh như sau:\\\\\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_9d8c4a293e_lg_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTa có $n = 20$ và $\\displaystyle \\frac{1}{4} \\cdot 20 = 5$ nên tứ phân vị thứ nhất của mẫu số liệu ghép nhóm $Q_1 \\in [240; 340)$.\\\\\r\n\t\t$\\displaystyle Q_1 = 240 + \\frac{5 - 3}{7} \\cdot 100 \\approx 269$ (mm)."
+    },
+    {
+      "maBaoMat": "sol_81269a5400",
+      "dapAn": "50",
+      "loiGiaiHtml": "Ta có: $(\\vec{AB}, \\vec{SC}) = (\\vec{DC}, \\vec{SC}) = \\widehat{SCD} = 60^\\circ$.\\\\\r\n\t\t$\\vec{AB} \\cdot \\vec{SC} = \\left|\\vec{AB}\\right| \\cdot \\left|\\vec{SC}\\right| \\cdot \\cos(\\vec{AB}, \\vec{SC}) = 10 \\cdot 10 \\cdot \\cos 60^\\circ = 50$."
+    },
+    {
+      "maBaoMat": "sol_ad0eef1b72",
+      "dapAn": "0,4",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_ad0eef1b72_lg_img_1.png' style='max-width: 100%; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\\\\Ta có: $OM = 4 \\Rightarrow M(4;0;0)$, $OK = 6 \\Rightarrow K(0;6;0)$, $\\Rightarrow N(4;6;0)$.\\\\\r\n\t\tGọi $I$ là tâm hình chữ nhật $OMNK$. Khi đó, $SI = 3 + 2,5 = 5,5$.\\\\\r\n\t\tVì $I$ là trung điểm của $ON$ nên $I(2;3;0)$. Do đó $S(2;3;5,5)$.\\\\\r\n\t\t$\\vec{SM} = (2;-3;-5,5)$, $\\vec{SK} = (-2;3;-5,5)$.\\\\\r\n\t\t$\\cos \\widehat{MSK} = \\cos(\\vec{SM}, \\vec{SK}) = \\frac{\\vec{SM} \\cdot \\vec{SK}}{\\left|\\vec{SM}\\right| \\cdot \\left|\\vec{SK}\\right|} = \\frac{17,25}{\\sqrt{43,25} \\cdot \\sqrt{43,25}} = \\frac{17,25}{43,25} \\approx 0,4$."
+    },
+    {
+      "maBaoMat": "sol_8f4355b54b",
+      "dapAn": "144",
+      "loiGiaiHtml": "$\\vec{AB} = (1;-2;5)$, $\\vec{BC} = (x-1; y; -1)$.\\\\\r\n\t\tĐể ba điểm $A, B, C$ thẳng hàng thì hai vectơ $\\vec{AB}$ và $\\vec{BC}$ cùng phương, do đó:\\\\\r\n\t\t$\\frac{x-1}{1} = \\frac{y}{-2} = \\frac{-1}{5} \\Rightarrow \\begin{cases} x = \\frac{4}{5} \\\\ y = \\frac{2}{5} \\end{cases}$.\\\\\r\n\t\tSuy ra $\\frac{x}{y} = 2$. Vậy $12^{\\frac{x}{y}} = 12^2 = 144$."
+    }
+  ]
+}
