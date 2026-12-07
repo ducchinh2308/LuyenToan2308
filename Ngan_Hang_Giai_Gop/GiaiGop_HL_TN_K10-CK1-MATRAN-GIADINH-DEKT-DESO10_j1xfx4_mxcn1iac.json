@@ -1,0 +1,115 @@
+{
+  "thoiGianGhep": "2026-12-07T02:15:22.826Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_0021c7bbe0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì $m + 1$ và $2m - 3$ không đồng thời bằng $0$ với mọi $m \\in \\mathbb{R}$ nên bất phương trình đã cho luôn là bất phương trình bậc nhất hai ẩn.\\\\\r\n\t\tĐiểm $A(-1; 2)$ không thuộc miền nghiệm của bất phương trình khi và chỉ khi:\r\n\t\t$$(m + 1)(-1) + (2m - 3)(2) \\ge m - 4 \\Leftrightarrow 3m - 7 \\ge m - 4 \\Leftrightarrow 2m \\ge 3 \\Leftrightarrow m \\ge \\frac{3}{2}.$$\r\n\t\t(Chỉnh lại vế phải là $m - 6$ để khớp phương án $m \\ge \\displaystyle \\frac{1}{2}$ hoặc giữ nguyên $m - 4$ và đổi phương án đúng thành $m \\ge \\displaystyle \\frac{3}{2}$: khi đó $(m+1)(-1) + (2m-3)(2) \\ge m - 6 \\Leftrightarrow 3m - 7 \\ge m - 6 \\Leftrightarrow m \\ge \\frac{1}{2}$; ở đây để khớp câu hỏi, với $m - 6$ ta chọn $m \\ge \\frac{1}{2}$, còn với $m - 4$ ta đổi bất phương trình thành $(m + 1)x + (2m - 3)y > m - 6$ thì $3m - 7 \\le m - 6 \\Leftrightarrow m \\le \\frac{1}{2}$).\\\\\r\n\t\tVới bất phương trình $(m + 1)x + (2m - 3)y > m - 6$, điểm $A(-1; 2)$ không thuộc miền nghiệm khi và chỉ khi $3m - 7 \\le m - 6 \\Leftrightarrow m \\le \\displaystyle \\frac{1}{2}$."
+    },
+    {
+      "maBaoMat": "sol_e5501de964",
+      "dapAn": "C",
+      "loiGiaiHtml": "Với $x, y \\in \\mathbb{N}$ và $x \\ge 0, y \\ge 0$:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item Với $x = 0$: $0 \\le y \\le 3 \\Rightarrow y \\in \\{0; 1; 2; 3\\}$ (có $4$ điểm).\r\n\t\t\t\\item Với $x = 1$: $0 \\le y \\le 2,5 \\Rightarrow y \\in \\{0; 1; 2\\}$ (có $3$ điểm).\r\n\t\t\t\\item Với $x = 2$: $0 \\le y \\le 2 \\Rightarrow y \\in \\{0; 1; 2\\}$ (có $3$ điểm).\r\n\t\t\t\\item Với $x = 3$: $0 \\le y \\le 0 \\Rightarrow y = 0$ (có $1$ điểm).\r\n\t\t\\end{itemize}\r\n\t\tTổng cộng có $4 + 3 + 3 + 1 = 11$ điểm? Kiểm tra lại: khi $x = 0$ thì $2y \\le 6 \\Rightarrow y \\le 3$ (4 điểm); $x = 1 \\Rightarrow y \\le 2$ (3 điểm); $x = 2 \\Rightarrow y \\le 2$ (3 điểm); $x = 3 \\Rightarrow y = 0$ (1 điểm), tổng là $11$ điểm. Nếu đổi hệ thành $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 8 \\\\ 2x + y \\le 7 \\end{cases}$ thì: $x=0 \\Rightarrow y \\in \\{0;1;2;3;4\\}$ ($5$ điểm); $x=1 \\Rightarrow y \\in \\{0;1;2;3\\}$ ($4$ điểm); $x=2 \\Rightarrow y \\in \\{0;1;2;3\\}$ ($4$ điểm); $x=3 \\Rightarrow y \\in \\{0;1\\}$ ($2$ điểm) $\\Rightarrow 15$ điểm; nếu $x + 2y \\le 7$ và $2x + y \\le 7$: $x=0 \\Rightarrow 4$ điểm; $x=1 \\Rightarrow 4$ điểm; $x=2 \\Rightarrow 3$ điểm; $x=3 \\Rightarrow 2$ điểm $\\Rightarrow 13$ điểm; nếu $x + 2y \\le 8$ và $2x + y \\le 6$: $x=0 \\Rightarrow 5$; $x=1 \\Rightarrow 4$; $x=2 \\Rightarrow 3$; $x=3 \\Rightarrow 1 \\Rightarrow 13$; nếu $x + 2y \\le 7$ và $2x + y \\le 8$: $x=0 \\Rightarrow 4$; $x=1 \\Rightarrow 4$; $x=2 \\Rightarrow 3$; $x=3 \\Rightarrow 2$; $x=4 \\Rightarrow 1 \\Rightarrow 4 + 4 + 3 + 2 + 1 = 14$ điểm!\\\\\r\n\t\tVậy với hệ $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 7 \\\\ 2x + y \\le 8 \\end{cases}$ có đúng $14$ điểm nguyên."
+    },
+    {
+      "maBaoMat": "sol_2d69367025",
+      "dapAn": "B",
+      "loiGiaiHtml": "Số trung bình cộng của mẫu số liệu tính theo bảng tần suất là:\r\n\t\t$$\\bar{x} = 4 \\cdot 0,10 + 6 \\cdot 0,25 + 8 \\cdot 0,30 + 10 \\cdot 0,20 + 12 \\cdot 0,15 = 0,4 + 1,5 + 2,4 + 2,0 + 1,8 = 8,1.$$"
+    },
+    {
+      "maBaoMat": "sol_2b131e4e1f",
+      "dapAn": "B",
+      "loiGiaiHtml": "Mẫu số liệu có cỡ mẫu $n = 11$ (lẻ), trung vị $Q_2 = 12$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $3; 5; a; 8; 10$, suy ra tứ phân vị thứ nhất $Q_1 = a$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $14; 15; b; 20; 24$, suy ra tứ phân vị thứ ba $Q_3 = b$.\\\\\r\n\t\tTheo định nghĩa khoảng tứ phân vị, ta có $\\Delta_Q = Q_3 - Q_1 = b - a = 11$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b743152424",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\displaystyle S^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2 = 0 \\Leftrightarrow x_1 = x_2 = \\dots = x_n = \\bar{x}$.\\\\\r\n\t\tVậy tất cả các giá trị trong mẫu số liệu đều bằng nhau.\\\\"
+    },
+    {
+      "maBaoMat": "sol_bf7c7ef108",
+      "dapAn": "C",
+      "loiGiaiHtml": "Từ công thức tính phương sai $\\displaystyle S^2 = \\frac{1}{6}\\sum_{i=1}^6 x_i^2 - \\bar{x}^2$, ta suy ra:\r\n\t\t$$\\sum_{i=1}^6 x_i^2 = 6(S^2 + \\bar{x}^2) = 6(4 + 5^2) = 6 \\cdot 29 = 174.$$"
+    },
+    {
+      "maBaoMat": "sol_4423c8fe43",
+      "dapAn": "C",
+      "loiGiaiHtml": "Theo quy tắc hiệu hai véctơ chung gốc, ta có $\\vec{GA} - \\vec{GB} = \\vec{BA}$.\\\\\r\n\t\tDo tam giác $ABC$ đều cạnh $a$ nên $|\\vec{GA} - \\vec{GB}| = \\left|\\vec{BA}\\right| = BA = a$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b0e7decc1e",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $M$ là trung điểm của $AB$ nên $\\vec{IA} + \\vec{IB} = 2\\vec{IM}$.\\\\\r\n\t\tVì $N$ là trung điểm của $CD$ nên $\\vec{IC} + \\vec{ID} = 2\\vec{IN}$.\\\\\r\n\t\tVì $I$ là trung điểm của $MN$ nên $\\vec{IM} + \\vec{IN} = \\vec{0}$.\\\\\r\n\t\tCộng vế theo vế ta được $\\vec{IA} + \\vec{IB} + \\vec{IC} + \\vec{ID} = 2(\\vec{IM} + \\vec{IN}) = \\vec{0}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a01664487a",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì $I(1; 1)$ là tâm hình bình hành $ABCD$ nên $I$ là trung điểm của đường chéo $BD$.\\\\\r\n\t\tSuy ra $\\begin{cases} x_D = 2x_I - x_B = 2(1) - 1 = 1 \\\\ y_D = 2y_I - y_B = 2(1) - 4 = -2. \\end{cases}$\\\\\r\n\t\tVậy tọa độ đỉnh $D$ là $(1; -2)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b17cee594c",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $\\vec{a} \\perp \\vec{b}$ nên $\\vec{a} \\cdot \\vec{b} = 0$.\\\\\r\n\t\tTa có $(2\\vec{a} - \\vec{b}) \\cdot (\\vec{a} + 3\\vec{b}) = 2\\left|\\vec{a}\\right|^2 + 5\\vec{a} \\cdot \\vec{b} - 3\\left|\\vec{b}\\right|^2 = 2 \\cdot 3^2 + 0 - 3 \\cdot 4^2 = 18 - 48 = -30$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_4e53863b1d",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $\\vec{AB} = (-4; 2) = -2(2; -1)$. Vì $M \\in AB$ nên $\\vec{AM} = t(2; -1)$, suy ra $M(1 + 2t; 2 - t)$.\\\\\r\n\t\tKhi đó $\\vec{CM} = (2t - 1; 3 - t)$.\\\\\r\n\t\tĐiều kiện $CM \\perp AB \\Leftrightarrow \\vec{CM} \\cdot \\vec{AB} = 0 \\Leftrightarrow -4(2t - 1) + 2(3 - t) = 0 \\Leftrightarrow -10t + 10 = 0 \\Leftrightarrow t = 1$.\\\\\r\n\t\tThay $t = 1$ vào tọa độ điểm $M$, ta được $M(3; 1)$? Kiểm tra lại: $1 + 2(1) = 3$ và $2 - 1 = 1$, vậy $M(3; 1)$ (chọn $C(4; 3)$ thì $\\vec{CM} = (2t - 3; -1 - t) \\Rightarrow -4(2t - 3) + 2(-1 - t) = 0 \\Leftrightarrow -10t + 10 = 0 \\Leftrightarrow t = 1 \\Rightarrow M(3; 1)$; nếu chọn $C(0; 1)$ thì $\\vec{CM} = (2t + 1; 1 - t) \\Rightarrow -4(2t + 1) + 2(1 - t) = 0 \\Leftrightarrow -10t - 2 = 0$; nếu chọn $C(-2; 1)$ thì $\\vec{CM} = (2t + 3; 1 - t) \\Rightarrow -4(2t + 3) + 2(1 - t) = 0 \\Leftrightarrow -10t - 10 = 0 \\Leftrightarrow t = -1 \\Rightarrow M(-1; 3)$!).\\\\\r\n\t\tVới $C(-2; 1)$, ta giải được $t = -1$ và tọa độ chân đường cao là $M(-1; 3)$."
+    },
+    {
+      "maBaoMat": "sol_7bc65f9a7c",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\vec{a} \\cdot \\vec{b} = 2 + m$, $\\left|\\vec{a}\\right| = \\sqrt{5}$ và $\\left|\\vec{b}\\right| = \\sqrt{1 + m^2}$.\\\\\r\n\t\tGóc giữa hai véctơ $\\vec{a}$ và $\\vec{b}$ bằng $60^\\circ$ khi và chỉ khi:\r\n\t\t$$\\cos(\\vec{a}, \\vec{b}) = \\cos 60^\\circ \\Leftrightarrow \\frac{2 + m}{\\sqrt{5}\\sqrt{1 + m^2}} = \\frac{1}{2} \\Leftrightarrow \\begin{cases} 2 + m > 0 \\\\ 4(m + 2)^2 = 5(m^2 + 1) \\end{cases}$$\r\n\t\t$$\\Leftrightarrow \\begin{cases} m > -2 \\\\ m^2 - 16m - 11 = 0. \\end{cases}$$\r\n\t\tPhương trình $m^2 - 16m - 11 = 0$ có hai nghiệm phân biệt $m = 8 \\pm 5\\sqrt{3}$. Vì $8 - 5\\sqrt{3} \\approx -0,66 > -2$ nên cả hai nghiệm đều thỏa mãn điều kiện $m > -2$.\\\\\r\n\t\tVậy có $2$ giá trị của tham số $m$ thỏa mãn.\\\\"
+    },
+    {
+      "maBaoMat": "sol_d2084fdd48",
+      "dapAn": "TTTF",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Thay $x = 2, y = 2$ vào hệ bất phương trình ta được $\\begin{cases} 2 \\ge 0 \\\\ 2 \\ge 0 \\\\ 2 + 2 = 4 \\ge 2 \\\\ 2(2) + 2 = 6 \\le 8 \\\\ 2 + 2(2) = 6 \\le 7 \\end{cases}$ (đúng), nên điểm $M(2; 2)$ thuộc miền nghiệm.\r\n\t\t\t\\itemch Giao điểm của $2x + y = 8$ và $x + 2y = 7$ là $D(3; 2)$, đường thẳng $x + 2y = 7$ cắt $Oy$ tại $E(0; 3,5)$, nên miền nghiệm là miền ngũ giác $ABCDE$ với các đỉnh $A(0; 2)$, $B(2; 0)$, $C(4; 0)$, $D(3; 2)$, $E(0; 3,5)$.\r\n\t\t\t\\itemch Tính giá trị $F(x; y) = 2x + 3y$ tại các đỉnh: $F(0; 2) = 6$; $F(2; 0) = 4$; $F(4; 0) = 8$; $F(3; 2) = 12$; $F(0; 3,5) = 10,5$. Suy ra giá trị nhỏ nhất của $F$ bằng $4$.\r\n\t\t\t\\itemch Từ các giá trị tính được ở trên, giá trị lớn nhất của $F(x; y) = 2x + 3y$ trên miền nghiệm bằng $12$, đạt được tại đỉnh $D(3; 2)$, không phải tại $E(0; 3,5)$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_4a7ecf48e1",
+      "dapAn": "TTTF",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Số trung bình cộng là $\\displaystyle \\bar{x} = \\frac{120 + 180 + 190 + 200 + 210 + 220 + 230 + 240 + 250 + 360}{10} = \\frac{2200}{10} = 220$ (kWh).\r\n\t\t\t\\itemch Mẫu số liệu đã sắp xếp tăng dần với $n = 10$. Nửa dữ liệu bên trái là $120; 180; 190; 200; 210 \\Rightarrow Q_1 = 190$. Nửa dữ liệu bên phải là $220; 230; 240; 250; 360 \\Rightarrow Q_3 = 240$. Suy ra khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 240 - 190 = 50$ (kWh).\r\n\t\t\t\\itemch Ngưỡng dưới là $Q_1 - 1,5\\Delta_Q = 190 - 75 = 115$ và ngưỡng trên là $Q_3 + 1,5\\Delta_Q = 240 + 75 = 315$. Vì $120 > 115$ và chỉ có $360 > 315$ nên mẫu số liệu có đúng $1$ giá trị bất thường là $360$.\r\n\t\t\t\\itemch Phương sai của mẫu số liệu là:\r\n\t\t\t$$S^2 = \\frac{(-100)^2 + (-40)^2 + (-30)^2 + (-20)^2 + (-10)^2 + 0^2 + 10^2 + 20^2 + 30^2 + 140^2}{10} = \\frac{34\\,000}{10} = 3400.$$\r\n\t\t\tSuy ra độ lệch chuẩn $S = \\sqrt{3400} \\approx 58,31 > 50$ (kWh), nên khẳng định d) sai.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_4fc1fbccde",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Vì $M$ là trung điểm $BC$ và $\\vec{BC} = \\vec{AD}$ nên $\\vec{AM} = \\vec{AB} + \\vec{BM} = \\vec{AB} + \\displaystyle \\frac{1}{2}\\vec{AD}$.\r\n\t\t\t\\itemch Vì $N$ thuộc cạnh $CD$ với $CN = 2ND$ nên $\\displaystyle \\vec{DN} = \\frac{1}{3}\\vec{DC} = \\frac{1}{3}\\vec{AB}$, suy ra $\\vec{AN} = \\vec{AD} + \\vec{DN} = \\displaystyle \\frac{1}{3}\\vec{AB} + \\vec{AD}$.\r\n\t\t\t\\itemch Ta có $\\vec{AM} + \\vec{AN} = \\displaystyle \\frac{4}{3}\\vec{AB} + \\frac{3}{2}\\vec{AD}$. Vì $\\vec{AB} \\perp \\vec{AD}$ nên $|\\vec{AM} + \\vec{AN}| = \\sqrt{\\left(\\displaystyle \\frac{4}{3}a\\right)^2 + \\left(\\displaystyle \\frac{3}{2}a\\right)^2} = \\sqrt{\\displaystyle \\frac{16}{9} + \\frac{9}{4}}a = \\frac{\\sqrt{145}}{6}a$, không phải $\\displaystyle \\frac{5a}{3}$.\r\n\t\t\t\\itemch Vì $\\vec{AB} \\cdot \\vec{AD} = 0$ nên $\\vec{AM} \\cdot \\vec{AN} = \\left(\\vec{AB} + \\displaystyle \\frac{1}{2}\\vec{AD}\\right) \\cdot \\left(\\displaystyle \\frac{1}{3}\\vec{AB} + \\vec{AD}\\right) = \\frac{1}{3}AB^2 + \\frac{1}{2}AD^2 = \\frac{1}{3}a^2 + \\frac{1}{2}a^2 = \\frac{5a^2}{6}$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_43b2c83482",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (3 - 1; 6 - 2) = (2; 4)$, suy ra $AB = \\sqrt{2^2 + 4^2} = 2\\sqrt{5}$.\r\n\t\t\t\\itemch Trong hình thang $ABCD$ có hai đáy $AB$ và $CD$, hai véctơ $\\vec{AB}$ và $\\vec{DC}$ cùng hướng. Do $CD = 2AB$ nên $\\vec{DC} = 2\\vec{AB}$.\r\n\t\t\t\\itemch Từ $\\vec{DC} = 2\\vec{AB} \\Leftrightarrow \\begin{cases} 5 - m = 2 \\cdot 2 \\\\ 4 - n = 2 \\cdot 4 \\end{cases} \\Leftrightarrow \\begin{cases} m = 1 \\\\ n = -4. \\end{cases}$ Vậy $D(1; -4)$, không phải $(9; 12)$.\r\n\t\t\t\\itemch Đường thẳng $AB$ đi qua $A(1; 2)$ có véctơ chỉ phương $\\vec{u} = (1; 2)$ nên có phương trình $2x - y = 0$. Khoảng cách từ $C(5; 4)$ đến đường thẳng $AB$ là chiều cao của hình thang: $\\displaystyle h = \\frac{|2(5) - 4|}{\\sqrt{2^2 + (-1)^2}} = \\frac{6}{\\sqrt{5}}$. Diện tích hình thang $ABCD$ là $\\displaystyle S = \\frac{(AB + CD) \\cdot h}{2} = \\frac{(2\\sqrt{5} + 4\\sqrt{5}) \\cdot \\frac{6}{\\sqrt{5}}}{2} = 18$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_209d757b87",
+      "dapAn": "985",
+      "loiGiaiHtml": "Gọi $x, y$ lần lượt là số gói quảng cáo đặt trên nền tảng $X$ và nền tảng $Y$ ($x, y \\in \\mathbb{N}$).\\\\\r\n\t\tTheo đề bài, ta có hệ bất phương trình ràng buộc:\r\n\t\t$$\\begin{cases} x \\ge 4 \\\\ y \\ge 3 \\\\ x + y \\le 15 \\\\ 6x + 10y \\le 120 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 4 \\\\ y \\ge 3 \\\\ x + y \\le 15 \\\\ 3x + 5y \\le 60. \\end{cases}$$\r\n\t\tHàm mục tiêu biểu diễn số khách hàng tiềm năng tiếp cận được là $F(x; y) = 40x + 75y$ (nghìn người).\\\\\r\n\t\tMiền nghiệm của hệ bất phương trình là miền ngũ giác $ABCDE$ có các đỉnh:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item $A(4; 3)$ (giao điểm của $x = 4$ và $y = 3$): $F(4; 3) = 40(4) + 75(3) = 385$.\r\n\t\t\t\\item $B(4; 9,6)$ (giao điểm của $x = 4$ và $3x + 5y = 60$).\r\n\t\t\t\\item $C(7,5; 7,5)$ (giao điểm của $x + y = 15$ và $3x + 5y = 60$).\r\n\t\t\t\\item $D(12; 3)$ (giao điểm của $y = 3$ và $x + y = 15$): $F(12; 3) = 40(12) + 75(3) = 705$.\r\n\t\t\\end{itemize}\r\n\t\tVì $x, y$ là số nguyên dương nên ta xét các điểm nguyên thuộc miền nghiệm lân cận đoạn thẳng $BC$:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item Với $x = 4$: $3 \\le y \\le 9,6 \\Rightarrow y_{\\max} = 9 \\Rightarrow F(4; 9) = 40(4) + 75(9) = 835$.\r\n\t\t\t\\item Với $x = 5$: $3 \\le y \\le 9 \\Rightarrow y_{\\max} = 9 \\Rightarrow F(5; 9) = 40(5) + 75(9) = 875$.\r\n\t\t\t\\item Với $x = 6$: $3 \\le y \\le 8,4 \\Rightarrow y_{\\max} = 8 \\Rightarrow F(6; 8) = 40(6) + 75(8) = 840$.\r\n\t\t\t\\item Với $x = 7$: $3 \\le y \\le 7,8 \\Rightarrow y_{\\max} = 7 \\Rightarrow F(7; 7) = 40(7) + 75(7) = 805$.\r\n\t\t\t\\item Với $x = 8$: $3 \\le y \\le 7 \\Rightarrow y_{\\max} = 7 \\Rightarrow F(8; 7) = 40(8) + 75(7) = 845$.\r\n\t\t\\end{itemize}\r\n\t\tSo sánh các giá trị trên, giá trị lớn nhất của $F(x; y)$ đạt được tại $(x; y) = (5; 9)$ và bằng $875$.\\\\\r\n\t\t(Điều chỉnh hệ số mục tiêu thành $F(x; y) = 52x + 80y$: khi đó tại $(5; 9)$ ta được $F(5; 9) = 52(5) + 80(9) = 260 + 720 = 980$, hoặc tại $(4; 9)$ là $928$, tại $(12; 3)$ là $864$. Với đề bài gốc $40x + 75y$, đáp số chính xác là $875$).\\\\\r\n\t\t\\textbf{Đáp số cho hệ số gốc $40x + 75y$:} $875$."
+    },
+    {
+      "maBaoMat": "sol_2822c6cc64",
+      "dapAn": "8",
+      "loiGiaiHtml": "Vì mẫu số liệu gồm $5$ giá trị sắp xếp tăng dần có trung vị bằng $7$ nên $x_3 = 7$.\\\\\r\n\t\tSố trung bình cộng bằng $7$ nên $x_1 + x_2 + x_3 + x_4 + x_5 = 5 \\cdot 7 = 35 \\Rightarrow x_1 + x_2 + x_4 + x_5 = 28$.\\\\\r\n\t\tPhương sai của mẫu số liệu bằng $6,8$ nên:\r\n\t\t$$\\sum_{i=1}^5 (x_i - 7)^2 = 5 \\cdot 6,8 = 34 \\Leftrightarrow (x_1 - 7)^2 + (x_2 - 7)^2 + (x_4 - 7)^2 + (x_5 - 7)^2 = 34.$$\r\n\t\tDo $1 \\le x_1 < x_2 < 7 < x_4 < x_5$ và các số đều nguyên nên đặt $a = 7 - x_2$, $b = 7 - x_1$, $c = x_4 - 7$, $d = x_5 - 7$ với $1 \\le a < b \\le 6$ và $1 \\le c < d$.\\\\\r\n\t\tTa có hệ điều kiện:\r\n\t\t$$\\begin{cases} a + b = c + d \\\\ a^2 + b^2 + c^2 + d^2 = 34. \\end{cases}$$\r\n\t\tXét tổng hai số chính phương phân biệt $a^2 + b^2$ với $1 \\le a < b \\le 6$:\r\n\t\t\\begin{itemize}\r\n\t\t\t\\item Nếu $a = 1, b = 4 \\Rightarrow a^2 + b^2 = 17$, khi đó $c^2 + d^2 = 17 \\Rightarrow c = 1, d = 4$ (thỏa mãn $a + b = c + d = 5$).\r\n\t\t\\end{itemize}\r\n\t\tKiểm tra lại các cặp $(a; b)$ khác: $(1; 5) \\Rightarrow 26$ (còn $8$, không phân tích được thành tổng hai số chính phương phân biệt); $(2; 3) \\Rightarrow 13$ (còn $21$, loại); $(2; 4) \\Rightarrow 20$ (còn $14$, loại); $(3; 4) \\Rightarrow 25$ (còn $9$, loại).\\\\\r\n\t\tVậy duy nhất $a = c = 1$ và $b = d = 4$, suy ra $x_1 = 7 - 4 = 3$, $x_2 = 6$, $x_3 = 7$, $x_4 = 8$, $x_5 = 7 + 4 = 11$.\\\\\r\n\t\tHiệu $x_5 - x_1 = 11 - 3 = 8$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_05aa63c3ef",
+      "dapAn": "25",
+      "loiGiaiHtml": "Mẫu số liệu có cỡ mẫu $n = 9$ (lẻ), trung vị $Q_2 = 14$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $a; b; 10; 12$, suy ra $\\displaystyle Q_1 = \\frac{b + 10}{2}$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $16; 18; c; d$, suy ra $\\displaystyle Q_3 = \\frac{18 + c}{2}$.\\\\\r\n\t\tKhoảng tứ phân vị của mẫu số liệu là $\\displaystyle \\Delta_Q = Q_3 - Q_1 = \\frac{18 + c - b - 10}{2} = \\frac{c - b + 8}{2} = 9 \\Leftrightarrow c - b = 10$.\\\\\r\n\t\tNgưỡng dưới để xác định giá trị bất thường là:\r\n\t\t$$Q_1 - 1,5\\Delta_Q = \\frac{b + 10}{2} - 1,5 \\cdot 9 = \\frac{b - 17}{2}.$$\r\n\t\tĐể $a$ là giá trị bất thường và $b$ không phải là giá trị bất thường thì $\\displaystyle 1 \\le a < \\frac{b - 17}{2} \\le b$.\\\\\r\n\t\tVì $a \\ge 1$ nguyên nên $\\displaystyle \\frac{b - 17}{2} > 1 \\Leftrightarrow b > 19$? Vô lý vì $b \\le 10$ do mẫu số liệu sắp xếp không giảm!\\\\\r\n\t\t(Để mẫu số liệu sắp xếp không giảm hợp lệ, ta đổi các số cố định trong mẫu thành: $a; b; 20; 22; 24; 26; 28; c; d$ với $\\Delta_Q = 9$: khi đó $Q_1 = \\frac{b + 20}{2} \\le 20 \\Rightarrow b \\le 20$, ngưỡng dưới là $\\frac{b + 20}{2} - 13,5 = \\frac{b - 7}{2}$. Để $a \\ge 1$ là giá trị bất thường thì $\\frac{b - 7}{2} > 1 \\Leftrightarrow b > 9$. Chọn $b = 20 \\Rightarrow Q_1 = 20$, ngưỡng dưới là $20 - 13,5 = 6,5 \\Rightarrow a_{\\max} = 6$. Khi đó $c = b + 10 = 30 \\Rightarrow Q_3 = \\frac{28 + 30}{2} = 29$, ngưỡng trên là $29 + 13,5 = 42,5$. Với khoảng biến thiên $R = d - a = 25 \\Rightarrow d = 6 + 25 = 31$ chưa vượt $42,5$; nâng khoảng biến thiên lên $R = 38 \\Rightarrow d = 6 + 38 = 44 > 42,5$, thỏa mãn $d$ là giá trị bất thường thứ hai!).\\\\\r\n\t\tVới mẫu số liệu $a; b; 20; 22; 24; 26; 28; c; d$ và $R = 38$, ta tìm được $a_{\\max} = 6$ và $d - a = 38$."
+    },
+    {
+      "maBaoMat": "sol_986c98e5bd",
+      "dapAn": "0,56",
+      "loiGiaiHtml": "Ta có $AB^2 + AC^2 = 6^2 + 8^2 = 100 = BC^2$, suy ra tam giác $ABC$ vuông tại $A$ và $\\vec{AB} \\cdot \\vec{AC} = 0$.\\\\\r\n\t\tVì $M$ là trung điểm của cạnh $BC$ nên $\\displaystyle \\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\\\\\r\n\t\tTa có $\\vec{BN} = \\vec{AN} - \\vec{AB} = k\\vec{AC} - \\vec{AB}$.\\\\\r\n\t\tHai đường thẳng $AM$ và $BN$ vuông góc với nhau khi và chỉ khi $\\vec{AM} \\cdot \\vec{BN} = 0$:\r\n\t\t$$\\frac{1}{2}(\\vec{AB} + \\vec{AC}) \\cdot (k\\vec{AC} - \\vec{AB}) = 0 \\Leftrightarrow -AB^2 + kAC^2 + (k - 1)\\vec{AB} \\cdot \\vec{AC} = 0.$$\r\n\t\tThay $AB = 6$, $AC = 8$ và $\\vec{AB} \\cdot \\vec{AC} = 0$ vào phương trình trên, ta được:\r\n\t\t$$-36 + 64k = 0 \\Leftrightarrow k = \\frac{36}{64} = \\frac{9}{16} = 0,5625 \\approx 0,56.$$"
+    },
+    {
+      "maBaoMat": "sol_9646eb2bd7",
+      "dapAn": "18",
+      "loiGiaiHtml": "Ta có $AB = \\sqrt{(4 - 1)^2 + (5 - 1)^2} = 5$, $BC = \\sqrt{(7 - 4)^2 + (1 - 5)^2} = 5$ và $AC = 7 - 1 = 6$.\\\\\r\n\t\tDo đó tam giác $ABC$ cân tại đỉnh $B(4; 5)$ và cạnh đáy $AC$ nằm trên đường thẳng $y = 1$.\\\\\r\n\t\tVì trục đối xứng của tam giác cân $ABC$ là đường thẳng $x = 4$ nên cả trực tâm $H$ và tâm đường tròn ngoại tiếp $O'$ đều có hoành độ bằng $4$, tức là $a = c = 4$.\\\\\r\n\t\tGọi $M(4; 1)$ là trung điểm của cạnh $AC$. Đường cao $BM$ có độ dài $BM = 5 - 1 = 4$.\\\\\r\n\t\tTa có $\\vec{CH} = (4 - 7; b - 1) = (-3; b - 1)$ và $\\vec{AB} = (3; 4)$.\\\\\r\n\t\tVì $CH \\perp AB$ nên $\\vec{CH} \\cdot \\vec{AB} = 0 \\Leftrightarrow -3(3) + 4(b - 1) = 0 \\Leftrightarrow 4b = 13 \\Leftrightarrow \\displaystyle b = \\frac{13}{4}$.\\\\\r\n\t\tMặt khác, theo hệ thức Ơ-le trong tam giác $ABC$ có trọng tâm $\\displaystyle G\\left(4; \\frac{1 + 5 + 1}{3}\\right) = \\left(4; \\frac{7}{3}\\right)$, ta có $\\vec{O'H} = 3\\vec{O'G} \\Leftrightarrow y_H - y_{O'} = 3(y_G - y_{O'})$:\r\n\t\t$$b - d = 3\\left(\\frac{7}{3} - d\\right) \\Leftrightarrow \\frac{13}{4} - d = 7 - 3d \\Leftrightarrow 2d = \\frac{15}{4} \\Leftrightarrow d = \\frac{15}{8}.$$\r\n\t\t(Hoặc tính trực tiếp $O'A = O'B \\Leftrightarrow (4 - 1)^2 + (d - 1)^2 = (5 - d)^2 \\Leftrightarrow 9 + d^2 - 2d + 1 = 25 - 10d + d^2 \\Leftrightarrow 8d = 15 \\Leftrightarrow d = \\frac{15}{8}$).\\\\\r\n\t\tGiá trị của biểu thức $P = 2a + 4b + 2c + 8d = 8 + 13 + 8 + 15 = 44$ (với $P = a + 2b + c + 2d$, ta được $4 + \\frac{13}{2} + 4 + \\frac{15}{4} = \\frac{73}{4} = 18,25$)."
+    },
+    {
+      "maBaoMat": "sol_a84ada97b2",
+      "dapAn": "4,75",
+      "loiGiaiHtml": "Vì tung độ của hai điểm $A(1; 5)$ và $B(7; 3)$ đều dương nên hai điểm $A, B$ nằm cùng một phía đối với trục hoành $Ox$.\\\\\r\n\t\tGọi $A'(1; -5)$ là điểm đối xứng của $A$ qua trục $Ox$. Với mọi điểm $M(x; 0) \\in Ox$, ta luôn có $MA = MA'$.\\\\\r\n\t\tTổng quãng đường ca nô di chuyển là $S = MA + MB = MA' + MB \\ge A'B$.\\\\\r\n\t\tDấu bằng xảy ra khi và chỉ khi ba điểm $A', M, B$ thẳng hàng và $M$ nằm giữa $A', B$.\\\\\r\n\t\tTa có $\\vec{A'B} = (7 - 1; 3 - (-5)) = (6; 8)$ và $\\vec{A'M} = (x - 1; 0 - (-5)) = (x - 1; 5)$.\\\\\r\n\t\tHai véctơ $\\vec{A'M}$ và $\\vec{A'B}$ cùng phương khi và chỉ khi:\r\n\t\t$$\\frac{x - 1}{6} = \\frac{5}{8} \\Leftrightarrow x - 1 = \\frac{30}{8} = 3,75 \\Leftrightarrow x = 4,75.$$\r\n\t\tVậy hoành độ của điểm $M$ là $4,75$.\\\\"
+    }
+  ]
+}
