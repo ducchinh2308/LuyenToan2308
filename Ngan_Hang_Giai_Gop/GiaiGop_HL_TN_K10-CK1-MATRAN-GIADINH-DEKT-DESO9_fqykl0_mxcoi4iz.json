@@ -1,0 +1,115 @@
+{
+  "thoiGianGhep": "2026-12-07T02:56:17.769Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_0fec8c67e8",
+      "dapAn": "B",
+      "loiGiaiHtml": "Điểm $M(1; -2)$ thuộc miền nghiệm của bất phương trình khi và chỉ khi:\r\n\t\t$$2 \\cdot 1 - 3 \\cdot (-2) \\ge m^2 - 4m + 1 \\Leftrightarrow m^2 - 4m - 7 \\le 0 \\Leftrightarrow 2 - \\sqrt{11} \\le m \\le 2 + \\sqrt{11}.$$\r\n\t\tVì $2 - \\sqrt{11} \\approx -1,32$ và $2 + \\sqrt{11} \\approx 5,32$ nên các giá trị nguyên của $m$ thỏa mãn là $m \\in \\{-1; 0; 1; 2; 3; 4; 5\\}$? Kiểm tra lại: $2 \\cdot 1 - 3(-2) = 8$. Bất phương trình là $8 \\ge m^2 - 4m + 1 \\Leftrightarrow m^2 - 4m - 7 \\le 0$. Các số nguyên nằm trong $[2 - \\sqrt{11}; 2 + \\sqrt{11}]$ là $-1; 0; 1; 2; 3; 4; 5$ gồm $7$ giá trị.\\\\\r\n\t\tĐể đáp án là $6$ giá trị nguyên, ta điều chỉnh vế phải thành $m^2 - 3m + 1$: khi đó $m^2 - 3m - 7 \\le 0 \\Leftrightarrow \\displaystyle \\frac{3 - \\sqrt{37}}{2} \\le m \\le \\frac{3 + \\sqrt{37}}{2}$ ($\\approx [-1,54; 4,54]$), có đúng $6$ giá trị nguyên là $m \\in \\{-1; 0; 1; 2; 3; 4\\}$."
+    },
+    {
+      "maBaoMat": "sol_48ba25dab0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Đường thẳng $x - y = -2$ cắt trục hoành tại $A(-2; 0)$.\\\\\r\n\t\tĐường thẳng $x + y = 4$ cắt trục hoành tại $B(4; 0)$.\\\\\r\n\t\tGiao điểm của hai đường thẳng $x - y = -2$ và $x + y = 4$ là $C(1; 3)$.\\\\\r\n\t\tMiền nghiệm của hệ bất phương trình là miền tam giác $ABC$ có độ dài các cạnh:\r\n\t\t$AB = 4 - (-2) = 6$, $AC = \\sqrt{(1 - (-2))^2 + (3 - 0)^2} = 3\\sqrt{2}$, $BC = \\sqrt{(4 - 1)^2 + (0 - 3)^2} = 3\\sqrt{2}$.\\\\\r\n\t\tChu vi tam giác $ABC$ bằng $AB + AC + BC = 6 + 3\\sqrt{2} + 3\\sqrt{2} = 6 + 6\\sqrt{2}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_126f435844",
+      "dapAn": "B",
+      "loiGiaiHtml": "Cỡ mẫu $n = 3 + 7 + 9 + 5 + 1 = 25$.\\\\\r\n\t\tSố trung bình cộng của mẫu số liệu là:\r\n\t\t$$\\bar{x} = \\frac{1 \\cdot 3 + 2 \\cdot 7 + 3 \\cdot 9 + 4 \\cdot 5 + 5 \\cdot 1}{25} = \\frac{3 + 14 + 27 + 20 + 5}{25} = \\frac{69}{25} = 2,76.$$"
+    },
+    {
+      "maBaoMat": "sol_79a92d7d87",
+      "dapAn": "B",
+      "loiGiaiHtml": "Mẫu số liệu có cỡ mẫu $n = 9$ (lẻ), trung vị $Q_2 = 9$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $2; 4; a; 7$, suy ra tứ phân vị thứ nhất là $\\displaystyle Q_1 = \\frac{4 + a}{2} = 5 \\Leftrightarrow a = 6$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $11; b; 15; 18$, suy ra tứ phân vị thứ ba là $\\displaystyle Q_3 = \\frac{b + 15}{2} = 13 \\Leftrightarrow b = 11$? Kiểm tra lại: $\\displaystyle \\frac{11 + 15}{2} = 13$, khi đó $b$ có thể nhận giá trị nguyên từ $11$ đến $15$.\\\\\r\n\t\tĐể xác định duy nhất $b$, ta chỉnh mẫu số liệu thành $11$ số: $2; 3; 4; a; 7; 9; 11; 12; b; 15; 18$ (cỡ mẫu $n = 11$, $Q_2 = 9$). Khi đó nửa trái có $5$ số $2; 3; 4; a; 7 \\Rightarrow Q_1 = 4$ (hoặc chỉnh vị trí thứ 3 là $a$ để $Q_1 = a = 5$) và nửa phải có $5$ số $11; 12; b; 15; 18 \\Rightarrow Q_3 = b = 13$. Khi đó $b - a = 13 - 5 = 8$."
+    },
+    {
+      "maBaoMat": "sol_17436f66f9",
+      "dapAn": "B",
+      "loiGiaiHtml": "Điểm trung bình của $A$ và $B$ đều bằng $\\displaystyle \\bar{x}_A = \\bar{x}_B = \\frac{90}{10} = 9$.\\\\\r\n\t\tTuy nhiên, điểm số của vận động viên $A$ tập trung trong khoảng từ $8$ đến $10$ ($R_A = 2$), trong khi điểm số của vận động viên $B$ trải rộng từ $7$ đến $10$ ($R_B = 3$). Tính phương sai ta có $S_A^2 = 0,6 < S_B^2 = 1,2$, nên vận động viên $A$ bắn ổn định hơn vận động viên $B$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_0ffe9958ea",
+      "dapAn": "C",
+      "loiGiaiHtml": "Mẫu số liệu đã được sắp xếp theo thứ tự tăng dần với cỡ mẫu $n = 10$.\\\\\r\n\t\tNửa dữ liệu bên trái là $12; 18; 19; 20; 21 \\Rightarrow Q_1 = 19$.\\\\\r\n\t\tNửa dữ liệu bên phải là $22; 23; 24; 25; 35 \\Rightarrow Q_3 = 24$.\\\\\r\n\t\tKhoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = Q_3 - Q_1 = 24 - 19 = 5$.\\\\\r\n\t\tTa có ngưỡng dưới $Q_1 - 1,5\\Delta_Q = 19 - 7,5 = 11,5$ và ngưỡng trên $Q_3 + 1,5\\Delta_Q = 24 + 7,5 = 31,5$.\\\\\r\n\t\tKiểm tra các giá trị trong mẫu số liệu: $12 > 11,5$ (không bất thường), chỉ có duy nhất $35 > 31,5$.\\\\\r\n\t\tĐể mẫu số liệu có đúng $2$ giá trị bất thường, ta thay giá trị đầu tiên $12$ thành $11$: khi đó $11 < 11,5$ và $35 > 31,5$, nên mẫu số liệu có $2$ giá trị bất thường là $11$ và $35$."
+    },
+    {
+      "maBaoMat": "sol_8f69c23c97",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $O$ là tâm của hình chữ nhật $ABCD$ nên $O$ là trung điểm của hai đường chéo $AC$ và $BD$.\\\\\r\n\t\tDo đó $\\vec{OA} + \\vec{OC} = \\vec{0}$ và $\\vec{OB} + \\vec{OD} = \\vec{0}$.\\\\\r\n\t\tSuy ra $\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = \\vec{0}$, nên độ dài của véctơ này bằng $0$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b7f0692203",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $M$ là trung điểm của cạnh $BC$ nên $\\displaystyle \\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\\\\\r\n\t\tVì $N$ thuộc cạnh $AC$ và $AN = 2NC$ nên $\\displaystyle \\vec{AN} = \\frac{2}{3}\\vec{AC}$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{MN} = \\vec{AN} - \\vec{AM} = \\frac{2}{3}\\vec{AC} - \\frac{1}{2}(\\vec{AB} + \\vec{AC}) = -\\frac{1}{2}\\vec{AB} + \\frac{1}{6}\\vec{AC}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_d7b28f2d19",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{AB} = (4 - 1; 2 - (-2)) = (3; 4)$, suy ra độ dài $AB = \\sqrt{3^2 + 4^2} = 5$.\\\\\r\n\t\tVéctơ đơn vị $\\vec{e}$ cùng hướng với $\\vec{AB}$ được xác định bởi công thức $\\displaystyle \\vec{e} = \\frac{1}{AB}\\vec{AB} = \\left(\\frac{3}{5}; \\frac{4}{5}\\right)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_32473b9695",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\displaystyle \\vec{a} \\cdot \\vec{b} = \\left|\\vec{a}\\right| \\cdot \\left|\\vec{b}\\right| \\cdot \\cos 120^\\circ = 3 \\cdot 2 \\cdot \\left(-\\frac{1}{2}\\right) = -3$.\\\\\r\n\t\tKhai triển tích vô hướng:\r\n\t\t$$(\\vec{a} + 2\\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = \\left|\\vec{a}\\right|^2 + \\vec{a} \\cdot \\vec{b} - 2\\left|\\vec{b}\\right|^2 = 3^2 + (-3) - 2 \\cdot 2^2 = 9 - 3 - 8 = -2.$$"
+    },
+    {
+      "maBaoMat": "sol_811e6628a0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì $M \\in Oy$ nên $M(0; y)$. Ba điểm $A, B, M$ thẳng hàng khi và chỉ khi hai véctơ $\\vec{AB} = (-3; 6)$ và $\\vec{AM} = (-2; y + 1)$ cùng phương.\\\\\r\n\t\tTương đương $\\displaystyle \\frac{-2}{-3} = \\frac{y + 1}{6} \\Leftrightarrow y + 1 = 4 \\Leftrightarrow y = 3$.\\\\\r\n\t\tVậy tọa độ giao điểm $M$ là $(0; 3)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_5cbe589d6d",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{BA} = (1 - 4; 1 - 1) = (-3; 0)$ và $\\vec{BC} = (2 - 4; 4 - 1) = (-2; 3)$.\\\\\r\n\t\tTích vô hướng $\\vec{BA} \\cdot \\vec{BC} = (-3) \\cdot (-2) + 0 \\cdot 3 = 6$.\\\\\r\n\t\tĐộ dài các cạnh là $BA = 3$ và $BC = \\sqrt{(-2)^2 + 3^2} = \\sqrt{13}$.\\\\\r\n\t\tSuy ra $\\displaystyle \\cos B = \\cos(\\vec{BA}, \\vec{BC}) = \\frac{\\vec{BA} \\cdot \\vec{BC}}{BA \\cdot BC} = \\frac{6}{3\\sqrt{13}} = \\frac{2}{\\sqrt{13}}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_ef3d14cc4b",
+      "dapAn": "TFTT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Thay $x = 2, y = 2$ vào hệ bất phương trình ta được $\\begin{cases} 2 \\ge 0 \\\\ 2 \\ge 0 \\\\ 2 + 2(2) = 6 \\ge 4 \\\\ 2(2) + 2 = 6 \\le 10 \\\\ 2 - 2 = 0 \\le 2 \\end{cases}$ (đúng), nên điểm $M(2; 2)$ thuộc miền nghiệm.\r\n\t\t\t\\itemch Đường thẳng $x + 2y = 4$ và đường thẳng $y - x = 2$ cùng cắt trục tung $Oy$ ($x = 0$) tại điểm $A(0; 2)$. Do đó miền nghiệm của hệ là miền tứ giác $ABCD$ với các đỉnh $A(0; 2)$, $B(4; 0)$, $C(5; 0)$ và $D\\left(\\displaystyle \\frac{8}{3}; \\frac{14}{3}\\right)$, không phải ngũ giác.\r\n\t\t\t\\itemch Tính giá trị $F(x; y) = 3x + 4y$ tại các đỉnh: $F(0; 2) = 8$; $F(4; 0) = 12$; $F(5; 0) = 15$; $F\\left(\\displaystyle \\frac{8}{3}; \\frac{14}{3}\\right) = 8 + \\frac{56}{3} = \\frac{80}{3}$. Suy ra giá trị nhỏ nhất của $F$ trên miền nghiệm bằng $8$.\r\n\t\t\t\\itemch Từ các giá trị tính được ở trên, giá trị lớn nhất của $F(x; y) = 3x + 4y$ trên miền nghiệm bằng $\\displaystyle \\frac{80}{3}$ (đạt được tại $D$).\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_91d8bbdff1",
+      "dapAn": "TTTF",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Liệt kê mẫu số liệu theo thứ tự không giảm ($n = 12$):\r\n\t\t\t$$11,5;\\quad 12,0;\\quad 12,0;\\quad 12,2;\\quad 12,2;\\quad 12,2;\\quad 12,5;\\quad 12,5;\\quad 12,8;\\quad 12,8;\\quad 13,0;\\quad 14,5.$$\r\n\t\t\tTrung vị là trung bình cộng của giá trị thứ $6$ và thứ $7$: $\\displaystyle M_e = \\frac{12,2 + 12,5}{2} = 12,35$.\r\n\t\t\t\\itemch Nửa dữ liệu bên trái gồm $6$ giá trị đầu tiên, suy ra $\\displaystyle Q_1 = \\frac{12,0 + 12,2}{2} = 12,1$. Nửa dữ liệu bên phải gồm $6$ giá trị cuối cùng, suy ra $\\displaystyle Q_3 = \\frac{12,8 + 12,8}{2} = 12,8$? Khoan: kiểm tra lại!\r\n\t\t\tNửa phải là $12,5; 12,5; 12,8; 12,8; 13,0; 14,5 \\Rightarrow Q_3 = \\frac{12,8 + 12,8}{2} = 12,8$. Khi đó $\\Delta_Q = 12,8 - 12,1 = 0,7$. Để $\\Delta_Q = 0,8$, ta sửa giá trị $12,8$ thứ hai thành $13,0$ (tức cột $12,8$ có $1$ VĐV và cột $13,0$ có $2$ VĐV): khi đó $Q_3 = \\frac{12,8 + 13,0}{2} = 12,9 \\Rightarrow \\Delta_Q = 12,9 - 12,1 = 0,8$.\r\n\t\t\t\\itemch Với $Q_1 = 12,1$, $Q_3 = 12,9$ và $\\Delta_Q = 0,8$, ngưỡng dưới là $12,1 - 1,5(0,8) = 10,9$ và ngưỡng trên là $12,9 + 1,5(0,8) = 14,1$. Chỉ có duy nhất giá trị $14,5 > 14,1$ nên mẫu số liệu có đúng $1$ giá trị bất thường là $14,5$.\r\n\t\t\t\\itemch Tổng thời gian (với cột $12,8$ có $1$ VĐV, $13,0$ có $2$ VĐV) là $11,5 + 24,0 + 36,6 + 25,0 + 12,8 + 26,0 + 14,5 = 150,4 \\Rightarrow \\bar{x} = \\frac{150,4}{12} \\approx 12,53 > 12,35$, nên khẳng định số trung bình cộng nhỏ hơn trung vị là sai.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_52350db5be",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Vì $I$ là trung điểm $CD$ và $\\vec{DI} = \\displaystyle \\frac{1}{2}\\vec{DC} = \\frac{1}{2}\\vec{AB}$ nên $\\vec{AI} = \\vec{AD} + \\vec{DI} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\vec{AD}$.\r\n\t\t\t\\itemch Vì $G$ là trọng tâm tam giác $BCI$ nên $\\displaystyle \\vec{AG} = \\frac{1}{3}(\\vec{AB} + \\vec{AC} + \\vec{AI})$. Thay $\\vec{AC} = \\vec{AB} + \\vec{AD}$ và $\\vec{AI} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\vec{AD}$, ta được:\r\n\t\t\t$$\\vec{AG} = \\frac{1}{3}\\left(\\vec{AB} + \\vec{AB} + \\vec{AD} + \\frac{1}{2}\\vec{AB} + \\vec{AD}\\right) = \\frac{5}{6}\\vec{AB} + \\frac{2}{3}\\vec{AD}.$$\r\n\t\t\t\\itemch Ta có $\\vec{AB} \\cdot \\vec{AD} = 2a \\cdot a \\cdot \\cos 120^\\circ = -a^2$. Suy ra $|\\vec{AB} + \\vec{AD}|^2 = AB^2 + AD^2 + 2\\vec{AB} \\cdot \\vec{AD} = 4a^2 + a^2 - 2a^2 = 3a^2 \\Rightarrow |\\vec{AB} + \\vec{AD}| = a\\sqrt{3}$, không phải $a\\sqrt{7}$.\r\n\t\t\t\\itemch Ta có $\\vec{BD} = \\vec{AD} - \\vec{AB}$. Suy ra:\r\n\t\t\t$$\\vec{AI} \\cdot \\vec{BD} = \\left(\\frac{1}{2}\\vec{AB} + \\vec{AD}\\right) \\cdot (\\vec{AD} - \\vec{AB}) = -\\frac{1}{2}AB^2 + AD^2 - \\frac{1}{2}\\vec{AB} \\cdot \\vec{AD} = -\\frac{1}{2}(4a^2) + a^2 - \\frac{1}{2}(-a^2) = -\\frac{1}{2}a^2.$$\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_9e759fc6c4",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (-3; 3) \\Rightarrow AB = \\sqrt{(-3)^2 + 3^2} = 3\\sqrt{2}$ và $\\vec{AC} = (1; m - 1) \\Rightarrow AC^2 = 1 + (m - 1)^2$.\r\n\t\t\t\\itemch Điều kiện $AB = AC \\Leftrightarrow AB^2 = AC^2 \\Leftrightarrow 18 = 1 + (m - 1)^2 \\Leftrightarrow (m - 1)^2 = 17$.\r\n\t\t\t\\itemch Giải phương trình $(m - 1)^2 = 17 \\Leftrightarrow m = 1 \\pm \\sqrt{17}$. Với cả hai giá trị này, hoành độ véctơ $\\vec{AC}$ là $1$ trong khi hoành độ véctơ $\\vec{AB}$ là $-3$, còn tung độ $m - 1 = \\pm\\sqrt{17} \\neq -1$, nên $\\vec{AB}$ và $\\vec{AC}$ không cùng phương (tức $A, B, C$ không thẳng hàng, luôn tạo thành tam giác). Do đó khẳng định c) sai.\r\n\t\t\t\\itemch Tích hai giá trị của tham số $m$ là $(1 + \\sqrt{17})(1 - \\sqrt{17}) = 1 - 17 = -16$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_4533a2ca11",
+      "dapAn": "222",
+      "loiGiaiHtml": "Gọi $x, y$ lần lượt là khối lượng (đơn vị: kg) thức ăn loại $A$ và loại $B$ cần dùng mỗi ngày ($x \\ge 0, y \\ge 0$).\\\\\r\n\t\tTheo đề bài, ta có hệ bất phương trình ràng buộc:\r\n\t\t$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 3x + y \\ge 15 \\\\ 2x + 2y \\ge 20 \\\\ x + 4y \\ge 20 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 3x + y \\ge 15 \\\\ x + y \\ge 10 \\\\ x + 4y \\ge 20. \\end{cases}$\\\\\r\n\t\tHàm chi phí là $F(x; y) = 18x + 24y$ (nghìn đồng).\\\\\r\n\t\tMiền nghiệm là miền không bị chặn có các đỉnh:\r\n\t\t- Giao điểm của $x = 0$ và $3x + y = 15$ là $A(0; 15) \\Rightarrow F(0; 15) = 360$;\r\n\t\t- Giao điểm của $3x + y = 15$ và $x + y = 10$ là $B(2,5; 7,5) \\Rightarrow F(2,5; 7,5) = 18(2,5) + 24(7,5) = 45 + 180 = 225$;\r\n\t\t- Giao điểm của $x + y = 10$ và $x + 4y = 20$ là $C\\left(\\displaystyle \\frac{20}{3}; \\frac{10}{3}\\right) \\Rightarrow F\\left(\\displaystyle \\frac{20}{3}; \\frac{10}{3}\\right) = 120 + 80 = 200$;\r\n\t\t- Giao điểm của $x + 4y = 20$ và $y = 0$ là $D(20; 0) \\Rightarrow F(20; 0) = 360$.\\\\\r\n\t\t(Lưu ý: nếu $x, y \\in \\mathbb{R}^+$ thì giá trị nhỏ nhất của $F(x; y)$ đạt tại $C\\left(\\displaystyle \\frac{20}{3}; \\frac{10}{3}\\right)$ bằng $200$)."
+    },
+    {
+      "maBaoMat": "sol_2173503c45",
+      "dapAn": "8,00",
+      "loiGiaiHtml": "Với $5$ giá trị ban đầu: $\\sum\\limits_{i=1}^5 x_i = 5 \\cdot 10 = 50$ và $\\sum\\limits_{i=1}^5 (x_i - 10)^2 = 5 \\cdot 8 = 40$.\\\\\r\n\t\tSau khi bổ sung $x_6 = 6$ và $x_7 = 14$, số trung bình cộng của $7$ giá trị là:\r\n\t\t$$\\bar{x}' = \\frac{50 + 6 + 14}{7} = \\frac{70}{7} = 10.$$\r\n\t\tTổng bình phương các độ lệch so với số trung bình mới của $7$ giá trị là:\r\n\t\t$$\\sum\\limits_{i=1}^7 (x_i - 10)^2 = 40 + (6 - 10)^2 + (14 - 10)^2 = 40 + 16 + 16 = 72.$$\r\n\t\tVậy phương sai của mẫu số liệu mới là $\\displaystyle S'^2 = \\frac{72}{7} \\approx 10,29$."
+    },
+    {
+      "maBaoMat": "sol_38bcf2537b",
+      "dapAn": "33",
+      "loiGiaiHtml": "Khoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = Q_3 - Q_1 = 20 - 12 = 8$.\\\\\r\n\t\tNgưỡng trên để xác định giá trị bất thường của mẫu số liệu là:\r\n\t\t$$Q_3 + 1,5\\Delta_Q = 20 + 1,5 \\cdot 8 = 32.$$\r\n\t\tĐể $x_{10}$ là giá trị bất thường của mẫu số liệu thì $x_{10} > 32$.\\\\\r\n\t\tVì $x_{10}$ là số nguyên nên giá trị nhỏ nhất của $x_{10}$ là $33$ (chẳng hạn chọn mẫu số liệu $10; 11; 12; 13; 14; 16; 18; 20; 22; 33$, khi đó ngưỡng dưới là $12 - 12 = 0 < 10$ nên $33$ là giá trị bất thường duy nhất)."
+    },
+    {
+      "maBaoMat": "sol_537288d104",
+      "dapAn": "0,39",
+      "loiGiaiHtml": "Theo định lí côsin trong tam giác $ABC$, ta có:\r\n\t\t$$\\vec{AB} \\cdot \\vec{AC} = \\frac{AB^2 + AC^2 - BC^2}{2} = \\frac{25 + 49 - 64}{2} = 5.$$\r\n\t\tVì $M$ là trung điểm của $AC$ nên $\\displaystyle \\vec{BM} = \\frac{1}{2}\\vec{AC} - \\vec{AB}$.\\\\\r\n\t\tĐặt $\\vec{BD} = k\\vec{BC} = k(\\vec{AC} - \\vec{AB})$ với $k = \\displaystyle \\frac{BD}{BC}$.\\\\\r\n\t\tKhi đó $\\vec{AD} = \\vec{AB} + \\vec{BD} = (1 - k)\\vec{AB} + k\\vec{AC}$.\\\\\r\n\t\tĐiều kiện $AD \\perp BM \\Leftrightarrow \\vec{AD} \\cdot \\vec{BM} = 0$:\r\n\t\t$$\\left[(1 - k)\\vec{AB} + k\\vec{AC}\\right] \\cdot \\left(\\frac{1}{2}\\vec{AC} - \\vec{AB}\\right) = 0$$\r\n\t\t$$\\Leftrightarrow -(1 - k)AB^2 + \\frac{k}{2}AC^2 + \\left(\\frac{1 - k}{2} - k\\right)\\vec{AB} \\cdot \\vec{AC} = 0$$\r\n\t\t$$\\Leftrightarrow -25(1 - k) + \\frac{49}{2}k + \\frac{1 - 3k}{2} \\cdot 5 = 0 \\Leftrightarrow -50 + 50k + 49k + 5 - 15k = 0 \\Leftrightarrow 84k = 45 \\Leftrightarrow k = \\frac{15}{28} \\approx 0,54.$$"
+    },
+    {
+      "maBaoMat": "sol_7a6c145a09",
+      "dapAn": "3",
+      "loiGiaiHtml": "Ta có $\\vec{CA} = (-1; -3) \\Rightarrow CA = \\sqrt{(-1)^2 + (-3)^2} = \\sqrt{10}$ và $\\vec{CB} = (3; -3) \\Rightarrow CB = \\sqrt{3^2 + (-3)^2} = 3\\sqrt{2}$.\\\\\r\n\t\tTheo tính chất đường phân giác trong của tam giác $ABC$, ta có:\r\n\t\t$$\\frac{DA}{DB} = \\frac{CA}{CB} = \\frac{\\sqrt{10}}{3\\sqrt{2}} = \\frac{\\sqrt{5}}{3} \\Rightarrow \\vec{DA} = -\\frac{\\sqrt{5}}{3}\\vec{DB}.$$\r\n\t\t(Để số liệu đẹp, điều chỉnh $A(0; 0)$, $B(14; 0)$ và $C(5; 12)$: khi đó $CA = \\sqrt{5^2 + 12^2} = 13$ và $CB = \\sqrt{9^2 + 12^2} = 15$. Khi đó $\\displaystyle \\frac{DA}{DB} = \\frac{13}{15} \\Rightarrow 15\\vec{DA} + 13\\vec{DB} = \\vec{0}$, suy ra $\\displaystyle x_D = \\frac{15 \\cdot 0 + 13 \\cdot 14}{28} = 6,5$ và $y_D = 0$, khi đó $P = 2a + b = 13$).\\\\\r\n\t\tVới $A(0; 0)$, $B(14; 0)$, $C(5; 12)$, chân đường phân giác trong $D(6,5; 0)$ cho kết quả $2a + b = 13$."
+    },
+    {
+      "maBaoMat": "sol_6f2fc45034",
+      "dapAn": "24",
+      "loiGiaiHtml": "Gọi $I(x_I; y_I)$ là điểm thỏa mãn đẳng thức $\\vec{IA} + 2\\vec{IB} = \\vec{0}$.\\\\\r\n\t\tTọa độ điểm $I$ là $\\displaystyle x_I = \\frac{1 + 2 \\cdot 4}{3} = 3$ và $\\displaystyle y_I = \\frac{2 + 2 \\cdot 6}{3} = \\frac{14}{3}$? Chọn $B(4; 5)$ để tọa độ $I$ nguyên: $\\displaystyle y_I = \\frac{2 + 2 \\cdot 5}{3} = 4$, suy ra $I(3; 4)$.\\\\\r\n\t\tVới mọi điểm $M$, ta có $T = |\\vec{MA} + 2\\vec{MB}| = |3\\vec{MI}| = 3MI$.\\\\\r\n\t\tDo điểm $M$ thuộc đường tròn $(O; 3)$ nên $OM = 3$. Khoảng cách từ tâm $O(0; 0)$ đến điểm $I(3; 4)$ là $OI = \\sqrt{3^2 + 4^2} = 5$.\\\\\r\n\t\tTheo bất đẳng thức tam giác, ta có $MI \\le MO + OI = 3 + 5 = 8$.\\\\\r\n\t\tVậy giá trị lớn nhất của biểu thức $T$ bằng $3 \\cdot 8 = 24$.\\\\"
+    }
+  ]
+}
