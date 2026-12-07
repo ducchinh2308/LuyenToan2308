@@ -1,0 +1,225 @@
+{
+  "maDe": "K10-CK1-MATRAN-GIADINH-DEKT-DESO9",
+  "tenDe": "K10-CK1-MATRAN-GIADINH-DEKT-DESO9",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D2N1-2]",
+      "maCau": "q_4db02a9fd8",
+      "ma_goc": "2612-343",
+      "kieuCau": "TN",
+      "cauDan": "Cho bất phương trình bậc nhất hai ẩn $2x - 3y \\ge m^2 - 4m + 1$ ($m$ là tham số thực). Có bao nhiêu giá trị nguyên của tham số $m$ để điểm $M(1; -2)$ thuộc miền nghiệm của bất phương trình đã cho?",
+      "paA": "$5$",
+      "paB": "$6$",
+      "paC": "$7$",
+      "paD": "$4$"
+    },
+    {
+      "id_Cau": "[0D2N2-2]",
+      "maCau": "q_b3ca49e1db",
+      "ma_goc": "2612-344",
+      "kieuCau": "TN",
+      "cauDan": "Miền nghiệm của hệ bất phương trình $\\begin{cases} x - y \\ge -2 \\\\ x + y \\le 4 \\\\ y \\ge 0 \\end{cases}$ là một miền tam giác có chu vi bằng",
+      "paA": "$6 + 3\\sqrt{2}$",
+      "paB": "$6 + 6\\sqrt{2}$",
+      "paC": "$12$",
+      "paD": "$6 + 4\\sqrt{2}$"
+    },
+    {
+      "id_Cau": "[0D6N3-2]",
+      "maCau": "q_ab41370673",
+      "ma_goc": "2612-345",
+      "kieuCau": "TN",
+      "cauDan": "Biểu đồ dưới đây thống kê số lượng sách đọc thêm trong một học kỳ của học sinh lớp 10A:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_ab41370673_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tSố trung bình cộng của mẫu số liệu trên bằng",
+      "paA": "$2,68$",
+      "paB": "$2,76$",
+      "paC": "$2,84$",
+      "paD": "$3,00$"
+    },
+    {
+      "id_Cau": "[0D6N3-4]",
+      "maCau": "q_0d867caf18",
+      "ma_goc": "2612-346",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu gồm $9$ số nguyên đã sắp xếp theo thứ tự không giảm: $2; 4; a; 7; 9; 11; b; 15; 18$. Biết rằng tứ phân vị thứ nhất bằng $5$ và tứ phân vị thứ ba bằng $13$. Giá trị của hiệu $b - a$ bằng",
+      "paA": "$6$",
+      "paB": "$7$",
+      "paC": "$8$",
+      "paD": "$9$"
+    },
+    {
+      "id_Cau": "[0D6N4-1]",
+      "maCau": "q_e9890ce66a",
+      "ma_goc": "2612-347",
+      "kieuCau": "TN",
+      "cauDan": "Hai vận động viên bắn súng $A$ và $B$ cùng thực hiện $10$ lần bắn, kết quả điểm số được ghi lại như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e9890ce66a_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tKhẳng định nào sau đây đúng?",
+      "paA": "Điểm trung bình của vận động viên $A$ lớn hơn vận động viên $B$",
+      "paB": "Vận động viên $A$ bắn ổn định hơn vận động viên $B$",
+      "paC": "Khoảng biến thiên điểm số của hai vận động viên bằng nhau",
+      "paD": "Độ lệch chuẩn điểm số của vận động viên $B$ nhỏ hơn vận động viên $A$"
+    },
+    {
+      "id_Cau": "[0D6H4-3]",
+      "maCau": "q_a42e962d9e",
+      "ma_goc": "2612-348",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu về tuổi thọ (tính theo nghìn giờ) của $10$ bóng đèn LED:\r\n\t$$12;\\quad 18;\\quad 19;\\quad 20;\\quad 21;\\quad 22;\\quad 23;\\quad 24;\\quad 25;\\quad 35.$$\r\n\tMẫu số liệu trên có bao nhiêu giá trị bất thường (ngoại lai)?",
+      "paA": "$0$",
+      "paB": "$1$",
+      "paC": "$2$",
+      "paD": "$3$"
+    },
+    {
+      "id_Cau": "[0H5N2-4]",
+      "maCau": "q_64e8d50775",
+      "ma_goc": "2612-349",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình chữ nhật $ABCD$ có $AB = 3a$, $AD = 4a$ ($a > 0$) và tâm $O$. Độ dài của véctơ $\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD}$ bằng",
+      "paA": "$5a$",
+      "paB": "$10a$",
+      "paC": "$0$",
+      "paD": "$7a$"
+    },
+    {
+      "id_Cau": "[0H5N3-5]",
+      "maCau": "q_3e098f5888",
+      "ma_goc": "2612-350",
+      "kieuCau": "TN",
+      "cauDan": "Cho tam giác $ABC$. Gọi $M$ là trung điểm của cạnh $BC$ và $N$ là điểm thuộc cạnh $AC$ sao cho $AN = 2NC$. Biểu diễn véctơ $\\vec{MN}$ theo hai véctơ $\\vec{AB}$ và $\\vec{AC}$ ta được",
+      "paA": "$\\vec{MN} = \\displaystyle -\\frac{1}{2}\\vec{AB} + \\frac{1}{6}\\vec{AC}$",
+      "paB": "$\\vec{MN} = \\displaystyle \\frac{1}{2}\\vec{AB} - \\frac{1}{6}\\vec{AC}$",
+      "paC": "$\\vec{MN} = \\displaystyle -\\frac{1}{2}\\vec{AB} + \\frac{2}{3}\\vec{AC}$",
+      "paD": "$\\vec{MN} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\frac{1}{6}\\vec{AC}$"
+    },
+    {
+      "id_Cau": "[0H9N1-2]",
+      "maCau": "q_8caddc9742",
+      "ma_goc": "2612-351",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; -2)$ và $B(4; 2)$. Véctơ đơn vị $\\vec{e}$ cùng hướng với véctơ $\\vec{AB}$ có tọa độ là",
+      "paA": "$(3; 4)$",
+      "paB": "$\\left(\\displaystyle \\frac{3}{5}; \\frac{4}{5}\\right)$",
+      "paC": "$\\left(\\displaystyle -\\frac{3}{5}; -\\frac{4}{5}\\right)$",
+      "paD": "$\\left(\\displaystyle \\frac{4}{5}; \\frac{3}{5}\\right)$"
+    },
+    {
+      "id_Cau": "[0H5N4-3]",
+      "maCau": "q_13edc3747e",
+      "ma_goc": "2612-352",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai véctơ $\\vec{a}$ và $\\vec{b}$ có độ dài lần lượt là $\\left|\\vec{a}\\right| = 3$ và $\\left|\\vec{b}\\right| = 2$. Biết góc giữa hai véctơ $\\vec{a}$ và $\\vec{b}$ bằng $120^\\circ$. Giá trị của tích vô hướng $(\\vec{a} + 2\\vec{b}) \\cdot (\\vec{a} - \\vec{b})$ bằng",
+      "paA": "$4$",
+      "paB": "$-2$",
+      "paC": "$1$",
+      "paD": "$-5$"
+    },
+    {
+      "id_Cau": "[0H9H1-4]",
+      "maCau": "q_e308847f13",
+      "ma_goc": "2612-353",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2; -1)$ và $B(-1; 5)$. Tọa độ giao điểm $M$ của đường thẳng $AB$ với trục tung $Oy$ là",
+      "paA": "$(0; 2)$",
+      "paB": "$(0; 3)$",
+      "paC": "$(0; 1)$",
+      "paD": "$(0; -3)$"
+    },
+    {
+      "id_Cau": "[0H9H2-2]",
+      "maCau": "q_5f6874cc12",
+      "ma_goc": "2612-354",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(2; 4)$. Giá trị côsin của góc $B$ trong tam giác $ABC$ bằng",
+      "paA": "$\\displaystyle \\frac{3}{\\sqrt{13}}$",
+      "paB": "$\\displaystyle \\frac{2}{\\sqrt{13}}$",
+      "paC": "$\\displaystyle -\\frac{2}{\\sqrt{13}}$",
+      "paD": "$\\displaystyle \\frac{1}{\\sqrt{13}}$"
+    },
+    {
+      "id_Cau": "[0D2H2-2]",
+      "maCau": "q_1509f50505",
+      "ma_goc": "2612-355",
+      "kieuCau": "DS",
+      "cauDan": "Cho hệ bất phương trình bậc nhất hai ẩn $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\ge 4 \\\\ 2x + y \\le 10 \\\\ y - x \\le 2 \\end{cases}$ có miền nghiệm là miền tô đậm (kể cả các cạnh của ngũ giác $ABCDE$) như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_1509f50505_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "Điểm $M(2; 2)$ thuộc miền nghiệm của hệ bất phương trình đã cho",
+      "paB": "Miền nghiệm của hệ bất phương trình là một miền ngũ giác",
+      "paC": "Giá trị nhỏ nhất của biểu thức $F(x; y) = 3x + 4y$ trên miền nghiệm của hệ bất phương trình bằng $8$",
+      "paD": "Giá trị lớn nhất của biểu thức $F(x; y) = 3x + 4y$ trên miền nghiệm của hệ bất phương trình bằng $\\displaystyle \\frac{80}{3}$"
+    },
+    {
+      "id_Cau": "[0D6H4-2]",
+      "maCau": "q_41823c7008",
+      "ma_goc": "2612-356",
+      "kieuCau": "DS",
+      "cauDan": "Thời gian (tính theo giây) chạy cự ly $100$ m của $12$ vận động viên học sinh được thống kê trong bảng tần số sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_41823c7008_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "Trung vị của mẫu số liệu trên bằng $12,35$",
+      "paB": "Khoảng tứ phân vị của mẫu số liệu trên bằng $0,8$",
+      "paC": "Mẫu số liệu trên có đúng $1$ giá trị bất thường (ngoại lai)",
+      "paD": "Số trung bình cộng của mẫu số liệu trên nhỏ hơn trung vị của nó"
+    },
+    {
+      "id_Cau": "[0H5H3-5]",
+      "maCau": "q_959fc6f581",
+      "ma_goc": "2612-357",
+      "kieuCau": "DS",
+      "cauDan": "Cho hình bình hành $ABCD$ có $AB = 2a$, $AD = a$ ($a > 0$) và $\\widehat{BAD} = 120^\\circ$. Gọi $I$ là trung điểm của cạnh $CD$ và $G$ là trọng tâm của tam giác $BCI$.",
+      "paA": "$\\vec{AI} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\vec{AD}$",
+      "paB": "$\\vec{AG} = \\displaystyle \\frac{5}{6}\\vec{AB} + \\frac{2}{3}\\vec{AD}$",
+      "paC": "$|\\vec{AB} + \\vec{AD}| = a\\sqrt{7}$",
+      "paD": "$\\vec{AI} \\cdot \\vec{BD} = \\displaystyle -\\frac{1}{2}a^2$"
+    },
+    {
+      "id_Cau": "[0H9H2-4]",
+      "maCau": "q_dbb24e9275",
+      "ma_goc": "2612-358",
+      "kieuCau": "DS",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(2; 1)$, $B(-1; 4)$ và $C(3; m)$ với $m$ là tham số thực. Xét quá trình tìm giá trị của $m$ để tam giác $ABC$ cân tại $A$:",
+      "paA": "Bước 1: Tính được độ dài cạnh $AB = 3\\sqrt{2}$ và bình phương độ dài cạnh $AC^2 = 1 + (m - 1)^2$",
+      "paB": "Bước 2: Điều kiện $AB = AC$ tương đương với phương trình $(m - 1)^2 = 17$",
+      "paC": "Bước 3: Có hai giá trị của tham số $m$ thỏa mãn $AB = AC$, và cả hai giá trị đó đều tạo thành tam giác $ABC$",
+      "paD": "Tích tất cả các giá trị thực của $m$ để tam giác $ABC$ cân tại $A$ bằng $-16$"
+    },
+    {
+      "id_Cau": "[0D2C2-3]",
+      "maCau": "q_d0935dddfb",
+      "ma_goc": "2612-359",
+      "kieuCau": "TLN",
+      "cauDan": "Một trang trại chăn nuôi dự định pha trộn hai loại thức ăn gia súc $A$ và $B$ để cung cấp dinh dưỡng mỗi ngày cho đàn bò. Mỗi kg thức ăn $A$ chứa $3$ đơn vị chất đạm, $2$ đơn vị chất béo, $1$ đơn vị khoáng chất và có giá $18$ nghìn đồng. Mỗi kg thức ăn $B$ chứa $1$ đơn vị chất đạm, $2$ đơn vị chất béo, $4$ đơn vị khoáng chất và có giá $24$ nghìn đồng. Khẩu phần ăn mỗi ngày của đàn bò cần tối thiểu $15$ đơn vị chất đạm, $20$ đơn vị chất béo và $20$ đơn vị khoáng chất. Hỏi chi phí thấp nhất mỗi ngày để trang trại mua thức ăn cho đàn bò là bao nhiêu nghìn đồng?"
+    },
+    {
+      "id_Cau": "[0D6C4-4]",
+      "maCau": "q_c53218e0e5",
+      "ma_goc": "2612-360",
+      "kieuCau": "TLN",
+      "cauDan": "Một mẫu số liệu gồm $5$ số thực $x_1, x_2, x_3, x_4, x_5$ có số trung bình cộng bằng $10$ và phương sai bằng $8$. Người ta bổ sung thêm hai giá trị mới là $x_6 = 6$ và $x_7 = 14$ vào mẫu số liệu ban đầu để được mẫu số liệu mới gồm $7$ giá trị. Tính phương sai của mẫu số liệu mới (làm tròn kết quả đến hàng phần trăm)."
+    },
+    {
+      "id_Cau": "[0D6C4-3]",
+      "maCau": "q_e5a1bbe271",
+      "ma_goc": "2612-361",
+      "kieuCau": "TLN",
+      "cauDan": "Cho mẫu số liệu gồm $10$ số nguyên dương đã sắp xếp theo thứ tự tăng dần:\r\n\t$$x_1 < x_2 < x_3 < x_4 < x_5 < x_6 < x_7 < x_8 < x_9 < x_{10}.$$\r\n\tBiết rằng tứ phân vị thứ nhất $Q_1 = 12$, tứ phân vị thứ ba $Q_3 = 20$ và $x_{10}$ là giá trị bất thường (ngoại lai) duy nhất của mẫu số liệu. Tìm giá trị nguyên nhỏ nhất có thể có của $x_{10}$."
+    },
+    {
+      "id_Cau": "[0H5C4-4]",
+      "maCau": "q_22a3b41cb3",
+      "ma_goc": "2612-362",
+      "kieuCau": "TLN",
+      "cauDan": "Cho tam giác $ABC$ có $AB = 5$, $AC = 7$ và $BC = 8$. Gọi $D$ là điểm trên cạnh $BC$ sao cho $AD$ vuông góc với trung tuyến $BM$ của tam giác $ABC$. Tính tỉ số $\\displaystyle \\frac{BD}{BC}$ (làm tròn kết quả đến hàng phần trăm)."
+    },
+    {
+      "id_Cau": "[0H9C2-5]",
+      "maCau": "q_4042ab4d45",
+      "ma_goc": "2612-363",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 0)$, $B(5; 0)$ và $C(2; 3)$. Gọi $D(a; b)$ là chân đường phân giác trong kẻ từ đỉnh $C$ xuống cạnh $AB$. Tính giá trị của biểu thức $P = a + 2b$."
+    },
+    {
+      "id_Cau": "[0H9C2-6]",
+      "maCau": "q_00d3edc625",
+      "ma_goc": "2612-364",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; 2)$, $B(4; 6)$ và điểm $M(x; y)$ di động trên đường tròn tâm $O(0; 0)$ bán kính $R = 3$. Tìm giá trị lớn nhất của biểu thức $T = |\\vec{MA} + 2\\vec{MB}|$."
+    }
+  ]
+}

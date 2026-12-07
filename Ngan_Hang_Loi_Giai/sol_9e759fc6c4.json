@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9e759fc6c4",
+  "dapAn": "TTFT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (-3; 3) \\Rightarrow AB = \\sqrt{(-3)^2 + 3^2} = 3\\sqrt{2}$ và $\\vec{AC} = (1; m - 1) \\Rightarrow AC^2 = 1 + (m - 1)^2$.\r\n\t\t\t\\itemch Điều kiện $AB = AC \\Leftrightarrow AB^2 = AC^2 \\Leftrightarrow 18 = 1 + (m - 1)^2 \\Leftrightarrow (m - 1)^2 = 17$.\r\n\t\t\t\\itemch Giải phương trình $(m - 1)^2 = 17 \\Leftrightarrow m = 1 \\pm \\sqrt{17}$. Với cả hai giá trị này, hoành độ véctơ $\\vec{AC}$ là $1$ trong khi hoành độ véctơ $\\vec{AB}$ là $-3$, còn tung độ $m - 1 = \\pm\\sqrt{17} \\neq -1$, nên $\\vec{AB}$ và $\\vec{AC}$ không cùng phương (tức $A, B, C$ không thẳng hàng, luôn tạo thành tam giác). Do đó khẳng định c) sai.\r\n\t\t\t\\itemch Tích hai giá trị của tham số $m$ là $(1 + \\sqrt{17})(1 - \\sqrt{17}) = 1 - 17 = -16$.\r\n\t\t\\end{itemchoice}"
+}

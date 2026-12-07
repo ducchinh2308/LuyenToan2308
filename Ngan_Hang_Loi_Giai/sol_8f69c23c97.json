@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_8f69c23c97",
+  "dapAn": "C",
+  "loiGiai": "Vì $O$ là tâm của hình chữ nhật $ABCD$ nên $O$ là trung điểm của hai đường chéo $AC$ và $BD$.\\\\\r\n\t\tDo đó $\\vec{OA} + \\vec{OC} = \\vec{0}$ và $\\vec{OB} + \\vec{OD} = \\vec{0}$.\\\\\r\n\t\tSuy ra $\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = \\vec{0}$, nên độ dài của véctơ này bằng $0$.\\\\"
+}

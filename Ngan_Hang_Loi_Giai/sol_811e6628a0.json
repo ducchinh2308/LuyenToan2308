@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_811e6628a0",
+  "dapAn": "B",
+  "loiGiai": "Vì $M \\in Oy$ nên $M(0; y)$. Ba điểm $A, B, M$ thẳng hàng khi và chỉ khi hai véctơ $\\vec{AB} = (-3; 6)$ và $\\vec{AM} = (-2; y + 1)$ cùng phương.\\\\\r\n\t\tTương đương $\\displaystyle \\frac{-2}{-3} = \\frac{y + 1}{6} \\Leftrightarrow y + 1 = 4 \\Leftrightarrow y = 3$.\\\\\r\n\t\tVậy tọa độ giao điểm $M$ là $(0; 3)$.\\\\"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_32473b9695",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\displaystyle \\vec{a} \\cdot \\vec{b} = \\left|\\vec{a}\\right| \\cdot \\left|\\vec{b}\\right| \\cdot \\cos 120^\\circ = 3 \\cdot 2 \\cdot \\left(-\\frac{1}{2}\\right) = -3$.\\\\\r\n\t\tKhai triển tích vô hướng:\r\n\t\t$$(\\vec{a} + 2\\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = \\left|\\vec{a}\\right|^2 + \\vec{a} \\cdot \\vec{b} - 2\\left|\\vec{b}\\right|^2 = 3^2 + (-3) - 2 \\cdot 2^2 = 9 - 3 - 8 = -2.$$"
+}

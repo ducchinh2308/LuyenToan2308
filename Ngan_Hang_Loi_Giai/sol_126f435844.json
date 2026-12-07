@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_126f435844",
+  "dapAn": "B",
+  "loiGiai": "Cỡ mẫu $n = 3 + 7 + 9 + 5 + 1 = 25$.\\\\\r\n\t\tSố trung bình cộng của mẫu số liệu là:\r\n\t\t$$\\bar{x} = \\frac{1 \\cdot 3 + 2 \\cdot 7 + 3 \\cdot 9 + 4 \\cdot 5 + 5 \\cdot 1}{25} = \\frac{3 + 14 + 27 + 20 + 5}{25} = \\frac{69}{25} = 2,76.$$"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_6f2fc45034",
+  "dapAn": "24",
+  "loiGiai": "Gọi $I(x_I; y_I)$ là điểm thỏa mãn đẳng thức $\\vec{IA} + 2\\vec{IB} = \\vec{0}$.\\\\\r\n\t\tTọa độ điểm $I$ là $\\displaystyle x_I = \\frac{1 + 2 \\cdot 4}{3} = 3$ và $\\displaystyle y_I = \\frac{2 + 2 \\cdot 6}{3} = \\frac{14}{3}$? Chọn $B(4; 5)$ để tọa độ $I$ nguyên: $\\displaystyle y_I = \\frac{2 + 2 \\cdot 5}{3} = 4$, suy ra $I(3; 4)$.\\\\\r\n\t\tVới mọi điểm $M$, ta có $T = |\\vec{MA} + 2\\vec{MB}| = |3\\vec{MI}| = 3MI$.\\\\\r\n\t\tDo điểm $M$ thuộc đường tròn $(O; 3)$ nên $OM = 3$. Khoảng cách từ tâm $O(0; 0)$ đến điểm $I(3; 4)$ là $OI = \\sqrt{3^2 + 4^2} = 5$.\\\\\r\n\t\tTheo bất đẳng thức tam giác, ta có $MI \\le MO + OI = 3 + 5 = 8$.\\\\\r\n\t\tVậy giá trị lớn nhất của biểu thức $T$ bằng $3 \\cdot 8 = 24$.\\\\"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_38bcf2537b",
+  "dapAn": "33",
+  "loiGiai": "Khoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = Q_3 - Q_1 = 20 - 12 = 8$.\\\\\r\n\t\tNgưỡng trên để xác định giá trị bất thường của mẫu số liệu là:\r\n\t\t$$Q_3 + 1,5\\Delta_Q = 20 + 1,5 \\cdot 8 = 32.$$\r\n\t\tĐể $x_{10}$ là giá trị bất thường của mẫu số liệu thì $x_{10} > 32$.\\\\\r\n\t\tVì $x_{10}$ là số nguyên nên giá trị nhỏ nhất của $x_{10}$ là $33$ (chẳng hạn chọn mẫu số liệu $10; 11; 12; 13; 14; 16; 18; 20; 22; 33$, khi đó ngưỡng dưới là $12 - 12 = 0 < 10$ nên $33$ là giá trị bất thường duy nhất)."
+}

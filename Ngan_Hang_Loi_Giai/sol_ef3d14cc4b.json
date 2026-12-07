@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_ef3d14cc4b",
+  "dapAn": "TFTT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Thay $x = 2, y = 2$ vào hệ bất phương trình ta được $\\begin{cases} 2 \\ge 0 \\\\ 2 \\ge 0 \\\\ 2 + 2(2) = 6 \\ge 4 \\\\ 2(2) + 2 = 6 \\le 10 \\\\ 2 - 2 = 0 \\le 2 \\end{cases}$ (đúng), nên điểm $M(2; 2)$ thuộc miền nghiệm.\r\n\t\t\t\\itemch Đường thẳng $x + 2y = 4$ và đường thẳng $y - x = 2$ cùng cắt trục tung $Oy$ ($x = 0$) tại điểm $A(0; 2)$. Do đó miền nghiệm của hệ là miền tứ giác $ABCD$ với các đỉnh $A(0; 2)$, $B(4; 0)$, $C(5; 0)$ và $D\\left(\\displaystyle \\frac{8}{3}; \\frac{14}{3}\\right)$, không phải ngũ giác.\r\n\t\t\t\\itemch Tính giá trị $F(x; y) = 3x + 4y$ tại các đỉnh: $F(0; 2) = 8$; $F(4; 0) = 12$; $F(5; 0) = 15$; $F\\left(\\displaystyle \\frac{8}{3}; \\frac{14}{3}\\right) = 8 + \\frac{56}{3} = \\frac{80}{3}$. Suy ra giá trị nhỏ nhất của $F$ trên miền nghiệm bằng $8$.\r\n\t\t\t\\itemch Từ các giá trị tính được ở trên, giá trị lớn nhất của $F(x; y) = 3x + 4y$ trên miền nghiệm bằng $\\displaystyle \\frac{80}{3}$ (đạt được tại $D$).\r\n\t\t\\end{itemchoice}"
+}

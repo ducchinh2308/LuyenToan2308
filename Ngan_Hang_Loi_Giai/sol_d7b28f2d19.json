@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_d7b28f2d19",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\vec{AB} = (4 - 1; 2 - (-2)) = (3; 4)$, suy ra độ dài $AB = \\sqrt{3^2 + 4^2} = 5$.\\\\\r\n\t\tVéctơ đơn vị $\\vec{e}$ cùng hướng với $\\vec{AB}$ được xác định bởi công thức $\\displaystyle \\vec{e} = \\frac{1}{AB}\\vec{AB} = \\left(\\frac{3}{5}; \\frac{4}{5}\\right)$.\\\\"
+}

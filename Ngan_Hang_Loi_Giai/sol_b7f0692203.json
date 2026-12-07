@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_b7f0692203",
+  "dapAn": "A",
+  "loiGiai": "Vì $M$ là trung điểm của cạnh $BC$ nên $\\displaystyle \\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\\\\\r\n\t\tVì $N$ thuộc cạnh $AC$ và $AN = 2NC$ nên $\\displaystyle \\vec{AN} = \\frac{2}{3}\\vec{AC}$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{MN} = \\vec{AN} - \\vec{AM} = \\frac{2}{3}\\vec{AC} - \\frac{1}{2}(\\vec{AB} + \\vec{AC}) = -\\frac{1}{2}\\vec{AB} + \\frac{1}{6}\\vec{AC}$.\\\\"
+}

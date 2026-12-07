@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2173503c45",
+  "dapAn": "8,00",
+  "loiGiai": "Với $5$ giá trị ban đầu: $\\sum\\limits_{i=1}^5 x_i = 5 \\cdot 10 = 50$ và $\\sum\\limits_{i=1}^5 (x_i - 10)^2 = 5 \\cdot 8 = 40$.\\\\\r\n\t\tSau khi bổ sung $x_6 = 6$ và $x_7 = 14$, số trung bình cộng của $7$ giá trị là:\r\n\t\t$$\\bar{x}' = \\frac{50 + 6 + 14}{7} = \\frac{70}{7} = 10.$$\r\n\t\tTổng bình phương các độ lệch so với số trung bình mới của $7$ giá trị là:\r\n\t\t$$\\sum\\limits_{i=1}^7 (x_i - 10)^2 = 40 + (6 - 10)^2 + (14 - 10)^2 = 40 + 16 + 16 = 72.$$\r\n\t\tVậy phương sai của mẫu số liệu mới là $\\displaystyle S'^2 = \\frac{72}{7} \\approx 10,29$."
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_537288d104",
+  "dapAn": "0,39",
+  "loiGiai": "Theo định lí côsin trong tam giác $ABC$, ta có:\r\n\t\t$$\\vec{AB} \\cdot \\vec{AC} = \\frac{AB^2 + AC^2 - BC^2}{2} = \\frac{25 + 49 - 64}{2} = 5.$$\r\n\t\tVì $M$ là trung điểm của $AC$ nên $\\displaystyle \\vec{BM} = \\frac{1}{2}\\vec{AC} - \\vec{AB}$.\\\\\r\n\t\tĐặt $\\vec{BD} = k\\vec{BC} = k(\\vec{AC} - \\vec{AB})$ với $k = \\displaystyle \\frac{BD}{BC}$.\\\\\r\n\t\tKhi đó $\\vec{AD} = \\vec{AB} + \\vec{BD} = (1 - k)\\vec{AB} + k\\vec{AC}$.\\\\\r\n\t\tĐiều kiện $AD \\perp BM \\Leftrightarrow \\vec{AD} \\cdot \\vec{BM} = 0$:\r\n\t\t$$\\left[(1 - k)\\vec{AB} + k\\vec{AC}\\right] \\cdot \\left(\\frac{1}{2}\\vec{AC} - \\vec{AB}\\right) = 0$$\r\n\t\t$$\\Leftrightarrow -(1 - k)AB^2 + \\frac{k}{2}AC^2 + \\left(\\frac{1 - k}{2} - k\\right)\\vec{AB} \\cdot \\vec{AC} = 0$$\r\n\t\t$$\\Leftrightarrow -25(1 - k) + \\frac{49}{2}k + \\frac{1 - 3k}{2} \\cdot 5 = 0 \\Leftrightarrow -50 + 50k + 49k + 5 - 15k = 0 \\Leftrightarrow 84k = 45 \\Leftrightarrow k = \\frac{15}{28} \\approx 0,54.$$"
+}

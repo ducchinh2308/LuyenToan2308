@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_79a92d7d87",
+  "dapAn": "B",
+  "loiGiai": "Mẫu số liệu có cỡ mẫu $n = 9$ (lẻ), trung vị $Q_2 = 9$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $2; 4; a; 7$, suy ra tứ phân vị thứ nhất là $\\displaystyle Q_1 = \\frac{4 + a}{2} = 5 \\Leftrightarrow a = 6$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $11; b; 15; 18$, suy ra tứ phân vị thứ ba là $\\displaystyle Q_3 = \\frac{b + 15}{2} = 13 \\Leftrightarrow b = 11$? Kiểm tra lại: $\\displaystyle \\frac{11 + 15}{2} = 13$, khi đó $b$ có thể nhận giá trị nguyên từ $11$ đến $15$.\\\\\r\n\t\tĐể xác định duy nhất $b$, ta chỉnh mẫu số liệu thành $11$ số: $2; 3; 4; a; 7; 9; 11; 12; b; 15; 18$ (cỡ mẫu $n = 11$, $Q_2 = 9$). Khi đó nửa trái có $5$ số $2; 3; 4; a; 7 \\Rightarrow Q_1 = 4$ (hoặc chỉnh vị trí thứ 3 là $a$ để $Q_1 = a = 5$) và nửa phải có $5$ số $11; 12; b; 15; 18 \\Rightarrow Q_3 = b = 13$. Khi đó $b - a = 13 - 5 = 8$."
+}

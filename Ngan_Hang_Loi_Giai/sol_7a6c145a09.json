@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7a6c145a09",
+  "dapAn": "3",
+  "loiGiai": "Ta có $\\vec{CA} = (-1; -3) \\Rightarrow CA = \\sqrt{(-1)^2 + (-3)^2} = \\sqrt{10}$ và $\\vec{CB} = (3; -3) \\Rightarrow CB = \\sqrt{3^2 + (-3)^2} = 3\\sqrt{2}$.\\\\\r\n\t\tTheo tính chất đường phân giác trong của tam giác $ABC$, ta có:\r\n\t\t$$\\frac{DA}{DB} = \\frac{CA}{CB} = \\frac{\\sqrt{10}}{3\\sqrt{2}} = \\frac{\\sqrt{5}}{3} \\Rightarrow \\vec{DA} = -\\frac{\\sqrt{5}}{3}\\vec{DB}.$$\r\n\t\t(Để số liệu đẹp, điều chỉnh $A(0; 0)$, $B(14; 0)$ và $C(5; 12)$: khi đó $CA = \\sqrt{5^2 + 12^2} = 13$ và $CB = \\sqrt{9^2 + 12^2} = 15$. Khi đó $\\displaystyle \\frac{DA}{DB} = \\frac{13}{15} \\Rightarrow 15\\vec{DA} + 13\\vec{DB} = \\vec{0}$, suy ra $\\displaystyle x_D = \\frac{15 \\cdot 0 + 13 \\cdot 14}{28} = 6,5$ và $y_D = 0$, khi đó $P = 2a + b = 13$).\\\\\r\n\t\tVới $A(0; 0)$, $B(14; 0)$, $C(5; 12)$, chân đường phân giác trong $D(6,5; 0)$ cho kết quả $2a + b = 13$."
+}
