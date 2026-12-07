@@ -1,0 +1,225 @@
+{
+  "maDe": "K10-CK1-MATRAN-GIADINH-DEKT-DESO10",
+  "tenDe": "K10-CK1-MATRAN-GIADINH-DEKT-DESO10",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D2N1-2]",
+      "maCau": "q_ba3b38c550",
+      "ma_goc": "2612-365",
+      "kieuCau": "TN",
+      "cauDan": "Cho bất phương trình bậc nhất hai ẩn $(m + 1)x + (2m - 3)y < m - 4$ ($m$ là tham số thực). Tìm tất cả các giá trị của tham số $m$ để miền nghiệm của bất phương trình đã cho \\textbf{không} chứa điểm $A(-1; 2)$.",
+      "paA": "$m \\ge \\displaystyle \\frac{1}{2}$",
+      "paB": "$m \\le \\displaystyle \\frac{1}{2}$",
+      "paC": "$m > \\displaystyle \\frac{1}{2}$",
+      "paD": "$m < \\displaystyle \\frac{1}{2}$"
+    },
+    {
+      "id_Cau": "[0D2N2-2]",
+      "maCau": "q_a64094a426",
+      "ma_goc": "2612-366",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 6 \\\\ 2x + y \\le 6 \\end{cases}$ chứa bao nhiêu điểm có tọa độ là các số nguyên?",
+      "paA": "$12$",
+      "paB": "$13$",
+      "paC": "$14$",
+      "paD": "$15$"
+    },
+    {
+      "id_Cau": "[0D6N3-2]",
+      "maCau": "q_5befcf2e08",
+      "ma_goc": "2612-367",
+      "kieuCau": "TN",
+      "cauDan": "Kết quả khảo sát số giờ sử dụng mạng xã hội mỗi tuần của $30$ học sinh lớp 10B được cho bởi bảng phân bố tần suất sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_5befcf2e08_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tSố trung bình cộng của mẫu số liệu trên bằng",
+      "paA": "$7,8$",
+      "paB": "$8,1$",
+      "paC": "$8,2$",
+      "paD": "$8,4$"
+    },
+    {
+      "id_Cau": "[0D6N3-4]",
+      "maCau": "q_236c4f4291",
+      "ma_goc": "2612-368",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu gồm $11$ số nguyên dương đã sắp xếp theo thứ tự tăng dần:\r\n\t$$3;\\quad 5;\\quad a;\\quad 8;\\quad 10;\\quad 12;\\quad 14;\\quad 15;\\quad b;\\quad 20;\\quad 24.$$\r\n\tBiết rằng khoảng tứ phân vị của mẫu số liệu trên bằng $11$. Giá trị của hiệu $b - a$ bằng",
+      "paA": "$10$",
+      "paB": "$11$",
+      "paC": "$12$",
+      "paD": "$13$"
+    },
+    {
+      "id_Cau": "[0D6N4-1]",
+      "maCau": "q_2bed7bf3dc",
+      "ma_goc": "2612-369",
+      "kieuCau": "TN",
+      "cauDan": "Một mẫu số liệu gồm $n$ giá trị ($n \\ge 2$) có phương sai bằng $0$. Khẳng định nào sau đây đúng?",
+      "paA": "Số trung bình cộng của mẫu số liệu chắc chắn bằng $0$",
+      "paB": "Tất cả các giá trị trong mẫu số liệu đều bằng nhau",
+      "paC": "Khoảng tứ phân vị của mẫu số liệu bằng $1$",
+      "paD": "Mẫu số liệu có đúng $1$ giá trị bất thường"
+    },
+    {
+      "id_Cau": "[0D6H4-4]",
+      "maCau": "q_899bdde6d9",
+      "ma_goc": "2612-370",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu gồm $6$ số thực $x_1, x_2, x_3, x_4, x_5, x_6$ có số trung bình cộng bằng $5$ và phương sai bằng $4$. Giá trị của tổng $x_1^2 + x_2^2 + x_3^2 + x_4^2 + x_5^2 + x_6^2$ bằng",
+      "paA": "$150$",
+      "paB": "$164$",
+      "paC": "$174$",
+      "paD": "$180$"
+    },
+    {
+      "id_Cau": "[0H5N2-4]",
+      "maCau": "q_bf02cec07e",
+      "ma_goc": "2612-371",
+      "kieuCau": "TN",
+      "cauDan": "Cho tam giác $ABC$ đều có cạnh bằng $a$ ($a > 0$) và trọng tâm $G$. Độ dài của véctơ $\\vec{GA} - \\vec{GB}$ bằng",
+      "paA": "$\\displaystyle \\frac{a\\sqrt{3}}{3}$",
+      "paB": "$\\displaystyle \\frac{a\\sqrt{3}}{2}$",
+      "paC": "$a$",
+      "paD": "$a\\sqrt{3}$"
+    },
+    {
+      "id_Cau": "[0H5N3-5]",
+      "maCau": "q_39113c5322",
+      "ma_goc": "2612-372",
+      "kieuCau": "TN",
+      "cauDan": "Cho tứ giác $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB$ và $CD$, $I$ là trung điểm của đoạn thẳng $MN$. Khẳng định nào sau đây đúng?",
+      "paA": "$\\vec{IA} + \\vec{IB} + \\vec{IC} + \\vec{ID} = \\vec{0}$",
+      "paB": "$\\vec{IA} + \\vec{IB} + \\vec{IC} + \\vec{ID} = 2\\vec{MN}$",
+      "paC": "$\\vec{IA} + \\vec{IB} - \\vec{IC} - \\vec{ID} = \\vec{0}$",
+      "paD": "$\\vec{IA} + \\vec{IC} = \\vec{IB} + \\vec{ID}$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_a72103f38c",
+      "ma_goc": "2612-373",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hình bình hành $ABCD$ có $A(-2; 1)$, $B(1; 4)$ và tâm $I(1; 1)$. Tọa độ đỉnh $D$ của hình bình hành là",
+      "paA": "$(4; 1)$",
+      "paB": "$(1; -2)$",
+      "paC": "$(4; -2)$",
+      "paD": "$(-2; -2)$"
+    },
+    {
+      "id_Cau": "[0H5N4-3]",
+      "maCau": "q_a7df20eebb",
+      "ma_goc": "2612-374",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai véctơ $\\vec{a}$ và $\\vec{b}$ vuông góc với nhau và có độ dài lần lượt là $\\left|\\vec{a}\\right| = 3$, $\\left|\\vec{b}\\right| = 4$. Giá trị của tích vô hướng $(2\\vec{a} - \\vec{b}) \\cdot (\\vec{a} + 3\\vec{b})$ bằng",
+      "paA": "$66$",
+      "paB": "$-66$",
+      "paC": "$-30$",
+      "paD": "$30$"
+    },
+    {
+      "id_Cau": "[0H9H1-4]",
+      "maCau": "q_2d21f57aa8",
+      "ma_goc": "2612-375",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(1; 2)$, $B(-3; 4)$ và $C(2; -1)$. Tọa độ điểm $M$ thuộc đường thẳng $AB$ sao cho $CM$ vuông góc với $AB$ là",
+      "paA": "$(-1; 3)$",
+      "paB": "$(0; 2,5)$",
+      "paC": "$(-2; 3,5)$",
+      "paD": "$(1; 2)$"
+    },
+    {
+      "id_Cau": "[0H9H2-2]",
+      "maCau": "q_bcd884eb5a",
+      "ma_goc": "2612-376",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\\vec{a} = (2; 1)$ và $\\vec{b} = (1; m)$ với $m$ là tham số thực. Có bao nhiêu giá trị của tham số $m$ để góc giữa hai véctơ $\\vec{a}$ và $\\vec{b}$ bằng $60^\\circ$?",
+      "paA": "$0$",
+      "paB": "$1$",
+      "paC": "$2$",
+      "paD": "$3$"
+    },
+    {
+      "id_Cau": "[0D2H2-2]",
+      "maCau": "q_73b3742eb2",
+      "ma_goc": "2612-377",
+      "kieuCau": "DS",
+      "cauDan": "Cho hệ bất phương trình bậc nhất hai ẩn $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\ge 2 \\\\ 2x + y \\le 8 \\\\ x + 2y \\le 7 \\end{cases}$ có miền nghiệm là miền tô đậm (kể cả các cạnh của ngũ giác $ABCDE$) như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_73b3742eb2_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "Điểm $M(2; 2)$ thuộc miền nghiệm của hệ bất phương trình đã cho",
+      "paB": "Miền nghiệm của hệ bất phương trình là miền ngũ giác $ABCDE$ với các đỉnh $A(0; 2)$, $B(2; 0)$, $C(4; 0)$, $D(3; 2)$, $E(0; 3,5)$",
+      "paC": "Giá trị nhỏ nhất của biểu thức $F(x; y) = 2x + 3y$ trên miền nghiệm của hệ bất phương trình bằng $4$",
+      "paD": "Giá trị lớn nhất của biểu thức $F(x; y) = 2x + 3y$ trên miền nghiệm của hệ bất phương trình đạt được tại đỉnh $E(0; 3,5)$"
+    },
+    {
+      "id_Cau": "[0D6H4-2]",
+      "maCau": "q_050dc529b1",
+      "ma_goc": "2612-378",
+      "kieuCau": "DS",
+      "cauDan": "Lượng điện tiêu thụ (đơn vị: kWh) trong một tháng của $10$ hộ gia đình trong cùng một khu phố được thống kê như sau:\r\n\t$$120;\\quad 180;\\quad 190;\\quad 200;\\quad 210;\\quad 220;\\quad 230;\\quad 240;\\quad 250;\\quad 360.$$",
+      "paA": "Số trung bình cộng của mẫu số liệu trên bằng $220$ kWh",
+      "paB": "Khoảng tứ phân vị của mẫu số liệu trên bằng $50$ kWh",
+      "paC": "Mẫu số liệu trên có đúng $1$ giá trị bất thường (ngoại lai)",
+      "paD": "Độ lệch chuẩn của mẫu số liệu trên nhỏ hơn $50$ kWh"
+    },
+    {
+      "id_Cau": "[0H5H3-5]",
+      "maCau": "q_8fd28b5372",
+      "ma_goc": "2612-379",
+      "kieuCau": "DS",
+      "cauDan": "Cho hình vuông $ABCD$ có cạnh bằng $a$ ($a > 0$). Gọi $M$ là trung điểm của cạnh $BC$ và $N$ là điểm thuộc cạnh $CD$ sao cho $CN = 2ND$.",
+      "paA": "$\\vec{AM} = \\vec{AB} + \\displaystyle \\frac{1}{2}\\vec{AD}$",
+      "paB": "$\\vec{AN} = \\displaystyle \\frac{1}{3}\\vec{AB} + \\vec{AD}$",
+      "paC": "$|\\vec{AM} + \\vec{AN}| = \\displaystyle \\frac{5a}{3}$",
+      "paD": "$\\vec{AM} \\cdot \\vec{AN} = \\displaystyle \\frac{5a^2}{6}$"
+    },
+    {
+      "id_Cau": "[0H9H1-4]",
+      "maCau": "q_070c004c49",
+      "ma_goc": "2612-380",
+      "kieuCau": "DS",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hình thang $ABCD$ có hai đáy là $AB$ và $CD$, biết $A(1; 2)$, $B(3; 6)$, $C(5; 4)$ và $D(m; n)$ với $m, n \\in \\mathbb{R}$. Xét quá trình tìm tọa độ đỉnh $D$ biết độ dài đáy $CD = 2AB$:",
+      "paA": "Tọa độ của véctơ $\\vec{AB}$ là $(2; 4)$ và độ dài cạnh $AB = 2\\sqrt{5}$",
+      "paB": "Vì $ABCD$ là hình thang có hai đáy $AB, CD$ và $CD = 2AB$ nên $\\vec{DC} = 2\\vec{AB}$",
+      "paC": "Tọa độ của đỉnh $D$ là $(9; 12)$",
+      "paD": "Diện tích của hình thang $ABCD$ bằng $18$"
+    },
+    {
+      "id_Cau": "[0D2C2-3]",
+      "maCau": "q_5f62346bae",
+      "ma_goc": "2612-381",
+      "kieuCau": "TLN",
+      "cauDan": "Một công ty truyền thông dự định phân bổ ngân sách tối đa $120$ triệu đồng để chạy quảng cáo trên hai nền tảng mạng xã hội $X$ và $Y$ trong một chiến dịch. Chi phí mỗi gói quảng cáo trên nền tảng $X$ là $6$ triệu đồng và tiếp cận được $40$ nghìn khách hàng tiềm năng; chi phí mỗi gói quảng cáo trên nền tảng $Y$ là $10$ triệu đồng và tiếp cận được $75$ nghìn khách hàng tiềm năng. Để đảm bảo độ phủ thương hiệu đa kênh, ban giám đốc yêu cầu đặt ít nhất $4$ gói trên nền tảng $X$, ít nhất $3$ gói trên nền tảng $Y$, đồng thời tổng số gói quảng cáo trên cả hai nền tảng không vượt quá $15$ gói. Hỏi tổng số khách hàng tiềm năng lớn nhất mà chiến dịch có thể tiếp cận là bao nhiêu nghìn người?"
+    },
+    {
+      "id_Cau": "[0D6C4-4]",
+      "maCau": "q_907ef30304",
+      "ma_goc": "2612-382",
+      "kieuCau": "TLN",
+      "cauDan": "Một mẫu số liệu gồm $5$ số nguyên dương đôi một khác nhau là $x_1 < x_2 < x_3 < x_4 < x_5$ có trung vị bằng $7$, số trung bình cộng bằng $7$ và phương sai bằng $6,8$. Tính giá trị của hiệu $x_5 - x_1$."
+    },
+    {
+      "id_Cau": "[0D6C4-3]",
+      "maCau": "q_e17291897c",
+      "ma_goc": "2612-383",
+      "kieuCau": "TLN",
+      "cauDan": "Một mẫu số liệu gồm $9$ số nguyên dương được sắp xếp theo thứ tự không giảm:\r\n\t$$a;\\quad b;\\quad 10;\\quad 12;\\quad 14;\\quad 16;\\quad 18;\\quad c;\\quad d.$$\r\n\tBiết rằng khoảng biến thiên của mẫu số liệu bằng $25$, khoảng tứ phân vị bằng $9$ và mẫu số liệu có đúng hai giá trị bất thường (ngoại lai) là $a$ và $d$. Biết $a$ đạt giá trị nguyên dương lớn nhất có thể, tính giá trị của hiệu $d - a$."
+    },
+    {
+      "id_Cau": "[0H5C4-4]",
+      "maCau": "q_949d92ab55",
+      "ma_goc": "2612-384",
+      "kieuCau": "TLN",
+      "cauDan": "Cho tam giác $ABC$ có $AB = 6$, $AC = 8$ và $BC = 10$. Gọi $M$ là trung điểm của cạnh $BC$ và $N$ là điểm thuộc cạnh $AC$ sao cho $\\vec{AN} = k\\vec{AC}$ ($k \\in \\mathbb{R}$). Tìm giá trị của $k$ để hai đường thẳng $AM$ và $BN$ vuông góc với nhau."
+    },
+    {
+      "id_Cau": "[0H9C2-5]",
+      "maCau": "q_f6fa2b8f3f",
+      "ma_goc": "2612-385",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 5)$ và $C(7; 1)$. Gọi $H(a; b)$ là trực tâm và $O'(c; d)$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Tính giá trị của biểu thức $P = a + 2b + c + 2d$."
+    },
+    {
+      "id_Cau": "[0H9C2-6]",
+      "maCau": "q_35093790bd",
+      "ma_goc": "2612-386",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là km), hai trạm cứu hộ được đặt tại các điểm $A(1; 5)$ và $B(7; 3)$, còn một tuyến kênh thẳng nằm dọc theo trục hoành $Ox$. Một ca nô xuất phát từ trạm $A$, chạy thẳng đến một bến tiếp nhiên liệu $M$ nằm trên bờ kênh $Ox$, sau đó chạy thẳng về trạm $B$. Biết vận tốc ca nô không đổi và tổng quãng đường di chuyển đạt giá trị ngắn nhất. Tìm hoành độ của điểm $M$."
+    }
+  ]
+}

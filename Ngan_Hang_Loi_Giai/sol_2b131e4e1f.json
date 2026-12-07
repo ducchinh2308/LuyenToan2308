@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2b131e4e1f",
+  "dapAn": "B",
+  "loiGiai": "Mẫu số liệu có cỡ mẫu $n = 11$ (lẻ), trung vị $Q_2 = 12$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $3; 5; a; 8; 10$, suy ra tứ phân vị thứ nhất $Q_1 = a$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $14; 15; b; 20; 24$, suy ra tứ phân vị thứ ba $Q_3 = b$.\\\\\r\n\t\tTheo định nghĩa khoảng tứ phân vị, ta có $\\Delta_Q = Q_3 - Q_1 = b - a = 11$.\\\\"
+}

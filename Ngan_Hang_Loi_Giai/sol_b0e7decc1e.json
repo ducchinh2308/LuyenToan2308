@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_b0e7decc1e",
+  "dapAn": "A",
+  "loiGiai": "Vì $M$ là trung điểm của $AB$ nên $\\vec{IA} + \\vec{IB} = 2\\vec{IM}$.\\\\\r\n\t\tVì $N$ là trung điểm của $CD$ nên $\\vec{IC} + \\vec{ID} = 2\\vec{IN}$.\\\\\r\n\t\tVì $I$ là trung điểm của $MN$ nên $\\vec{IM} + \\vec{IN} = \\vec{0}$.\\\\\r\n\t\tCộng vế theo vế ta được $\\vec{IA} + \\vec{IB} + \\vec{IC} + \\vec{ID} = 2(\\vec{IM} + \\vec{IN}) = \\vec{0}$.\\\\"
+}

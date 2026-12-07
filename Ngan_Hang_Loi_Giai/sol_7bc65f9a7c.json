@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7bc65f9a7c",
+  "dapAn": "C",
+  "loiGiai": "Ta có $\\vec{a} \\cdot \\vec{b} = 2 + m$, $\\left|\\vec{a}\\right| = \\sqrt{5}$ và $\\left|\\vec{b}\\right| = \\sqrt{1 + m^2}$.\\\\\r\n\t\tGóc giữa hai véctơ $\\vec{a}$ và $\\vec{b}$ bằng $60^\\circ$ khi và chỉ khi:\r\n\t\t$$\\cos(\\vec{a}, \\vec{b}) = \\cos 60^\\circ \\Leftrightarrow \\frac{2 + m}{\\sqrt{5}\\sqrt{1 + m^2}} = \\frac{1}{2} \\Leftrightarrow \\begin{cases} 2 + m > 0 \\\\ 4(m + 2)^2 = 5(m^2 + 1) \\end{cases}$$\r\n\t\t$$\\Leftrightarrow \\begin{cases} m > -2 \\\\ m^2 - 16m - 11 = 0. \\end{cases}$$\r\n\t\tPhương trình $m^2 - 16m - 11 = 0$ có hai nghiệm phân biệt $m = 8 \\pm 5\\sqrt{3}$. Vì $8 - 5\\sqrt{3} \\approx -0,66 > -2$ nên cả hai nghiệm đều thỏa mãn điều kiện $m > -2$.\\\\\r\n\t\tVậy có $2$ giá trị của tham số $m$ thỏa mãn.\\\\"
+}

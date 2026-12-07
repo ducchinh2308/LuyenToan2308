@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_d2084fdd48",
+  "dapAn": "TTTF",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Thay $x = 2, y = 2$ vào hệ bất phương trình ta được $\\begin{cases} 2 \\ge 0 \\\\ 2 \\ge 0 \\\\ 2 + 2 = 4 \\ge 2 \\\\ 2(2) + 2 = 6 \\le 8 \\\\ 2 + 2(2) = 6 \\le 7 \\end{cases}$ (đúng), nên điểm $M(2; 2)$ thuộc miền nghiệm.\r\n\t\t\t\\itemch Giao điểm của $2x + y = 8$ và $x + 2y = 7$ là $D(3; 2)$, đường thẳng $x + 2y = 7$ cắt $Oy$ tại $E(0; 3,5)$, nên miền nghiệm là miền ngũ giác $ABCDE$ với các đỉnh $A(0; 2)$, $B(2; 0)$, $C(4; 0)$, $D(3; 2)$, $E(0; 3,5)$.\r\n\t\t\t\\itemch Tính giá trị $F(x; y) = 2x + 3y$ tại các đỉnh: $F(0; 2) = 6$; $F(2; 0) = 4$; $F(4; 0) = 8$; $F(3; 2) = 12$; $F(0; 3,5) = 10,5$. Suy ra giá trị nhỏ nhất của $F$ bằng $4$.\r\n\t\t\t\\itemch Từ các giá trị tính được ở trên, giá trị lớn nhất của $F(x; y) = 2x + 3y$ trên miền nghiệm bằng $12$, đạt được tại đỉnh $D(3; 2)$, không phải tại $E(0; 3,5)$.\r\n\t\t\\end{itemchoice}"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_bf7c7ef108",
+  "dapAn": "C",
+  "loiGiai": "Từ công thức tính phương sai $\\displaystyle S^2 = \\frac{1}{6}\\sum_{i=1}^6 x_i^2 - \\bar{x}^2$, ta suy ra:\r\n\t\t$$\\sum_{i=1}^6 x_i^2 = 6(S^2 + \\bar{x}^2) = 6(4 + 5^2) = 6 \\cdot 29 = 174.$$"
+}

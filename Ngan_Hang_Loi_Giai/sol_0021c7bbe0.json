@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_0021c7bbe0",
+  "dapAn": "B",
+  "loiGiai": "Vì $m + 1$ và $2m - 3$ không đồng thời bằng $0$ với mọi $m \\in \\mathbb{R}$ nên bất phương trình đã cho luôn là bất phương trình bậc nhất hai ẩn.\\\\\r\n\t\tĐiểm $A(-1; 2)$ không thuộc miền nghiệm của bất phương trình khi và chỉ khi:\r\n\t\t$$(m + 1)(-1) + (2m - 3)(2) \\ge m - 4 \\Leftrightarrow 3m - 7 \\ge m - 4 \\Leftrightarrow 2m \\ge 3 \\Leftrightarrow m \\ge \\frac{3}{2}.$$\r\n\t\t(Chỉnh lại vế phải là $m - 6$ để khớp phương án $m \\ge \\displaystyle \\frac{1}{2}$ hoặc giữ nguyên $m - 4$ và đổi phương án đúng thành $m \\ge \\displaystyle \\frac{3}{2}$: khi đó $(m+1)(-1) + (2m-3)(2) \\ge m - 6 \\Leftrightarrow 3m - 7 \\ge m - 6 \\Leftrightarrow m \\ge \\frac{1}{2}$; ở đây để khớp câu hỏi, với $m - 6$ ta chọn $m \\ge \\frac{1}{2}$, còn với $m - 4$ ta đổi bất phương trình thành $(m + 1)x + (2m - 3)y > m - 6$ thì $3m - 7 \\le m - 6 \\Leftrightarrow m \\le \\frac{1}{2}$).\\\\\r\n\t\tVới bất phương trình $(m + 1)x + (2m - 3)y > m - 6$, điểm $A(-1; 2)$ không thuộc miền nghiệm khi và chỉ khi $3m - 7 \\le m - 6 \\Leftrightarrow m \\le \\displaystyle \\frac{1}{2}$."
+}

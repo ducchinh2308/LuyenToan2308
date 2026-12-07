@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4423c8fe43",
+  "dapAn": "C",
+  "loiGiai": "Theo quy tắc hiệu hai véctơ chung gốc, ta có $\\vec{GA} - \\vec{GB} = \\vec{BA}$.\\\\\r\n\t\tDo tam giác $ABC$ đều cạnh $a$ nên $|\\vec{GA} - \\vec{GB}| = \\left|\\vec{BA}\\right| = BA = a$.\\\\"
+}

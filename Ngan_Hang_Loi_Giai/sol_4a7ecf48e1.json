@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4a7ecf48e1",
+  "dapAn": "TTTF",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Số trung bình cộng là $\\displaystyle \\bar{x} = \\frac{120 + 180 + 190 + 200 + 210 + 220 + 230 + 240 + 250 + 360}{10} = \\frac{2200}{10} = 220$ (kWh).\r\n\t\t\t\\itemch Mẫu số liệu đã sắp xếp tăng dần với $n = 10$. Nửa dữ liệu bên trái là $120; 180; 190; 200; 210 \\Rightarrow Q_1 = 190$. Nửa dữ liệu bên phải là $220; 230; 240; 250; 360 \\Rightarrow Q_3 = 240$. Suy ra khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 240 - 190 = 50$ (kWh).\r\n\t\t\t\\itemch Ngưỡng dưới là $Q_1 - 1,5\\Delta_Q = 190 - 75 = 115$ và ngưỡng trên là $Q_3 + 1,5\\Delta_Q = 240 + 75 = 315$. Vì $120 > 115$ và chỉ có $360 > 315$ nên mẫu số liệu có đúng $1$ giá trị bất thường là $360$.\r\n\t\t\t\\itemch Phương sai của mẫu số liệu là:\r\n\t\t\t$$S^2 = \\frac{(-100)^2 + (-40)^2 + (-30)^2 + (-20)^2 + (-10)^2 + 0^2 + 10^2 + 20^2 + 30^2 + 140^2}{10} = \\frac{34\\,000}{10} = 3400.$$\r\n\t\t\tSuy ra độ lệch chuẩn $S = \\sqrt{3400} \\approx 58,31 > 50$ (kWh), nên khẳng định d) sai.\r\n\t\t\\end{itemchoice}"
+}

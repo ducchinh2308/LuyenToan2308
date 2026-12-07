@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_b743152424",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\displaystyle S^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2 = 0 \\Leftrightarrow x_1 = x_2 = \\dots = x_n = \\bar{x}$.\\\\\r\n\t\tVậy tất cả các giá trị trong mẫu số liệu đều bằng nhau.\\\\"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_986c98e5bd",
+  "dapAn": "0,56",
+  "loiGiai": "Ta có $AB^2 + AC^2 = 6^2 + 8^2 = 100 = BC^2$, suy ra tam giác $ABC$ vuông tại $A$ và $\\vec{AB} \\cdot \\vec{AC} = 0$.\\\\\r\n\t\tVì $M$ là trung điểm của cạnh $BC$ nên $\\displaystyle \\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\\\\\r\n\t\tTa có $\\vec{BN} = \\vec{AN} - \\vec{AB} = k\\vec{AC} - \\vec{AB}$.\\\\\r\n\t\tHai đường thẳng $AM$ và $BN$ vuông góc với nhau khi và chỉ khi $\\vec{AM} \\cdot \\vec{BN} = 0$:\r\n\t\t$$\\frac{1}{2}(\\vec{AB} + \\vec{AC}) \\cdot (k\\vec{AC} - \\vec{AB}) = 0 \\Leftrightarrow -AB^2 + kAC^2 + (k - 1)\\vec{AB} \\cdot \\vec{AC} = 0.$$\r\n\t\tThay $AB = 6$, $AC = 8$ và $\\vec{AB} \\cdot \\vec{AC} = 0$ vào phương trình trên, ta được:\r\n\t\t$$-36 + 64k = 0 \\Leftrightarrow k = \\frac{36}{64} = \\frac{9}{16} = 0,5625 \\approx 0,56.$$"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_43b2c83482",
+  "dapAn": "TTFT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (3 - 1; 6 - 2) = (2; 4)$, suy ra $AB = \\sqrt{2^2 + 4^2} = 2\\sqrt{5}$.\r\n\t\t\t\\itemch Trong hình thang $ABCD$ có hai đáy $AB$ và $CD$, hai véctơ $\\vec{AB}$ và $\\vec{DC}$ cùng hướng. Do $CD = 2AB$ nên $\\vec{DC} = 2\\vec{AB}$.\r\n\t\t\t\\itemch Từ $\\vec{DC} = 2\\vec{AB} \\Leftrightarrow \\begin{cases} 5 - m = 2 \\cdot 2 \\\\ 4 - n = 2 \\cdot 4 \\end{cases} \\Leftrightarrow \\begin{cases} m = 1 \\\\ n = -4. \\end{cases}$ Vậy $D(1; -4)$, không phải $(9; 12)$.\r\n\t\t\t\\itemch Đường thẳng $AB$ đi qua $A(1; 2)$ có véctơ chỉ phương $\\vec{u} = (1; 2)$ nên có phương trình $2x - y = 0$. Khoảng cách từ $C(5; 4)$ đến đường thẳng $AB$ là chiều cao của hình thang: $\\displaystyle h = \\frac{|2(5) - 4|}{\\sqrt{2^2 + (-1)^2}} = \\frac{6}{\\sqrt{5}}$. Diện tích hình thang $ABCD$ là $\\displaystyle S = \\frac{(AB + CD) \\cdot h}{2} = \\frac{(2\\sqrt{5} + 4\\sqrt{5}) \\cdot \\frac{6}{\\sqrt{5}}}{2} = 18$.\r\n\t\t\\end{itemchoice}"
+}

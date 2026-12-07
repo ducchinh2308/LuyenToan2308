@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_a01664487a",
+  "dapAn": "B",
+  "loiGiai": "Vì $I(1; 1)$ là tâm hình bình hành $ABCD$ nên $I$ là trung điểm của đường chéo $BD$.\\\\\r\n\t\tSuy ra $\\begin{cases} x_D = 2x_I - x_B = 2(1) - 1 = 1 \\\\ y_D = 2y_I - y_B = 2(1) - 4 = -2. \\end{cases}$\\\\\r\n\t\tVậy tọa độ đỉnh $D$ là $(1; -2)$.\\\\"
+}

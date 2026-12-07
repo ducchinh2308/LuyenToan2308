@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_a84ada97b2",
+  "dapAn": "4,75",
+  "loiGiai": "Vì tung độ của hai điểm $A(1; 5)$ và $B(7; 3)$ đều dương nên hai điểm $A, B$ nằm cùng một phía đối với trục hoành $Ox$.\\\\\r\n\t\tGọi $A'(1; -5)$ là điểm đối xứng của $A$ qua trục $Ox$. Với mọi điểm $M(x; 0) \\in Ox$, ta luôn có $MA = MA'$.\\\\\r\n\t\tTổng quãng đường ca nô di chuyển là $S = MA + MB = MA' + MB \\ge A'B$.\\\\\r\n\t\tDấu bằng xảy ra khi và chỉ khi ba điểm $A', M, B$ thẳng hàng và $M$ nằm giữa $A', B$.\\\\\r\n\t\tTa có $\\vec{A'B} = (7 - 1; 3 - (-5)) = (6; 8)$ và $\\vec{A'M} = (x - 1; 0 - (-5)) = (x - 1; 5)$.\\\\\r\n\t\tHai véctơ $\\vec{A'M}$ và $\\vec{A'B}$ cùng phương khi và chỉ khi:\r\n\t\t$$\\frac{x - 1}{6} = \\frac{5}{8} \\Leftrightarrow x - 1 = \\frac{30}{8} = 3,75 \\Leftrightarrow x = 4,75.$$\r\n\t\tVậy hoành độ của điểm $M$ là $4,75$.\\\\"
+}
