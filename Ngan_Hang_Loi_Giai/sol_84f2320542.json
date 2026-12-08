@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_84f2320542",
+  "dapAn": "C",
+  "loiGiai": "Ta có $\\displaystyle y' = \\frac{x^2 - 2x - 3}{(x - 1)^2} = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = -4$ và đạt cực tiểu tại $x = 3$ với $y_{\\text{CT}} = 4$.\\\\\r\n\t\tSuy ra $T = 2(-4) - 4 = -12$."
+}

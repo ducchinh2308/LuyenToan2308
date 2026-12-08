@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_f22be20d1f",
+  "dapAn": "C",
+  "loiGiai": "Vì $ABCD.A'B'C'D'$ là hình hộp nên $\\vec{B'C'} = \\vec{BC}$ và $\\vec{DD'} = \\vec{CC'}$.\\\\\r\n\t\tSuy ra $\\vec{AB} + \\vec{B'C'} + \\vec{DD'} = \\vec{AB} + \\vec{BC} + \\vec{CC'} = \\vec{AC'}$."
+}

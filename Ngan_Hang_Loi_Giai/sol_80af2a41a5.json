@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_80af2a41a5",
+  "dapAn": "D",
+  "loiGiai": "Cỡ mẫu $n = 40 \\Rightarrow \\displaystyle \\frac{n}{4} = 10$.\\\\\r\n\t\tTần số tích lũy nhóm $[10;15)$ là $6 < 10$, nhóm $[15;20)$ là $6 + 10 = 16 \\ge 10$, nên nhóm chứa $Q_1$ là $[15;20)$."
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_edafb51a7b",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\vec{u}\\cdot\\vec{v} = 1\\cdot 2 + (-2)\\cdot 2 + 2\\cdot(-1) = -4$, $\\left|\\vec{u}\\right| = 3$, $\\left|\\vec{v}\\right| = 3$.\\\\\r\n\t\tSuy ra $\\displaystyle \\cos(\\vec{u},\\vec{v}) = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left|\\vec{u}\\right|\\cdot\\left|\\vec{v}\\right|} = -\\frac{4}{9}$."
+}

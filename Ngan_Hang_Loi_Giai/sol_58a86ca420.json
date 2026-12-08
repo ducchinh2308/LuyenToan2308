@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_58a86ca420",
+  "dapAn": "D",
+  "loiGiai": "Bảng biến thiên cho thấy đồ thị có tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$ và $y' > 0$ trên từng khoảng xác định.\\\\\r\n\t\tTrong các phương án, chỉ có hàm số $\\displaystyle y = \\frac{2x - 3}{x - 1}$ có $\\displaystyle y' = \\frac{1}{(x - 1)^2} > 0$ thỏa mãn."
+}
