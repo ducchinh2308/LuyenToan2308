@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-08T17:41:46.578Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_d096b43cd0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{a} = 2\\vec{i} + 1\\vec{j} - 5\\vec{k} \\Rightarrow \\vec{a} = (2;1;-5)$."
+    },
+    {
+      "maBaoMat": "sol_42532ad5f6",
+      "dapAn": "D",
+      "loiGiaiHtml": "Từ bảng biến thiên ta có $\\displaystyle \\lim_{x \\to -\\infty} f(x) = -2$ và $\\displaystyle \\lim_{x \\to +\\infty} f(x) = -2$ nên đường tiệm cận ngang của đồ thị hàm số là $y = -2$."
+    },
+    {
+      "maBaoMat": "sol_d7e1b4466c",
+      "dapAn": "A",
+      "loiGiaiHtml": "Nhóm có tần số lớn nhất là $[15;20)$ (tần số $16$).\\\\\r\n\t\tGiá trị đại diện của nhóm này là $\\displaystyle \\frac{15 + 20}{2} = 17{,}5$."
+    },
+    {
+      "maBaoMat": "sol_c22b1419b6",
+      "dapAn": "C",
+      "loiGiaiHtml": "Quan sát đồ thị, từ trái sang phải đồ thị đi lên trên các khoảng $(-1;0)$ và $(1;+\\infty)$, nên hàm số đồng biến trên $(-1;0)$."
+    },
+    {
+      "maBaoMat": "sol_13650bdb54",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $ABCD.A'B'C'D'$ là hình lập phương nên $\\vec{A'D'} = \\vec{AD}$.\\\\\r\n\t\tSuy ra $(\\vec{AC}, \\vec{A'D'}) = (\\vec{AC}, \\vec{AD}) = \\widehat{CAD} = 45^\\circ$."
+    },
+    {
+      "maBaoMat": "sol_4399b9795e",
+      "dapAn": "C",
+      "loiGiaiHtml": "Theo định nghĩa phương sai của mẫu số liệu ghép nhóm: $\\displaystyle s^2 = \\frac{1}{n}\\big[n_1(c_1 - \\overline{x})^2 + n_2(c_2 - \\overline{x})^2 + \\cdots + n_k(c_k - \\overline{x})^2\\big]$."
+    },
+    {
+      "maBaoMat": "sol_ccd4ec77e5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên, hàm số đạt cực đại tại $x = -2$ với giá trị cực đại $y_{\\text{CĐ}} = 4$."
+    },
+    {
+      "maBaoMat": "sol_3014c6656f",
+      "dapAn": "B",
+      "loiGiaiHtml": "Nhánh cuối của đồ thị đi xuống nên hệ số $a < 0$ (loại A).\\\\\r\n\t\tĐồ thị cắt trục $Oy$ tại điểm $(0;1)$ nên hệ số tự do $d = 1$ (loại C).\\\\\r\n\t\tHàm số có $2$ điểm cực trị $x = \\pm 1$ nên chọn $y = -x^3 + 3x + 1$ (loại D vì $y' = -3x^2 - 3 < 0$)."
+    },
+    {
+      "maBaoMat": "sol_689a2a9f69",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $2\\vec{a} = (2;-2;4) \\Rightarrow \\vec{c} = 2\\vec{a} - \\vec{b} = (2;-3;6)$.\\\\\r\n\t\tSuy ra $\\left|\\vec{c}\\right| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$."
+    },
+    {
+      "maBaoMat": "sol_f070345cd3",
+      "dapAn": "C",
+      "loiGiaiHtml": "Trên đoạn $[-2;3]$, điểm cao nhất của đồ thị có tung độ bằng $3$ (tại $x = -1$), nên $\\displaystyle \\max_{[-2;3]} f(x) = 3$."
+    },
+    {
+      "maBaoMat": "sol_11740865c5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Cỡ mẫu $n = 60 \\Rightarrow \\displaystyle \\frac{3n}{4} = 45$.\\\\\r\n\t\tTần số tích lũy đến nhóm $[60;75)$ là $8 + 14 + 18 = 40 < 45$, đến nhóm $[75;90)$ là $40 + 12 = 52 \\ge 45$, nên nhóm chứa $Q_3$ là $[75;90)$."
+    },
+    {
+      "maBaoMat": "sol_f3347cbcc9",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $y' = -3x^2 + 6x + 9 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực tiểu tại $x = -1$ với $y_{\\text{CT}} = -7$ và đạt cực đại tại $x = 3$ với $y_{\\text{CĐ}} = 25$.\\\\\r\n\t\tSuy ra $T = 25 + 3(-7) = 4$."
+    }
+  ]
+}
