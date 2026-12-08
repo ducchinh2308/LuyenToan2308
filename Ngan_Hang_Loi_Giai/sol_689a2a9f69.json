@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_689a2a9f69",
+  "dapAn": "A",
+  "loiGiai": "Ta có $2\\vec{a} = (2;-2;4) \\Rightarrow \\vec{c} = 2\\vec{a} - \\vec{b} = (2;-3;6)$.\\\\\r\n\t\tSuy ra $\\left|\\vec{c}\\right| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$."
+}

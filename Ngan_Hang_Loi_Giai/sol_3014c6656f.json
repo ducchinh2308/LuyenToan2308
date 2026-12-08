@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_3014c6656f",
+  "dapAn": "B",
+  "loiGiai": "Nhánh cuối của đồ thị đi xuống nên hệ số $a < 0$ (loại A).\\\\\r\n\t\tĐồ thị cắt trục $Oy$ tại điểm $(0;1)$ nên hệ số tự do $d = 1$ (loại C).\\\\\r\n\t\tHàm số có $2$ điểm cực trị $x = \\pm 1$ nên chọn $y = -x^3 + 3x + 1$ (loại D vì $y' = -3x^2 - 3 < 0$)."
+}

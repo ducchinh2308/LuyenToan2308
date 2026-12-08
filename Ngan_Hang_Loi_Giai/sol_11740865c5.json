@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_11740865c5",
+  "dapAn": "D",
+  "loiGiai": "Cỡ mẫu $n = 60 \\Rightarrow \\displaystyle \\frac{3n}{4} = 45$.\\\\\r\n\t\tTần số tích lũy đến nhóm $[60;75)$ là $8 + 14 + 18 = 40 < 45$, đến nhóm $[75;90)$ là $40 + 12 = 52 \\ge 45$, nên nhóm chứa $Q_3$ là $[75;90)$."
+}

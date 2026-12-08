@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_f3347cbcc9",
+  "dapAn": "B",
+  "loiGiai": "Ta có $y' = -3x^2 + 6x + 9 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực tiểu tại $x = -1$ với $y_{\\text{CT}} = -7$ và đạt cực đại tại $x = 3$ với $y_{\\text{CĐ}} = 25$.\\\\\r\n\t\tSuy ra $T = 25 + 3(-7) = 4$."
+}

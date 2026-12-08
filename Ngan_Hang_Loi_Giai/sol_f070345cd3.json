@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_f070345cd3",
+  "dapAn": "C",
+  "loiGiai": "Trên đoạn $[-2;3]$, điểm cao nhất của đồ thị có tung độ bằng $3$ (tại $x = -1$), nên $\\displaystyle \\max_{[-2;3]} f(x) = 3$."
+}
