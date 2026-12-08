@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-08T16:51:35.018Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_97040f7278",
+      "dapAn": "C",
+      "loiGiaiHtml": "Hình chiếu vuông góc của điểm $M(x;y;z)$ lên mặt phẳng $(Oxz)$ là $M'(x;0;z) = (2;0;5)$."
+    },
+    {
+      "maBaoMat": "sol_1998e19bda",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $\\displaystyle y = \\frac{2x^2 - 3x + 5}{x - 1} = 2x - 1 + \\frac{4}{x - 1}$, suy ra đường tiệm cận xiên của đồ thị là $y = 2x - 1$."
+    },
+    {
+      "maBaoMat": "sol_6c55d18eab",
+      "dapAn": "B",
+      "loiGiaiHtml": "Đầu mút trái của nhóm đầu tiên là $20$, đầu mút phải của nhóm cuối cùng là $100$ (tần số đều khác $0$) nên khoảng biến thiên $R = 100 - 20 = 80$."
+    },
+    {
+      "maBaoMat": "sol_2f0f8a792b",
+      "dapAn": "D",
+      "loiGiaiHtml": "Trên khoảng $(-1;2)$, ta có $y' < 0$ nên hàm số nghịch biến trên $(-1;2)$."
+    },
+    {
+      "maBaoMat": "sol_f22be20d1f",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $ABCD.A'B'C'D'$ là hình hộp nên $\\vec{B'C'} = \\vec{BC}$ và $\\vec{DD'} = \\vec{CC'}$.\\\\\r\n\t\tSuy ra $\\vec{AB} + \\vec{B'C'} + \\vec{DD'} = \\vec{AB} + \\vec{BC} + \\vec{CC'} = \\vec{AC'}$."
+    },
+    {
+      "maBaoMat": "sol_f628e254d6",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $s_A = \\sqrt{s_A^2} = \\sqrt{9} = 3 < s_B = 4$.\\\\\r\n\t\tĐộ lệch chuẩn càng nhỏ thì mức độ phân tán của mẫu số liệu càng nhỏ."
+    },
+    {
+      "maBaoMat": "sol_2758773513",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào đồ thị, hàm số đạt cực tiểu tại $x = 1$ (với giá trị cực tiểu $y_{\\text{CT}} = -1$)."
+    },
+    {
+      "maBaoMat": "sol_58a86ca420",
+      "dapAn": "D",
+      "loiGiaiHtml": "Bảng biến thiên cho thấy đồ thị có tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$ và $y' > 0$ trên từng khoảng xác định.\\\\\r\n\t\tTrong các phương án, chỉ có hàm số $\\displaystyle y = \\frac{2x - 3}{x - 1}$ có $\\displaystyle y' = \\frac{1}{(x - 1)^2} > 0$ thỏa mãn."
+    },
+    {
+      "maBaoMat": "sol_edafb51a7b",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{u}\\cdot\\vec{v} = 1\\cdot 2 + (-2)\\cdot 2 + 2\\cdot(-1) = -4$, $\\left|\\vec{u}\\right| = 3$, $\\left|\\vec{v}\\right| = 3$.\\\\\r\n\t\tSuy ra $\\displaystyle \\cos(\\vec{u},\\vec{v}) = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left|\\vec{u}\\right|\\cdot\\left|\\vec{v}\\right|} = -\\frac{4}{9}$."
+    },
+    {
+      "maBaoMat": "sol_1b9537ec1f",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên trên đoạn $[-1;3]$, ta có $\\displaystyle \\min_{[-1;3]} f(x) = f(2) = -2$."
+    },
+    {
+      "maBaoMat": "sol_80af2a41a5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Cỡ mẫu $n = 40 \\Rightarrow \\displaystyle \\frac{n}{4} = 10$.\\\\\r\n\t\tTần số tích lũy nhóm $[10;15)$ là $6 < 10$, nhóm $[15;20)$ là $6 + 10 = 16 \\ge 10$, nên nhóm chứa $Q_1$ là $[15;20)$."
+    },
+    {
+      "maBaoMat": "sol_84f2320542",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\displaystyle y' = \\frac{x^2 - 2x - 3}{(x - 1)^2} = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = -4$ và đạt cực tiểu tại $x = 3$ với $y_{\\text{CT}} = 4$.\\\\\r\n\t\tSuy ra $T = 2(-4) - 4 = -12$."
+    }
+  ]
+}
