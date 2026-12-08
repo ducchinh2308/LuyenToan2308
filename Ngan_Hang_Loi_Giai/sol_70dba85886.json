@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_70dba85886",
+  "dapAn": "B",
+  "loiGiai": "Vì tam giác $ABC$ đều cạnh $a$ nên $\\widehat{BAC} = 60^\\circ \\Rightarrow (\\vec{BA}, \\vec{AC}) = 180^\\circ - 60^\\circ = 120^\\circ$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{BA}\\cdot\\vec{AC} = BA \\cdot AC \\cdot \\cos 120^\\circ = -\\frac{a^2}{2}$."
+}

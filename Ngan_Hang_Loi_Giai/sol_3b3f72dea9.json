@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_3b3f72dea9",
+  "dapAn": "C",
+  "loiGiai": "Ta có $\\displaystyle y = -x + 1 - \\frac{4}{x - 1} \\Rightarrow y' = -1 + \\frac{4}{(x - 1)^2} = 0 \\Leftrightarrow (x - 1)^2 = 4 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tLập bảng xét dấu $y'$: hàm số đạt cực tiểu tại $x_2 = -1$ và đạt cực đại tại $x_1 = 3$.\\\\\r\n\t\tSuy ra $P = 2(3) - 3(-1) = 9$."
+}

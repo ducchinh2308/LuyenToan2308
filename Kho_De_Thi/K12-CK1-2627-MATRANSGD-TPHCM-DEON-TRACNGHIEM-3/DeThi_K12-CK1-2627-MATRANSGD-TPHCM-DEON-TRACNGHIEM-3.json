@@ -1,0 +1,139 @@
+{
+  "maDe": "K12-CK1-2627-MATRANSGD-TPHCM-DEON-TRACNGHIEM-3",
+  "tenDe": "K12-CK1-2627-MatranSGD-TPHCM-Deon-TracNghiem-3",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_385d17ddef",
+      "ma_goc": "2612-1456",
+      "kieuCau": "TN",
+      "cauDan": "Đường tiệm cận đứng của đồ thị hàm số $\\displaystyle y = \\frac{3x - 1}{2x + 4}$ có phương trình là",
+      "paA": "$\\displaystyle y = \\frac{3}{2}$",
+      "paB": "$x = 2$",
+      "paC": "$x = -2$",
+      "paD": "$y = -2$"
+    },
+    {
+      "id_Cau": "[2D3N1-1]",
+      "maCau": "q_54b814b186",
+      "ma_goc": "2612-1457",
+      "kieuCau": "TN",
+      "cauDan": "Thống kê cân nặng (đơn vị: kg) của một nhóm học sinh nam lớp 12 được cho trong bảng tần số ghép nhóm sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_54b814b186_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tCỡ mẫu của mẫu số liệu ghép nhóm trên là",
+      "paA": "$45$",
+      "paB": "$25$",
+      "paC": "$15$",
+      "paD": "$5$"
+    },
+    {
+      "id_Cau": "[2H2N1-4]",
+      "maCau": "q_02c9d9d62c",
+      "ma_goc": "2612-1458",
+      "kieuCau": "TN",
+      "cauDan": "Cho tứ diện đều $ABCD$ có tất cả các cạnh bằng $a$. Tích vô hướng $\\vec{BA}\\cdot\\vec{AC}$ bằng",
+      "paA": "$\\displaystyle \\frac{a^2}{2}$",
+      "paB": "$\\displaystyle -\\frac{a^2}{2}$",
+      "paC": "$\\displaystyle -\\frac{a^2\\sqrt{3}}{2}$",
+      "paD": "$a^2$"
+    },
+    {
+      "id_Cau": "[2D1N2-2]",
+      "maCau": "q_f48e119803",
+      "ma_goc": "2612-1459",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_f48e119803_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị cực tiểu của hàm số đã cho bằng",
+      "paA": "$2$",
+      "paB": "$0$",
+      "paC": "$3$",
+      "paD": "$-2$"
+    },
+    {
+      "id_Cau": "[2D3N2-1]",
+      "maCau": "q_f9741ee2ca",
+      "ma_goc": "2612-1460",
+      "kieuCau": "TN",
+      "cauDan": "Một mẫu số liệu ghép nhóm có phương sai bằng $12{,}25$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng",
+      "paA": "$6{,}125$",
+      "paB": "$3{,}5$",
+      "paC": "$2{,}5$",
+      "paD": "$150{,}0625$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_cee5ece08e",
+      "ma_goc": "2612-1461",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_cee5ece08e_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số đã cho đồng biến trên khoảng nào dưới đây?",
+      "paA": "$(3;+\\infty)$",
+      "paB": "$(-\\infty;1)$",
+      "paC": "$(-1;3)$",
+      "paD": "$(-1;1)$"
+    },
+    {
+      "id_Cau": "[2H2N2-2]",
+      "maCau": "q_03890e5edf",
+      "ma_goc": "2612-1462",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $A(3;-1;2)$ và $B(1;4;-3)$. Tọa độ của vectơ $\\vec{AB}$ là",
+      "paA": "$(2;-5;5)$",
+      "paB": "$(4;3;-1)$",
+      "paC": "$(-2;3;-5)$",
+      "paD": "$(-2;5;-5)$"
+    },
+    {
+      "id_Cau": "[2D3N1-2]",
+      "maCau": "q_9171638d91",
+      "ma_goc": "2612-1463",
+      "kieuCau": "TN",
+      "cauDan": "Thống kê điểm kiểm tra môn Toán (thang điểm $10$) của học sinh lớp 12B được cho trong bảng tần số ghép nhóm sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_9171638d91_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tKhoảng biến thiên của mẫu số liệu ghép nhóm trên bằng",
+      "paA": "$10$",
+      "paB": "$6$",
+      "paC": "$8$",
+      "paD": "$18$"
+    },
+    {
+      "id_Cau": "[2D1N5-1]",
+      "maCau": "q_76591b0a88",
+      "ma_goc": "2612-1464",
+      "kieuCau": "TN",
+      "cauDan": "Đồ thị ở hình vẽ bên dưới là của hàm số nào trong các hàm số sau?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_76591b0a88_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$\\displaystyle y = \\frac{x - 1}{x + 1}$",
+      "paB": "$\\displaystyle y = \\frac{x + 1}{x - 1}$",
+      "paC": "$\\displaystyle y = \\frac{x - 2}{x - 1}$",
+      "paD": "$\\displaystyle y = \\frac{2x + 1}{x - 1}$"
+    },
+    {
+      "id_Cau": "[2H2H2-4]",
+      "maCau": "q_28a13d0a60",
+      "ma_goc": "2612-1465",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho ba vectơ $\\vec{a} = (2;-1;3)$, $\\vec{b} = (-1;2;0)$ và $\\vec{c} = (1;0;-2)$. Giá trị của tích vô hướng $(\\vec{a} + 2\\vec{b})\\cdot\\vec{c}$ bằng",
+      "paA": "$-6$",
+      "paB": "$6$",
+      "paC": "$-4$",
+      "paD": "$-8$"
+    },
+    {
+      "id_Cau": "[2D1N3-2]",
+      "maCau": "q_e29a148b22",
+      "ma_goc": "2612-1466",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2;4]$ và có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e29a148b22_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-2;4]$ bằng",
+      "paA": "$3$",
+      "paB": "$-1$",
+      "paC": "$4$",
+      "paD": "$5$"
+    },
+    {
+      "id_Cau": "[2D1H2-1]",
+      "maCau": "q_3a7387973d",
+      "ma_goc": "2612-1467",
+      "kieuCau": "TN",
+      "cauDan": "Gọi $x_1$ và $x_2$ lần lượt là điểm cực đại và điểm cực tiểu của hàm số $\\displaystyle y = \\frac{-x^2 + 2x - 5}{x - 1}$. Giá trị của biểu thức $P = 2x_1 - 3x_2$ bằng",
+      "paA": "$-11$",
+      "paB": "$3$",
+      "paC": "$9$",
+      "paD": "$-5$"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_49060bc4c8",
+  "dapAn": "C",
+  "loiGiai": "Nhóm đầu tiên có chứa dữ liệu là $[2;4)$ với đầu mút trái $2$, nhóm cuối cùng có chứa dữ liệu là $[8;10]$ với đầu mút phải $10$, nên khoảng biến thiên $R = 10 - 2 = 8$."
+}
