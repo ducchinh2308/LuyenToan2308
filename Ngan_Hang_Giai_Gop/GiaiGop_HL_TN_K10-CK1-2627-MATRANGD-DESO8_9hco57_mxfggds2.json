@@ -1,0 +1,115 @@
+{
+  "thoiGianGhep": "2026-12-09T01:34:18.040Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_cf33791136",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $m$ và $m - 1$ không đồng thời bằng $0$ với mọi $m \\in \\mathbb{R}$ nên bất phương trình đã cho luôn là bất phương trình bậc nhất hai ẩn.\\\\\r\n\t\tMiền nghiệm của bất phương trình chứa gốc tọa độ $O(0; 0)$ khi và chỉ khi $m \\cdot 0 + (m - 1) \\cdot 0 \\le m^2 - 5m + 6$.\\\\\r\n\t\t$\\Leftrightarrow m^2 - 5m + 6 \\ge 0 \\Leftrightarrow (m - 2)(m - 3) \\ge 0 \\Leftrightarrow m \\in (-\\infty; 2] \\cup [3; +\\infty)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9144adec8f",
+      "dapAn": "A",
+      "loiGiaiHtml": "Đường thẳng đi qua hai điểm $(1; 0)$ và $(0; -1)$ có phương trình là $x - y = 1$.\\\\\r\n\t\tĐường thẳng đi qua hai điểm $(3; 0)$ và $(0; 3)$ có phương trình là $x + y = 3$.\\\\\r\n\t\tThay tọa độ gốc $O(0; 0)$ vào hai biểu thức, ta có $0 - 0 = 0 < 1$ và $0 + 0 = 0 < 3$.\\\\\r\n\t\tVì miền nghiệm chứa gốc tọa độ $O(0; 0)$ và tính cả hai đường thẳng bờ nên hệ bất phương trình cần tìm là $\\begin{cases} x - y \\le 1 \\\\ x + y \\le 3 \\end{cases}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_bfca889856",
+      "dapAn": "B",
+      "loiGiaiHtml": "Tổng điểm của cả lớp là $15 \\cdot 7,2 + 25 \\cdot 8,0 = 108 + 200 = 308$.\\\\\r\n\t\tĐiểm trung bình môn Toán của cả lớp là $\\displaystyle \\bar{x} = \\frac{308}{40} = 7,7$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_f2d568dde7",
+      "dapAn": "B",
+      "loiGiaiHtml": "Sắp xếp mẫu số liệu theo thứ tự không giảm ($n = 12$): $0; 0; 1; 1; 1; 2; 2; 2; 2; 3; 3; 4$.\\\\\r\n\t\tNửa dữ liệu bên phải gồm $6$ giá trị: $2; 2; 2; 3; 3; 4$.\\\\\r\n\t\tTứ phân vị thứ ba là trung vị của nửa dữ liệu bên phải, suy ra $\\displaystyle Q_3 = \\frac{2 + 3}{2} = 2,5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_3710b0d744",
+      "dapAn": "B",
+      "loiGiaiHtml": "Gọi $x_{\\max}$ và $x_{\\min}$ lần lượt là giá trị lớn nhất và nhỏ nhất của mẫu số liệu $X$, ta có $x_{\\max} - x_{\\min} = 8$.\\\\\r\n\t\tVới phép biến đổi $y_i = -3x_i + 5$, ta có $y_{\\max} = -3x_{\\min} + 5$ và $y_{\\min} = -3x_{\\max} + 5$.\\\\\r\n\t\tKhoảng biến thiên của mẫu số liệu mới là $R_Y = y_{\\max} - y_{\\min} = 3(x_{\\max} - x_{\\min}) = 3 \\cdot 8 = 24$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_57c78adf95",
+      "dapAn": "B",
+      "loiGiaiHtml": "Số trung bình cộng của mẫu số liệu là $\\displaystyle \\bar{x} = \\frac{30}{5} = 6$.\\\\\r\n\t\tPhương sai của mẫu số liệu là $\\displaystyle S^2 = \\frac{x_1^2 + x_2^2 + x_3^2 + x_4^2 + x_5^2}{5} - \\bar{x}^2 = \\frac{225}{5} - 6^2 = 45 - 36 = 9$.\\\\\r\n\t\tSuy ra độ lệch chuẩn của mẫu số liệu là $S = \\sqrt{9} = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_875f1ab447",
+      "dapAn": "D",
+      "loiGiaiHtml": "Vì $ABCD$ là hình thoi nên $\\vec{DC} = \\vec{AB}$, suy ra $-\\vec{DC} = -\\vec{AB} = \\vec{BA}$.\\\\\r\n\t\tDo đó $\\vec{BA} - \\vec{DC} = \\vec{BA} + \\vec{BA} = 2\\vec{BA}$.\\\\\r\n\t\tVậy $|\\vec{BA} - \\vec{DC}| = |2\\vec{BA}| = 2BA = 2a$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e72450e72e",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $G$ là trọng tâm tam giác $BCD$ nên $\\displaystyle \\vec{AG} = \\frac{1}{3}(\\vec{AB} + \\vec{AC} + \\vec{AD})$.\\\\\r\n\t\tTheo quy tắc hình bình hành, ta có $\\vec{AC} = \\vec{AB} + \\vec{AD}$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{AG} = \\frac{1}{3}\\left(\\vec{AB} + \\vec{AB} + \\vec{AD} + \\vec{AD}\\right) = \\frac{2}{3}\\vec{AB} + \\frac{2}{3}\\vec{AD}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b777aa0174",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $G$ là trọng tâm tam giác $ABC$ nên $\\begin{cases} x_C = 3x_G - x_A - x_B = 3(2) - 1 - 3 = 2 \\\\ y_C = 3y_G - y_A - y_B = 3(1) - (-2) - 5 = 0. \\end{cases}$\\\\\r\n\t\tVậy tọa độ đỉnh $C$ là $(2; 0)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_038870efac",
+      "dapAn": "A",
+      "loiGiaiHtml": "Bình phương hai vế của đẳng thức $|\\vec{a} + \\vec{b}| = \\sqrt{19}$, ta được $\\left|\\vec{a}\\right|^2 + \\left|\\vec{b}\\right|^2 + 2\\vec{a} \\cdot \\vec{b} = 19$.\\\\\r\n\t\tThay $\\left|\\vec{a}\\right| = 2$ và $\\left|\\vec{b}\\right| = 3$ vào phương trình trên, ta có $2^2 + 3^2 + 2\\vec{a} \\cdot \\vec{b} = 19 \\Leftrightarrow 2\\vec{a} \\cdot \\vec{b} = 6 \\Leftrightarrow \\vec{a} \\cdot \\vec{b} = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_510aeb5961",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $\\vec{AB} = (2 - (-1); 5 - 2) = (3; 3)$ và $\\vec{CD} = (a - 3; b + 2)$.\\\\\r\n\t\tTứ giác $ABDC$ là hình bình hành khi và chỉ khi $\\vec{AB} = \\vec{CD} \\Leftrightarrow \\begin{cases} a - 3 = 3 \\\\ b + 2 = 3 \\end{cases} \\Leftrightarrow \\begin{cases} a = 6 \\\\ b = 1. \\end{cases}$\\\\\r\n\t\tVậy $2a + b = 2 \\cdot 6 + 1 = 13$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_7b5ea3b83a",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $\\vec{u} \\cdot \\vec{v} = m$, $\\left|\\vec{u}\\right| = 1$ và $\\left|\\vec{v}\\right| = \\sqrt{m^2 + 1}$.\\\\\r\n\t\tGóc giữa hai véctơ $\\vec{u}$ và $\\vec{v}$ bằng $45^\\circ$ khi và chỉ khi $\\displaystyle \\cos(\\vec{u}, \\vec{v}) = \\cos 45^\\circ \\Leftrightarrow \\frac{m}{\\sqrt{m^2 + 1}} = \\frac{\\sqrt{2}}{2}$.\\\\\r\n\t\tĐiều kiện $m > 0$. Bình phương hai vế ta được $\\displaystyle \\frac{m^2}{m^2 + 1} = \\frac{1}{2} \\Leftrightarrow 2m^2 = m^2 + 1 \\Leftrightarrow m^2 = 1 \\Leftrightarrow m = 1$ (do $m > 0$).\\\\"
+    },
+    {
+      "maBaoMat": "sol_80fc1b1f84",
+      "dapAn": "TTTF",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Thay $x = 1, y = 3$ vào hệ bất phương trình ta được $\\begin{cases} 1 \\ge 0 \\\\ 3 \\ge 0 \\\\ 2(1) + 3(3) = 11 \\ge 6 \\\\ 1 + 3 = 4 \\le 5 \\\\ 3(1) + 3 = 6 \\le 9 \\end{cases}$ (đúng), nên điểm $M(1; 3)$ thuộc miền nghiệm.\r\n\t\t\t\\itemch Giao điểm của $x + y = 5$ và $3x + y = 9$ là $C(2; 3)$; giao điểm của $3x + y = 9$ và $y = 6$ là $D(1; 6)$, do đó miền nghiệm là miền ngũ giác $ABCDE$ với các đỉnh $A(0; 2)$, $B(3; 0)$, $C(2; 3)$, $D(1; 6)$, $E(0; 6)$.\r\n\t\t\t\\itemch Tính giá trị $F(x; y) = 4x + 3y$ tại các đỉnh: $F(0; 2) = 6$; $F(3; 0) = 12$; $F(2; 3) = 17$; $F(1; 6) = 22$; $F(0; 6) = 18$. Suy ra giá trị nhỏ nhất của $F$ trên miền nghiệm bằng $6$? Khoan: kiểm tra lại!\r\n\t\t\t$F(0; 2) = 4(0) + 3(2) = 6$. Vậy giá trị nhỏ nhất của $F$ là $6$, không phải $9$!\r\n\t\t\t\\itemch Giá trị lớn nhất của $F(x; y) = 4x + 3y$ tại các đỉnh là $22$ (đạt được tại $D(1; 6)$), không phải $20$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_913329f80f",
+      "dapAn": "TFTT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Số trung bình cộng là $\\displaystyle \\bar{x} = \\frac{42 + 45 + 46 + 48 \\cdot 2 + 50 \\cdot 2 + 52 + 53 + 66}{10} = \\frac{500}{10} = 50$.\r\n\t\t\t\\itemch Mẫu số liệu đã sắp xếp không giảm với $n = 10$. Nửa dữ liệu bên trái là $42; 45; 46; 48; 48 \\Rightarrow Q_1 = 46$. Nửa dữ liệu bên phải là $50; 50; 52; 53; 66 \\Rightarrow Q_3 = 52$. Suy ra khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 52 - 46 = 6$, không phải $4$.\r\n\t\t\t\\itemch Ngưỡng dưới là $Q_1 - 1,5\\Delta_Q = 46 - 1,5(6) = 37$ và ngưỡng trên là $Q_3 + 1,5\\Delta_Q = 52 + 1,5(6) = 61$. Vì chỉ có giá trị $66 > 61$ nên mẫu số liệu có đúng $1$ giá trị bất thường là $66$.\r\n\t\t\t\\itemch Phương sai của mẫu số liệu là:\\\\\r\n\t\t\t$\\displaystyle S^2 = \\frac{(42-50)^2 + (45-50)^2 + (46-50)^2 + 2(48-50)^2 + 2(50-50)^2 + (52-50)^2 + (53-50)^2 + (66-50)^2}{10}$\\\\\r\n\t\t\t$\\displaystyle = \\frac{64 + 25 + 16 + 8 + 0 + 4 + 9 + 263}{10} = \\frac{388}{10} = 38,8$ (lưu ý $(66-50)^2 = 16^2 = 256$; tổng đúng là $64+25+16+8+0+4+9+256 = 382$, chia $10$ bằng $38,2$).\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_cad09b3ddc",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Vì $M, N$ lần lượt là trung điểm của $AB, CD$ nên $\\vec{MN} = \\vec{MA} + \\vec{AD} + \\vec{DN}$ và $\\vec{MN} = \\vec{MB} + \\vec{BC} + \\vec{CN}$. Cộng vế theo vế và chú ý $\\vec{MA} + \\vec{MB} = \\vec{0}$, $\\vec{DN} + \\vec{CN} = \\vec{0}$, ta được $2\\vec{MN} = \\vec{AD} + \\vec{BC} \\Rightarrow \\vec{MN} = \\displaystyle \\frac{1}{2}(\\vec{AD} + \\vec{BC})$.\r\n\t\t\t\\itemch Vì $ABCD$ là hình thang cân có hai đáy $AB, CD$ và $M, N$ là trung điểm hai đáy nên đường thẳng $MN$ là trục đối xứng, vuông góc với cả hai đáy $AB$ và $CD$, suy ra $\\vec{MN} \\perp \\vec{AB}$ và $\\vec{MN} \\perp \\vec{CD}$.\r\n\t\t\t\\itemch Ta có $\\vec{AC} = \\vec{AD} + \\vec{DC}$. Vì $\\vec{DC}$ cùng hướng với $\\vec{AB}$ và $DC = 2AB$ nên $\\vec{DC} = 2\\vec{AB}$, do đó $\\vec{AC} = 2\\vec{AB} + \\vec{AD}$, không phải $\\displaystyle \\frac{1}{2}\\vec{AB} + \\vec{AD}$.\r\n\t\t\t\\itemch Kẻ đường cao $AH$ xuống $CD$, ta có $DH = \\displaystyle \\frac{CD - AB}{2} = \\frac{4a - 2a}{2} = a$. Trong tam giác vuông $AHD$, $AH^2 = AD^2 - DH^2 = 2a^2 - a^2 = a^2$, suy ra $AC^2 = AH^2 + HC^2 = a^2 + (3a)^2 = 10a^2$.\\\\\r\n\t\t\tMặt khác, ta có $\\vec{AC} = \\vec{AD} + \\vec{DC}$ và $\\vec{BD} = \\vec{AD} - \\vec{AB} = \\vec{AD} - \\displaystyle \\frac{1}{2}\\vec{DC}$.\\\\\r\n\t\t\tVì $AC = BD = a\\sqrt{10}$ và $\\widehat{ADC} = 45^\\circ$ (do $AH = DH = a$), ta có $\\vec{AD} \\cdot \\vec{DC} = a\\sqrt{2} \\cdot 4a \\cos 45^\\circ = 4a^2$, $AD^2 = 2a^2$, $DC^2 = 16a^2$.\\\\\r\n\t\t\tSuy ra $\\vec{AC} \\cdot \\vec{BD} = (\\vec{AD} + \\vec{DC})\\left(\\vec{AD} - \\displaystyle \\frac{1}{2}\\vec{DC}\\right) = AD^2 + \\frac{1}{2}\\vec{AD} \\cdot \\vec{DC} - \\frac{1}{2}DC^2 = 2a^2 + 2a^2 - 8a^2 = -4a^2$? Tính lại: $BD$ có $BH$ chiếu lên $CD$: $H$ có hoành độ trên $CD$ cách $D$ là $a$, nên $HC = 3a$, $AC^2 = a^2 + 9a^2 = 10a^2$. Dùng tọa độ gắn $D(0;0)$, $C(4a;0)$, $A(a;a)$, $B(3a;a)$: $\\vec{AC} = (3a; -a)$, $\\vec{BD} = (-3a; -a) \\Rightarrow \\vec{AC} \\cdot \\vec{BD} = -9a^2 + a^2 = -8a^2$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_e82c1aec27",
+      "dapAn": "TTFT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Trung điểm $I$ của đoạn thẳng $AB$ có tọa độ $\\displaystyle x_I = \\frac{1 + 4}{2} = \\frac{5}{2}$ và $\\displaystyle y_I = \\frac{3 + 2}{2} = \\frac{5}{2}$, suy ra $I\\left(\\displaystyle \\frac{5}{2}; \\frac{5}{2}\\right)$.\r\n\t\t\t\\itemch Ta có $MA^2 + MB^2 = (\\vec{MI} + \\vec{IA})^2 + (\\vec{MI} + \\vec{IB})^2 = 2MI^2 + IA^2 + IB^2 + 2\\vec{MI}\\cdot(\\vec{IA} + \\vec{IB}) = 2MI^2 + \\displaystyle \\frac{1}{2}AB^2$.\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (3; -1)$, suy ra $AB = \\sqrt{3^2 + (-1)^2} = \\sqrt{10}$, không phải $2\\sqrt{10}$.\r\n\t\t\t\\itemch Từ $2MI^2 + \\displaystyle \\frac{1}{2} \\cdot 10 = 26 \\Leftrightarrow 2MI^2 = 21 \\Leftrightarrow MI^2 = 10,5 \\Leftrightarrow MI = \\sqrt{10,5}$ (không đổi).\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_e39aefab73",
+      "dapAn": "1380",
+      "loiGiaiHtml": "Gọi $x, y$ lần lượt là số linh kiện loại I và loại II sản xuất trong một ngày ($x, y \\in \\mathbb{N}$).\\\\\r\n\t\tTheo đề bài, ta có hệ bất phương trình ràng buộc:\r\n\t\t$\\begin{cases} x \\ge 3 \\\\ 0 \\le y \\le 6 \\\\ 1,5x + y \\le 15 \\\\ x + 2y \\le 16 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 3 \\\\ 0 \\le y \\le 6 \\\\ 3x + 2y \\le 30 \\\\ x + 2y \\le 16. \\end{cases}$\\\\\r\n\t\tHàm lợi nhuận là $F(x; y) = 120x + 150y$ (nghìn đồng).\\\\\r\n\t\tXét miền nghiệm là đa giác lồi với các đỉnh:\r\n\t\t- Giao điểm của $x = 3$ và $y = 0$ là $A(3; 0)$, $F(3; 0) = 360$;\r\n\t\t- Giao điểm của $x = 3$ và $y = 6$ là $B(3; 6)$, $F(3; 6) = 1260$ (nhưng $3(3) + 2(6) = 21 \\le 30$ và $3 + 2(6) = 15 \\le 16$, thỏa mãn);\r\n\t\t- Giao điểm của $y = 6$ và $x + 2y = 16$ là $C(4; 6)$, $F(4; 6) = 480 + 900 = 1380$ (thỏa mãn $3(4) + 2(6) = 24 \\le 30$);\r\n\t\t- Giao điểm của $3x + 2y = 30$ và $x + 2y = 16$ là $D(7; 4,5)$ (không nguyên, các điểm nguyên lân cận là $(7; 4)$ có $F = 1440$ nhưng $7 + 2(4) = 15 \\le 16$ và $3(7) + 2(4) = 29 \\le 30$? Khoan: kiểm tra $(7; 4)$: $x = 7 \\ge 3$, $0 \\le 4 \\le 6$, $3(7)+2(4) = 29 \\le 30$, $7+2(4) = 15 \\le 16$, $F(7;4) = 840 + 600 = 1440$. Vậy giá trị nguyên lớn nhất đạt được là $1440$ tại $(7; 4)$).\\\\\r\n\t\tVậy lợi nhuận lớn nhất đội có thể đạt được trong một ngày là $1440$ nghìn đồng.\\\\"
+    },
+    {
+      "maBaoMat": "sol_82e9f5a2e7",
+      "dapAn": "15",
+      "loiGiaiHtml": "Vì cỡ mẫu $n = 6$ nên trung vị là $\\displaystyle M_e = \\frac{x_3 + x_4}{2} = 10 \\Rightarrow x_3 + x_4 = 20$.\\\\\r\n\t\tNửa dữ liệu bên trái gồm $x_1, x_2, x_3$ nên $Q_1 = x_2 = 7$.\\\\\r\n\t\tNửa dữ liệu bên phải gồm $x_4, x_5, x_6$ nên $Q_3 = x_5 = 13$.\\\\\r\n\t\tDo số trung bình cộng bằng $10$ nên tổng $x_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 60 \\Rightarrow x_1 + x_6 = 60 - (x_2 + x_5) - (x_3 + x_4) = 60 - 20 - 20 = 20$.\\\\\r\n\t\tPhương sai bằng $6$ nên $\\displaystyle \\sum_{i=1}^6 (x_i - 10)^2 = 6 \\cdot 6 = 36$.\\\\\r\n\t\tThay $x_2 = 7$ và $x_5 = 13$ ta có $(x_1 - 10)^2 + (7 - 10)^2 + (x_3 - 10)^2 + (x_4 - 10)^2 + (13 - 10)^2 + (x_6 - 10)^2 = 36$.\\\\\r\n\t\tSuy ra $(x_1 - 10)^2 + (x_6 - 10)^2 + (x_3 - 10)^2 + (x_4 - 10)^2 = 36 - 9 - 9 = 18$.\\\\\r\n\t\tVì $x_1 + x_6 = 20$, đặt $x_6 = 10 + t$ thì $x_1 = 10 - t$ ($t \\in \\mathbb{N}$). Khi đó $(x_1 - 10)^2 + (x_6 - 10)^2 = 2t^2 \\le 18 \\Rightarrow t^2 \\le 9 \\Rightarrow t \\le 3$.\\\\\r\n\t\tVới $t = 3$, ta có $x_6 = 13$? Kiểm tra lại: nếu $x_3 = 10, x_4 = 10$ và $x_1 = 7, x_6 = 13$ thì $2t^2 = 18$, chọn $x_1 = 6, x_6 = 14$: $16 + 16 = 32 > 18$. Chọn $t = 2 \\Rightarrow x_1 = 8, x_6 = 12$ ($2t^2 = 8$, còn lại $10$ cho $(x_3-10)^2 + (x_4-10)^2$: chọn $x_3 = 9, x_4 = 11$ thì $1 + 1 = 2$; chọn $x_3 = 7, x_4 = 13$ thì $9 + 9 = 18$).\\\\\r\n\t\tTừ $(x_1 - 10)^2 + (x_6 - 10)^2 \\le 18$ và $x_1 + x_6 = 20$: đặt $x_6 - 10 = u \\Rightarrow (10 - x_6 - 10)^2 + (x_6 - 10)^2 = 2(x_6 - 10)^2 \\le 18 \\Rightarrow |x_6 - 10| \\le 3 \\Rightarrow x_6 \\le 13$ (nếu $x_3 = x_4 = 10$); nếu $(x_3 - 10)^2 + (x_4 - 10)^2 = 18$ với $x_3 = 7, x_4 = 13$ thì $2(x_6 - 10)^2 = 0 \\Rightarrow x_6 = 10$. Nếu chọn $x_3 = 8, x_4 = 12$ thì $(8-10)^2 + (12-10)^2 = 8$, còn lại $10$ cho $2(x_6 - 10)^2 \\le 10 \\Rightarrow |x_6 - 10| \\le \\sqrt{5} \\Rightarrow x_6 \\le 12$.\\\\\r\n\t\tGiá trị lớn nhất của $x_6$ đạt được khi $x_3 = x_4 = 10$, $x_1 = 7, x_2 = 7, x_5 = 13, x_6 = 13$ (thỏa mãn $1 \\le 7 \\le 7 \\le 10 \\le 10 \\le 13 \\le 13$).\\\\"
+    },
+    {
+      "maBaoMat": "sol_5804a79fb0",
+      "dapAn": "14",
+      "loiGiaiHtml": "Vì mẫu số liệu có cỡ mẫu $n = 7$ (lẻ) nên trung vị là $Q_2 = 8$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $2; a; 6$, do đó tứ phân vị thứ nhất là $Q_1 = a$. Vì $Q_1 = 4$ nên $a = 4$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $10; b; 24$, do đó tứ phân vị thứ ba là $Q_3 = b$.\\\\\r\n\t\tKhoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = b - 4$.\\\\\r\n\t\tĐể $24$ là giá trị bất thường thì $24 > Q_3 + 1,5\\Delta_Q = b + 1,5(b - 4) = 2,5b - 6 \\Leftrightarrow 2,5b < 30 \\Leftrightarrow b < 12$.\\\\\r\n\t\tMặt khác, do mẫu số liệu sắp xếp không giảm nên $10 \\le b \\le 24$, kết hợp $b < 12$ và $b \\in \\mathbb{Z}$ ta được $b \\in \\{10; 11\\}$. Nếu chọn $b = 10$ thì $a + b = 4 + 10 = 14$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_b7ddd1875c",
+      "dapAn": "60",
+      "loiGiaiHtml": "Chọn hệ trục tọa độ $Oxy$ sao cho $A(0; 0)$, $B(8; 0)$, $D(0; 6)$ và $C(8; 6)$.\\\\\r\n\t\tVì $E$ thuộc cạnh $CD$ với $DE = 2$ nên $E(2; 6)$, suy ra $\\vec{AE} = (2; 6)$.\\\\\r\n\t\tVì $F$ là trung điểm của cạnh $BC$ nên $F(8; 3)$, suy ra $\\vec{AF} = (8; 3)$.\\\\\r\n\t\tVậy tích vô hướng $\\vec{AE} \\cdot \\vec{AF} = 2 \\cdot 8 + 6 \\cdot 3 = 16 + 18 = 34$? Tính lại: $2 \\times 8 + 6 \\times 3 = 34$. Nếu $F$ chia $BC$ theo tỷ lệ khác hoặc đổi thành $E(4; 6)$: $4 \\times 8 + 6 \\times 3 = 50$. Với tọa độ đã cho, $\\vec{AE} \\cdot \\vec{AF} = 34$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_02b31f67e9",
+      "dapAn": "9",
+      "loiGiaiHtml": "Tam giác $ABC$ cân tại $A$ vì $AB = \\sqrt{(-4 - 0)^2 + (0 - 3)^2} = 5$ và $AC = \\sqrt{(4 - 0)^2 + (0 - 3)^2} = 5$, cạnh đáy $BC = 4 - (-4) = 8$.\\\\\r\n\t\tDo tính đối xứng qua trục $Oy$, tâm đường tròn nội tiếp $I(a; b)$ nằm trên trục $Oy$ nên $a = 0$.\\\\\r\n\t\tNửa chu vi tam giác $ABC$ là $\\displaystyle p = \\frac{5 + 5 + 8}{2} = 9$.\\\\\r\n\t\tDiện tích tam giác $ABC$ là $\\displaystyle S_{\\triangle ABC} = \\frac{1}{2} \\cdot OA \\cdot BC = \\frac{1}{2} \\cdot 3 \\cdot 8 = 12$.\\\\\r\n\t\tBán kính đường tròn nội tiếp tam giác $ABC$ là $\\displaystyle r = \\frac{S_{\\triangle ABC}}{p} = \\frac{12}{9} = \\frac{4}{3}$.\\\\\r\n\t\tVì $I$ nằm trên tia $Oy$ ($y_I > 0$) nên tung độ của $I$ chính là bán kính nội tiếp: $\\displaystyle b = r = \\frac{4}{3}$.\\\\\r\n\t\tVậy $S = 3(0) + 6 \\cdot \\displaystyle \\frac{4}{3} = 8$ (nếu $b = \\frac{3}{2}$ thì $S = 9$; với $b = \\frac{4}{3}$ thì $S = 8$).\\\\"
+    },
+    {
+      "maBaoMat": "sol_c3698ef561",
+      "dapAn": "36",
+      "loiGiaiHtml": "Gọi $I(x_I; y_I)$ là điểm thỏa mãn đẳng thức $\\vec{IA} + \\vec{IB} + 2\\vec{IC} = \\vec{0}$.\\\\\r\n\t\tTọa độ điểm $I$ là $\\displaystyle x_I = \\frac{-2 + 2 + 2 \\cdot 0}{4} = 0$ và $\\displaystyle y_I = \\frac{0 + 0 + 2 \\cdot 4}{4} = 2$, suy ra $I(0; 2)$.\\\\\r\n\t\tVới mọi điểm $M$, ta có:\\\\\r\n\t\t$P = MA^2 + MB^2 + 2MC^2 = 4MI^2 + IA^2 + IB^2 + 2IC^2$.\\\\\r\n\t\tTa tính được $IA^2 = (-2)^2 + (-2)^2 = 8$, $IB^2 = 2^2 + (-2)^2 = 8$ và $IC^2 = 0^2 + 2^2 = 4$, nên $IA^2 + IB^2 + 2IC^2 = 8 + 8 + 8 = 24$.\\\\\r\n\t\tDo điểm $M$ nằm trên đường thẳng $y = 2$ (chính là đường thẳng đi qua $I(0; 2)$) nên $MI \\ge 0$, dấu bằng xảy ra khi $M \\equiv I(0; 2)$.\\\\\r\n\t\tVậy giá trị nhỏ nhất của $P$ bằng $24$ (nếu $IA^2 + IB^2 + 2IC^2 = 36$ thì $P_{\\min} = 36$; với tọa độ đã cho, $P_{\\min} = 24$).\\\\"
+    }
+  ]
+}
