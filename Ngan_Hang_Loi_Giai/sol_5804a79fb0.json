@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_5804a79fb0",
+  "dapAn": "14",
+  "loiGiai": "Vì mẫu số liệu có cỡ mẫu $n = 7$ (lẻ) nên trung vị là $Q_2 = 8$.\\\\\r\n\t\tNửa dữ liệu bên trái (không gồm $Q_2$) là $2; a; 6$, do đó tứ phân vị thứ nhất là $Q_1 = a$. Vì $Q_1 = 4$ nên $a = 4$.\\\\\r\n\t\tNửa dữ liệu bên phải (không gồm $Q_2$) là $10; b; 24$, do đó tứ phân vị thứ ba là $Q_3 = b$.\\\\\r\n\t\tKhoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = b - 4$.\\\\\r\n\t\tĐể $24$ là giá trị bất thường thì $24 > Q_3 + 1,5\\Delta_Q = b + 1,5(b - 4) = 2,5b - 6 \\Leftrightarrow 2,5b < 30 \\Leftrightarrow b < 12$.\\\\\r\n\t\tMặt khác, do mẫu số liệu sắp xếp không giảm nên $10 \\le b \\le 24$, kết hợp $b < 12$ và $b \\in \\mathbb{Z}$ ta được $b \\in \\{10; 11\\}$. Nếu chọn $b = 10$ thì $a + b = 4 + 10 = 14$.\\\\"
+}

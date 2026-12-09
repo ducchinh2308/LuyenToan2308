@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_038870efac",
+  "dapAn": "A",
+  "loiGiai": "Bình phương hai vế của đẳng thức $|\\vec{a} + \\vec{b}| = \\sqrt{19}$, ta được $\\left|\\vec{a}\\right|^2 + \\left|\\vec{b}\\right|^2 + 2\\vec{a} \\cdot \\vec{b} = 19$.\\\\\r\n\t\tThay $\\left|\\vec{a}\\right| = 2$ và $\\left|\\vec{b}\\right| = 3$ vào phương trình trên, ta có $2^2 + 3^2 + 2\\vec{a} \\cdot \\vec{b} = 19 \\Leftrightarrow 2\\vec{a} \\cdot \\vec{b} = 6 \\Leftrightarrow \\vec{a} \\cdot \\vec{b} = 3$.\\\\"
+}

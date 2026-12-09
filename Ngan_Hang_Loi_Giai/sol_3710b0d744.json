@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_3710b0d744",
+  "dapAn": "B",
+  "loiGiai": "Gọi $x_{\\max}$ và $x_{\\min}$ lần lượt là giá trị lớn nhất và nhỏ nhất của mẫu số liệu $X$, ta có $x_{\\max} - x_{\\min} = 8$.\\\\\r\n\t\tVới phép biến đổi $y_i = -3x_i + 5$, ta có $y_{\\max} = -3x_{\\min} + 5$ và $y_{\\min} = -3x_{\\max} + 5$.\\\\\r\n\t\tKhoảng biến thiên của mẫu số liệu mới là $R_Y = y_{\\max} - y_{\\min} = 3(x_{\\max} - x_{\\min}) = 3 \\cdot 8 = 24$.\\\\"
+}

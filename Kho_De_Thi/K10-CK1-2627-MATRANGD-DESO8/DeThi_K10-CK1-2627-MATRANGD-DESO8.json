@@ -1,0 +1,225 @@
+{
+  "maDe": "K10-CK1-2627-MATRANGD-DESO8",
+  "tenDe": "K10-CK1-2627-MATRANGD-DESO8",
+  "thoiGian": 75,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D2N1-2]",
+      "maCau": "q_d98af71802",
+      "ma_goc": "2612-321",
+      "kieuCau": "TN",
+      "cauDan": "Tìm tất cả các giá trị thực của tham số $m$ để miền nghiệm của bất phương trình bậc nhất hai ẩn $mx + (m - 1)y \\le m^2 - 5m + 6$ chứa gốc tọa độ $O(0; 0)$.",
+      "paA": "$m \\in (-\\infty; 2] \\cup [3; +\\infty)$",
+      "paB": "$m \\in [2; 3]$",
+      "paC": "$m \\in (-\\infty; 2) \\cup (3; +\\infty)$",
+      "paD": "$m \\in (2; 3)$"
+    },
+    {
+      "id_Cau": "[0D2N2-2]",
+      "maCau": "q_f1553d251f",
+      "ma_goc": "2612-322",
+      "kieuCau": "TN",
+      "cauDan": "Phần tô đậm (kể cả hai đường thẳng bờ) trong hình vẽ bên dưới biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn nào sau đây?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_f1553d251f_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$\\begin{cases} x - y \\le 1 \\\\ x + y \\le 3 \\end{cases}$",
+      "paB": "$\\begin{cases} x - y \\ge 1 \\\\ x + y \\le 3 \\end{cases}$",
+      "paC": "$\\begin{cases} x - y \\le 1 \\\\ x + y \\ge 3 \\end{cases}$",
+      "paD": "$\\begin{cases} x - y \\ge 1 \\\\ x + y \\ge 3 \\end{cases}$"
+    },
+    {
+      "id_Cau": "[0D6N3-2]",
+      "maCau": "q_4cea302a33",
+      "ma_goc": "2612-323",
+      "kieuCau": "TN",
+      "cauDan": "Một lớp học có $40$ học sinh gồm $15$ học sinh nam và $25$ học sinh nữ. Điểm kiểm tra trung bình môn Toán của nhóm học sinh nam là $7,2$ và của nhóm học sinh nữ là $8,0$. Điểm trung bình môn Toán của cả lớp bằng",
+      "paA": "$7,6$",
+      "paB": "$7,7$",
+      "paC": "$7,8$",
+      "paD": "$7,5$"
+    },
+    {
+      "id_Cau": "[0D6N3-4]",
+      "maCau": "q_5c7b87f2c3",
+      "ma_goc": "2612-324",
+      "kieuCau": "TN",
+      "cauDan": "Biểu đồ cột dưới đây thống kê số lỗi kỹ thuật phát sinh mỗi ngày của một dây chuyền sản xuất trong $12$ ngày liên tiếp:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_5c7b87f2c3_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTứ phân vị thứ ba ($Q_3$) của mẫu số liệu trên bằng",
+      "paA": "$2$",
+      "paB": "$2,5$",
+      "paC": "$3$",
+      "paD": "$1,5$"
+    },
+    {
+      "id_Cau": "[0D6N4-2]",
+      "maCau": "q_853599b6c5",
+      "ma_goc": "2612-325",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu $X$ có khoảng biến thiên bằng $8$. Nếu biến đổi mỗi giá trị $x_i$ của mẫu số liệu $X$ thành $y_i = -3x_i + 5$ thì khoảng biến thiên của mẫu số liệu mới thu được bằng",
+      "paA": "$-24$",
+      "paB": "$24$",
+      "paC": "$29$",
+      "paD": "$19$"
+    },
+    {
+      "id_Cau": "[0D6H4-4]",
+      "maCau": "q_ba5170c520",
+      "ma_goc": "2612-326",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu gồm $5$ giá trị $x_1, x_2, x_3, x_4, x_5$ thỏa mãn $x_1 + x_2 + x_3 + x_4 + x_5 = 30$ và $x_1^2 + x_2^2 + x_3^2 + x_4^2 + x_5^2 = 225$. Độ lệch chuẩn của mẫu số liệu trên bằng",
+      "paA": "$9$",
+      "paB": "$3$",
+      "paC": "$3\\sqrt{5}$",
+      "paD": "$6$"
+    },
+    {
+      "id_Cau": "[0H5N2-4]",
+      "maCau": "q_0d01cb1407",
+      "ma_goc": "2612-327",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình thoi $ABCD$ có cạnh bằng $a$ ($a > 0$) và $\\widehat{ABC} = 60^\\circ$. Độ dài của véctơ $\\vec{BA} - \\vec{DC}$ bằng",
+      "paA": "$0$",
+      "paB": "$a$",
+      "paC": "$a\\sqrt{3}$",
+      "paD": "$2a$"
+    },
+    {
+      "id_Cau": "[0H5N3-5]",
+      "maCau": "q_a33a3ab21b",
+      "ma_goc": "2612-328",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình bình hành $ABCD$. Gọi $G$ là trọng tâm của tam giác $BCD$. Biểu diễn véctơ $\\vec{AG}$ theo hai véctơ $\\vec{AB}$ và $\\vec{AD}$ ta được",
+      "paA": "$\\vec{AG} = \\displaystyle \\frac{2}{3}\\vec{AB} + \\frac{2}{3}\\vec{AD}$",
+      "paB": "$\\vec{AG} = \\displaystyle \\frac{1}{3}\\vec{AB} + \\frac{1}{3}\\vec{AD}$",
+      "paC": "$\\vec{AG} = \\displaystyle \\frac{2}{3}\\vec{AB} + \\frac{1}{3}\\vec{AD}$",
+      "paD": "$\\vec{AG} = \\displaystyle \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AD}$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_75936ac7db",
+      "ma_goc": "2612-329",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; -2)$, $B(3; 5)$ và trọng tâm $G(2; 1)$. Tọa độ đỉnh $C$ là",
+      "paA": "$(2; 0)$",
+      "paB": "$(2; 2)$",
+      "paC": "$(0; 2)$",
+      "paD": "$(6; 3)$"
+    },
+    {
+      "id_Cau": "[0H5N4-3]",
+      "maCau": "q_effee64df9",
+      "ma_goc": "2612-330",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai véctơ $\\vec{a}$ và $\\vec{b}$ thỏa mãn $\\left|\\vec{a}\\right| = 2$, $\\left|\\vec{b}\\right| = 3$ và $|\\vec{a} + \\vec{b}| = \\sqrt{19}$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng",
+      "paA": "$3$",
+      "paB": "$6$",
+      "paC": "$-3$",
+      "paD": "$2\\sqrt{3}$"
+    },
+    {
+      "id_Cau": "[0H9H1-3]",
+      "maCau": "q_67e3ef663a",
+      "ma_goc": "2612-331",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(-1; 2)$, $B(2; 5)$ và $C(3; -2)$. Gọi $D(a; b)$ là điểm sao cho tứ giác $ABDC$ là hình bình hành. Giá trị của biểu thức $2a + b$ bằng",
+      "paA": "$13$",
+      "paB": "$-5$",
+      "paC": "$5$",
+      "paD": "$7$"
+    },
+    {
+      "id_Cau": "[0H9H2-2]",
+      "maCau": "q_a2997b35cb",
+      "ma_goc": "2612-332",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\\vec{u} = (1; 0)$ và $\\vec{v} = (m; 1)$. Tất cả các giá trị thực của tham số $m$ để góc giữa hai véctơ $\\vec{u}$ và $\\vec{v}$ bằng $45^\\circ$ là",
+      "paA": "$m = 1$",
+      "paB": "$m = -1$",
+      "paC": "$m = \\pm 1$",
+      "paD": "$m = \\sqrt{2}$"
+    },
+    {
+      "id_Cau": "[0D2H2-2]",
+      "maCau": "q_723864cf58",
+      "ma_goc": "2612-333",
+      "kieuCau": "DS",
+      "cauDan": "Cho hệ bất phương trình bậc nhất hai ẩn $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 2x + 3y \\ge 6 \\\\ x + y \\le 5 \\\\ 3x + y \\le 9 \\end{cases}$ có miền nghiệm là miền tô đậm (kể cả các cạnh của ngũ giác $ABCDE$) như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_723864cf58_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "Điểm $M(1; 3)$ thuộc miền nghiệm của hệ bất phương trình đã cho",
+      "paB": "Miền nghiệm của hệ bất phương trình là miền ngũ giác $ABCDE$ với các đỉnh $A(0; 2)$, $B(3; 0)$, $C(2; 3)$, $D(1; 6)$, $E(0; 6)$",
+      "paC": "Giá trị nhỏ nhất của biểu thức $F(x; y) = 4x + 3y$ trên miền nghiệm của hệ bất phương trình bằng $9$",
+      "paD": "Giá trị lớn nhất của biểu thức $F(x; y) = 4x + 3y$ trên miền nghiệm của hệ bất phương trình bằng $20$"
+    },
+    {
+      "id_Cau": "[0D6H4-2]",
+      "maCau": "q_180d6530ac",
+      "ma_goc": "2612-334",
+      "kieuCau": "DS",
+      "cauDan": "Năng suất lúa (tạ/ha) của $10$ thửa ruộng thử nghiệm được thống kê như sau:\r\n\t$$42;\\quad 45;\\quad 46;\\quad 48;\\quad 48;\\quad 50;\\quad 50;\\quad 52;\\quad 53;\\quad 66.$$",
+      "paA": "Số trung bình cộng của mẫu số liệu trên bằng $50$",
+      "paB": "Khoảng tứ phân vị của mẫu số liệu trên bằng $4$",
+      "paC": "Mẫu số liệu trên có đúng $1$ giá trị bất thường (ngoại lai)",
+      "paD": "Phương sai của mẫu số liệu trên bằng $38,8$"
+    },
+    {
+      "id_Cau": "[0H5H3-5]",
+      "maCau": "q_086a7199e3",
+      "ma_goc": "2612-335",
+      "kieuCau": "DS",
+      "cauDan": "Cho hình thang cân $ABCD$ có hai đáy $AB$ và $CD$ thỏa mãn $AB = 2a$, $CD = 4a$ và cạnh bên $AD = BC = a\\sqrt{2}$ ($a > 0$). Gọi $M, N$ lần lượt là trung điểm của $AB$ và $CD$.",
+      "paA": "$\\vec{MN} = \\displaystyle \\frac{1}{2}(\\vec{AD} + \\vec{BC})$",
+      "paB": "Véctơ $\\vec{MN}$ vuông góc với hai véctơ $\\vec{AB}$ và $\\vec{CD}$",
+      "paC": "$\\vec{AC} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\vec{AD}$",
+      "paD": "$\\vec{AC} \\cdot \\vec{BD} = 3a^2$"
+    },
+    {
+      "id_Cau": "[0H9H2-4]",
+      "maCau": "q_8040212556",
+      "ma_goc": "2612-336",
+      "kieuCau": "DS",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; 3)$, $B(4; 2)$ và điểm $M(x; y)$ thỏa mãn $MA^2 + MB^2 = 26$. Xét quá trình xác định tập hợp điểm $M$:",
+      "paA": "Trung điểm của đoạn thẳng $AB$ là điểm $I\\left(\\displaystyle \\frac{5}{2}; \\frac{5}{2}\\right)$",
+      "paB": "Đẳng thức $MA^2 + MB^2 = 26$ tương đương với $2MI^2 + \\displaystyle \\frac{1}{2}AB^2 = 26$",
+      "paC": "Độ dài đoạn thẳng $AB$ bằng $2\\sqrt{10}$",
+      "paD": "Độ dài đoạn thẳng $MI$ luôn không đổi và bằng $\\sqrt{10,5}$"
+    },
+    {
+      "id_Cau": "[0D2C2-3]",
+      "maCau": "q_867d79e305",
+      "ma_goc": "2612-337",
+      "kieuCau": "TLN",
+      "cauDan": "Một đội sản xuất dự định gia công hai loại linh kiện điện tử là loại I và loại II. Mỗi linh kiện loại I cần $1,5$ giờ lắp ráp và $1$ giờ kiểm định, lợi nhuận thu được là $120$ nghìn đồng. Mỗi linh kiện loại II cần $1$ giờ lắp ráp và $2$ giờ kiểm định, lợi nhuận thu được là $150$ nghìn đồng. Trong một ngày, bộ phận lắp ráp làm việc tối đa $15$ giờ và bộ phận kiểm định làm việc tối đa $16$ giờ. Ngoài ra, để đảm bảo đơn hàng, đội cần sản xuất ít nhất $3$ linh kiện loại I và nhiều nhất $6$ linh kiện loại II. Hỏi lợi nhuận lớn nhất đội có thể đạt được trong một ngày là bao nhiêu nghìn đồng?"
+    },
+    {
+      "id_Cau": "[0D6C4-4]",
+      "maCau": "q_659ffd76dd",
+      "ma_goc": "2612-338",
+      "kieuCau": "TLN",
+      "cauDan": "Một mẫu số liệu gồm $6$ số nguyên dương $x_1 \\le x_2 \\le x_3 \\le x_4 \\le x_5 \\le x_6$ có trung vị bằng $10$, tứ phân vị thứ nhất bằng $7$ và tứ phân vị thứ ba bằng $13$. Biết số trung bình cộng của mẫu số liệu bằng $10$ và phương sai bằng $6$. Tìm giá trị lớn nhất có thể có của $x_6$."
+    },
+    {
+      "id_Cau": "[0D6C4-3]",
+      "maCau": "q_e3947e2ecc",
+      "ma_goc": "2612-339",
+      "kieuCau": "TLN",
+      "cauDan": "Cho mẫu số liệu gồm $7$ số nguyên dương đã sắp xếp theo thứ tự không giảm:\r\n\t$$2;\\quad a;\\quad 6;\\quad 8;\\quad 10;\\quad b;\\quad 24.$$\r\n\tBiết mẫu số liệu có đúng một giá trị bất thường (ngoại lai) là $24$, đồng thời khoảng biến thiên bằng $22$ và tứ phân vị thứ nhất bằng $4$. Tính tổng $a + b$."
+    },
+    {
+      "id_Cau": "[0H5C4-3]",
+      "maCau": "q_5a5bd6873a",
+      "ma_goc": "2612-340",
+      "kieuCau": "TLN",
+      "cauDan": "Cho hình chữ nhật $ABCD$ có $AB = 8$, $AD = 6$. Gọi $E$ là điểm trên cạnh $CD$ sao cho $DE = 2$ và $F$ là trung điểm của cạnh $BC$. Tính tích vô hướng $\\vec{AE} \\cdot \\vec{AF}$."
+    },
+    {
+      "id_Cau": "[0H9C2-5]",
+      "maCau": "q_c9006daef0",
+      "ma_goc": "2612-341",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(0; 3)$, $B(-4; 0)$ và $C(4; 0)$. Gọi $I(a; b)$ là tâm đường tròn nội tiếp tam giác $ABC$. Tính giá trị của biểu thức $S = 3a + 6b$."
+    },
+    {
+      "id_Cau": "[0H9C2-6]",
+      "maCau": "q_7defa01790",
+      "ma_goc": "2612-342",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là km), có ba trạm thu phát sóng đặt tại $A(-2; 0)$, $B(2; 0)$ và $C(0; 4)$. Một thiết bị đo di chuyển trên đường thẳng $y = 2$. Gọi $M$ là vị trí của thiết bị sao cho biểu thức $P = MA^2 + MB^2 + 2MC^2$ đạt giá trị nhỏ nhất. Tính giá trị nhỏ nhất của $P$."
+    }
+  ]
+}

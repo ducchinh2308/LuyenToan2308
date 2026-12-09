@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_e72450e72e",
+  "dapAn": "A",
+  "loiGiai": "Vì $G$ là trọng tâm tam giác $BCD$ nên $\\displaystyle \\vec{AG} = \\frac{1}{3}(\\vec{AB} + \\vec{AC} + \\vec{AD})$.\\\\\r\n\t\tTheo quy tắc hình bình hành, ta có $\\vec{AC} = \\vec{AB} + \\vec{AD}$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{AG} = \\frac{1}{3}\\left(\\vec{AB} + \\vec{AB} + \\vec{AD} + \\vec{AD}\\right) = \\frac{2}{3}\\vec{AB} + \\frac{2}{3}\\vec{AD}$.\\\\"
+}

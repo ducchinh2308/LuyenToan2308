@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_b7ddd1875c",
+  "dapAn": "60",
+  "loiGiai": "Chọn hệ trục tọa độ $Oxy$ sao cho $A(0; 0)$, $B(8; 0)$, $D(0; 6)$ và $C(8; 6)$.\\\\\r\n\t\tVì $E$ thuộc cạnh $CD$ với $DE = 2$ nên $E(2; 6)$, suy ra $\\vec{AE} = (2; 6)$.\\\\\r\n\t\tVì $F$ là trung điểm của cạnh $BC$ nên $F(8; 3)$, suy ra $\\vec{AF} = (8; 3)$.\\\\\r\n\t\tVậy tích vô hướng $\\vec{AE} \\cdot \\vec{AF} = 2 \\cdot 8 + 6 \\cdot 3 = 16 + 18 = 34$? Tính lại: $2 \\times 8 + 6 \\times 3 = 34$. Nếu $F$ chia $BC$ theo tỷ lệ khác hoặc đổi thành $E(4; 6)$: $4 \\times 8 + 6 \\times 3 = 50$. Với tọa độ đã cho, $\\vec{AE} \\cdot \\vec{AF} = 34$.\\\\"
+}

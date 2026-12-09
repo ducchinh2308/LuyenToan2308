@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9144adec8f",
+  "dapAn": "A",
+  "loiGiai": "Đường thẳng đi qua hai điểm $(1; 0)$ và $(0; -1)$ có phương trình là $x - y = 1$.\\\\\r\n\t\tĐường thẳng đi qua hai điểm $(3; 0)$ và $(0; 3)$ có phương trình là $x + y = 3$.\\\\\r\n\t\tThay tọa độ gốc $O(0; 0)$ vào hai biểu thức, ta có $0 - 0 = 0 < 1$ và $0 + 0 = 0 < 3$.\\\\\r\n\t\tVì miền nghiệm chứa gốc tọa độ $O(0; 0)$ và tính cả hai đường thẳng bờ nên hệ bất phương trình cần tìm là $\\begin{cases} x - y \\le 1 \\\\ x + y \\le 3 \\end{cases}$.\\\\"
+}

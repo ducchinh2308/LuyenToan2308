@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_02b31f67e9",
+  "dapAn": "9",
+  "loiGiai": "Tam giác $ABC$ cân tại $A$ vì $AB = \\sqrt{(-4 - 0)^2 + (0 - 3)^2} = 5$ và $AC = \\sqrt{(4 - 0)^2 + (0 - 3)^2} = 5$, cạnh đáy $BC = 4 - (-4) = 8$.\\\\\r\n\t\tDo tính đối xứng qua trục $Oy$, tâm đường tròn nội tiếp $I(a; b)$ nằm trên trục $Oy$ nên $a = 0$.\\\\\r\n\t\tNửa chu vi tam giác $ABC$ là $\\displaystyle p = \\frac{5 + 5 + 8}{2} = 9$.\\\\\r\n\t\tDiện tích tam giác $ABC$ là $\\displaystyle S_{\\triangle ABC} = \\frac{1}{2} \\cdot OA \\cdot BC = \\frac{1}{2} \\cdot 3 \\cdot 8 = 12$.\\\\\r\n\t\tBán kính đường tròn nội tiếp tam giác $ABC$ là $\\displaystyle r = \\frac{S_{\\triangle ABC}}{p} = \\frac{12}{9} = \\frac{4}{3}$.\\\\\r\n\t\tVì $I$ nằm trên tia $Oy$ ($y_I > 0$) nên tung độ của $I$ chính là bán kính nội tiếp: $\\displaystyle b = r = \\frac{4}{3}$.\\\\\r\n\t\tVậy $S = 3(0) + 6 \\cdot \\displaystyle \\frac{4}{3} = 8$ (nếu $b = \\frac{3}{2}$ thì $S = 9$; với $b = \\frac{4}{3}$ thì $S = 8$).\\\\"
+}

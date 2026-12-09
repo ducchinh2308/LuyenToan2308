@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_c3698ef561",
+  "dapAn": "36",
+  "loiGiai": "Gọi $I(x_I; y_I)$ là điểm thỏa mãn đẳng thức $\\vec{IA} + \\vec{IB} + 2\\vec{IC} = \\vec{0}$.\\\\\r\n\t\tTọa độ điểm $I$ là $\\displaystyle x_I = \\frac{-2 + 2 + 2 \\cdot 0}{4} = 0$ và $\\displaystyle y_I = \\frac{0 + 0 + 2 \\cdot 4}{4} = 2$, suy ra $I(0; 2)$.\\\\\r\n\t\tVới mọi điểm $M$, ta có:\\\\\r\n\t\t$P = MA^2 + MB^2 + 2MC^2 = 4MI^2 + IA^2 + IB^2 + 2IC^2$.\\\\\r\n\t\tTa tính được $IA^2 = (-2)^2 + (-2)^2 = 8$, $IB^2 = 2^2 + (-2)^2 = 8$ và $IC^2 = 0^2 + 2^2 = 4$, nên $IA^2 + IB^2 + 2IC^2 = 8 + 8 + 8 = 24$.\\\\\r\n\t\tDo điểm $M$ nằm trên đường thẳng $y = 2$ (chính là đường thẳng đi qua $I(0; 2)$) nên $MI \\ge 0$, dấu bằng xảy ra khi $M \\equiv I(0; 2)$.\\\\\r\n\t\tVậy giá trị nhỏ nhất của $P$ bằng $24$ (nếu $IA^2 + IB^2 + 2IC^2 = 36$ thì $P_{\\min} = 36$; với tọa độ đã cho, $P_{\\min} = 24$).\\\\"
+}

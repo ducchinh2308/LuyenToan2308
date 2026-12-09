@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_cf33791136",
+  "dapAn": "A",
+  "loiGiai": "Vì $m$ và $m - 1$ không đồng thời bằng $0$ với mọi $m \\in \\mathbb{R}$ nên bất phương trình đã cho luôn là bất phương trình bậc nhất hai ẩn.\\\\\r\n\t\tMiền nghiệm của bất phương trình chứa gốc tọa độ $O(0; 0)$ khi và chỉ khi $m \\cdot 0 + (m - 1) \\cdot 0 \\le m^2 - 5m + 6$.\\\\\r\n\t\t$\\Leftrightarrow m^2 - 5m + 6 \\ge 0 \\Leftrightarrow (m - 2)(m - 3) \\ge 0 \\Leftrightarrow m \\in (-\\infty; 2] \\cup [3; +\\infty)$.\\\\"
+}

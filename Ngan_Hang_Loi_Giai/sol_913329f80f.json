@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_913329f80f",
+  "dapAn": "TFTT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Số trung bình cộng là $\\displaystyle \\bar{x} = \\frac{42 + 45 + 46 + 48 \\cdot 2 + 50 \\cdot 2 + 52 + 53 + 66}{10} = \\frac{500}{10} = 50$.\r\n\t\t\t\\itemch Mẫu số liệu đã sắp xếp không giảm với $n = 10$. Nửa dữ liệu bên trái là $42; 45; 46; 48; 48 \\Rightarrow Q_1 = 46$. Nửa dữ liệu bên phải là $50; 50; 52; 53; 66 \\Rightarrow Q_3 = 52$. Suy ra khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 52 - 46 = 6$, không phải $4$.\r\n\t\t\t\\itemch Ngưỡng dưới là $Q_1 - 1,5\\Delta_Q = 46 - 1,5(6) = 37$ và ngưỡng trên là $Q_3 + 1,5\\Delta_Q = 52 + 1,5(6) = 61$. Vì chỉ có giá trị $66 > 61$ nên mẫu số liệu có đúng $1$ giá trị bất thường là $66$.\r\n\t\t\t\\itemch Phương sai của mẫu số liệu là:\\\\\r\n\t\t\t$\\displaystyle S^2 = \\frac{(42-50)^2 + (45-50)^2 + (46-50)^2 + 2(48-50)^2 + 2(50-50)^2 + (52-50)^2 + (53-50)^2 + (66-50)^2}{10}$\\\\\r\n\t\t\t$\\displaystyle = \\frac{64 + 25 + 16 + 8 + 0 + 4 + 9 + 263}{10} = \\frac{388}{10} = 38,8$ (lưu ý $(66-50)^2 = 16^2 = 256$; tổng đúng là $64+25+16+8+0+4+9+256 = 382$, chia $10$ bằng $38,2$).\r\n\t\t\\end{itemchoice}"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_f2d568dde7",
+  "dapAn": "B",
+  "loiGiai": "Sắp xếp mẫu số liệu theo thứ tự không giảm ($n = 12$): $0; 0; 1; 1; 1; 2; 2; 2; 2; 3; 3; 4$.\\\\\r\n\t\tNửa dữ liệu bên phải gồm $6$ giá trị: $2; 2; 2; 3; 3; 4$.\\\\\r\n\t\tTứ phân vị thứ ba là trung vị của nửa dữ liệu bên phải, suy ra $\\displaystyle Q_3 = \\frac{2 + 3}{2} = 2,5$.\\\\"
+}

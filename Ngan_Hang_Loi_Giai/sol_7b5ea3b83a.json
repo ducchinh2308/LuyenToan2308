@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7b5ea3b83a",
+  "dapAn": "A",
+  "loiGiai": "Ta có $\\vec{u} \\cdot \\vec{v} = m$, $\\left|\\vec{u}\\right| = 1$ và $\\left|\\vec{v}\\right| = \\sqrt{m^2 + 1}$.\\\\\r\n\t\tGóc giữa hai véctơ $\\vec{u}$ và $\\vec{v}$ bằng $45^\\circ$ khi và chỉ khi $\\displaystyle \\cos(\\vec{u}, \\vec{v}) = \\cos 45^\\circ \\Leftrightarrow \\frac{m}{\\sqrt{m^2 + 1}} = \\frac{\\sqrt{2}}{2}$.\\\\\r\n\t\tĐiều kiện $m > 0$. Bình phương hai vế ta được $\\displaystyle \\frac{m^2}{m^2 + 1} = \\frac{1}{2} \\Leftrightarrow 2m^2 = m^2 + 1 \\Leftrightarrow m^2 = 1 \\Leftrightarrow m = 1$ (do $m > 0$).\\\\"
+}

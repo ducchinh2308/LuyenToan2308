@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_875f1ab447",
+  "dapAn": "D",
+  "loiGiai": "Vì $ABCD$ là hình thoi nên $\\vec{DC} = \\vec{AB}$, suy ra $-\\vec{DC} = -\\vec{AB} = \\vec{BA}$.\\\\\r\n\t\tDo đó $\\vec{BA} - \\vec{DC} = \\vec{BA} + \\vec{BA} = 2\\vec{BA}$.\\\\\r\n\t\tVậy $|\\vec{BA} - \\vec{DC}| = |2\\vec{BA}| = 2BA = 2a$.\\\\"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_e82c1aec27",
+  "dapAn": "TTFT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\\itemch Trung điểm $I$ của đoạn thẳng $AB$ có tọa độ $\\displaystyle x_I = \\frac{1 + 4}{2} = \\frac{5}{2}$ và $\\displaystyle y_I = \\frac{3 + 2}{2} = \\frac{5}{2}$, suy ra $I\\left(\\displaystyle \\frac{5}{2}; \\frac{5}{2}\\right)$.\r\n\t\t\t\\itemch Ta có $MA^2 + MB^2 = (\\vec{MI} + \\vec{IA})^2 + (\\vec{MI} + \\vec{IB})^2 = 2MI^2 + IA^2 + IB^2 + 2\\vec{MI}\\cdot(\\vec{IA} + \\vec{IB}) = 2MI^2 + \\displaystyle \\frac{1}{2}AB^2$.\r\n\t\t\t\\itemch Ta có $\\vec{AB} = (3; -1)$, suy ra $AB = \\sqrt{3^2 + (-1)^2} = \\sqrt{10}$, không phải $2\\sqrt{10}$.\r\n\t\t\t\\itemch Từ $2MI^2 + \\displaystyle \\frac{1}{2} \\cdot 10 = 26 \\Leftrightarrow 2MI^2 = 21 \\Leftrightarrow MI^2 = 10,5 \\Leftrightarrow MI = \\sqrt{10,5}$ (không đổi).\r\n\t\t\\end{itemchoice}"
+}
