@@ -1,0 +1,139 @@
+{
+  "maDe": "K10-CK1-2627-THUTHIEM-TRACNGHIEM-DE-1",
+  "tenDe": "K10-CK1-2627-THUTHIEM-TRACNGHIEM-DE-1",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D1N1-5]",
+      "maCau": "q_8aacb15a5f",
+      "ma_goc": "2612-1622",
+      "kieuCau": "TN",
+      "cauDan": "Phủ định của mệnh đề $P\\colon$ ``$\\forall x \\in \\mathbb{R}, x^2 + 1 > 0$'' là",
+      "paA": "$\\overline{P}\\colon$ ``$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0$''",
+      "paB": "$\\overline{P}\\colon$ ``$\\exists x \\in \\mathbb{R}, x^2 + 1 < 0$''",
+      "paC": "$\\overline{P}\\colon$ ``$\\forall x \\in \\mathbb{R}, x^2 + 1 \\le 0$''",
+      "paD": "$\\overline{P}\\colon$ ``$\\forall x \\in \\mathbb{R}, x^2 + 1 < 0$''"
+    },
+    {
+      "id_Cau": "[0H5H2-2]",
+      "maCau": "q_8d3de48b9c",
+      "ma_goc": "2612-1623",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình bình hành $ABCD$. Khẳng định nào sau đây \\textbf{sai}?",
+      "paA": "$\\vec{AB} + \\vec{BC} = \\vec{AC}$",
+      "paB": "$\\vec{BA} + \\vec{BC} = \\vec{BD}$",
+      "paC": "$\\vec{AB} + \\vec{CD} = \\vec{AC}$",
+      "paD": "$\\vec{AB} + \\vec{AD} = \\vec{AC}$"
+    },
+    {
+      "id_Cau": "[0D1N3-3]",
+      "maCau": "q_1a75f8e58c",
+      "ma_goc": "2612-1624",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai tập hợp $A = [-2;4)$ và $B = (1;6]$. Tập hợp $A \\cap B$ là",
+      "paA": "$[-2;1]$",
+      "paB": "$[4;6]$",
+      "paC": "$(1;4)$",
+      "paD": "$[-2;6]$"
+    },
+    {
+      "id_Cau": "[0D1N3-4]",
+      "maCau": "q_0766afa1d8",
+      "ma_goc": "2612-1625",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai tập hợp $A = (-\\infty;3]$ và $B = (0;5)$. Tập hợp $A \\setminus B$ là",
+      "paA": "$(-\\infty;0]$",
+      "paB": "$(-\\infty;0)$",
+      "paC": "$(3;5)$",
+      "paD": "$[3;5)$"
+    },
+    {
+      "id_Cau": "[0D6N3-2]",
+      "maCau": "q_82c8a6d876",
+      "ma_goc": "2612-1626",
+      "kieuCau": "TN",
+      "cauDan": "Công thức tính số trung bình $\\overline{x}$ của mẫu số liệu kích thước $N$ gồm các giá trị $x_1, x_2, \\ldots, x_N$ là",
+      "paA": "$\\displaystyle \\overline{x} = \\frac{x_1 + x_2 + \\ldots + x_N}{N}$",
+      "paB": "$\\overline{x} = x_1 + x_2 + \\ldots + x_N$",
+      "paC": "$\\displaystyle \\overline{x} = \\frac{x_1 + x_N}{2}$",
+      "paD": "$\\displaystyle \\overline{x} = \\frac{x_1^2 + x_2^2 + \\ldots + x_N^2}{N}$"
+    },
+    {
+      "id_Cau": "[0D1N2-3]",
+      "maCau": "q_c565145258",
+      "ma_goc": "2612-1627",
+      "kieuCau": "TN",
+      "cauDan": "Tập hợp $M = \\{x \\in \\mathbb{R} \\mid -3 < x \\le 5\\}$ được viết dưới dạng khoảng, đoạn, nửa khoảng là",
+      "paA": "$[-3;5]$",
+      "paB": "$[-3;5)$",
+      "paC": "$(-3;5)$",
+      "paD": "$(-3;5]$"
+    },
+    {
+      "id_Cau": "[0H5H2-4]",
+      "maCau": "q_be5ad6609e",
+      "ma_goc": "2612-1628",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình vuông $ABCD$ tâm $O$ có cạnh bằng $a$. Độ dài của vectơ $\\vec{AB} + \\vec{OD}$ bằng",
+      "paA": "$2a$",
+      "paB": "$a\\sqrt{2}$",
+      "paC": "$\\displaystyle \\frac{a\\sqrt{2}}{2}$",
+      "paD": "$a$"
+    },
+    {
+      "id_Cau": "[0D6N4-4]",
+      "maCau": "q_26b274c906",
+      "ma_goc": "2612-1629",
+      "kieuCau": "TN",
+      "cauDan": "Một mẫu số liệu có phương sai bằng $16$. Độ lệch chuẩn của mẫu số liệu đó là",
+      "paA": "$2$",
+      "paB": "$8$",
+      "paC": "$4$",
+      "paD": "$256$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_8ada8cecdc",
+      "ma_goc": "2612-1630",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho đoạn thẳng $AB$ với $A(4;-2)$ và $B(-2;6)$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là",
+      "paA": "$(3;-4)$",
+      "paB": "$(2;4)$",
+      "paC": "$(1;2)$",
+      "paD": "$(-3;4)$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_2f04134a0b",
+      "ma_goc": "2612-1631",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;-3)$ và $B(-1;4)$. Tọa độ của vectơ $\\vec{AB}$ là",
+      "paA": "$(-3;1)$",
+      "paB": "$(3;-7)$",
+      "paC": "$(-3;7)$",
+      "paD": "$(1;1)$"
+    },
+    {
+      "id_Cau": "[0D2N1-1]",
+      "maCau": "q_074efd9c4c",
+      "ma_goc": "2612-1632",
+      "kieuCau": "TN",
+      "cauDan": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?",
+      "paA": "$x^2 + 2y \\le 3$",
+      "paB": "$2xy - 5 < 0$",
+      "paC": "$3x - y + 4 > 0$",
+      "paD": "$x + 2y - z \\ge 1$"
+    },
+    {
+      "id_Cau": "[0D2N1-1]",
+      "maCau": "q_027266bc85",
+      "ma_goc": "2612-1633",
+      "kieuCau": "TN",
+      "cauDan": "Cặp số nào sau đây là nghiệm của bất phương trình $2x - 3y > 5$?",
+      "paA": "$(0;0)$",
+      "paB": "$(2;-1)$",
+      "paC": "$(4;1)$",
+      "paD": "$(1;-1)$"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_d89ea4ee47",
+  "dapAn": "A",
+  "loiGiai": "Phủ định của mệnh đề ``$\\forall x \\in \\mathbb{R}, x^2 + 1 > 0$'' là ``$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0$''."
+}

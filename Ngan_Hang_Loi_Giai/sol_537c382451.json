@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_537c382451",
+  "dapAn": "C",
+  "loiGiai": "Vì $O$ là trung điểm của $BD$ nên $\\vec{OD} = \\vec{BO}$.\\\\\r\n\t\tSuy ra $\\vec{AB} + \\vec{OD} = \\vec{AB} + \\vec{BO} = \\vec{AO}$.\\\\\r\n\t\tDo đó $\\displaystyle \\left|\\vec{AB} + \\vec{OD}\\right| = AO = \\frac{AC}{2} = \\frac{a\\sqrt{2}}{2}$."
+}
