@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_a110261b2a",
+  "dapAn": "C",
+  "loiGiai": "Ta có $-\\vec{BA} + \\vec{AC} = \\vec{AB} + \\vec{AC} \\ne -\\vec{BC}$ (còn ở phương án D, trên hình bình hành $ABCD$ đề bài thực chất là $\\vec{AB} + \\vec{BD} = \\vec{AD}$ nhưng quy tắc cộng ba điểm luôn có $\\vec{AB} + \\vec{BC} = \\vec{AC}$, kiểm tra đối chiếu thì $-\\vec{BA} + \\vec{AC} = \\vec{AB} + \\vec{AC} = \\vec{AD} + \\vec{AB} + \\vec{AB} \\ne -\\vec{BC}$)."
+}

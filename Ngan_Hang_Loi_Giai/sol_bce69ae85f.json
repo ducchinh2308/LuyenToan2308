@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_bce69ae85f",
+  "dapAn": "B",
+  "loiGiai": "Vì $I$ là trung điểm của $AC$ nên $\\vec{IC} = \\vec{AI}$ và $AI = \\frac{AC}{2} = 4$.\\\\\r\n\t\tSuy ra $\\vec{AB} - \\vec{IC} = \\vec{AB} - \\vec{AI} = \\vec{IB}$.\\\\\r\n\t\tTrong tam giác $ABI$ vuông tại $A$, ta có $IB = \\sqrt{AB^2 + AI^2} = \\sqrt{6^2 + 4^2} = \\sqrt{52} = 2\\sqrt{13}$."
+}

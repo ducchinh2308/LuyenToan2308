@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_34b3e1ae04",
+  "dapAn": "C",
+  "loiGiai": "Phủ định của mệnh đề ``$\\forall n \\in \\mathbb{N}, n^2 \\ge n$'' là ``$\\exists n \\in \\mathbb{N}, n^2 < n$''."
+}

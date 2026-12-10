@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_461dc3038c",
+  "dapAn": "A",
+  "loiGiai": "Độ lệch chuẩn của mẫu số liệu $x_1, x_2, \\ldots, x_n$ có số trung bình $\\overline{x}$ là $\\displaystyle s = \\sqrt{\\frac{(x_1 - \\overline{x})^2 + (x_2 - \\overline{x})^2 + \\ldots + (x_n - \\overline{x})^2}{n}}$."
+}
