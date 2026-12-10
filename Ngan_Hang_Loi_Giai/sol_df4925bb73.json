@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_df4925bb73",
+  "dapAn": "A",
+  "loiGiai": "Vì $M$ là trung điểm của $BC$ nên $\\vec{BM} = \\vec{MC}$.\\\\\r\n\t\tSuy ra $\\vec{CA} + \\vec{BM} = \\vec{CA} + \\vec{MC} = \\vec{MA}$.\\\\\r\n\t\tDo đó $\\displaystyle \\left|\\vec{CA} + \\vec{BM}\\right| = MA = \\frac{a\\sqrt{3}}{2}$."
+}

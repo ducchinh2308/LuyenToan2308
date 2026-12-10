@@ -1,0 +1,139 @@
+{
+  "maDe": "K10-CK1-2627-THUTHIEM-TRACNGHIEM-DE-2",
+  "tenDe": "K10-CK1-2627-THUTHIEM-TRACNGHIEM-DE-2",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D6N4-4]",
+      "maCau": "q_51801594f2",
+      "ma_goc": "2612-1634",
+      "kieuCau": "TN",
+      "cauDan": "Một mẫu số liệu có độ lệch chuẩn bằng $2{,}5$. Phương sai của mẫu số liệu đó là",
+      "paA": "$12{,}5$",
+      "paB": "$1{,}58$",
+      "paC": "$5$",
+      "paD": "$6{,}25$"
+    },
+    {
+      "id_Cau": "[0D1N1-5]",
+      "maCau": "q_4545b30dca",
+      "ma_goc": "2612-1635",
+      "kieuCau": "TN",
+      "cauDan": "Lập mệnh đề phủ định của mệnh đề $Q\\colon$ ``$\\exists x \\in \\mathbb{Q}, x^2 = 2$''.",
+      "paA": "$\\overline{Q}\\colon$ ``$\\forall x \\in \\mathbb{Q}, x^2 = 2$''",
+      "paB": "$\\overline{Q}\\colon$ ``$\\exists x \\in \\mathbb{Q}, x^2 \\ne 2$''",
+      "paC": "$\\overline{Q}\\colon$ ``$\\forall x \\notin \\mathbb{Q}, x^2 = 2$''",
+      "paD": "$\\overline{Q}\\colon$ ``$\\forall x \\in \\mathbb{Q}, x^2 \\ne 2$''"
+    },
+    {
+      "id_Cau": "[0D2N1-1]",
+      "maCau": "q_e0dcd4ac47",
+      "ma_goc": "2612-1636",
+      "kieuCau": "TN",
+      "cauDan": "Bất phương trình nào sau đây \\textbf{không} phải là bất phương trình bậc nhất hai ẩn?",
+      "paA": "$3x - 2y^2 > 4$",
+      "paB": "$\\displaystyle \\frac{1}{2}x + y \\ge 0$",
+      "paC": "$x - 5y < 2$",
+      "paD": "$-x + 3y \\le 7$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_3741cc3e52",
+      "ma_goc": "2612-1637",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(3;-4)$, $C(5;8)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là",
+      "paA": "$(3;-2)$",
+      "paB": "$(4;2)$",
+      "paC": "$(3;2)$",
+      "paD": "$(9;6)$"
+    },
+    {
+      "id_Cau": "[0D1N3-4]",
+      "maCau": "q_afb0690c11",
+      "ma_goc": "2612-1638",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai tập hợp $A = [-1;4)$ và $B = [2;7]$. Tập hợp $B \\setminus A$ là",
+      "paA": "$[4;7]$",
+      "paB": "$(4;7]$",
+      "paC": "$[-1;2)$",
+      "paD": "$[-1;2]$"
+    },
+    {
+      "id_Cau": "[0D1N3-3]",
+      "maCau": "q_860b18510b",
+      "ma_goc": "2612-1639",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai tập hợp $A = (-3;2]$ và $B = (0;5)$. Tập hợp $A \\cup B$ là",
+      "paA": "$(0;2]$",
+      "paB": "$(-3;5)$",
+      "paC": "$[-3;5]$",
+      "paD": "$(0;2)$"
+    },
+    {
+      "id_Cau": "[0D1N2-3]",
+      "maCau": "q_92cb447e87",
+      "ma_goc": "2612-1640",
+      "kieuCau": "TN",
+      "cauDan": "Tập hợp $K = \\{x \\in \\mathbb{R} \\mid x \\ge -4\\}$ được viết dưới dạng khoảng, đoạn, nửa khoảng là",
+      "paA": "$(-4;+\\infty)$",
+      "paB": "$[-4;+\\infty)$",
+      "paC": "$(-\\infty;-4]$",
+      "paD": "$(-\\infty;-4)$"
+    },
+    {
+      "id_Cau": "[0D6N4-4]",
+      "maCau": "q_765b68945f",
+      "ma_goc": "2612-1641",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu $x_1, x_2, \\ldots, x_n$ có số trung bình là $\\overline{x}$. Công thức tính phương sai $s^2$ của mẫu số liệu này là",
+      "paA": "$\\displaystyle s^2 = \\frac{(x_1 - \\overline{x})^2 + (x_2 - \\overline{x})^2 + \\ldots + (x_n - \\overline{x})^2}{n}$",
+      "paB": "$\\displaystyle s^2 = \\sqrt{\\frac{(x_1 - \\overline{x})^2 + (x_2 - \\overline{x})^2 + \\ldots + (x_n - \\overline{x})^2}{n}}$",
+      "paC": "$\\displaystyle s^2 = \\frac{x_1^2 + x_2^2 + \\ldots + x_n^2}{n}$",
+      "paD": "$\\displaystyle s^2 = \\frac{(x_1 - \\overline{x}) + (x_2 - \\overline{x}) + \\ldots + (x_n - \\overline{x})}{n}$"
+    },
+    {
+      "id_Cau": "[0H5H2-4]",
+      "maCau": "q_6aa7f80fe9",
+      "ma_goc": "2612-1642",
+      "kieuCau": "TN",
+      "cauDan": "Cho tam giác đều $ABC$ có cạnh bằng $a$ và $M$ là trung điểm của cạnh $BC$. Độ dài của vectơ $\\vec{CA} + \\vec{BM}$ bằng",
+      "paA": "$\\displaystyle \\frac{a\\sqrt{3}}{2}$",
+      "paB": "$\\displaystyle \\frac{a}{2}$",
+      "paC": "$a\\sqrt{3}$",
+      "paD": "$a$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_9ce35cf370",
+      "ma_goc": "2612-1643",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng tọa độ $Oxy$, cho vectơ $\\vec{a} = 3\\vec{i} - 5\\vec{j}$. Tọa độ của vectơ $\\vec{a}$ là",
+      "paA": "$(3;5)$",
+      "paB": "$(3;-5)$",
+      "paC": "$(-5;3)$",
+      "paD": "$(-3;5)$"
+    },
+    {
+      "id_Cau": "[0H5H2-2]",
+      "maCau": "q_46e271b005",
+      "ma_goc": "2612-1644",
+      "kieuCau": "TN",
+      "cauDan": "Cho ba điểm $A, B, C$ phân biệt. Khẳng định nào sau đây \\textbf{sai}?",
+      "paA": "$\\vec{BC} - \\vec{AC} = \\vec{AB}$",
+      "paB": "$\\vec{AB} + \\vec{CA} = \\vec{CB}$",
+      "paC": "$\\vec{AB} + \\vec{BC} = \\vec{AC}$",
+      "paD": "$\\vec{AB} - \\vec{AC} = \\vec{CB}$"
+    },
+    {
+      "id_Cau": "[0D2N1-1]",
+      "maCau": "q_b56977a5fe",
+      "ma_goc": "2612-1645",
+      "kieuCau": "TN",
+      "cauDan": "Cặp số nào sau đây là nghiệm của bất phương trình $x + 4y \\le -2$?",
+      "paA": "$(0;0)$",
+      "paB": "$(1;0)$",
+      "paC": "$(2;-1)$",
+      "paD": "$(-1;1)$"
+    }
+  ]
+}
