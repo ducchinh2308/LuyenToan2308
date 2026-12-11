@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-10T10:27:16.804Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_d89ea4ee47",
+      "dapAn": "A",
+      "loiGiaiHtml": "Phủ định của mệnh đề ``$\\forall x \\in \\mathbb{R}, x^2 + 1 > 0$'' là ``$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0$''."
+    },
+    {
+      "maBaoMat": "sol_7f0baed1e0",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $ABCD$ là hình bình hành nên $\\vec{CD} = \\vec{BA}$, do đó $\\vec{AB} + \\vec{CD} = \\vec{AB} + \\vec{BA} = \\vec{0} \\ne \\vec{AC}$."
+    },
+    {
+      "maBaoMat": "sol_94c1a1e79b",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $A \\cap B = [-2;4) \\cap (1;6] = (1;4)$."
+    },
+    {
+      "maBaoMat": "sol_87c11c5c29",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $A \\setminus B = (-\\infty;3] \\setminus (0;5) = (-\\infty;0]$."
+    },
+    {
+      "maBaoMat": "sol_7b0f8335ad",
+      "dapAn": "A",
+      "loiGiaiHtml": "Số trung bình của mẫu số liệu kích thước $N$ gồm các giá trị $x_1, x_2, \\ldots, x_N$ được tính bởi $\\displaystyle \\overline{x} = \\frac{x_1 + x_2 + \\ldots + x_N}{N}$."
+    },
+    {
+      "maBaoMat": "sol_e5ddd5e252",
+      "dapAn": "D",
+      "loiGiaiHtml": "Tập hợp $\\{x \\in \\mathbb{R} \\mid -3 < x \\le 5\\}$ viết dưới dạng nửa khoảng là $(-3;5]$."
+    },
+    {
+      "maBaoMat": "sol_537c382451",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $O$ là trung điểm của $BD$ nên $\\vec{OD} = \\vec{BO}$.\\\\\r\n\t\tSuy ra $\\vec{AB} + \\vec{OD} = \\vec{AB} + \\vec{BO} = \\vec{AO}$.\\\\\r\n\t\tDo đó $\\displaystyle \\left|\\vec{AB} + \\vec{OD}\\right| = AO = \\frac{AC}{2} = \\frac{a\\sqrt{2}}{2}$."
+    },
+    {
+      "maBaoMat": "sol_1748a48304",
+      "dapAn": "C",
+      "loiGiaiHtml": "Độ lệch chuẩn là căn bậc hai số học của phương sai: $s = \\sqrt{16} = 4$."
+    },
+    {
+      "maBaoMat": "sol_8c8dac9416",
+      "dapAn": "C",
+      "loiGiaiHtml": "Tọa độ trung điểm $I$ của $AB$ là $\\displaystyle I\\left(\\frac{4 + (-2)}{2}; \\frac{-2 + 6}{2}\\right) = (1;2)$."
+    },
+    {
+      "maBaoMat": "sol_feab7dd2a4",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\vec{AB} = (-1 - 2; 4 - (-3)) = (-3;7)$."
+    },
+    {
+      "maBaoMat": "sol_1d376ab398",
+      "dapAn": "C",
+      "loiGiaiHtml": "Bất phương trình $3x - y + 4 > 0$ có dạng $ax + by + c > 0$ với $a = 3$, $b = -1$ nên là bất phương trình bậc nhất hai ẩn."
+    },
+    {
+      "maBaoMat": "sol_5fff5ac8eb",
+      "dapAn": "B",
+      "loiGiaiHtml": "Thay $(2;-1)$ vào vế trái: $2\\cdot 2 - 3\\cdot(-1) = 7 > 5$ (thỏa mãn)."
+    }
+  ]
+}

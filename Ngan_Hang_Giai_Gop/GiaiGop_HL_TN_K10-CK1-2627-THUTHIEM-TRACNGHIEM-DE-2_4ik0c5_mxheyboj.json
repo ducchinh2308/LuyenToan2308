@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-10T10:27:48.258Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_aafcb3f1f0",
+      "dapAn": "D",
+      "loiGiaiHtml": "Phương sai bằng bình phương độ lệch chuẩn: $s^2 = (2{,}5)^2 = 6{,}25$."
+    },
+    {
+      "maBaoMat": "sol_bbbac12c1f",
+      "dapAn": "D",
+      "loiGiaiHtml": "Phủ định của mệnh đề ``$\\exists x \\in \\mathbb{Q}, x^2 = 2$'' là ``$\\forall x \\in \\mathbb{Q}, x^2 \\ne 2$''."
+    },
+    {
+      "maBaoMat": "sol_d3cc1d0036",
+      "dapAn": "A",
+      "loiGiaiHtml": "Bất phương trình $3x - 2y^2 > 4$ chứa $y^2$ nên không phải là bất phương trình bậc nhất hai ẩn."
+    },
+    {
+      "maBaoMat": "sol_6f3ad4062f",
+      "dapAn": "C",
+      "loiGiaiHtml": "Tọa độ trọng tâm $G$ là $\\displaystyle G\\left(\\frac{1 + 3 + 5}{3}; \\frac{2 + (-4) + 8}{3}\\right) = (3;2)$."
+    },
+    {
+      "maBaoMat": "sol_838ed42388",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $B \\setminus A = [2;7] \\setminus [-1;4) = [4;7]$."
+    },
+    {
+      "maBaoMat": "sol_1f76411c0e",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $A \\cup B = (-3;2] \\cup (0;5) = (-3;5)$."
+    },
+    {
+      "maBaoMat": "sol_a2f4dfb75c",
+      "dapAn": "B",
+      "loiGiaiHtml": "Tập hợp $\\{x \\in \\mathbb{R} \\mid x \\ge -4\\}$ viết dưới dạng nửa khoảng là $[-4;+\\infty)$."
+    },
+    {
+      "maBaoMat": "sol_fd7c29d574",
+      "dapAn": "A",
+      "loiGiaiHtml": "Phương sai của mẫu số liệu $x_1, x_2, \\ldots, x_n$ có số trung bình $\\overline{x}$ là $\\displaystyle s^2 = \\frac{(x_1 - \\overline{x})^2 + (x_2 - \\overline{x})^2 + \\ldots + (x_n - \\overline{x})^2}{n}$."
+    },
+    {
+      "maBaoMat": "sol_df4925bb73",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $M$ là trung điểm của $BC$ nên $\\vec{BM} = \\vec{MC}$.\\\\\r\n\t\tSuy ra $\\vec{CA} + \\vec{BM} = \\vec{CA} + \\vec{MC} = \\vec{MA}$.\\\\\r\n\t\tDo đó $\\displaystyle \\left|\\vec{CA} + \\vec{BM}\\right| = MA = \\frac{a\\sqrt{3}}{2}$."
+    },
+    {
+      "maBaoMat": "sol_88d19743dd",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vectơ $\\vec{a} = 3\\vec{i} - 5\\vec{j}$ có tọa độ là $(3;-5)$."
+    },
+    {
+      "maBaoMat": "sol_2d82fa113d",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $\\vec{BC} - \\vec{AC} = \\vec{BC} + \\vec{CA} = \\vec{BA} \\ne \\vec{AB}$."
+    },
+    {
+      "maBaoMat": "sol_f38f3278f8",
+      "dapAn": "C",
+      "loiGiaiHtml": "Thay $(2;-1)$ vào vế trái: $2 + 4\\cdot(-1) = -2 \\le -2$ (thỏa mãn)."
+    }
+  ]
+}
