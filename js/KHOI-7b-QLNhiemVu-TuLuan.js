@@ -1196,6 +1196,151 @@ window.ham_7b_11_xoa_nhiem_vu_tu_luan = async function (maNhiemVu) {
     }
 };
 
+// // ==============================================================
+// // Hàm 7b.10: Vẽ bảng (Tự Luận)
+// // ==============================================================
+// window.ham_7b_12_ve_bang_nhiem_vu_tu_luan = async function () {
+//     const renderArea = document.getElementById('danh-sach-nv-tl-render');
+//     let dsNV = [...window.BangNhiemVuTLState.duLieu];
+
+//     if (dsNV.length === 0) {
+//         renderArea.innerHTML = `<div style="text-align: center; padding: 30px;"><h4>Chưa có nhiệm vụ tự luận nào.</h4></div>`;
+//         return;
+//     }
+
+//     const nutLopActive = document.querySelector('.btn-loc-lop-tl.active');
+//     const maLopDangChon = nutLopActive ? nutLopActive.getAttribute('onclick').match(/'([^']+)'/)[1] : 'TAT_CA';
+//     const oTimKiem = document.getElementById('input-tim-kiem-qlnv-tl');
+//     const tuKhoa = oTimKiem ? oTimKiem.value.toLowerCase().trim() : '';
+
+//     let dsHienThi = [];
+//     dsNV.forEach(nv => {
+//         const tenNvLower = (nv.ten_nhiem_vu || '').toLowerCase();
+//         let arrLop = [];
+//         try { arrLop = typeof nv.danh_sach_lop === 'string' ? JSON.parse(nv.danh_sach_lop) : (nv.danh_sach_lop || []); } catch (e) { }
+
+//         let hopLeLop = (maLopDangChon === 'TAT_CA') || arrLop.includes(maLopDangChon);
+//         let hopLeTimKiem = (tuKhoa === '' || tenNvLower.includes(tuKhoa) || nv.ma_nhiem_vu.toLowerCase().includes(tuKhoa));
+
+//         if (hopLeLop && hopLeTimKiem) {
+//             nv._arrLop = arrLop;
+//             dsHienThi.push(nv);
+//         }
+//     });
+
+//     if (dsHienThi.length === 0) {
+//         renderArea.innerHTML = `<div style="text-align: center; padding: 30px;"><h4>Không tìm thấy kết quả phù hợp.</h4></div>`;
+//         return;
+//     }
+
+//     // Lấy thông tin đã nộp bài từ bảng ket_qua_tu_luan
+//     let tuDienKQ = {};
+//     const mangMaNVHienThi = dsHienThi.map(nv => nv.ma_nhiem_vu);
+//     try {
+//         if (mangMaNVHienThi.length > 0) {
+//             const { data: dsKQ } = await _supabase.from('ket_qua_tu_luan').select('ma_nhiem_vu, uid_hoc_sinh').in('ma_nhiem_vu', mangMaNVHienThi);
+//             if (dsKQ) {
+//                 dsKQ.forEach(kq => {
+//                     if (!tuDienKQ[kq.ma_nhiem_vu]) tuDienKQ[kq.ma_nhiem_vu] = new Set();
+//                     tuDienKQ[kq.ma_nhiem_vu].add(kq.uid_hoc_sinh);
+//                 });
+//             }
+//         }
+//         if (!window._tempDsHsThongKeTL) {
+//             const { data: dsHS } = await _supabase.from('hoc_sinh').select('uid, danh_sach_ma_lop');
+//             window._tempDsHsThongKeTL = dsHS || [];
+//         }
+//     } catch (e) { console.warn("Lỗi tính toán thống kê TL:", e); }
+
+//     let htmlTable = `
+//         <div style="overflow-x: auto; border: 1px solid #dee2e6; border-radius: 8px;">
+//             <table style="width: 100%; min-width: 1200px; border-collapse: collapse; background: white; font-size: 13px;">
+//                 <thead style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+//                     <tr>
+//                         <th style="padding: 12px; border: 1px solid #eee; width: 40px;">STT</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; width: 160px;">Thao tác</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; width: 110px;">Mã NV</th>
+//                         <th style="padding: 12px; border: 1px solid #eee;">Tên Nhiệm Vụ</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; width: 100px;">Giao Cho</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; width: 70px; text-align: center;">Số lượt</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; text-align: center;">Thời gian</th>
+//                         <th style="padding: 12px; border: 1px solid #eee; text-align: center;">Tình Trạng</th>
+//                     </tr>
+//                 </thead>
+//                 <tbody>
+//     `;
+
+//     const now = new Date();
+//     const fTime = (d) => d ? d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : "-";
+
+//     dsHienThi.forEach((nv, idx) => {
+//         const timeMo = nv.thoi_gian_mo ? new Date(nv.thoi_gian_mo) : null;
+//         const timeDong = nv.thoi_gian_dong ? new Date(nv.thoi_gian_dong) : null;
+
+//         let hienThiLop = nv._arrLop.map(ma => {
+//             const lopObj = window.tempDsLop?.find(l => (l.ma_lop || l.ma || l.id) === ma);
+//             return `<div style="margin-bottom:2px;"><b>${lopObj ? (lopObj.ten_lop || lopObj.ten) : "Lớp ẩn"}</b></div>`;
+//         }).join('');
+
+//         let soDaLam = tuDienKQ[nv.ma_nhiem_vu] ? tuDienKQ[nv.ma_nhiem_vu].size : 0;
+//         let tongGiao = 0;
+//         if (window._tempDsHsThongKeTL) {
+//             let setHS = new Set();
+//             window._tempDsHsThongKeTL.forEach(hs => {
+//                 let lopCuaEm = [];
+//                 try { lopCuaEm = typeof hs.danh_sach_ma_lop === 'string' ? JSON.parse(hs.danh_sach_ma_lop) : (hs.danh_sach_ma_lop || []); } catch (e) { }
+//                 if (lopCuaEm.some(m => nv._arrLop.includes(m))) setHS.add(hs.uid);
+//             });
+//             tongGiao = setHS.size;
+//         }
+//         let soChuaLam = Math.max(0, tongGiao - soDaLam);
+
+
+//         // 🌟 XỬ LÝ CỘT SỐ LƯỢT CHO PHÉP LÀM BÀI
+//         let soLuotHienThi = (!nv.so_luot_lam_bai || nv.so_luot_lam_bai === 0)
+//             ? '<span style="font-size: 18px; font-weight: bold; color: #28a745;" title="Không giới hạn số lượt nộp">∞</span>'
+//             : `<span style="font-weight: bold; color: #d35400; font-size: 14px;">${nv.so_luot_lam_bai}</span>`;
+
+
+//         htmlTable += `
+//             <tr style="border-bottom: 1px solid #eee;" onmouseover="this.style.background='#f0fbfd'" onmouseout="this.style.background='white'">
+//                 <td style="padding: 10px; text-align: center;">${idx + 1}</td>
+//                 <td style="padding: 10px; text-align: center;">
+//                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+//                         <button onclick="ham_7b_7_mo_form_sua_nhiem_vu_tu_luan('${nv.ma_nhiem_vu}')" style="padding: 6px; background: #ffc107; color: #333; border:none; border-radius:4px; font-weight:bold; cursor:pointer; font-size: 11px;">✏️ Sửa</button>
+//                         <button onclick="ham_7b_11_xoa_nhiem_vu_tu_luan('${nv.ma_nhiem_vu}')" style="padding: 6px; background: #dc3545; color: white; border:none; border-radius:4px; font-weight:bold; cursor:pointer; font-size: 11px;">❌ Xóa</button>
+//                         <button onclick="ham_7b_13_thong_ke_nhiem_vu_tu_luan('${nv.ma_nhiem_vu}', '${nv.ten_nhiem_vu.replace(/'/g, "\\'")}')" style="padding: 6px; background: #17a2b8; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;">📊 Tiến độ</button>
+//                         <button onclick="ham_7b_17_mo_giao_dien_cham_bai('${nv.ma_nhiem_vu}')" style="padding: 6px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;">✍️ Chấm bài</button>
+//                     </div>
+//                 </td>
+//                 <td style="padding: 10px; font-weight: bold; color: #17a2b8;">${nv.ma_nhiem_vu}</td>
+//                 <td style="padding: 10px;">
+//                     <div style="font-weight: bold; font-size: 14px;">${nv.ten_nhiem_vu}</div>
+//                     <small style="color:#888;">HL: ${nv.ma_hoc_lieu || 'Không đính kèm đề'}</small>
+//                 </td>
+//                 <td style="padding: 10px; color: #1a73e8;">${hienThiLop}</td>
+//                 <td style="padding: 10px; text-align: center;">${soLuotHienThi}</td>
+//                 <td style="padding: 10px; text-align: center;">
+//                     <div style="font-size: 12px; background: #f8f9fa; padding: 6px; border-radius: 6px; border: 1px solid #e9ecef;">
+//                         <div style="color:#28a745; font-weight:bold;">✅ Nộp bài: ${soDaLam}</div>
+//                         <div style="color:#dc3545; font-weight:bold;">⏳ Chưa nộp: ${soChuaLam}</div>
+//                     </div>
+//                 </td>
+//                 <td style="padding: 10px; text-align: center; font-size: 12px;">
+//                     <span style="color:#28a745">Mở: ${fTime(timeMo)}</span><br>
+//                     <span style="color:#dc3545">Đóng: ${fTime(timeDong)}</span>
+//                 </td>
+//                 <td style="padding: 10px; text-align: center;">
+//                     ${nv.trang_thai == 0 ? '<span style="color:#dc3545; font-weight:bold;">⏸️ ĐÃ KHÓA</span>' : (timeDong && now > timeDong ? '<span style="color:#dc3545; font-weight:bold;">🛑 HẾT HẠN</span>' : '<span style="color:#28a745; font-weight:bold;">▶️ NHẬN BÀI</span>')}
+//                 </td>
+//             </tr>
+//         `;
+//     });
+
+//     htmlTable += `</tbody></table></div>`;
+//     renderArea.innerHTML = htmlTable;
+// };
+
 // ==============================================================
 // Hàm 7b.10: Vẽ bảng (Tự Luận)
 // ==============================================================
@@ -1233,22 +1378,50 @@ window.ham_7b_12_ve_bang_nhiem_vu_tu_luan = async function () {
         return;
     }
 
-    // Lấy thông tin đã nộp bài từ bảng ket_qua_tu_luan
+    // Lấy thông tin đã nộp bài từ bảng ket_qua_tu_luan (phân trang tránh giới hạn 1000 dòng của Supabase)
     let tuDienKQ = {};
     const mangMaNVHienThi = dsHienThi.map(nv => nv.ma_nhiem_vu);
     try {
         if (mangMaNVHienThi.length > 0) {
-            const { data: dsKQ } = await _supabase.from('ket_qua_tu_luan').select('ma_nhiem_vu, uid_hoc_sinh').in('ma_nhiem_vu', mangMaNVHienThi);
-            if (dsKQ) {
+            let from = 0;
+            const pageSize = 1000;
+            while (true) {
+                const { data: dsKQ, error: errKQ } = await _supabase
+                    .from('ket_qua_tu_luan')
+                    .select('ma_nhiem_vu, uid_hoc_sinh')
+                    .in('ma_nhiem_vu', mangMaNVHienThi)
+                    .range(from, from + pageSize - 1);
+
+                if (errKQ) {
+                    console.warn("Lỗi tải ket_qua_tu_luan:", errKQ);
+                    break;
+                }
+                if (!dsKQ || dsKQ.length === 0) break;
+
                 dsKQ.forEach(kq => {
                     if (!tuDienKQ[kq.ma_nhiem_vu]) tuDienKQ[kq.ma_nhiem_vu] = new Set();
                     tuDienKQ[kq.ma_nhiem_vu].add(kq.uid_hoc_sinh);
                 });
+
+                if (dsKQ.length < pageSize) break;
+                from += pageSize;
             }
         }
         if (!window._tempDsHsThongKeTL) {
-            const { data: dsHS } = await _supabase.from('hoc_sinh').select('uid, danh_sach_ma_lop');
-            window._tempDsHsThongKeTL = dsHS || [];
+            let allHS = [];
+            let fromHS = 0;
+            const pageSizeHS = 1000;
+            while (true) {
+                const { data: dsHS, error: errHS } = await _supabase
+                    .from('hoc_sinh')
+                    .select('uid, danh_sach_ma_lop')
+                    .range(fromHS, fromHS + pageSizeHS - 1);
+                if (errHS || !dsHS || dsHS.length === 0) break;
+                allHS = allHS.concat(dsHS);
+                if (dsHS.length < pageSizeHS) break;
+                fromHS += pageSizeHS;
+            }
+            window._tempDsHsThongKeTL = allHS;
         }
     } catch (e) { console.warn("Lỗi tính toán thống kê TL:", e); }
 
@@ -1282,25 +1455,26 @@ window.ham_7b_12_ve_bang_nhiem_vu_tu_luan = async function () {
             return `<div style="margin-bottom:2px;"><b>${lopObj ? (lopObj.ten_lop || lopObj.ten) : "Lớp ẩn"}</b></div>`;
         }).join('');
 
-        let soDaLam = tuDienKQ[nv.ma_nhiem_vu] ? tuDienKQ[nv.ma_nhiem_vu].size : 0;
-        let tongGiao = 0;
+        let setHS = new Set();
         if (window._tempDsHsThongKeTL) {
-            let setHS = new Set();
             window._tempDsHsThongKeTL.forEach(hs => {
                 let lopCuaEm = [];
                 try { lopCuaEm = typeof hs.danh_sach_ma_lop === 'string' ? JSON.parse(hs.danh_sach_ma_lop) : (hs.danh_sach_ma_lop || []); } catch (e) { }
                 if (lopCuaEm.some(m => nv._arrLop.includes(m))) setHS.add(hs.uid);
             });
-            tongGiao = setHS.size;
         }
+        let tongGiao = setHS.size;
+        let setKQ = tuDienKQ[nv.ma_nhiem_vu] || new Set();
+        let soDaLam = 0;
+        setHS.forEach(uid => {
+            if (setKQ.has(uid)) soDaLam++;
+        });
         let soChuaLam = Math.max(0, tongGiao - soDaLam);
-
 
         // 🌟 XỬ LÝ CỘT SỐ LƯỢT CHO PHÉP LÀM BÀI
         let soLuotHienThi = (!nv.so_luot_lam_bai || nv.so_luot_lam_bai === 0)
             ? '<span style="font-size: 18px; font-weight: bold; color: #28a745;" title="Không giới hạn số lượt nộp">∞</span>'
             : `<span style="font-weight: bold; color: #d35400; font-size: 14px;">${nv.so_luot_lam_bai}</span>`;
-
 
         htmlTable += `
             <tr style="border-bottom: 1px solid #eee;" onmouseover="this.style.background='#f0fbfd'" onmouseout="this.style.background='white'">
@@ -1340,6 +1514,8 @@ window.ham_7b_12_ve_bang_nhiem_vu_tu_luan = async function () {
     htmlTable += `</tbody></table></div>`;
     renderArea.innerHTML = htmlTable;
 };
+
+
 
 // // =====================================================================
 // // Hàm 7b.15: Bảng thống kê (Tầng 1)
