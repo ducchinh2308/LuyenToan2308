@@ -1,0 +1,85 @@
+{
+  "thoiGianGhep": "2026-12-14T13:26:13.477Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_d93667b19c",
+      "dapAn": "D",
+      "loiGiaiHtml": "Từ bảng xét dấu, đạo hàm $f'(x)$ đổi dấu $4$ lần khi qua các điểm $x = -4$, $x = -3$, $x = -2$, $x = -1$ nên hàm số $y = f(x)$ có $4$ điểm cực trị."
+    },
+    {
+      "maBaoMat": "sol_285a234310",
+      "dapAn": "D",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_285a234310_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTứ giác $ABC'D'$ có $AB \\parallel C'D'$ và $AB = C'D'$ nên là hình bình hành, suy ra $AD' \\parallel BC'$.\\\\\r\n\t\tTương tự, $BDD'B'$ là hình bình hành nên $B'D' \\parallel BD$.\\\\\r\n\t\tTrong mặt phẳng $(AB'D')$, hai đường thẳng cắt nhau $AD', B'D'$ lần lượt song song với hai đường thẳng cắt nhau $BC', BD$ trong $(BC'D)$, suy ra $(AB'D') \\parallel (BC'D)$."
+    },
+    {
+      "maBaoMat": "sol_c190096b67",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $2\\sin x - 1 = 0 \\Leftrightarrow \\sin x = \\displaystyle \\frac{1}{2} \\Leftrightarrow \\left[\\begin{array}{l} x = \\displaystyle \\frac{\\pi}{6} + k2\\pi \\\\ x = \\displaystyle \\frac{5\\pi}{6} + k2\\pi \\end{array}\\right.$ ($k \\in \\mathbb{Z}$)."
+    },
+    {
+      "maBaoMat": "sol_0f76a2395e",
+      "dapAn": "D",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_0f76a2395e_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tVì $CD \\parallel AB$ nên $(BA', CD) = (BA', AB) = \\widehat{A'BA} = 45^\\circ$ (do $ABB'A'$ là hình vuông)."
+    },
+    {
+      "maBaoMat": "sol_8a27a09a53",
+      "dapAn": "C",
+      "loiGiaiHtml": "Theo quy tắc hình hộp, $\\vec{BA} + \\vec{BC} + \\vec{BB'} = \\vec{BD'}$."
+    },
+    {
+      "maBaoMat": "sol_2a5c42d17a",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên, $y' < 0$ trên khoảng $(-1; 1)$ nên hàm số $y = f(x)$ nghịch biến trên khoảng $(-1; 1)$."
+    },
+    {
+      "maBaoMat": "sol_1c4f59c471",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $4^{x + 1} = 64 \\Leftrightarrow 4^{x + 1} = 4^3 \\Leftrightarrow x + 1 = 3 \\Leftrightarrow x = 2$."
+    },
+    {
+      "maBaoMat": "sol_7cd1ff1c1d",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $u_4 = u_1 + 3d \\Leftrightarrow 21 = 3 + 3d \\Leftrightarrow d = 6$."
+    },
+    {
+      "maBaoMat": "sol_47d72d17f3",
+      "dapAn": "D",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_47d72d17f3_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tVì $ACC'A'$ là hình bình hành nên $\\vec{A'C'} = \\vec{AC}$, suy ra $\\vec{BA} + \\vec{A'C'} = \\vec{BA} + \\vec{AC} = \\vec{BC}$."
+    },
+    {
+      "maBaoMat": "sol_d4d443dbc7",
+      "dapAn": "D",
+      "loiGiaiHtml": "Vì $\\displaystyle \\lim_{x \\to 1^+} \\frac{3x + 6}{x - 1} = +\\infty$ và $\\displaystyle \\lim_{x \\to 1^-} \\frac{3x + 6}{x - 1} = -\\infty$ nên đường tiệm cận đứng của đồ thị hàm số đã cho là $x = 1$."
+    },
+    {
+      "maBaoMat": "sol_2a7dd68a70",
+      "dapAn": "B",
+      "loiGiaiHtml": "Dựa vào đồ thị trên đoạn $[-1; 5]$, ta có $\\displaystyle \\max_{[-1; 5]} f(x) = 3$ và $\\displaystyle \\min_{[-1; 5]} f(x) = -2$.\\\\\r\n\t\tVậy tổng giá trị lớn nhất và giá trị nhỏ nhất bằng $3 + (-2) = 1$."
+    },
+    {
+      "maBaoMat": "sol_c90ee8a18f",
+      "dapAn": "C",
+      "loiGiaiHtml": "Cỡ mẫu $n = 58 \\Rightarrow \\displaystyle \\frac{n}{2} = 29$. Nhóm chứa trung vị là $[60; 70)$ với tần số tích lũy trước đó là $5 + 8 = 13$, tần số nhóm là $25$ và độ dài $h = 10$:\r\n\t\t$$M_e = 60 + \\frac{29 - 13}{25} \\cdot 10 = 66,4.$$"
+    },
+    {
+      "maBaoMat": "sol_c51f58eb47",
+      "dapAn": "FFTT",
+      "loiGiaiHtml": "\\begin{itemchoice}\r\n\t\t\t\\itemch Ta có $y' = -3x^2 - 6x$.\r\n\t\t\t\\itemch Cho $y' = 0 \\Leftrightarrow -3x^2 - 6x = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 0 \\Rightarrow y = 2 \\\\ x = -2 \\Rightarrow y = -2. \\end{array}\\right.$\r\n\t\t\t\\begin{center}\r\n\t\t\t\t<img src='HinhAnh/sol_c51f58eb47_lg_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\t\\end{center}\r\n\t\t\tĐồ thị $(C)$ có hai điểm cực trị $A(0; 2)$ và $B(-2; -2)$. Đường thẳng $AB$ đi qua $A, B$ có phương trình:\r\n\t\t\t$$\\frac{x - 0}{-2 - 0} = \\frac{y - 2}{-2 - 2} \\Leftrightarrow 2x - y + 2 = 0.$$\r\n\t\t\t\\itemch\r\n\t\t\t\\begin{center}\r\n\t\t\t\t<img src='HinhAnh/sol_c51f58eb47_lg_tikz_2.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\t\\end{center}\r\n\t\t\tTa có $OA = 2$ và khoảng cách từ $B(-2; -2)$ đến trục $Oy$ là $\\mathrm{d}(B, Oy) = |x_B| = 2$.\\\\\r\n\t\t\tDiện tích tam giác $AOB$ là $S_{\\triangle OAB} = \\displaystyle \\frac{1}{2} \\cdot OA \\cdot \\mathrm{d}(B, Oy) = \\frac{1}{2} \\cdot 2 \\cdot 2 = 2$.\r\n\t\t\t\\itemch Dựa vào bảng biến thiên, hàm số đồng biến trên khoảng $(-2; 0)$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_ece6834919",
+      "dapAn": "TTFF",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_ece6834919_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Vì $SM \\perp (MNPQ)$ nên $MP$ là hình chiếu vuông góc của $SP$ lên $(MNPQ)$, suy ra góc hợp bởi $SP$ và $(MNPQ)$ là $\\widehat{SPM}$.\\\\\r\n\t\t\tTrong tam giác $SMP$ vuông tại $M$, có $MP = a\\sqrt{2}$ nên $\\tan\\widehat{SPM} = \\displaystyle \\frac{SM}{MP} = \\frac{a\\sqrt{6}}{a\\sqrt{2}} = \\sqrt{3} \\Rightarrow \\widehat{SPM} = 60^\\circ$.\r\n\t\t\t\\itemch Qua $N$ kẻ đường thẳng song song với $MP$, cắt đường thẳng $PQ$ tại $K$ ($P$ là trung điểm của $QK$). Khi đó $MP \\parallel (SNK)$, nên $\\mathrm{d}(MP, SN) = \\mathrm{d}(M, (SNK))$.\\\\\r\n\t\t\tTa có $S_{\\triangle MNK} = \\displaystyle \\frac{1}{2}a^2 \\Rightarrow V_{M.SNK} = \\frac{1}{3} \\cdot SM \\cdot S_{\\triangle MNK} = \\frac{a^3\\sqrt{6}}{6}$.\\\\\r\n\t\t\tTam giác $SNK$ cân tại $S$ có $SN = SK = \\sqrt{SM^2 + MN^2} = a\\sqrt{7}$ và $NK = MP = a\\sqrt{2}$, nên diện tích $S_{\\triangle SNK} = \\displaystyle \\frac{1}{2} \\cdot a\\sqrt{2} \\cdot \\sqrt{7a^2 - \\frac{a^2}{2}} = \\frac{a^2\\sqrt{39}}{2}$.\\\\\r\n\t\t\tSuy ra $\\mathrm{d}(M, (SNK)) = \\displaystyle \\frac{3V_{M.SNK}}{S_{\\triangle SNK}} = \\frac{3 \\cdot \\frac{a^3\\sqrt{6}}{6}}{\\frac{a^2\\sqrt{39}}{2}} = \\frac{\\sqrt{78}a}{13}$.\r\n\t\t\t\\itemch Thể tích khối chóp $S.MNPQ$ là $V = \\displaystyle \\frac{1}{3} \\cdot SM \\cdot S_{MNPQ} = \\frac{1}{3} \\cdot a\\sqrt{6} \\cdot a^2 = \\frac{a^3\\sqrt{6}}{3} \\neq a^3\\sqrt{6}$.\r\n\t\t\t\\itemch Giả sử $SN \\perp MP$. Kết hợp $MP \\perp NQ$ suy ra $MP \\perp (SNQ) \\Rightarrow MP \\perp SO$. Khi đó tam giác $SMO$ vừa vuông tại $M$ (do $SM \\perp MO$), vừa vuông tại $O$ (vô lí). Vậy $SN$ không vuông góc với $MP$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_f655814b48",
+      "dapAn": "FFTT",
+      "loiGiaiHtml": "Từ giả thiết $n(\\mathrm{e}^3 - 1) = 140 \\Rightarrow A + 20\\ln(\\mathrm{e}^3) = 140 \\Leftrightarrow A + 60 = 140 \\Leftrightarrow A = 80$.\\\\\r\n\t\tSuy ra $n(x) = 80 + 20\\ln(1 + x)$. Mỗi sản phẩm lãi trước quảng cáo là $1 - 0,4 = 0,6$ triệu đồng, nên hàm lợi nhuận (tính theo triệu đồng, $x \\ge 0$) là:\r\n\t\t$$L(x) = 0,6\\big[80 + 20\\ln(1 + x)\\big] - x = 48 + 12\\ln(1 + x) - x.$$\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Khi $x = 10$, lợi nhuận là $L(10) = 48 + 12\\ln 11 - 10 \\approx 66,78 \\approx 67$ (triệu đồng) $\\neq 65$ triệu đồng.\r\n\t\t\t\\itemch Với $x \\ge 0$, ta có $L'(x) = \\displaystyle \\frac{12}{1 + x} - 1 = \\frac{11 - x}{1 + x} = 0 \\Leftrightarrow x = 11$.\\\\\r\n\t\t\tLập bảng biến thiên trên $[0; +\\infty)$, lợi nhuận đạt giá trị lớn nhất khi $x = 11$ (triệu đồng) $\\neq 13$ triệu đồng.\r\n\t\t\t\\itemch Từ lập luận trên, $A = 80$.\r\n\t\t\t\\itemch Hàm lợi nhuận của hãng là $L(x) = 48 + 12\\ln(1 + x) - x$.\r\n\t\t\\end{itemchoice}"
+    },
+    {
+      "maBaoMat": "sol_98c5313224",
+      "dapAn": "TFTT",
+      "loiGiaiHtml": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_98c5313224_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Tam giác $ABC$ đều cạnh $2a$ nên $\\vec{BA} \\cdot \\vec{BC} = BA \\cdot BC \\cdot \\cos 60^\\circ = 2a \\cdot 2a \\cdot \\displaystyle \\frac{1}{2} = 2a^2$.\r\n\t\t\t\\itemch Vì $M$ là trung điểm của $CD$ nên $\\vec{BM} \\cdot \\vec{BA} = \\displaystyle \\frac{1}{2}\\left(\\vec{BC} + \\vec{BD}\\right) \\cdot \\vec{BA} = \\frac{1}{2}\\left(2a^2 + 2a^2\\right) = 2a^2 \\neq -2a^2$.\r\n\t\t\t\\itemch Tam giác $BCD$ đều có $BM$ là đường trung tuyến nên $BM \\perp CD \\Rightarrow \\vec{BM} \\cdot \\vec{CD} = 0$.\r\n\t\t\t\\itemch Ta có $BM = \\displaystyle \\frac{2a\\sqrt{3}}{2} = a\\sqrt{3}$, $AC = 2a$ và:\r\n\t\t\t$$\\vec{BM} \\cdot \\vec{AC} = \\left(\\vec{BC} + \\vec{CM}\\right) \\cdot \\vec{AC} = \\vec{BC} \\cdot \\vec{AC} + \\vec{CM} \\cdot \\vec{AC} = 2a \\cdot 2a \\cdot \\cos 60^\\circ + a \\cdot 2a \\cdot \\cos 120^\\circ = 2a^2 - a^2 = a^2.$$\r\n\t\t\tDo đó $\\cos\\left(\\vec{BM}, \\vec{AC}\\right) = \\displaystyle \\frac{\\vec{BM} \\cdot \\vec{AC}}{BM \\cdot AC} = \\frac{a^2}{a\\sqrt{3} \\cdot 2a} = \\frac{1}{2\\sqrt{3}}$.\r\n\t\t\\end{itemchoice}"
+    }
+  ]
+}
