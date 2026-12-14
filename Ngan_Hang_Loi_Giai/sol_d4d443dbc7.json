@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_d4d443dbc7",
+  "dapAn": "D",
+  "loiGiai": "Vì $\\displaystyle \\lim_{x \\to 1^+} \\frac{3x + 6}{x - 1} = +\\infty$ và $\\displaystyle \\lim_{x \\to 1^-} \\frac{3x + 6}{x - 1} = -\\infty$ nên đường tiệm cận đứng của đồ thị hàm số đã cho là $x = 1$."
+}

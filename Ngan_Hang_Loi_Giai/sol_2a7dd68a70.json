@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2a7dd68a70",
+  "dapAn": "B",
+  "loiGiai": "Dựa vào đồ thị trên đoạn $[-1; 5]$, ta có $\\displaystyle \\max_{[-1; 5]} f(x) = 3$ và $\\displaystyle \\min_{[-1; 5]} f(x) = -2$.\\\\\r\n\t\tVậy tổng giá trị lớn nhất và giá trị nhỏ nhất bằng $3 + (-2) = 1$."
+}

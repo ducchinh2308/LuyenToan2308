@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_c90ee8a18f",
+  "dapAn": "C",
+  "loiGiai": "Cỡ mẫu $n = 58 \\Rightarrow \\displaystyle \\frac{n}{2} = 29$. Nhóm chứa trung vị là $[60; 70)$ với tần số tích lũy trước đó là $5 + 8 = 13$, tần số nhóm là $25$ và độ dài $h = 10$:\r\n\t\t$$M_e = 60 + \\frac{29 - 13}{25} \\cdot 10 = 66,4.$$"
+}

@@ -1,0 +1,183 @@
+{
+  "maDe": "27034_GĐ301-K12-KS-SO-PHU-THO-DE-SHCM-LAN-1-2627-12TN-4DS",
+  "tenDe": "27034_GĐ301-K12-KS-SO-PHU-THO-DE-SHCM-LAN-1-2627-12TN-4DS",
+  "thoiGian": 60,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2D1N2-2]",
+      "maCau": "q_1feed673bb",
+      "ma_goc": "2612-1917",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng xét dấu của $f'(x)$ như hình dưới đây:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_1feed673bb_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số $y = f(x)$ có bao nhiêu điểm cực trị?",
+      "paA": "$1$",
+      "paB": "$3$",
+      "paC": "$2$",
+      "paD": "$4$"
+    },
+    {
+      "id_Cau": "[1H4N4-2]",
+      "maCau": "q_24ea95ffe8",
+      "ma_goc": "2612-1918",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(AB'D')$ song song với mặt nào trong các mặt phẳng sau?",
+      "paA": "$(BDA')$",
+      "paB": "$(BCA')$",
+      "paC": "$(A'C'C)$",
+      "paD": "$(BC'D)$"
+    },
+    {
+      "id_Cau": "[1D1H5-3]",
+      "maCau": "q_ee076b7fea",
+      "ma_goc": "2612-1919",
+      "kieuCau": "TN",
+      "cauDan": "Phương trình $2\\sin x - 1 = 0$ có các nghiệm là",
+      "paA": "$x = \\displaystyle \\frac{\\pi}{6} + k\\pi$, $x = \\displaystyle \\frac{5\\pi}{6} + k\\pi$ ($k \\in \\mathbb{Z}$)",
+      "paB": "$x = \\displaystyle \\frac{\\pi}{6} + k2\\pi$, $x = \\displaystyle \\frac{5\\pi}{6} + k2\\pi$ ($k \\in \\mathbb{Z}$)",
+      "paC": "$x = \\displaystyle \\frac{\\pi}{3} + k\\pi$, $x = \\displaystyle \\frac{2\\pi}{3} + k\\pi$ ($k \\in \\mathbb{Z}$)",
+      "paD": "$x = \\displaystyle \\frac{\\pi}{3} + k2\\pi$, $x = \\displaystyle \\frac{2\\pi}{3} + k2\\pi$ ($k \\in \\mathbb{Z}$)"
+    },
+    {
+      "id_Cau": "[1H8H1-3]",
+      "maCau": "q_27ebfc36a0",
+      "ma_goc": "2612-1920",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai đường thẳng $BA'$ và $CD$ bằng",
+      "paA": "$30^\\circ$",
+      "paB": "$60^\\circ$",
+      "paC": "$90^\\circ$",
+      "paD": "$45^\\circ$"
+    },
+    {
+      "id_Cau": "[2H2N1-2]",
+      "maCau": "q_e57163faef",
+      "ma_goc": "2612-1921",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian cho hình hộp $ABCD.A'B'C'D'$. Khi đó ta có $\\vec{BA} + \\vec{BC} + \\vec{BB'}$ bằng",
+      "paA": "$\\vec{AC}$",
+      "paB": "$\\vec{BD}$",
+      "paC": "$\\vec{BD'}$",
+      "paD": "$\\vec{D'B}$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_b9d4d351b3",
+      "ma_goc": "2612-1922",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_b9d4d351b3_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số $y = f(x)$ nghịch biến trên khoảng nào dưới đây?",
+      "paA": "$(-1; 1)$",
+      "paB": "$(-1; +\\infty)$",
+      "paC": "$(-1; 3)$",
+      "paD": "$(-\\infty; 1)$"
+    },
+    {
+      "id_Cau": "[1D6N4-2]",
+      "maCau": "q_b87a6dc29c",
+      "ma_goc": "2612-1923",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $4^{x + 1} = 64$ là",
+      "paA": "$x = 1$",
+      "paB": "$x = 2$",
+      "paC": "$x = 3$",
+      "paD": "$x = 0$"
+    },
+    {
+      "id_Cau": "[1D2N2-2]",
+      "maCau": "q_bcfe7ff38c",
+      "ma_goc": "2612-1924",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ với $u_1 = 3$ và $u_4 = 21$. Công sai của cấp số cộng đã cho bằng",
+      "paA": "$3$",
+      "paB": "$6$",
+      "paC": "$-6$",
+      "paD": "$12$"
+    },
+    {
+      "id_Cau": "[2H2N1-2]",
+      "maCau": "q_a48d8c2c23",
+      "ma_goc": "2612-1925",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lăng trụ $ABC.A'B'C'$. Phát biểu nào sau đây là đúng?",
+      "paA": "$\\vec{BA} + \\vec{A'C'} = \\vec{C'B'}$",
+      "paB": "$\\vec{BA} + \\vec{A'C'} = \\vec{A'A}$",
+      "paC": "$\\vec{BA} + \\vec{A'C'} = \\vec{BC'}$",
+      "paD": "$\\vec{BA} + \\vec{A'C'} = \\vec{BC}$"
+    },
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_cba9e53486",
+      "ma_goc": "2612-1926",
+      "kieuCau": "TN",
+      "cauDan": "Đường tiệm cận đứng của đồ thị hàm số $y = \\displaystyle \\frac{3x + 6}{x - 1}$ có phương trình là",
+      "paA": "$y = 3$",
+      "paB": "$x = -2$",
+      "paC": "$y = -6$",
+      "paD": "$x = 1$"
+    },
+    {
+      "id_Cau": "[2D1N3-1]",
+      "maCau": "q_53386ccf84",
+      "ma_goc": "2612-1927",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ liên tục trên $[-1; 5]$ và có đồ thị trên đoạn $[-1; 5]$ như hình vẽ.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_53386ccf84_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-1; 5]$ bằng",
+      "paA": "$-1$",
+      "paB": "$1$",
+      "paC": "$4$",
+      "paD": "$2$"
+    },
+    {
+      "id_Cau": "[1D5N2-2]",
+      "maCau": "q_a05869f759",
+      "ma_goc": "2612-1928",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về cân nặng (đơn vị: $\\text{kg}$) của $58$ học sinh như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_a05869f759_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tTrung vị của mẫu số liệu là",
+      "paA": "$M_e = 60,8$",
+      "paB": "$M_e = 60$",
+      "paC": "$M_e = 66,4$",
+      "paD": "$M_e = 65$"
+    },
+    {
+      "id_Cau": "[2D1H2-1]",
+      "maCau": "q_8185fff124",
+      "ma_goc": "2612-1929",
+      "kieuCau": "DS",
+      "cauDan": "Cho hàm số $y = -x^3 - 3x^2 + 2$ có đồ thị $(C)$.",
+      "paA": "Hàm số có đạo hàm $y' = -3x^2 - 6x + 2$",
+      "paB": "Đồ thị $(C)$ có hai điểm cực trị và đường thẳng đi qua hai điểm cực trị là $2x - y - 2 = 0$",
+      "paC": "Diện tích tam giác $AOB$ bằng $2$, trong đó $A$ và $B$ là hai điểm cực trị của đồ thị $(C)$",
+      "paD": "Hàm số đồng biến trên khoảng $(-2; 0)$"
+    },
+    {
+      "id_Cau": "[1H8H7-3]",
+      "maCau": "q_4d7781efa5",
+      "ma_goc": "2612-1930",
+      "kieuCau": "DS",
+      "cauDan": "Cho hình chóp $S.MNPQ$, có đáy $MNPQ$ là hình vuông cạnh $a$, cạnh bên $SM$ vuông góc với mặt phẳng đáy, $SM = a\\sqrt{6}$. Gọi $O$ là giao điểm của $MP$ và $NQ$. Khi đó:",
+      "paA": "Góc hợp bởi $SP$ với mặt phẳng $(MNPQ)$ bằng $60^\\circ$",
+      "paB": "Khoảng cách giữa hai đường thẳng $MP$ và $SN$ bằng $\\displaystyle \\frac{\\sqrt{78}a}{13}$",
+      "paC": "Thể tích khối chóp $S.MNPQ$ bằng $a^3\\sqrt{6}$",
+      "paD": "Đường thẳng $SN$ vuông góc với đường thẳng $MP$"
+    },
+    {
+      "id_Cau": "[2D1V3-6]",
+      "maCau": "q_4e7f1c9566",
+      "ma_goc": "2612-1931",
+      "kieuCau": "DS",
+      "cauDan": "Một hãng công nghệ dự định tung ra thị trường một loại tai nghe không dây mới. Chi phí sản xuất mỗi chiếc tai nghe là $400$ nghìn đồng và giá bán ra niêm yết là $1$ triệu đồng. Bộ phận bán hàng ước tính rằng, số lượng tai nghe bán ra là $n$ (chiếc) phụ thuộc vào chi phí quảng cáo $x$ (đơn vị: triệu đồng) theo công thức $n(x) = A + 20\\ln(1 + x)$. Biết nếu chi $(\\mathrm{e}^3 - 1)$ triệu đồng cho quảng cáo thì bán được $140$ sản phẩm. Khi đó, hãy xét tính đúng sai của các khẳng định:",
+      "paA": "Khi chi phí quảng cáo đang ở mức $10$ triệu đồng thì lợi nhuận đạt $65$ triệu đồng (kết quả làm tròn đến hàng đơn vị)",
+      "paB": "Để đạt lợi nhuận lớn nhất thì số tiền chi cho quảng cáo là $13$ triệu đồng",
+      "paC": "$A = 80$",
+      "paD": "Hàm lợi nhuận của hãng (tính theo triệu đồng) là $L(x) = 48 + 12\\ln(1 + x) - x$"
+    },
+    {
+      "id_Cau": "[2H2V1-3]",
+      "maCau": "q_fdb800ea9e",
+      "ma_goc": "2612-1932",
+      "kieuCau": "DS",
+      "cauDan": "Cho tứ diện đều $ABCD$ có cạnh bằng $2a$ và $M$ là trung điểm của $CD$. Khi đó:",
+      "paA": "$\\vec{BA} \\cdot \\vec{BC} = 2a^2$",
+      "paB": "$\\vec{BM} \\cdot \\vec{BA} = -2a^2$",
+      "paC": "$\\vec{BM} \\cdot \\vec{CD} = 0$",
+      "paD": "$\\cos\\left(\\vec{BM}, \\vec{AC}\\right) = \\displaystyle \\frac{1}{2\\sqrt{3}}$"
+    }
+  ]
+}

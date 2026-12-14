@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_f655814b48",
+  "dapAn": "FFTT",
+  "loiGiai": "Từ giả thiết $n(\\mathrm{e}^3 - 1) = 140 \\Rightarrow A + 20\\ln(\\mathrm{e}^3) = 140 \\Leftrightarrow A + 60 = 140 \\Leftrightarrow A = 80$.\\\\\r\n\t\tSuy ra $n(x) = 80 + 20\\ln(1 + x)$. Mỗi sản phẩm lãi trước quảng cáo là $1 - 0,4 = 0,6$ triệu đồng, nên hàm lợi nhuận (tính theo triệu đồng, $x \\ge 0$) là:\r\n\t\t$$L(x) = 0,6\\big[80 + 20\\ln(1 + x)\\big] - x = 48 + 12\\ln(1 + x) - x.$$\r\n\t\t\\begin{itemchoice}\r\n\t\t\t\\itemch Khi $x = 10$, lợi nhuận là $L(10) = 48 + 12\\ln 11 - 10 \\approx 66,78 \\approx 67$ (triệu đồng) $\\neq 65$ triệu đồng.\r\n\t\t\t\\itemch Với $x \\ge 0$, ta có $L'(x) = \\displaystyle \\frac{12}{1 + x} - 1 = \\frac{11 - x}{1 + x} = 0 \\Leftrightarrow x = 11$.\\\\\r\n\t\t\tLập bảng biến thiên trên $[0; +\\infty)$, lợi nhuận đạt giá trị lớn nhất khi $x = 11$ (triệu đồng) $\\neq 13$ triệu đồng.\r\n\t\t\t\\itemch Từ lập luận trên, $A = 80$.\r\n\t\t\t\\itemch Hàm lợi nhuận của hãng là $L(x) = 48 + 12\\ln(1 + x) - x$.\r\n\t\t\\end{itemchoice}"
+}

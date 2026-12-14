@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_285a234310",
+  "dapAn": "D",
+  "loiGiai": "\\begin{center}\r\n\t\t\t<img src='HinhAnh/sol_285a234310_lg_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}\r\n\t\tTứ giác $ABC'D'$ có $AB \\parallel C'D'$ và $AB = C'D'$ nên là hình bình hành, suy ra $AD' \\parallel BC'$.\\\\\r\n\t\tTương tự, $BDD'B'$ là hình bình hành nên $B'D' \\parallel BD$.\\\\\r\n\t\tTrong mặt phẳng $(AB'D')$, hai đường thẳng cắt nhau $AD', B'D'$ lần lượt song song với hai đường thẳng cắt nhau $BC', BD$ trong $(BC'D)$, suy ra $(AB'D') \\parallel (BC'D)$."
+}
