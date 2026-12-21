@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T12:16:47.050Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_3c4432f1f0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{b} = -2\\vec{i} + 4\\vec{j} + 3\\vec{k} \\Rightarrow \\vec{b} = (-2;4;3)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9c761e6e71",
+      "dapAn": "D",
+      "loiGiaiHtml": "Từ bảng biến thiên ta có $\\displaystyle \\lim_{x \\to -\\infty} f(x) = 3$ và $\\displaystyle \\lim_{x \\to +\\infty} f(x) = 3$ nên đường tiệm cận ngang của đồ thị hàm số là $y = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_90d913d946",
+      "dapAn": "A",
+      "loiGiaiHtml": "Nhóm có tần số lớn nhất là $[30;35)$ (tần số $15$).\\\\\r\n\t\tGiá trị đại diện của nhóm này là $\\displaystyle \\frac{30 + 35}{2} = 32{,}5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_6a8a4c5c01",
+      "dapAn": "B",
+      "loiGiaiHtml": "Quan sát đồ thị, từ trái sang phải đồ thị đi xuống trên các khoảng $(-1;0)$? Chú ý: hàm $y = -x^4 + 2x^2 + 1$ có $y' = -4x^3 + 4x = 0 \\Leftrightarrow x \\in \\{-1;0;1\\}$, trên $(0;1)$ có $y' > 0$ (đồ thị đi lên) và trên $(1;+\\infty)$ có $y' < 0$ (đồ thị đi xuống), trên $(-1;0)$ có $y' < 0$ (đồ thị đi xuống).\\\\"
+    },
+    {
+      "maBaoMat": "sol_16845d1ecc",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $ABCD.A'B'C'D'$ là hình lập phương nên $\\vec{B'C'} = \\vec{BC}$.\\\\\r\n\t\tSuy ra $(\\vec{BD}, \\vec{B'C'}) = (\\vec{BD}, \\vec{BC}) = \\widehat{DBC} = 45^\\circ$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_5fbc577517",
+      "dapAn": "A",
+      "loiGiaiHtml": "Theo định nghĩa, độ lệch chuẩn $s$ là căn bậc hai số học của phương sai $s^2$: $\\displaystyle s = \\sqrt{\\frac{1}{n}\\big[n_1(c_1 - \\overline{x})^2 + n_2(c_2 - \\overline{x})^2 + \\cdots + n_k(c_k - \\overline{x})^2\\big]}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_780676a737",
+      "dapAn": "D",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên, hàm số đạt cực tiểu tại $x = 2$ với giá trị cực tiểu $y_{\\text{CT}} = -4$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_3449c7302f",
+      "dapAn": "B",
+      "loiGiaiHtml": "Nhánh cuối của đồ thị đi lên nên hệ số $a > 0$ (loại A).\\\\\r\n\t\tĐồ thị cắt trục $Oy$ tại điểm $(0;1)$ nên hệ số tự do $d = 1$ (loại C).\\\\\r\n\t\tHàm số có $2$ điểm cực trị $x = \\pm 1$ nên chọn $y = x^3 - 3x + 1$ (loại D vì $y' = 3x^2 + 3 > 0$).\\\\"
+    },
+    {
+      "maBaoMat": "sol_77b3991e09",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $2\\vec{a} = (2;4;-2) \\Rightarrow \\vec{c} = 2\\vec{a} + \\vec{b} = (0;5;-2)$.\\\\\r\n\t\tSuy ra $\\left|\\vec{c}\\right| = \\sqrt{0^2 + 5^2 + (-2)^2} = \\sqrt{29}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_6388a3b7a9",
+      "dapAn": "C",
+      "loiGiaiHtml": "Trên đoạn $[-2;3]$, điểm cao nhất của đồ thị có tung độ bằng $3$ (tại $x = 1$), nên $\\displaystyle \\max_{[-2;3]} f(x) = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_91083c7ef1",
+      "dapAn": "D",
+      "loiGiaiHtml": "Cỡ mẫu $n = 80 \\Rightarrow \\displaystyle \\frac{3n}{4} = 60$.\\\\\r\n\t\tTần số tích lũy đến nhóm $[80;100)$ là $10 + 18 + 24 = 52 < 60$, đến nhóm $[100;120)$ là $52 + 16 = 68 \\ge 60$, nên nhóm chứa $Q_3$ là $[100;120)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a849ff760b",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $y' = -3x^2 + 6x + 9 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực tiểu tại $x = -1$ với $y_{\\text{CT}} = -4$ và đạt cực đại tại $x = 3$ với $y_{\\text{CĐ}} = 28$.\\\\\r\n\t\tSuy ra $T = 28 + 2(-4) = 20$.\\\\"
+    }
+  ]
+}
