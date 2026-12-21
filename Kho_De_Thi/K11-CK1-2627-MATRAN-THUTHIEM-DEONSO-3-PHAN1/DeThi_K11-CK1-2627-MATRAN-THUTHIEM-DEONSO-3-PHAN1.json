@@ -1,0 +1,139 @@
+{
+  "maDe": "K11-CK1-2627-MATRAN-THUTHIEM-DEONSO-3-PHAN1",
+  "tenDe": "K11-CK1-2627-matran-thuthiem-deonso-3-phan1",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[1D3H1-2]",
+      "maCau": "q_ef521b2ac2",
+      "ma_goc": "2612-2300",
+      "kieuCau": "TN",
+      "cauDan": "Giá trị của giới hạn $\\displaystyle \\lim \\frac{36n^3 - 7n^2 + 5}{4 - 12n^3 + 19n}$ bằng:",
+      "paA": "$3$",
+      "paB": "$-3$",
+      "paC": "$\\displaystyle -\\frac{1}{3}$",
+      "paD": "$9$"
+    },
+    {
+      "id_Cau": "[1H4H3-2]",
+      "maCau": "q_615ca42308",
+      "ma_goc": "2612-2301",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lăng trụ tam giác $ABC.DEF$. Gọi $M$ và $N$ lần lượt là trung điểm của $DE$ và $DF$. Đường thẳng $MN$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(ABC)$",
+      "paB": "$(ABED)$",
+      "paC": "$(DEF)$",
+      "paD": "$(ACFD)$"
+    },
+    {
+      "id_Cau": "[1D2H2-6]",
+      "maCau": "q_372ea138e5",
+      "ma_goc": "2612-2302",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_1 = -4$ và $d = 5$. Giá trị của $S_{10}$ là:",
+      "paA": "$195$",
+      "paB": "$175$",
+      "paC": "$185$",
+      "paD": "$370$"
+    },
+    {
+      "id_Cau": "[1D5N1-4]",
+      "maCau": "q_cb22855a16",
+      "ma_goc": "2612-2303",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về thời gian tự học mỗi ngày (đơn vị: phút) của $40$ học sinh lớp $11C$ như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_cb22855a16_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa mốt của mẫu số liệu trên là:",
+      "paA": "$[30; 45)$",
+      "paB": "$[45; 60)$",
+      "paC": "$[60; 75)$",
+      "paD": "$[75; 90)$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_8afdab01fe",
+      "ma_goc": "2612-2304",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\sin x = \\displaystyle \\frac{\\sqrt{2}}{2}$ là:",
+      "paA": "$x = \\pm\\displaystyle \\frac{\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\displaystyle \\frac{\\pi}{4} + k2\\pi$ và $x = \\displaystyle \\frac{3\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\displaystyle \\frac{\\pi}{4} + k\\pi\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\displaystyle \\frac{\\pi}{6} + k2\\pi$ và $x = \\displaystyle \\frac{5\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H2-2]",
+      "maCau": "q_52295941bb",
+      "ma_goc": "2612-2305",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_2 = 9$ và $u_8 = 33$. Công sai $d$ của cấp số cộng đã cho là:",
+      "paA": "$d = 4$",
+      "paB": "$d = -4$",
+      "paC": "$d = 3$",
+      "paD": "$d = 24$"
+    },
+    {
+      "id_Cau": "[1D3H2-3]",
+      "maCau": "q_e40a1ce866",
+      "ma_goc": "2612-2306",
+      "kieuCau": "TN",
+      "cauDan": "Biết $\\displaystyle \\lim_{x \\to 1} \\frac{x^3 + 2x^2 - 3}{x^2 - 4x + 3} = \\frac{a}{b}$ (với $\\displaystyle \\frac{a}{b}$ là phân số tối giản, $b > 0$). Giá trị của $a - b$ bằng:",
+      "paA": "$9$",
+      "paB": "$-5$",
+      "paC": "$5$",
+      "paD": "$-9$"
+    },
+    {
+      "id_Cau": "[1H4H4-2]",
+      "maCau": "q_d6ed7981a0",
+      "ma_goc": "2612-2307",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.EFGH$. Gọi $I, J, K$ lần lượt là trung điểm của các cạnh $BC, CD, CG$. Mặt phẳng $(IJK)$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(ABFE)$",
+      "paB": "$(ADHE)$",
+      "paC": "$(BDH)$",
+      "paD": "$(ABCD)$"
+    },
+    {
+      "id_Cau": "[1D5N1-2]",
+      "maCau": "q_79d2e9edfa",
+      "ma_goc": "2612-2308",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về cân nặng (đơn vị: kg) của một số học sinh lớp $11$:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_79d2e9edfa_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị đại diện của nhóm $[55; 60)$ là:",
+      "paA": "$5$",
+      "paB": "$57{,}5$",
+      "paC": "$60$",
+      "paD": "$55$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_658e097815",
+      "ma_goc": "2612-2309",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\cos\\displaystyle \\frac{x}{2} = \\frac{\\sqrt{2}}{2}$ là:",
+      "paA": "$x = \\pm\\displaystyle \\frac{\\pi}{2} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\pm\\displaystyle \\frac{\\pi}{4} + k4\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\pm\\displaystyle \\frac{\\pi}{8} + k\\pi\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\pm\\displaystyle \\frac{\\pi}{2} + k4\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H3-4]",
+      "maCau": "q_024b6e5a5a",
+      "ma_goc": "2612-2310",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Số hạng thứ $6$ của cấp số nhân là:",
+      "paA": "$96$",
+      "paB": "$48$",
+      "paC": "$192$",
+      "paD": "$13$"
+    },
+    {
+      "id_Cau": "[1D2H2-4]",
+      "maCau": "q_7b2110ca7a",
+      "ma_goc": "2612-2311",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 5$ và công sai $d = -3$. Số hạng thứ $9$ của cấp số cộng đó bằng:",
+      "paA": "$-22$",
+      "paB": "$29$",
+      "paC": "$-16$",
+      "paD": "$-19$"
+    }
+  ]
+}

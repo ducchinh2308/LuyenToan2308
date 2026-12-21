@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_1159edf6f0",
+  "dapAn": "B",
+  "loiGiai": "Chia cả tử và mẫu cho $n^3$, ta được $\\displaystyle \\lim \\frac{36n^3 - 7n^2 + 5}{4 - 12n^3 + 19n} = \\lim \\frac{36 - \\frac{7}{n} + \\frac{5}{n^3}}{\\frac{4}{n^3} - 12 + \\frac{19}{n^2}} = \\frac{36}{-12} = -3$.\\\\"
+}
