@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T09:56:01.806Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_e161b18dc5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $u_6 = u_1 + 5d \\Leftrightarrow -8 = 7 + 5d \\Leftrightarrow 5d = -15 \\Leftrightarrow d = -3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_fd531761f0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\displaystyle \\lim_{x \\to 1} \\frac{x^2 - 1}{x^3 + 2x^2 - x - 2} = \\lim_{x \\to 1} \\frac{(x - 1)(x + 1)}{(x - 1)(x + 1)(x + 2)} = \\lim_{x \\to 1} \\frac{1}{x + 2} = \\frac{1}{3}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e7543a4e85",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $PQ \\parallel BC$ và $PR \\parallel BD$ (tính chất đường trung bình của tam giác) nên $(PQR) \\parallel (BCD)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_c36fed51ef",
+      "dapAn": "C",
+      "loiGiaiHtml": "Cỡ mẫu $n = 50$, vị trí $Q_3$ là $\\displaystyle \\frac{3n}{4} = \\frac{3 \\cdot 50}{4} = 37{,}5$.\\\\\r\n\t\tTần số tích lũy đến nhóm $2$ ($[5; 10)$) là $6 + 15 = 21 < 37{,}5$; đến nhóm $3$ ($[10; 15)$) là $21 + 18 = 39 > 37{,}5$.\\\\\r\n\t\tVậy $Q_3$ thuộc nhóm $[10; 15)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_be444a02ee",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\cos 4x = \\displaystyle -\\frac{1}{2} = \\cos\\frac{2\\pi}{3} \\Leftrightarrow 4x = \\pm\\frac{2\\pi}{3} + k2\\pi \\Leftrightarrow x = \\pm\\frac{\\pi}{6} + k\\frac{\\pi}{2}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_bb2a7910a8",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $u_{15} = u_1 + 14d = -5 + 14 \\cdot 3 = 37$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_912adeeeed",
+      "dapAn": "D",
+      "loiGiaiHtml": "Chia cả tử và mẫu cho $n^2$, ta được $\\displaystyle \\lim \\frac{6n^2 - 5n + 1}{2n^2 + 3n - 4} = \\lim \\frac{6 - \\frac{5}{n} + \\frac{1}{n^2}}{2 + \\frac{3}{n} - \\frac{4}{n^2}} = \\frac{6}{2} = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_1702bd28ba",
+      "dapAn": "B",
+      "loiGiaiHtml": "Áp dụng công thức số hạng tổng quát của cấp số nhân, ta có $u_6 = u_1 \\cdot q^5 = 3 \\cdot (-2)^5 = 3 \\cdot (-32) = -96$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_ed1e726f12",
+      "dapAn": "C",
+      "loiGiaiHtml": "Độ dài của nhóm $[7; 8{,}5)$ là $8{,}5 - 7 = 1{,}5$.\\\\\r\n\t\tGiá trị đại diện của nhóm $[7; 8{,}5)$ là $\\displaystyle \\frac{7 + 8{,}5}{2} = 7{,}75$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_d26a6c31f5",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì $IJ$ là đường trung bình của $\\triangle ABD$ nên $IJ \\parallel BD$.\\\\\r\n\t\tLại có $BD \\parallel FH \\subset (EFGH)$ nên $IJ \\parallel (EFGH)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_4c26c94301",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\sin x = \\displaystyle -\\frac{\\sqrt{2}}{2} = \\sin\\left(-\\frac{\\pi}{4}\\right) \\Leftrightarrow \\begin{cases} x = \\displaystyle -\\frac{\\pi}{4} + k2\\pi \\\\ x = \\displaystyle \\frac{5\\pi}{4} + k2\\pi \\end{cases}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9d9dd07f23",
+      "dapAn": "B",
+      "loiGiaiHtml": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{10} = \\frac{10}{2}\\bigl[2u_1 + (10 - 1)d\\bigr] = 5\\bigl[2\\cdot 4 + 9\\cdot(-2)\\bigr] = 5\\cdot(-10) = -50$.\\\\"
+    }
+  ]
+}
