@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T09:56:31.565Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_1159edf6f0",
+      "dapAn": "B",
+      "loiGiaiHtml": "Chia cả tử và mẫu cho $n^3$, ta được $\\displaystyle \\lim \\frac{36n^3 - 7n^2 + 5}{4 - 12n^3 + 19n} = \\lim \\frac{36 - \\frac{7}{n} + \\frac{5}{n^3}}{\\frac{4}{n^3} - 12 + \\frac{19}{n^2}} = \\frac{36}{-12} = -3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a4f92529e0",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $M, N$ lần lượt là trung điểm của $DE$ và $DF$ nên $MN$ là đường trung bình của $\\triangle DEF$, suy ra $MN \\parallel EF$.\\\\\r\n\t\tLại có $EF \\parallel BC \\subset (ABC)$ nên $MN \\parallel (ABC)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_30527123c6",
+      "dapAn": "C",
+      "loiGiaiHtml": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{10} = \\frac{10}{2}\\bigl[2u_1 + (10 - 1)d\\bigr] = 5\\bigl[2(-4) + 9\\cdot 5\\bigr] = 5\\cdot 37 = 185$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9ae7a154c3",
+      "dapAn": "B",
+      "loiGiaiHtml": "Nhóm có tần số lớn nhất là nhóm $[45; 60)$ với tần số bằng $16$.\\\\\r\n\t\tDo đó nhóm chứa mốt của mẫu số liệu trên là $[45; 60)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_abb645f825",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\sin x = \\displaystyle \\frac{\\sqrt{2}}{2} = \\sin\\frac{\\pi}{4} \\Leftrightarrow \\begin{cases} x = \\displaystyle \\frac{\\pi}{4} + k2\\pi \\\\ x = \\displaystyle \\frac{3\\pi}{4} + k2\\pi \\end{cases}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_106203a254",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $u_8 - u_2 = 6d \\Leftrightarrow 33 - 9 = 6d \\Leftrightarrow 6d = 24 \\Leftrightarrow d = 4$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_1cf8bd0e56",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\displaystyle \\lim_{x \\to 1} \\frac{x^3 + 2x^2 - 3}{x^2 - 4x + 3} = \\lim_{x \\to 1} \\frac{(x - 1)(x^2 + 3x + 3)}{(x - 1)(x - 3)} = \\frac{1 + 3 + 3}{1 - 3} = \\frac{7}{-2} = \\frac{-7}{2}$.\\\\\r\n\t\tDo đó phân số tối giản với $b > 0$ là $\\displaystyle \\frac{-7}{2}$, suy ra $a = -7$, $b = 2$.\\\\\r\n\t\tVậy $a - b = -7 - 2 = -9$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a900de537a",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $IJ$ là đường trung bình của $\\triangle CBD$ nên $IJ \\parallel BD$.\\\\\r\n\t\tVì $JK$ là đường trung bình của $\\triangle CDG$ nên $JK \\parallel DG$, mà $DG \\subset (BDH)$? Chú ý: $(BDG)$ mới chứa $DG$ và $BD$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_c0ec25d6e8",
+      "dapAn": "B",
+      "loiGiaiHtml": "Giá trị đại diện của nhóm $[55; 60)$ là $\\displaystyle \\frac{55 + 60}{2} = 57{,}5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_f19addbdc1",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\cos\\displaystyle \\frac{x}{2} = \\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4} \\Leftrightarrow \\frac{x}{2} = \\pm\\frac{\\pi}{4} + k2\\pi \\Leftrightarrow x = \\pm\\frac{\\pi}{2} + k4\\pi\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_f7995620de",
+      "dapAn": "A",
+      "loiGiaiHtml": "Áp dụng công thức số hạng tổng quát của cấp số nhân, ta có $u_6 = u_1 \\cdot q^5 = 3 \\cdot 2^5 = 3 \\cdot 32 = 96$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_ce5195e3cb",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $u_9 = u_1 + 8d = 5 + 8 \\cdot (-3) = -19$.\\\\"
+    }
+  ]
+}
