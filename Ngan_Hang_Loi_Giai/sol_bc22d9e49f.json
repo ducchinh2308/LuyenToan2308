@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_bc22d9e49f",
+  "dapAn": "B",
+  "loiGiai": "Vì tam giác $ABC$ đều cạnh $2a$ nên $\\widehat{ABC} = 60^\\circ \\Rightarrow (\\vec{AB}, \\vec{BC}) = 180^\\circ - 60^\\circ = 120^\\circ$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{AB}\\cdot\\vec{BC} = AB \\cdot BC \\cdot \\cos 120^\\circ = 2a \\cdot 2a \\cdot \\left(-\\frac{1}{2}\\right) = -2a^2$.\\\\"
+}
