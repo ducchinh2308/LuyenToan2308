@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T09:55:26.003Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_3d0791d4bd",
+      "dapAn": "B",
+      "loiGiaiHtml": "Chia cả tử và mẫu cho $n^3$, ta được $\\displaystyle \\lim \\frac{50n^3 - 12n^2 + 7}{2 - 25n^3 + 54n} = \\lim \\frac{50 - \\frac{12}{n} + \\frac{7}{n^3}}{\\frac{2}{n^3} - 25 + \\frac{54}{n^2}} = \\frac{50}{-25} = -2$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e53b5fec8c",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $I, J$ lần lượt là trung điểm của $AB$ và $AC$ nên $IJ$ là đường trung bình của $\\triangle ABC$, suy ra $IJ \\parallel BC$.\\\\\r\n\t\tLại có $BC \\parallel EF \\subset (DEF)$ nên $IJ \\parallel (DEF)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_4458d63968",
+      "dapAn": "C",
+      "loiGiaiHtml": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{12} = \\frac{12}{2}\\bigl[2u_1 + (12 - 1)d\\bigr] = 6\\bigl[2(-2) + 11\\cdot 3\\bigr] = 6\\cdot 29 = 174$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_63f495e323",
+      "dapAn": "D",
+      "loiGiaiHtml": "Nhóm có tần số lớn nhất là nhóm $[160; 165)$ với tần số bằng $14$.\\\\\r\n\t\tDo đó nhóm chứa mốt của mẫu số liệu trên là $[160; 165)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_97da78cad5",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\sin x = \\displaystyle \\frac{\\sqrt{3}}{2} = \\sin\\frac{\\pi}{3} \\Leftrightarrow \\begin{cases} x = \\displaystyle \\frac{\\pi}{3} + k2\\pi \\\\ x = \\displaystyle \\frac{2\\pi}{3} + k2\\pi \\end{cases}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_0fb7d1e5ac",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $u_7 - u_3 = 4d \\Leftrightarrow 23 - 11 = 4d \\Leftrightarrow 4d = 12 \\Leftrightarrow d = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_4e09e0997c",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\displaystyle \\lim_{x \\to 2} \\frac{x^3 + x^2 - 12}{x^2 - 5x + 6} = \\lim_{x \\to 2} \\frac{(x - 2)(x^2 + 3x + 6)}{(x - 2)(x - 3)} = \\frac{4 + 6 + 6}{2 - 3} = \\frac{16}{-1} = -16$.\\\\\r\n\t\tDo đó phân số tối giản với $b > 0$ là $\\displaystyle \\frac{-16}{1}$, suy ra $a = -16$, $b = 1$.\\\\\r\n\t\tVậy $a - b = -16 - 1 = -17$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_1f1a7fea7b",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $MN$ là đường trung bình của $\\triangle ABD$ nên $MN \\parallel BD$.\\\\\r\n\t\tVì $MP$ là đường trung bình của $\\triangle ABE$ nên $MP \\parallel BE$.\\\\\r\n\t\tSuy ra $(MNP) \\parallel (BDE)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_aacab6cb2d",
+      "dapAn": "B",
+      "loiGiaiHtml": "Giá trị đại diện của nhóm $[15; 20)$ là $\\displaystyle \\frac{15 + 20}{2} = 17{,}5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_3cf6b24f55",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\cos\\displaystyle \\frac{x}{3} = \\frac{1}{2} = \\cos\\frac{\\pi}{3} \\Leftrightarrow \\frac{x}{3} = \\pm\\frac{\\pi}{3} + k2\\pi \\Leftrightarrow x = \\pm\\pi + k6\\pi\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_41f75e0504",
+      "dapAn": "A",
+      "loiGiaiHtml": "Áp dụng công thức số hạng tổng quát của cấp số nhân, ta có $u_5 = u_1 \\cdot q^4 = 2 \\cdot 3^4 = 2 \\cdot 81 = 162$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_88b6a4918f",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $u_{10} = u_1 + 9d = 3 + 9 \\cdot 4 = 39$.\\\\"
+    }
+  ]
+}
