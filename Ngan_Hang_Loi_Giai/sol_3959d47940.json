@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_3959d47940",
+  "dapAn": "C",
+  "loiGiai": "Cỡ mẫu $n = 60$, vị trí $Q_3$ là $\\displaystyle \\frac{3n}{4} = \\frac{3 \\cdot 60}{4} = 45$.\\\\\r\n\t\tTần số tích lũy đến nhóm $2$ ($[5; 10)$) là $8 + 16 = 24 < 45$; đến nhóm $3$ ($[10; 15)$) là $24 + 22 = 46 > 45$.\\\\\r\n\t\tVậy $Q_3$ thuộc nhóm $[10; 15)$.\\\\"
+}

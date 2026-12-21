@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2c5b6b4934",
+  "dapAn": "B",
+  "loiGiai": "Ta có $\\displaystyle \\lim_{x \\to 2} \\frac{x^2 - 4}{x^3 + 2x^2 - 4x - 8} = \\lim_{x \\to 2} \\frac{(x - 2)(x + 2)}{(x - 2)(x + 2)^2} = \\lim_{x \\to 2} \\frac{1}{x + 2} = \\frac{1}{4}$.\\\\"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_14137e1bb5",
+  "dapAn": "D",
+  "loiGiai": "Chia cả tử và mẫu cho $n^2$, ta được $\\displaystyle \\lim \\frac{10n^2 - 3n + 2}{2n^2 + 5n - 1} = \\lim \\frac{10 - \\frac{3}{n} + \\frac{2}{n^2}}{2 + \\frac{5}{n} - \\frac{1}{n^2}} = \\frac{10}{2} = 5$.\\\\"
+}
