@@ -47,8 +47,8 @@ window.CFG_HE_THONG = {
 
 
     //gmail botoc
-    URL_APPS_SCRIPT_API_TONG_HOP: 'https://script.google.com/macros/s/AKfycbwV1GtOrkSwWCYT6VzhJ7q02j9dpw5PybuiomOdAkkLWzWkD3h-ETxaFHi9xgRyPV7T/exec'
-    
+    URL_APPS_SCRIPT_API_TONG_HOP: 'https://script.google.com/macros/s/AKfycbwV1GtOrkSwWCYT6VzhJ7q02j9dpw5PybuiomOdAkkLWzWkD3h-ETxaFHi9xgRyPV7T/exec',
+    OMR_DRIVE_ROOT_FOLDER_ID: '1Xys30ytrbOXXsWGKNVJ8uapYyXzWeMrP' // Thư mục KHO_OCR_CHAM
     
     // URL_APPS_SCRIPT_XOA_DRIVE = URL_APPS_SCRIPT_API_TONG_HOP,
     // URL_APPS_SCRIPT_API_TONG_HOP: URL_APPS_SCRIPT_API_TONG_HOP

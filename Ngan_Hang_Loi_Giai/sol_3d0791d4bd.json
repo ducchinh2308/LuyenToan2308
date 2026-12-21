@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_3d0791d4bd",
+  "dapAn": "B",
+  "loiGiai": "Chia cả tử và mẫu cho $n^3$, ta được $\\displaystyle \\lim \\frac{50n^3 - 12n^2 + 7}{2 - 25n^3 + 54n} = \\lim \\frac{50 - \\frac{12}{n} + \\frac{7}{n^3}}{\\frac{2}{n^3} - 25 + \\frac{54}{n^2}} = \\frac{50}{-25} = -2$.\\\\"
+}

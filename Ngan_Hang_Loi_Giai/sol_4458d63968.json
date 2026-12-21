@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4458d63968",
+  "dapAn": "C",
+  "loiGiai": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{12} = \\frac{12}{2}\\bigl[2u_1 + (12 - 1)d\\bigr] = 6\\bigl[2(-2) + 11\\cdot 3\\bigr] = 6\\cdot 29 = 174$.\\\\"
+}

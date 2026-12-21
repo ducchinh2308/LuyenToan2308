@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4e09e0997c",
+  "dapAn": "D",
+  "loiGiai": "Ta có $\\displaystyle \\lim_{x \\to 2} \\frac{x^3 + x^2 - 12}{x^2 - 5x + 6} = \\lim_{x \\to 2} \\frac{(x - 2)(x^2 + 3x + 6)}{(x - 2)(x - 3)} = \\frac{4 + 6 + 6}{2 - 3} = \\frac{16}{-1} = -16$.\\\\\r\n\t\tDo đó phân số tối giản với $b > 0$ là $\\displaystyle \\frac{-16}{1}$, suy ra $a = -16$, $b = 1$.\\\\\r\n\t\tVậy $a - b = -16 - 1 = -17$.\\\\"
+}

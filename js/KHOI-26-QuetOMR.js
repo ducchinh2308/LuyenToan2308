@@ -11,344 +11,6 @@ window.OMR_CameraStream = null;
 // ==============================================================================
 // KHỐI 26.1: GIAO DIỆN CHẤM BÀI CAMERA (HỖ TRỢ CHỌN NHIỀU ẢNH & DUYỆT PHIẾU)
 // ==============================================================================
-// window.ham_26_1_mo_giao_dien_cham_camera = function () {
-//     const vungLamViec = document.getElementById('vung-lam-viec-chi-tiet');
-//     if (!vungLamViec) return;
-
-//     // Lấy dữ liệu nhiệm vụ hiện tại (đã nạp từ Khối 24)
-//     let task = window.OMR_CurrentTask;
-
-//     vungLamViec.innerHTML = `
-//         <div style="padding: 10px; animation: fadeIn 0.3s; max-width: 100%; overflow-x: hidden;">
-//             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fd7e14; padding-bottom: 12px; margin-bottom: 15px;">
-//                 <h3 style="color: #d35400; margin: 0; font-size: 18px;">📸 CHẤM OMR: ${task.ten_nhiem_vu}</h3>
-//                 <button onclick="window.ham_26_2_dong_camera(); window.ham_24_3_mo_giao_dien_nhap_dap_an('${task.ma_nhiem_vu}')" style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight:bold; font-size:12px;">⬅️ Quay lại Cấu hình</button>
-//             </div>
-
-//             <!-- BỐ CỤC CHIA ĐÔI MẶC ĐỊNH 7:3 CÓ THANH KÉO GIÃN RANH GIỚI Ở GIỮA -->
-//             <div id="omr_split_wrapper" style="display: flex; align-items: flex-start; width: 100%; gap: 0;">
-                
-//                 <!-- BÊN TRÁI (70%): CAMERA VÀ HÌNH ẢNH PHIẾU -->
-//                 <div id="omr_left_pane" style="flex: 0 0 50%; min-width: 260px; max-width: 85%; background: #212529; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
-//                     <!-- THANH TRẠNG THÁI NẰM NGOÀI VÙNG HIỂN THỊ PHIẾU -->
-//                     <div style="background: #181b1e; padding: 7px 12px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #343a40;">
-//                         <div id="omr_camera_status" style="background: #6c757d; color: white; padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">⏳ Đang khởi động...</div>
-//                     </div>
-
-//                     <div style="position: relative; width: 100%; aspect-ratio: 3/4; background: #000; display: flex; justify-content: center; align-items: center; overflow: hidden;" id="omr_camera_container">
-//                         <video id="omr_video_stream" autoplay playsinline style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 1;"></video>
-                        
-//                         <!-- Khung dẫn hướng -->
-//                         <div id="camera_guide" style="position: absolute; width: 85%; height: 85%; border: 2px solid rgba(34, 199, 184, 0.5); z-index: 2; pointer-events: none; display: flex; justify-content: space-between; flex-direction: column;">
-//                             <div style="display: flex; justify-content: space-between; padding: 10px;">
-//                                 <div style="width: 20px; height: 20px; border-top: 3px solid #22c7b8; border-left: 3px solid #22c7b8;"></div>
-//                                 <div style="width: 20px; height: 20px; border-top: 3px solid #22c7b8; border-right: 3px solid #22c7b8;"></div>
-//                             </div>
-//                             <div style="display: flex; justify-content: space-between; padding: 10px;">
-//                                 <div style="width: 20px; height: 20px; border-bottom: 3px solid #22c7b8; border-left: 3px solid #22c7b8;"></div>
-//                                 <div style="width: 20px; height: 20px; border-bottom: 3px solid #22c7b8; border-right: 3px solid #22c7b8;"></div>
-//                             </div>
-//                         </div>
-
-//                         <img id="omr_static_image" style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 3; display: none;">
-//                         <canvas id="omr_canvas_debug" style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 4; pointer-events: none;"></canvas>
-//                     </div>
-
-//                     <!-- THANH DUYỆT DANH SÁCH PHIẾU ĐẶT NGAY TRÊN PHẦN NGƯỠNG ĐẬM & DIỆN TÍCH ĐẬM -->
-//                     <div id="omr_batch_nav_bar" style="display: none; background: #1c2331; padding: 6px 10px; border-top: 1px solid #343a40; border-bottom: 1px solid #343a40; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
-//                         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
-//                             <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('first')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">⏮ Phiếu đầu</button>
-//                             <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('prev')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">◀ Phiếu trước</button>
-//                             <span id="omr_batch_counter" style="color: #00e5ff; font-weight: 800; font-size: 12px; padding: 0 6px;">Phiếu 0 / 0</span>
-//                             <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('next')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu sau ▶</button>
-//                             <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('last')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu cuối ⏭</button>
-//                         </div>
-//                         <button id="btn_cham_tat_ca" type="button" onclick="window.ham_26_10_9_cham_tat_ca_phieu()" style="padding: 4px 10px; background: #fd7e14; color: white; border: none; border-radius: 4px; font-weight: 800; font-size: 12px; cursor: pointer;">⚡ Chấm 1 lượt</button>
-//                     </div>
-
-//                     <!-- THANH KÉO TÙY CHỈNH ĐỘ ĐẬM & DIỆN TÍCH TÔ (DÙNG CHUNG CẢ 3 PHẦN) -->
-//                     <div style="background: #2b3035; padding: 7px 12px; display: flex; gap: 12px; align-items: center; border-top: 1px solid #495057; color: #f8f9fa; font-size: 12px;">
-//                         <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-//                             <div style="display: flex; justify-content: space-between; font-weight: 700;">
-//                                 <span>✏️ Ngưỡng đậm:</span>
-//                                 <span id="omr_val_darkness" style="color: #00e5ff;">0.13</span>
-//                             </div>
-//                             <input type="range" id="omr_slider_darkness" min="0.05" max="0.45" step="0.01" value="0.13" style="width: 100%; cursor: pointer; accent-color: #00e5ff;">
-//                         </div>
-//                         <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-//                             <div style="display: flex; justify-content: space-between; font-weight: 700;">
-//                                 <span>📐 Tỷ lệ diện tích đậm:</span>
-//                                 <span id="omr_val_area" style="color: #00ff00;">0.26</span>
-//                             </div>
-//                             <input type="range" id="omr_slider_area" min="0.10" max="0.60" step="0.01" value="0.26" style="width: 100%; cursor: pointer; accent-color: #00ff00;">
-//                         </div>
-//                     </div>
-                    
-//                     <!-- TOOLBAR ĐIỀU KHIỂN -->
-//                     <div style="background: #343a40; padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid #495057;">
-//                         <button onclick="window.ham_26_2_khoi_dong_camera()" style="flex: 1; min-width: 90px; padding: 7px 8px; background: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; cursor: pointer;">🎥 Mở Camera</button>
-//                         <button onclick="window.ham_26_2_doi_camera()" style="padding: 7px 10px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;"><i class="fas fa-sync"></i></button>
-                        
-//                         <label style="flex: 1; min-width: 85px; padding: 7px 8px; background: #17a2b8; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; text-align:center; margin:0; cursor:pointer;">
-//                             🖼️ Tải Ảnh
-//                             <input type="file" accept="image/*" style="display:none;" onchange="window.ham_26_3_xu_ly_anh_upload(this)">
-//                         </label>
-
-//                         <label style="flex: 1; min-width: 105px; padding: 7px 8px; background: #0d6efd; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; text-align:center; margin:0; cursor:pointer;">
-//                             🗂️ Chọn nhiều ảnh
-//                             <input type="file" accept="image/*" multiple style="display:none;" onchange="window.ham_26_10_6_nap_nhieu_anh(this)">
-//                         </label>
-
-//                         <button id="btn_do_4_goc" onclick="window.ham_26_7_bat_dau_do_4_goc()" style="padding: 7px 10px; background: #ff9800; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎯 Tọa độ 4 góc</button>
-//                         <button id="btn_che_do_to_o" onclick="window.ham_26_9_3_bat_tat_che_do_to()" style="padding: 7px 10px; background: #6f42c1; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✏️ Tô / Xóa tô</button>
-//                         <button id="btn_loai_o_bat_nham" onclick="window.ham_26_9_4_bat_tat_che_do_loai_o()" title="Bấm vào ô HS đã tô để loại bỏ, tránh bắt nhầm" style="padding: 7px 10px; background: #495057; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🚫 Loại ô tô</button>
-
-//                     </div>
-
-//                     <!-- THANH XÁC NHẬN LƯU CẬP NHẬT TÔ MỚI -->
-//                     <div id="omr_confirm_edit_bar" style="display: none; background: #fff3cd; color: #664d03; padding: 8px 12px; border-top: 1px solid #ffecb5; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-//                         <span id="omr_confirm_edit_msg" style="font-size: 12px; font-weight: 700;">✏️ Đã chỉnh sửa tô trên phiếu. Lưu cập nhật tô mới?</span>
-//                         <div style="display: flex; gap: 6px;">
-//                             <button onclick="window.ham_26_9_9_luu_cap_nhat_to()" style="padding: 5px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">💾 Lưu cập nhật</button>
-//                             <button onclick="window.ham_26_9_10_huy_cap_nhat_to()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">↩️ Hoàn tác</button>
-//                         </div>
-//                     </div>
-                    
-//                     <div style="background: #212529; padding: 8px; text-align: center;">
-//                         <button id="btn_chup_ngay" onclick="window.ham_26_4_chup_anh_tu_video()" style="padding: 10px 28px; background: #28a745; color: white; border: none; border-radius: 30px; font-weight: 900; font-size:15px; cursor: pointer; box-shadow: 0 4px 10px rgba(40,167,69,0.4); display: none;">
-//                             📸 CHỤP PHIẾU
-//                         </button>
-//                     </div>
-//                 </div>
-
-//                 <!-- THANH RANH GIỚI KÉO GIÃN GIỮA 2 PHẦN -->
-//                 <div id="omr_split_resizer" title="Kéo trái/phải để thay đổi kích thước 2 khung" style="flex: 0 0 14px; align-self: stretch; cursor: col-resize; display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none;">
-//                     <div style="width: 4px; height: 56px; border-radius: 4px; background: #adb5bd; transition: background 0.15s;"></div>
-//                 </div>
-
-//                 <!-- BÊN PHẢI (30%): KẾT QUẢ ĐỌC THÔ VÀ TÍNH ĐIỂM -->
-//                 <div id="omr_right_pane" style="flex: 1 1 0%; min-width: 220px; display: flex; flex-direction: column; gap: 15px;">
-//                     <div style="background: #fff; padding: 18px; border-radius: 8px; border: 1px solid #17a2b8; box-shadow: 0 4px 6px rgba(23,162,184,0.1);">
-//                         <h4 style="margin: 0 0 12px 0; color: #17a2b8; border-bottom: 1px dashed #17a2b8; padding-bottom: 8px;">📊 KẾT QUẢ NHẬN DẠNG</h4>
-                        
-                        
-                        
-//                         <!-- Dữ liệu thô đọc được -->
-//                         <div style="font-size: 11px; font-weight: bold; color: #6c757d; margin-bottom: 5px;">KẾT QUẢ ĐỌC THÔ (ABCD / ĐS / TLN):</div>
-//                         <textarea id="kq_tho_p1" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box; margin-bottom: 5px;" placeholder="P1..."></textarea>
-//                         <textarea id="kq_tho_p2" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box; margin-bottom: 5px;" placeholder="P2..."></textarea>
-//                         <textarea id="kq_tho_p3" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box;" placeholder="P3..."></textarea>
-                        
-//                         <button onclick="window.ham_26_6_cham_diem()" style="margin-top: 10px; width: 100%; padding: 10px; background: #fd7e14; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
-//                             ⚖️ TÍNH ĐIỂM
-//                         </button>
-
-//                         <!-- Chi tiết chấm từng câu & tổng từng phần -->
-//                         <div id="kq_chi_tiet_cham" style="margin-top: 12px; padding: 12px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; max-height: 300px; overflow-y: auto; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.55; display: none;"></div>
-
-//                         <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-//                             <div style="flex: 1;">
-//                                 <span style="font-size: 11px; font-weight:bold; color: #6c757d;">SỐ BÁO DANH:</span>
-//                                 <input type="text" id="kq_sbd" style="width: 100%; padding: 8px; font-size: 18px; font-weight: 900; color: #dc3545; border: 2px solid #ffb3ba; border-radius: 6px; text-align: center; outline:none; background:#fff0f1; box-sizing: border-box;" placeholder="---">
-//                             </div>
-//                             <div style="flex: 1;">
-//                                 <span style="font-size: 11px; font-weight:bold; color: #6c757d;">MÃ ĐỀ:</span>
-//                                 <input type="text" id="kq_made" style="width: 100%; padding: 8px; font-size: 18px; font-weight: 900; color: #0056b3; border: 2px solid #b8daff; border-radius: 6px; text-align: center; outline:none; background:#f8fbff; box-sizing: border-box;" placeholder="---">
-//                             </div>
-//                         </div>
-
-
-
-//                         <div id="kq_khoi_ten_hs" style="margin-bottom: 12px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
-//     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
-//         <span style="font-size: 11px; font-weight: bold; color: #6c757d;">HỌ TÊN (DÒ THEO SBD):</span>
-//         <span id="kq_ten_hs_sbd" style="font-size: 13px; font-weight: 800; color: #0f172a;">---</span>
-//     </div>
-//     <div style="font-size: 11px; font-weight: bold; color: #6c757d; margin-bottom: 4px;">ẢNH VÙNG GHI TÊN TRÊN PHIẾU:</div>
-//     <div style="background: #fff; border: 1px dashed #94a3b8; border-radius: 4px; padding: 4px; min-height: 36px; display: flex; align-items: center; justify-content: center;">
-//         <img id="kq_anh_ten_hs" alt="Ảnh tên học sinh" style="display: none; max-width: 100%; max-height: 64px; object-fit: contain;">
-//         <span id="kq_anh_ten_hs_empty" style="font-size: 11px; color: #94a3b8;">Chưa có ảnh cắt</span>
-//     </div>
-// </div>
-
-
-//                         <div style="margin-top: 12px;">
-//                             <span style="font-size: 11px; font-weight:bold; color: #6c757d;">TỔNG ĐIỂM:</span>
-//                             <div id="kq_tong_diem" style="font-size: 42px; font-weight: 900; color: #28a745; text-align: center; line-height: 1; padding: 10px; background: #e8f5e9; border-radius: 8px; border: 2px solid #c8e6c9;">
-//                                 -.-
-//                             </div>
-//                         </div>
-
-//                     </div>
-
-//                     <button id="btn_luu_ket_qua" disabled style="padding: 14px; background: #28a745; color: white; border: none; border-radius: 8px; font-weight: 900; font-size: 16px; cursor: pointer; opacity: 0.5;">
-//                         💾 LƯU VÀO CSDL
-//                     </button>
-
-//                     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-//                         <button type="button" onclick="window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai()" style="flex: 1; min-width: 120px; padding: 9px 10px; background: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
-//                             🖼️ Lưu 1 ảnh chấm
-//                         </button>
-//                         <button type="button" onclick="window.ham_26_10_11_tai_tat_ca_anh_da_cham()" style="flex: 1; min-width: 120px; padding: 9px 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
-//                             🗂️ Tải tất cả ảnh chấm
-//                         </button>
-//                         <button type="button" onclick="window.ham_26_10_13_xuat_excel_zipgrade()" style="width: 100%; padding: 10px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer;">
-//                             📊 XUẤT EXCEL (2 SHEET)
-//                         </button>
-//                     </div>
-//                 </div>
-//             </div>
-            
-//             <div id="omr_scan_logs" style="width: 100%; height: 150px; background: #1e1e1e; color: #00ff00; font-family: monospace; font-size: 12px; padding: 10px; margin-top: 15px; overflow-y: auto; border-radius: 4px; border-top: 3px solid #6f42c1;"></div>
-//         </div>
-//     `;
-
-//     window.ham_26_8_3_thiet_lap_zoom_anh();
-//     if (typeof window.ham_26_9_11_thiet_lap_to_truc_tiep === 'function') {
-//         window.ham_26_9_11_thiet_lap_to_truc_tiep();
-//     }
-
-//     const ganTuDongTinhDiemKhiSuaTho = () => {
-//         let timer = null;
-//         const kichHoat = () => {
-//             clearTimeout(timer);
-//             timer = setTimeout(() => {
-//                 if (typeof window.ham_26_6_cham_diem === 'function') {
-//                     window.ham_26_6_cham_diem({ silentNoKey: true });
-//                 }
-//             }, 150);
-//         };
-
-//         ['kq_tho_p1', 'kq_tho_p2', 'kq_tho_p3'].forEach((id) => {
-//             const el = document.getElementById(id);
-//             if (el && el.dataset.autoScoreBound !== '1') {
-//                 el.dataset.autoScoreBound = '1';
-//                 el.addEventListener('input', kichHoat);
-//                 el.addEventListener('change', kichHoat);
-//             }
-//         });
-//     };
-
-//     ganTuDongTinhDiemKhiSuaTho();
-
-//     window.OMR_PenConfig = window.OMR_PenConfig || {
-//         darknessThresh: 0.13,
-//         areaRatioThresh: 0.26
-//     };
-
-//     const ganThanhKeoButChi = () => {
-//         const sDark = document.getElementById('omr_slider_darkness');
-//         const sArea = document.getElementById('omr_slider_area');
-//         const vDark = document.getElementById('omr_val_darkness');
-//         const vArea = document.getElementById('omr_val_area');
-
-//         if (!sDark || !sArea) return;
-//         sDark.value = String(window.OMR_PenConfig.darknessThresh);
-//         sArea.value = String(window.OMR_PenConfig.areaRatioThresh);
-//         if (vDark) vDark.innerText = Number(sDark.value).toFixed(2);
-//         if (vArea) vArea.innerText = Number(sArea.value).toFixed(2);
-
-//         let rescanTimer = null;
-//         const capNhatNguong = () => {
-//             window.OMR_PenConfig = {
-//                 darknessThresh: parseFloat(sDark.value) || 0.13,
-//                 areaRatioThresh: parseFloat(sArea.value) || 0.26
-//             };
-//             if (vDark) vDark.innerText = window.OMR_PenConfig.darknessThresh.toFixed(2);
-//             if (vArea) vArea.innerText = window.OMR_PenConfig.areaRatioThresh.toFixed(2);
-
-//             clearTimeout(rescanTimer);
-//             rescanTimer = setTimeout(() => {
-//                 const imgEl = document.getElementById('omr_static_image');
-//                 if (imgEl && imgEl.style.display !== 'none' && imgEl.naturalWidth > 0 && typeof window.ham_26_5_loi_nhan_dien_homography === 'function') {
-//                     window.ham_26_5_loi_nhan_dien_homography(imgEl);
-//                 }
-//             }, 180);
-//         };
-
-//         sDark.addEventListener('input', capNhatNguong);
-//         sArea.addEventListener('input', capNhatNguong);
-//     };
-//     ganThanhKeoButChi();
-
-//     const thietLapKeoRanhGioi = () => {
-//         const wrapper = document.getElementById('omr_split_wrapper');
-//         const leftPane = document.getElementById('omr_left_pane');
-//         const resizer = document.getElementById('omr_split_resizer');
-//         if (!wrapper || !leftPane || !resizer) return;
-
-//         const capNhatResponsive = () => {
-//             if (window.innerWidth < 768) {
-//                 wrapper.style.flexDirection = 'column';
-//                 leftPane.style.flex = '1 1 auto';
-//                 leftPane.style.width = '100%';
-//                 leftPane.style.maxWidth = '100%';
-//                 resizer.style.display = 'none';
-//             } else {
-//                 wrapper.style.flexDirection = 'row';
-//                 if (!leftPane.dataset.customWidth) {
-//                     leftPane.style.flex = '0 0 70%';
-//                 }
-//                 leftPane.style.maxWidth = '85%';
-//                 resizer.style.display = 'flex';
-//             }
-//         };
-//         capNhatResponsive();
-//         window.addEventListener('resize', capNhatResponsive);
-
-//         const bar = resizer.firstElementChild;
-//         let isResizing = false;
-
-//         resizer.addEventListener('pointerenter', () => {
-//             if (bar) bar.style.background = '#0d6efd';
-//         });
-//         resizer.addEventListener('pointerleave', () => {
-//             if (!isResizing && bar) bar.style.background = '#adb5bd';
-//         });
-
-//         resizer.addEventListener('pointerdown', (e) => {
-//             e.preventDefault();
-//             isResizing = true;
-//             document.body.style.cursor = 'col-resize';
-//             document.body.style.userSelect = 'none';
-//             if (bar) bar.style.background = '#0d6efd';
-//         });
-
-//         window.addEventListener('pointermove', (e) => {
-//             if (!isResizing) return;
-//             const rect = wrapper.getBoundingClientRect();
-//             if (!rect.width) return;
-
-//             const offsetX = e.clientX - rect.left;
-//             const minLeft = 240;
-//             const maxLeft = Math.max(minLeft, rect.width - 220);
-//             const clampedPx = Math.max(minLeft, Math.min(maxLeft, offsetX));
-//             const pct = (clampedPx / rect.width) * 100;
-
-//             leftPane.dataset.customWidth = '1';
-//             leftPane.style.flex = `0 0 ${pct.toFixed(2)}%`;
-//         });
-
-//         const stopResize = () => {
-//             if (!isResizing) return;
-//             isResizing = false;
-//             document.body.style.cursor = '';
-//             document.body.style.userSelect = '';
-//             if (bar) bar.style.background = '#adb5bd';
-//         };
-
-//         window.addEventListener('pointerup', stopResize);
-//         window.addEventListener('pointercancel', stopResize);
-//     };
-//     thietLapKeoRanhGioi();
-
-//     if (typeof window.ham_26_10_5_cap_nhat_thanh_dieu_huong === 'function') {
-//         window.ham_26_10_5_cap_nhat_thanh_dieu_huong();
-//     }
-
-//     // Khởi động Camera ngay khi mở giao diện
-//     window.ham_26_2_khoi_dong_camera();
-// };
 
 
 
@@ -356,31 +18,29 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
     const vungLamViec = document.getElementById('vung-lam-viec-chi-tiet');
     if (!vungLamViec) return;
 
-    // Lấy dữ liệu nhiệm vụ hiện tại (đã nạp từ Khối 24)
     let task = window.OMR_CurrentTask;
 
     vungLamViec.innerHTML = `
         <div style="padding: 10px; animation: fadeIn 0.3s; max-width: 100%; overflow-x: hidden;">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fd7e14; padding-bottom: 12px; margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fd7e14; padding-bottom: 8px; margin-bottom: 10px;">
                 <h3 style="color: #d35400; margin: 0; font-size: 18px;">📸 CHẤM OMR: ${task.ten_nhiem_vu}</h3>
-                <button onclick="window.ham_26_2_dong_camera(); window.ham_24_3_mo_giao_dien_nhap_dap_an('${task.ma_nhiem_vu}')" style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight:bold; font-size:12px;">⬅️ Quay lại Cấu hình</button>
+                <button onclick="window.ham_26_2_dong_camera(); window.ham_24_3_mo_giao_dien_nhap_dap_an('${task.ma_nhiem_vu}')" style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight:bold; font-size:12px; cursor:pointer;">⬅️ Quay lại Cấu hình</button>
             </div>
 
-            <!-- BỐ CỤC CHIA ĐÔI MẶC ĐỊNH 50:50 CÓ THANH KÉO GIÃN RANH GIỚI Ở GIỮA -->
-            <div id="omr_split_wrapper" style="display: flex; align-items: flex-start; width: 100%; gap: 0;">
+            <!-- BỐ CỤC CHIA ĐÔI CÓ THANH KÉO GIÃN RANH GIỚI Ở GIỮA -->
+            <div id="omr_split_wrapper" style="display: flex; align-items: stretch; width: 100%; gap: 0;">
                 
-                <!-- BÊN TRÁI (50%): CAMERA VÀ HÌNH ẢNH PHIẾU -->
-                <div id="omr_left_pane" style="flex: 0 0 50%; min-width: 260px; max-width: 85%; background: #212529; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
-                    <!-- THANH TRẠNG THÁI NẰM NGOÀI VÙNG HIỂN THỊ PHIẾU -->
-                    <div style="background: #181b1e; padding: 7px 12px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #343a40;">
+                <!-- BÊN TRÁI: CHỈ DÀNH RIÊNG KHUNG HIỆN ẢNH PHIẾU / CAMERA CANH SÁT LỀ TRÊN -->
+                <div id="omr_left_pane" style="flex: 0 0 55%; min-width: 280px; max-width: 85%; background: #181b1e; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
+                    <div style="background: #121417; padding: 6px 12px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #343a40; flex: 0 0 auto;">
                         <div id="omr_camera_status" style="background: #6c757d; color: white; padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">⏳ Đang khởi động...</div>
                     </div>
 
-                    <div style="position: relative; width: 100%; aspect-ratio: 3/4; background: #000; display: flex; justify-content: center; align-items: center; overflow: hidden;" id="omr_camera_container">
-                        <video id="omr_video_stream" autoplay playsinline style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 1;"></video>
+                    <div id="omr_camera_container" style="position: relative; flex: 1 1 auto; width: 100%; min-height: calc(100vh - 145px); height: calc(100vh - 145px); background: #000; display: flex; justify-content: center; align-items: flex-start; overflow: hidden;">
+                        <video id="omr_video_stream" autoplay playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; z-index: 1;"></video>
                         
                         <!-- Khung dẫn hướng -->
-                        <div id="camera_guide" style="position: absolute; width: 85%; height: 85%; border: 2px solid rgba(34, 199, 184, 0.5); z-index: 2; pointer-events: none; display: flex; justify-content: space-between; flex-direction: column;">
+                        <div id="camera_guide" style="position: absolute; width: 85%; height: 85%; top: 4%; border: 2px solid rgba(34, 199, 184, 0.5); z-index: 2; pointer-events: none; display: flex; justify-content: space-between; flex-direction: column;">
                             <div style="display: flex; justify-content: space-between; padding: 10px;">
                                 <div style="width: 20px; height: 20px; border-top: 3px solid #22c7b8; border-left: 3px solid #22c7b8;"></div>
                                 <div style="width: 20px; height: 20px; border-top: 3px solid #22c7b8; border-right: 3px solid #22c7b8;"></div>
@@ -391,73 +51,8 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                             </div>
                         </div>
 
-                        <img id="omr_static_image" style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 3; display: none;">
-                        <canvas id="omr_canvas_debug" style="position: absolute; width: 100%; height: 100%; object-fit: contain; z-index: 4; pointer-events: none;"></canvas>
-                    </div>
-
-                    <!-- THANH DUYỆT DANH SÁCH PHIẾU ĐẶT NGAY TRÊN PHẦN NGƯỠNG ĐẬM & DIỆN TÍCH ĐẬM -->
-                    <div id="omr_batch_nav_bar" style="display: none; background: #1c2331; padding: 6px 10px; border-top: 1px solid #343a40; border-bottom: 1px solid #343a40; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
-                        <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
-                            <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('first')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">⏮ Phiếu đầu</button>
-                            <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('prev')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">◀ Phiếu trước</button>
-                            <span id="omr_batch_counter" style="color: #00e5ff; font-weight: 800; font-size: 12px; padding: 0 6px;">Phiếu 0 / 0</span>
-                            <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('next')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu sau ▶</button>
-                            <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('last')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu cuối ⏭</button>
-                        </div>
-                        <button id="btn_cham_tat_ca" type="button" onclick="window.ham_26_10_9_cham_tat_ca_phieu()" style="padding: 4px 10px; background: #fd7e14; color: white; border: none; border-radius: 4px; font-weight: 800; font-size: 12px; cursor: pointer;">⚡ Chấm 1 lượt</button>
-                    </div>
-
-                    <!-- THANH KÉO TÙY CHỈNH ĐỘ ĐẬM & DIỆN TÍCH TÔ (DÙNG CHUNG CẢ 3 PHẦN) -->
-                    <div style="background: #2b3035; padding: 7px 12px; display: flex; gap: 12px; align-items: center; border-top: 1px solid #495057; color: #f8f9fa; font-size: 12px;">
-                        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-                            <div style="display: flex; justify-content: space-between; font-weight: 700;">
-                                <span>✏️ Ngưỡng đậm:</span>
-                                <span id="omr_val_darkness" style="color: #00e5ff;">0.13</span>
-                            </div>
-                            <input type="range" id="omr_slider_darkness" min="0.05" max="0.45" step="0.01" value="0.13" style="width: 100%; cursor: pointer; accent-color: #00e5ff;">
-                        </div>
-                        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-                            <div style="display: flex; justify-content: space-between; font-weight: 700;">
-                                <span>📐 Tỷ lệ diện tích đậm:</span>
-                                <span id="omr_val_area" style="color: #00ff00;">0.26</span>
-                            </div>
-                            <input type="range" id="omr_slider_area" min="0.10" max="0.60" step="0.01" value="0.26" style="width: 100%; cursor: pointer; accent-color: #00ff00;">
-                        </div>
-                    </div>
-                    
-                    <!-- TOOLBAR ĐIỀU KHIỂN -->
-                    <div style="background: #343a40; padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid #495057;">
-                        <button onclick="window.ham_26_2_khoi_dong_camera()" style="flex: 1; min-width: 90px; padding: 7px 8px; background: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; cursor: pointer;">🎥 Mở Camera</button>
-                        <button onclick="window.ham_26_2_doi_camera()" style="padding: 7px 10px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;"><i class="fas fa-sync"></i></button>
-                        
-                        <label style="flex: 1; min-width: 85px; padding: 7px 8px; background: #17a2b8; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; text-align:center; margin:0; cursor:pointer;">
-                            🖼️ Tải Ảnh
-                            <input type="file" accept="image/*" style="display:none;" onchange="window.ham_26_3_xu_ly_anh_upload(this)">
-                        </label>
-
-                        <label style="flex: 1; min-width: 105px; padding: 7px 8px; background: #0d6efd; color: white; border: none; border-radius: 4px; font-weight: bold; font-size:12px; text-align:center; margin:0; cursor:pointer;">
-                            🗂️ Chọn nhiều ảnh
-                            <input type="file" accept="image/*" multiple style="display:none;" onchange="window.ham_26_10_6_nap_nhieu_anh(this)">
-                        </label>
-
-                        <button id="btn_do_4_goc" onclick="window.ham_26_7_bat_dau_do_4_goc()" style="padding: 7px 10px; background: #ff9800; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎯 Tọa độ 4 góc</button>
-                        <button id="btn_che_do_to_o" onclick="window.ham_26_9_3_bat_tat_che_do_to()" style="padding: 7px 10px; background: #6f42c1; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✏️ Tô / Xóa tô</button>
-                        <button id="btn_loai_o_bat_nham" onclick="window.ham_26_9_4_bat_tat_che_do_loai_o()" title="Bấm vào ô HS đã tô để loại bỏ, tránh bắt nhầm" style="padding: 7px 10px; background: #495057; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🚫 Loại ô tô</button>
-                    </div>
-
-                    <!-- THANH XÁC NHẬN LƯU CẬP NHẬT TÔ MỚI -->
-                    <div id="omr_confirm_edit_bar" style="display: none; background: #fff3cd; color: #664d03; padding: 8px 12px; border-top: 1px solid #ffecb5; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                        <span id="omr_confirm_edit_msg" style="font-size: 12px; font-weight: 700;">✏️ Đã chỉnh sửa tô trên phiếu. Lưu cập nhật tô mới?</span>
-                        <div style="display: flex; gap: 6px;">
-                            <button onclick="window.ham_26_9_9_luu_cap_nhat_to()" style="padding: 5px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">💾 Lưu cập nhật</button>
-                            <button onclick="window.ham_26_9_10_huy_cap_nhat_to()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">↩️ Hoàn tác</button>
-                        </div>
-                    </div>
-                    
-                    <div style="background: #212529; padding: 8px; text-align: center;">
-                        <button id="btn_chup_ngay" onclick="window.ham_26_4_chup_anh_tu_video()" style="padding: 10px 28px; background: #28a745; color: white; border: none; border-radius: 30px; font-weight: 900; font-size:15px; cursor: pointer; box-shadow: 0 4px 10px rgba(40,167,69,0.4); display: none;">
-                            📸 CHỤP PHIẾU
-                        </button>
+                        <img id="omr_static_image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; z-index: 3; display: none;">
+                        <canvas id="omr_canvas_debug" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; z-index: 4; pointer-events: none;"></canvas>
                     </div>
                 </div>
 
@@ -466,67 +61,155 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                     <div style="width: 4px; height: 56px; border-radius: 4px; background: #adb5bd; transition: background 0.15s;"></div>
                 </div>
 
-                <!-- BÊN PHẢI (50%): KẾT QUẢ ĐỌC THÔ VÀ TÍNH ĐIỂM -->
-                <div id="omr_right_pane" style="flex: 1 1 0%; min-width: 220px; display: flex; flex-direction: column; gap: 15px;">
-                    <div style="background: #fff; padding: 18px; border-radius: 8px; border: 1px solid #17a2b8; box-shadow: 0 4px 6px rgba(23,162,184,0.1);">
-                        <h4 style="margin: 0 0 12px 0; color: #17a2b8; border-bottom: 1px dashed #17a2b8; padding-bottom: 8px;">📊 KẾT QUẢ NHẬN DẠNG</h4>
-                        
-                        <!-- Dữ liệu thô đọc được -->
-                        <div style="font-size: 11px; font-weight: bold; color: #6c757d; margin-bottom: 5px;">KẾT QUẢ ĐỌC THÔ (ABCD / ĐS / TLN):</div>
-                        <textarea id="kq_tho_p1" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box; margin-bottom: 5px;" placeholder="P1..."></textarea>
-                        <textarea id="kq_tho_p2" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box; margin-bottom: 5px;" placeholder="P2..."></textarea>
-                        <textarea id="kq_tho_p3" rows="2" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #ccc; border-radius: 4px; padding: 6px; box-sizing: border-box;" placeholder="P3..."></textarea>
-                        
-                        <button onclick="window.ham_26_6_cham_diem()" style="margin-top: 10px; width: 100%; padding: 10px; background: #fd7e14; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
-                            ⚖️ TÍNH ĐIỂM
-                        </button>
+                <!-- BÊN PHẢI: 1. KẾT QUẢ NHẬN DẠNG (GỌN) -> 2. THANH DUYỆT & NÚT ĐIỀU KHIỂN -> 3. TÍNH ĐIỂM 2 CỘT -->
+                <div id="omr_right_pane" style="flex: 1 1 0%; min-width: 260px; display: flex; flex-direction: column; gap: 10px;">
+                    
+                    <!-- 1. KHỐI KẾT QUẢ NHẬN DẠNG (THU GỌN CHIỀU CAO VỪA ĐỦ HIỂN THỊ CHỮ, SỐ) -->
+                    <div style="background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #17a2b8; box-shadow: 0 3px 6px rgba(23,162,184,0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #17a2b8; padding-bottom: 4px; margin-bottom: 6px;">
+                            <h4 style="margin: 0; color: #17a2b8; font-size: 14px;">📊 KẾT QUẢ NHẬN DẠNG</h4>
+                            <span style="font-size: 11px; font-weight: 700; color: #6c757d;">ĐỌC THÔ (ABCD / ĐS / TLN)</span>
+                        </div>
 
-                        <!-- Chi tiết chấm từng câu & tổng từng phần -->
-                        <div id="kq_chi_tiet_cham" style="margin-top: 12px; padding: 12px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; max-height: 300px; overflow-y: auto; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.55; display: none;"></div>
+                        <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;">
+                            <textarea id="kq_tho_p1" rows="1" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.3; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; box-sizing: border-box; resize: vertical;" placeholder="P1..."></textarea>
+                            <textarea id="kq_tho_p2" rows="1" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.3; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; box-sizing: border-box; resize: vertical;" placeholder="P2..."></textarea>
+                            <textarea id="kq_tho_p3" rows="1" style="width: 100%; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.3; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; box-sizing: border-box; resize: vertical;" placeholder="P3..."></textarea>
+                        </div>
 
-                        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-                            <div style="flex: 1;">
-                                <span style="font-size: 11px; font-weight:bold; color: #6c757d;">SỐ BÁO DANH:</span>
-                                <input type="text" id="kq_sbd" style="width: 100%; padding: 8px; font-size: 18px; font-weight: 900; color: #dc3545; border: 2px solid #ffb3ba; border-radius: 6px; text-align: center; outline:none; background:#fff0f1; box-sizing: border-box;" placeholder="---">
+                        <!-- SBD + MÃ ĐỀ + TỔNG ĐIỂM GỌN TRÊN 1 HÀNG -->
+                        <div style="display: flex; gap: 8px; align-items: stretch; margin-bottom: 6px;">
+                            <div style="flex: 1; min-width: 85px;">
+                                <div style="font-size: 10px; font-weight: 700; color: #6c757d; margin-bottom: 2px;">SỐ BÁO DANH:</div>
+                                <input type="text" id="kq_sbd" style="width: 100%; padding: 4px 6px; font-size: 16px; font-weight: 900; line-height: 1.2; color: #dc3545; border: 1.5px solid #ffb3ba; border-radius: 5px; text-align: center; outline:none; background:#fff0f1; box-sizing: border-box;" placeholder="---">
                             </div>
-                            <div style="flex: 1;">
-                                <span style="font-size: 11px; font-weight:bold; color: #6c757d;">MÃ ĐỀ:</span>
-                                <input type="text" id="kq_made" style="width: 100%; padding: 8px; font-size: 18px; font-weight: 900; color: #0056b3; border: 2px solid #b8daff; border-radius: 6px; text-align: center; outline:none; background:#f8fbff; box-sizing: border-box;" placeholder="---">
+                            <div style="flex: 1; min-width: 75px;">
+                                <div style="font-size: 10px; font-weight: 700; color: #6c757d; margin-bottom: 2px;">MÃ ĐỀ:</div>
+                                <input type="text" id="kq_made" style="width: 100%; padding: 4px 6px; font-size: 16px; font-weight: 900; line-height: 1.2; color: #0056b3; border: 1.5px solid #b8daff; border-radius: 5px; text-align: center; outline:none; background:#f8fbff; box-sizing: border-box;" placeholder="---">
+                            </div>
+                            <div style="flex: 1.1; min-width: 90px; display: flex; flex-direction: column;">
+                                <div style="font-size: 10px; font-weight: 700; color: #6c757d; margin-bottom: 2px;">TỔNG ĐIỂM:</div>
+                                <div id="kq_tong_diem" style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #198754; line-height: 1; padding: 3px 6px; background: #e8f5e9; border-radius: 5px; border: 1.5px solid #a3cfbb;">
+                                    -.-
+                                </div>
                             </div>
                         </div>
 
-                        <div id="kq_khoi_ten_hs" style="margin-bottom: 12px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
-                                <span style="font-size: 11px; font-weight: bold; color: #6c757d;">HỌ TÊN (DÒ THEO SBD):</span>
+                        <!-- HỌ TÊN + ẢNH VÙNG TÊN THU GỌN -->
+                        <div id="kq_khoi_ten_hs" style="padding: 5px 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                            <div style="min-width: 140px;">
+                                <span style="font-size: 10px; font-weight: bold; color: #6c757d;">HỌ TÊN: </span>
                                 <span id="kq_ten_hs_sbd" style="font-size: 13px; font-weight: 800; color: #0f172a;">---</span>
                             </div>
-                            <div style="font-size: 11px; font-weight: bold; color: #6c757d; margin-bottom: 4px;">ẢNH VÙNG GHI TÊN TRÊN PHIẾU:</div>
-                            <div style="background: #fff; border: 1px dashed #94a3b8; border-radius: 4px; padding: 4px; min-height: 36px; display: flex; align-items: center; justify-content: center;">
-                                <img id="kq_anh_ten_hs" alt="Ảnh tên học sinh" style="display: none; max-width: 100%; max-height: 64px; object-fit: contain;">
-                                <span id="kq_anh_ten_hs_empty" style="font-size: 11px; color: #94a3b8;">Chưa có ảnh cắt</span>
-                            </div>
-                        </div>
-
-                        <div style="margin-top: 12px;">
-                            <span style="font-size: 11px; font-weight:bold; color: #6c757d;">TỔNG ĐIỂM:</span>
-                            <div id="kq_tong_diem" style="font-size: 42px; font-weight: 900; color: #28a745; text-align: center; line-height: 1; padding: 10px; background: #e8f5e9; border-radius: 8px; border: 2px solid #c8e6c9;">
-                                -.-
+                            <div style="background: #fff; border: 1px dashed #94a3b8; border-radius: 4px; padding: 2px 6px; min-height: 26px; display: flex; align-items: center; justify-content: center;">
+                                <img id="kq_anh_ten_hs" alt="Ảnh tên học sinh" style="display: none; max-width: 180px; max-height: 34px; object-fit: contain;">
+                                <span id="kq_anh_ten_hs_empty" style="font-size: 10px; color: #94a3b8;">Ảnh tên trên phiếu</span>
                             </div>
                         </div>
                     </div>
 
-                    <button id="btn_luu_ket_qua" disabled style="padding: 14px; background: #28a745; color: white; border: none; border-radius: 8px; font-weight: 900; font-size: 16px; cursor: pointer; opacity: 0.5;">
+                    <!-- 2. KHỐI DUYỆT PHIẾU, NGƯỠNG & CÁC NÚT ĐIỀU KHIỂN -->
+                    <div style="background: #212529; border-radius: 8px; overflow: hidden; border: 1px solid #343a40; box-shadow: 0 3px 6px rgba(0,0,0,0.15);">
+                        <!-- THANH DUYỆT DANH SÁCH PHIẾU -->
+                        <div id="omr_batch_nav_bar" style="display: none; background: #1c2331; padding: 6px 10px; border-bottom: 1px solid #343a40; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+                            <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
+                                <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('first')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">⏮ Phiếu đầu</button>
+                                <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('prev')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">◀ Phiếu trước</button>
+                                <span id="omr_batch_counter" style="color: #00e5ff; font-weight: 800; font-size: 12px; padding: 0 6px;">Phiếu 0 / 0</span>
+                                <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('next')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu sau ▶</button>
+                                <button type="button" onclick="window.ham_26_10_8_chuyen_phieu('last')" style="padding: 4px 8px; background: #334155; color: #fff; border: none; border-radius: 4px; font-weight: 700; font-size: 12px; cursor: pointer;">Phiếu cuối ⏭</button>
+                                <button id="btn_cham_tat_ca" type="button" onclick="window.ham_26_10_9_cham_tat_ca_phieu()" style="padding: 4px 10px; background: #fd7e14; color: white; border: none; border-radius: 4px; font-weight: 800; font-size: 12px; cursor: pointer;">⚡ Chấm 1 lượt</button>
+                            </div>
+                            
+                        </div>
+
+                        <!-- THANH KÉO TÙY CHỈNH ĐỘ ĐẬM & DIỆN TÍCH TÔ -->
+                        <div style="background: #2b3035; padding: 7px 12px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #495057; color: #f8f9fa; font-size: 12px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 130px; display: flex; flex-direction: column; gap: 2px;">
+                                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                                    <span>✏️ Ngưỡng đậm:</span>
+                                    <span id="omr_val_darkness" style="color: #00e5ff;">0.13</span>
+                                </div>
+                                <input type="range" id="omr_slider_darkness" min="0.05" max="0.45" step="0.01" value="0.13" style="width: 100%; cursor: pointer; accent-color: #00e5ff;">
+                            </div>
+                            <div style="flex: 1; min-width: 130px; display: flex; flex-direction: column; gap: 2px;">
+                                <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                                    <span>📐 Tỷ lệ diện tích đậm:</span>
+                                    <span id="omr_val_area" style="color: #00ff00;">0.31</span>
+                                </div>
+                                <input type="range" id="omr_slider_area" min="0.10" max="0.60" step="0.01" value="0.31" style="width: 100%; cursor: pointer; accent-color: #00ff00;">
+                            </div>
+                        </div>
+
+                        <!-- TOOLBAR NÚT ĐIỀU KHIỂN -->
+                        <div style="background: #343a40; padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                            <button type="button" onclick="window.ham_26_2_khoi_dong_camera()" style="flex: 1; min-width: 105px; padding: 7px 8px; background: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎥 Mở Camera</button>
+                            <button type="button" onclick="window.ham_26_2_doi_camera()" title="Đổi camera" style="padding: 7px 10px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;"><i class="fas fa-sync"></i></button>
+
+                            <label style="flex: 1; min-width: 90px; padding: 7px 8px; background: #17a2b8; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; text-align: center; margin: 0; cursor: pointer;">
+                                🖼️ Tải Ảnh
+                                <input type="file" accept="image/*" style="display:none;" onchange="window.ham_26_3_xu_ly_anh_upload(this)">
+                            </label>
+
+                            <label style="flex: 1; min-width: 110px; padding: 7px 8px; background: #0d6efd; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; text-align: center; margin: 0; cursor: pointer;">
+                                🗂️ Chọn nhiều ảnh
+                                <input type="file" accept="image/*" multiple style="display:none;" onchange="window.ham_26_10_6_nap_nhieu_anh(this)">
+                            </label>
+
+                            <button id="btn_crop_phieu" type="button" onclick="window.ham_26_8_7_bat_tat_crop_phieu()" title="Kéo 4 cạnh Trên / Dưới / Trái / Phải để cắt bỏ phần thừa" style="padding: 7px 10px; background: #14b8a6; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✂️ Crop phiếu</button>
+                            <button id="btn_do_4_goc" type="button" onclick="window.ham_26_7_bat_dau_do_4_goc()" style="padding: 7px 10px; background: #ff9800; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎯 Tọa độ 4 góc</button>
+                            <button id="btn_che_do_to_o" type="button" onclick="window.ham_26_9_3_bat_tat_che_do_to()" style="padding: 7px 10px; background: #6f42c1; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✏️ Tô / Xóa tô</button>
+                        </div>
+
+                        <!-- THANH XÁC NHẬN LƯU CẬP NHẬT TÔ MỚI -->
+                        <div id="omr_confirm_edit_bar" style="display: none; background: #fff3cd; color: #664d03; padding: 8px 12px; border-top: 1px solid #ffecb5; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                            <span id="omr_confirm_edit_msg" style="font-size: 12px; font-weight: 700;">✏️ Đã chỉnh sửa tô trên phiếu. Lưu cập nhật tô mới?</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" onclick="window.ham_26_9_9_luu_cap_nhat_to()" style="padding: 5px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">💾 Lưu cập nhật</button>
+                                <button type="button" onclick="window.ham_26_9_10_huy_cap_nhat_to()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">↩️ Hoàn tác</button>
+                            </div>
+                        </div>
+
+                        <!-- THANH XÁC NHẬN CROP PHIẾU -->
+                        <div id="omr_confirm_crop_bar" style="display: none; background: #e0f2fe; color: #0c4a6e; padding: 8px 12px; border-top: 1px solid #7dd3fc; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                            <span id="omr_confirm_crop_msg" style="font-size: 12px; font-weight: 700;">✂️ Kéo 4 cạnh vào trong để bỏ phần thừa, rồi Lưu để tự bắt ảnh & chấm.</span>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button id="btn_luu_crop_moi" type="button" onclick="window.ham_26_8_9_luu_anh_crop('new')" style="padding: 5px 10px; background: #0284c7; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">💾 Lưu mới</button>
+                                <button id="btn_luu_crop_de" type="button" onclick="window.ham_26_8_9_luu_anh_crop('overwrite')" style="padding: 5px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">♻️ Lưu & tự chấm</button>
+                                <button type="button" onclick="window.ham_26_8_10_huy_crop_phieu()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✖️ Hủy</button>
+                            </div>
+                        </div>
+
+                        <!-- NÚT CHỤP PHIẾU KHI BẬT CAMERA -->
+                        <div id="omr_capture_bar" style="background: #212529; padding: 6px; text-align: center; border-top: 1px solid #343a40;">
+                            <button id="btn_chup_ngay" type="button" onclick="window.ham_26_4_chup_anh_tu_video()" style="padding: 8px 22px; background: #28a745; color: white; border: none; border-radius: 30px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(40,167,69,0.4); display: none;">
+                                📸 CHỤP PHIẾU
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. KHỐI TÍNH ĐIỂM & CHI TIẾT CHẤM 2 CỘT -->
+                    <div style="background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #fd7e14; box-shadow: 0 3px 6px rgba(253,126,20,0.08);">
+                        <button type="button" onclick="window.ham_26_6_cham_diem()" style="width: 100%; padding: 8px 10px; background: #fd7e14; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">
+                            ⚖️ TÍNH ĐIỂM
+                        </button>
+
+                        <!-- Chi tiết chấm từng câu 2 cột & tổng từng phần -->
+                        <div id="kq_chi_tiet_cham" style="margin-top: 8px; padding: 8px 10px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; max-height: 360px; overflow-y: auto; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; line-height: 1.4; display: none;"></div>
+                    </div>
+
+                    <button id="btn_luu_ket_qua" type="button" disabled style="padding: 11px; background: #28a745; color: white; border: none; border-radius: 8px; font-weight: 900; font-size: 15px; cursor: pointer; opacity: 0.5;">
                         💾 LƯU VÀO CSDL
                     </button>
 
                     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                        <button type="button" onclick="window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai()" style="flex: 1; min-width: 120px; padding: 9px 10px; background: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                        <button type="button" onclick="window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai()" style="flex: 1; min-width: 120px; padding: 8px 10px; background: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
                             🖼️ Lưu 1 ảnh chấm
                         </button>
-                        <button type="button" onclick="window.ham_26_10_11_tai_tat_ca_anh_da_cham()" style="flex: 1; min-width: 120px; padding: 9px 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                        <button type="button" onclick="window.ham_26_10_11_tai_tat_ca_anh_da_cham()" style="flex: 1; min-width: 120px; padding: 8px 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
                             🗂️ Tải tất cả ảnh chấm
                         </button>
-                        <button type="button" onclick="window.ham_26_10_16_xuat_excel_zipgrade()" style="width: 100%; padding: 10px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                        <button type="button" onclick="window.ham_26_10_13_xuat_excel_zipgrade()" style="width: 100%; padding: 9px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer;">
                             📊 XUẤT EXCEL (2 SHEET)
                         </button>
                     </div>
@@ -561,13 +244,27 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                 el.addEventListener('change', kichHoat);
             }
         });
+
+        const maDeEl = document.getElementById('kq_made');
+        if (maDeEl && maDeEl.dataset.enterScoreBound !== '1') {
+            maDeEl.dataset.enterScoreBound = '1';
+            maDeEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    e.preventDefault();
+                    clearTimeout(timer);
+                    if (typeof window.ham_26_6_cham_diem === 'function') {
+                        window.ham_26_6_cham_diem();
+                    }
+                }
+            });
+        }
     };
 
     ganTuDongTinhDiemKhiSuaTho();
 
     window.OMR_PenConfig = window.OMR_PenConfig || {
         darknessThresh: 0.13,
-        areaRatioThresh: 0.26
+        areaRatioThresh: 0.31
     };
 
     const ganThanhKeoButChi = () => {
@@ -586,7 +283,7 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
         const capNhatNguong = () => {
             window.OMR_PenConfig = {
                 darknessThresh: parseFloat(sDark.value) || 0.13,
-                areaRatioThresh: parseFloat(sArea.value) || 0.26
+                areaRatioThresh: parseFloat(sArea.value) || 0.31
             };
             if (vDark) vDark.innerText = window.OMR_PenConfig.darknessThresh.toFixed(2);
             if (vArea) vArea.innerText = window.OMR_PenConfig.areaRatioThresh.toFixed(2);
@@ -621,7 +318,7 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
             } else {
                 wrapper.style.flexDirection = 'row';
                 if (!leftPane.dataset.customWidth) {
-                    leftPane.style.flex = '0 0 50%';
+                    leftPane.style.flex = '0 0 55%';
                 }
                 leftPane.style.maxWidth = '85%';
                 resizer.style.display = 'flex';
@@ -654,8 +351,8 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
             if (!rect.width) return;
 
             const offsetX = e.clientX - rect.left;
-            const minLeft = 240;
-            const maxLeft = Math.max(minLeft, rect.width - 220);
+            const minLeft = 260;
+            const maxLeft = Math.max(minLeft, rect.width - 240);
             const clampedPx = Math.max(minLeft, Math.min(maxLeft, offsetX));
             const pct = (clampedPx / rect.width) * 100;
 
@@ -682,12 +379,13 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
 
     // Khởi động Camera ngay khi mở giao diện
     window.ham_26_2_khoi_dong_camera();
+
+
+    // Nạp dự phòng danh sách HS kèm SBD từ Supabase nếu mở trực tiếp màn chấm
+    if (typeof window.ham_26_10_0_nap_ds_hoc_sinh_sbd_tu_db === 'function') {
+        window.ham_26_10_0_nap_ds_hoc_sinh_sbd_tu_db(task).catch(() => { });
+    }
 };
-
-
-
-
-
 
 
 // ==============================================================================
@@ -803,9 +501,12 @@ window.ham_26_3_xu_ly_anh_upload = function (input) {
 
     window.OMR_Part3_Cells = [];
 
-
     window.OMR_ManualBubbleOverrides = {};
     window.OMR_SavedScanSnapshot = null;
+    window.OMR_StitchedCleanCanvas = null;
+    window.OMR_StitchedCleanSourceUrl = '';
+
+
     const editBar = document.getElementById('omr_confirm_edit_bar');
     if (editBar) editBar.style.display = 'none';
 
@@ -834,6 +535,8 @@ window.ham_26_3_xu_ly_anh_upload = function (input) {
                 window.ham_26_5_loi_nhan_dien_homography(imgEl);
             });
         };
+            //
+        imgEl.dataset.omrStitchAllParts = '0';
         imgEl.src = e.target.result;
 
         const keyImg = typeof window.ham_26_9_12_lay_khoa_anh_hien_tai === 'function'
@@ -911,21 +614,29 @@ window.ham_26_4_chup_anh_tu_video = function () {
         debugCanvas.getContext('2d').clearRect(0, 0, debugCanvas.width, debugCanvas.height);
     }
 
+    
     window.OMR_Part3_Cells = [];
-
-
     window.OMR_ManualBubbleOverrides = {};
     window.OMR_SavedScanSnapshot = null;
+    window.OMR_StitchedCleanCanvas = null;
+    window.OMR_StitchedCleanSourceUrl = '';
+
+
+
     const editBar = document.getElementById('omr_confirm_edit_bar');
     if (editBar) editBar.style.display = 'none';
 
 
 
     let imgEl = document.getElementById('omr_static_image');
+
+    imgEl.dataset.omrStitchAllParts = '0';
+
     imgEl.src = canvas.toDataURL('image/jpeg', 0.95);
     imgEl.style.display = 'block';
     video.style.display = 'none';
     document.getElementById('camera_guide').style.display = 'none';
+
 
 
     if (typeof window.ham_26_8_2_reset_zoom === 'function') window.ham_26_8_2_reset_zoom();
@@ -962,6 +673,17 @@ window.OMR_TEMPLATES = {
             { name: "BL", zone: [0.01, 0.24, 0.82, 0.99] },
             { name: "BR", zone: [0.76, 0.99, 0.82, 0.99] }
         ],
+
+        // // Vùng dò tìm 4 mốc góc theo tỷ lệ ảnh [xMin, xMax, yMin, yMax] (mở rộng vùng quét)
+        // searchZones: [
+        //     { name: "TL", zone: [0.00, 0.32, 0.00, 0.35] },
+        //     { name: "TR", zone: [0.68, 1.00, 0.00, 0.35] },
+        //     { name: "BL", zone: [0.00, 0.32, 0.55, 0.99] },
+        //     { name: "BR", zone: [0.68, 1.00, 0.55, 0.99] }
+        // ],
+
+
+
         sbd: {
             // Vùng tô ô tròn (8 cột x 10 hàng 0-9)
             ToSBD: {
@@ -1047,99 +769,36 @@ window.ham_26_5a_tinh_integral_image = function (px, width, height) {
     return { integral, stride };
 };
 
-// ==============================================================================
-// HÀM CON 26.5b: TÌM 4 MỐC GÓC ĐEN THEO TƯƠNG PHẢN (LÕI ĐEN - VIỀN TRẮNG)
-// ==============================================================================
-window.ham_26_5b_tim_4_moc_goc = function (integralData, width, height, template, debugCtx, lineW, inLog) {
-    const { integral, stride } = integralData;
-    const sx = width / template.refWidth;
-    const sy = height / template.refHeight;
-    const scale = Math.max(0.3, Math.min(3, (sx + sy) / 2));
 
-    const rectSum = (x0, y0, x1, y1) => {
-        x0 = Math.max(0, Math.min(width, Math.round(x0)));
-        y0 = Math.max(0, Math.min(height, Math.round(y0)));
-        x1 = Math.max(0, Math.min(width, Math.round(x1)));
-        y1 = Math.max(0, Math.min(height, Math.round(y1)));
-        const area = Math.max(1, (x1 - x0) * (y1 - y0));
-        const sum = integral[y1 * stride + x1] - integral[y0 * stride + x1] - integral[y1 * stride + x0] + integral[y0 * stride + x0];
-        return { sum, area };
+window.ham_26_5c_tao_ham_anh_xa_homography = function (baseAnchors, detectedCorners) {
+    if (!Array.isArray(baseAnchors) || !Array.isArray(detectedCorners) || baseAnchors.length < 4 || detectedCorners.length < 4) {
+        return (x, y) => ({ x, y });
+    }
+
+    const toXY = (pt) => {
+        if (Array.isArray(pt)) return { x: Number(pt[0]), y: Number(pt[1]) };
+        if (pt && typeof pt === 'object') return { x: Number(pt.x), y: Number(pt.y) };
+        return { x: 0, y: 0 };
     };
 
-    const sizes = [26, 34, 42, 52].map(v => Math.max(10, Math.round(v * scale)));
-    const step = Math.max(2, Math.round(3 * scale));
-
-    return template.searchZones.map(({ name, zone }) => {
-        const [xMinF, xMaxF, yMinF, yMaxF] = zone;
-        const xMin = Math.round(width * xMinF);
-        const xMax = Math.round(width * xMaxF);
-        const yMin = Math.round(height * yMinF);
-        const yMax = Math.round(height * yMaxF);
-
-        if (debugCtx) {
-            debugCtx.save();
-            debugCtx.strokeStyle = 'rgba(255, 193, 7, 0.9)';
-            debugCtx.lineWidth = lineW;
-            debugCtx.setLineDash([lineW * 3, lineW * 2]);
-            debugCtx.strokeRect(xMin, yMin, xMax - xMin, yMax - yMin);
-            debugCtx.restore();
-        }
-
-        let best = { score: 0, x: (xMin + xMax) / 2, y: (yMin + yMax) / 2, size: sizes[0] };
-        for (const size of sizes) {
-            const half = size / 2;
-            const outerHalf = size * 1.1;
-            for (let y = yMin + half; y <= yMax - half; y += step) {
-                for (let x = xMin + half; x <= xMax - half; x += step) {
-                    const inner = rectSum(x - half, y - half, x + half, y + half);
-                    const outer = rectSum(x - outerHalf, y - outerHalf, x + outerHalf, y + outerHalf);
-                    const innerMean = inner.sum / inner.area;
-                    const ringMean = (outer.sum - inner.sum) / Math.max(1, outer.area - inner.area);
-                    const contrast = innerMean - ringMean;
-                    if (innerMean > 70 && contrast > best.score) {
-                        best = { score: contrast, x, y, size };
-                    }
-                }
-            }
-        }
-
-        if (best.score > 45) {
-            inLog(`📍 Mốc ${name}: (${Math.round(best.x)}, ${Math.round(best.y)}) - Tương phản: ${Math.round(best.score)}`, "#00ff00");
-            if (debugCtx) {
-                debugCtx.save();
-                debugCtx.strokeStyle = '#ff0000';
-                debugCtx.lineWidth = lineW * 2;
-                debugCtx.strokeRect(best.x - best.size / 2, best.y - best.size / 2, best.size, best.size);
-                debugCtx.fillStyle = '#00ff00';
-                debugCtx.beginPath();
-                debugCtx.arc(best.x, best.y, lineW * 2, 0, Math.PI * 2);
-                debugCtx.fill();
-                debugCtx.restore();
-            }
-            return { x: best.x, y: best.y };
-        }
-
-        inLog(`❌ Không thấy mốc ${name} (Cao nhất: ${Math.round(best.score)})`, "#ff4444");
-        return null;
-    });
-};
-
-// ==============================================================================
-// HÀM CON 26.5c: GIẢI MA TRẬN HOMOGRAPHY & TẠO HÀM ÁNH XẠ TỌA ĐỘ
-// ==============================================================================
-window.ham_26_5c_tao_ham_anh_xa_homography = function (baseAnchors, detectedCorners) {
     const a = [];
-    baseAnchors.forEach(([x, y], i) => {
-        const { x: u, y: v } = detectedCorners[i];
+    for (let i = 0; i < 4; i++) {
+        const src = toXY(baseAnchors[i]);
+        const dst = toXY(detectedCorners[i]);
+        const x = src.x;
+        const y = src.y;
+        const u = dst.x;
+        const v = dst.y;
         a.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u]);
         a.push([0, 0, 0, x, y, 1, -v * x, -v * y, v]);
-    });
+    }
 
     for (let i = 0; i < 8; i++) {
         let best = i;
         for (let r = i + 1; r < 8; r++) if (Math.abs(a[r][i]) > Math.abs(a[best][i])) best = r;
         [a[i], a[best]] = [a[best], a[i]];
         const pivot = a[i][i];
+        if (!pivot) return (x, y) => ({ x, y });
         for (let j = i; j < 9; j++) a[i][j] /= pivot;
         for (let r = 0; r < 8; r++) {
             if (r !== i) {
@@ -1160,6 +819,12 @@ window.ham_26_5c_tao_ham_anh_xa_homography = function (baseAnchors, detectedCorn
 };
 
 
+window.OMR_RadiusConfig = window.OMR_RadiusConfig || {
+    headerBubbleRef: 10.5,   // Bán kính vẽ ô SBD & Mã đề (hệ ref)
+    answerBubbleRef: 16.0,  // Bán kính vẽ ô Trả lời P1/P2/P3 (to hơn)
+    headerScanRef: 10.0,    // Bán kính lấy mẫu quét SBD & Mã đề (hệ ref)
+    answerScanRef: 14.5     // Bán kính lấy mẫu quét Trả lời P1/P2/P3 (hệ ref)
+};
 
 
 window.ham_26_5d_tao_bo_cham_o_to = function (px, width, height, mapPoint, scale, debugCtx, inLog) {
@@ -1170,36 +835,36 @@ window.ham_26_5d_tao_bo_cham_o_to = function (px, width, height, mapPoint, scale
         return (px[p] + px[p + 1] + px[p + 2]) / 3;
     };
 
-    const penCfg = window.OMR_PenConfig || { darknessThresh: 0.13, areaRatioThresh: 0.26 };
+    const penCfg = window.OMR_PenConfig || { darknessThresh: 0.13, areaRatioThresh: 0.31 };
     const darknessThresh = Number(penCfg.darknessThresh) || 0.13;
-    const areaRatioThresh = Number(penCfg.areaRatioThresh) || 0.26;
+    const areaRatioThresh = Number(penCfg.areaRatioThresh) || 0.31;
 
-    // const rScan = Math.max(5, Math.round(12 * scale));
-    // const rOut = Math.max(9, Math.round(19 * scale));
-    // const rBubble = Math.max(6, Math.round(14 * scale));
-
-
-
-    const rScan = Math.max(7, Math.round(15 * scale));
+    const rCfg = window.OMR_RadiusConfig || {};
+    const rBubbleHeader = window.OMR_HeaderBubbleRadius || Math.max(4, Math.round((Number(rCfg.headerBubbleRef) || 10.5) * scale));
+    const rBubbleAnswer = window.OMR_AnswerBubbleRadius || Math.max(6, Math.round((Number(rCfg.answerBubbleRef) || 16.0) * scale));
+    const rScanHeader = Math.max(5, Math.round((Number(rCfg.headerScanRef) || 10.0) * scale));
+    const rScanAnswer = Math.max(7, Math.round((Number(rCfg.answerScanRef) || 14.5) * scale));
     const rOut = Math.max(11, Math.round(22 * scale));
-    const rBubble = window.OMR_BubbleRadius || Math.max(8, Math.round(16 * scale));
 
     if (typeof inLog === 'function') {
         inLog(
-            `⭕ rBubble=${rBubble}px, rScan=${rScan}px | Ngưỡng đậm=${darknessThresh.toFixed(2)}, Diện tích đậm=${areaRatioThresh.toFixed(2)}`,
+            `⭕ Bán kính SBD/Mã đề=${rBubbleHeader}px (quét=${rScanHeader}px) | Bán kính Trả lời=${rBubbleAnswer}px (quét=${rScanAnswer}px)`,
             "#00e5ff"
         );
     }
 
-    return (x, y) => {
-        const p = mapPoint(x, y);
+    const chamTaiPx = (pxX, pxY, zone = 'answer', drawCircle = true) => {
+        const isHeaderZone = zone === 'sbd' || zone === 'made' || zone === 'header';
+        const rScan = isHeaderZone ? rScanHeader : rScanAnswer;
+        const rBubble = isHeaderZone ? rBubbleHeader : rBubbleAnswer;
+
         const samples = [];
         let sumRing = 0, cntRing = 0;
 
         for (let yy = -rOut; yy <= rOut; yy += 2) {
             for (let xx = -rOut; xx <= rOut; xx += 2) {
                 const dist2 = xx * xx + yy * yy;
-                const lum = luminance(p.x + xx, p.y + yy);
+                const lum = luminance(pxX + xx, pxY + yy);
                 if (dist2 <= rScan * rScan) {
                     samples.push(lum);
                 } else if (dist2 <= rOut * rOut) {
@@ -1212,7 +877,6 @@ window.ham_26_5d_tao_bo_cham_o_to = function (px, width, height, mapPoint, scale
         const meanPaper = cntRing > 0 ? (sumRing / cntRing) : 240;
         const safePaper = Math.max(1, meanPaper);
 
-        // Tính tỷ lệ diện tích vùng ô có độ đậm vượt ngưỡng darknessThresh (tránh bắt vạch kẻ mảnh / điểm đơn lẻ)
         let darkPixelCnt = 0;
         let sumDarkArea = 0;
         let sumAllScan = 0;
@@ -1228,25 +892,24 @@ window.ham_26_5d_tao_bo_cham_o_to = function (px, width, height, mapPoint, scale
         }
 
         const totalSamples = Math.max(1, samples.length);
-        const areaRatio = darkPixelCnt / totalSamples; // Tỷ lệ diện tích đậm của cả vùng ô (0..1)
+        const areaRatio = darkPixelCnt / totalSamples;
         const avgDarkness = darkPixelCnt > 0
             ? (sumDarkArea / darkPixelCnt)
             : (meanPaper > (sumAllScan / totalSamples) ? (meanPaper - (sumAllScan / totalSamples)) / safePaper : 0);
 
-        // Điểm tổng hợp kết hợp tỷ lệ diện tích đậm của vùng và độ đậm
         const areaScore = areaRatio * (0.5 + avgDarkness);
         const isMarked = (areaRatio >= areaRatioThresh) && (avgDarkness >= darknessThresh * 0.85);
 
-        if (debugCtx) {
+        if (debugCtx && drawCircle) {
             debugCtx.save();
             debugCtx.beginPath();
-            debugCtx.arc(p.x, p.y, rBubble, 0, Math.PI * 2);
-            // Mặc định chỉ vẽ vòng tròn xanh dương định vị, không vẽ tròn xanh lá ở bước quét thô
+            debugCtx.arc(pxX, pxY, rBubble, 0, Math.PI * 2);
             debugCtx.strokeStyle = 'rgba(0, 180, 255, 0.72)';
-            debugCtx.lineWidth = Math.max(1.3, 1.2 * scale);
+            debugCtx.lineWidth = Math.max(1.2, 1.1 * scale);
             debugCtx.stroke();
             debugCtx.restore();
         }
+
         return {
             score: areaScore,
             areaRatio,
@@ -1254,77 +917,55 @@ window.ham_26_5d_tao_bo_cham_o_to = function (px, width, height, mapPoint, scale
             isMarked
         };
     };
-};
+    window.ham_26_5d_cham_px_truc_tiep = (pxX, pxY, zone = 'header') => chamTaiPx(pxX, pxY, zone, false);
 
-
-
-
-
-
-
-
-
-
-
-// ==============================================================================
-// HÀM CON 26.5e: ĐỌC DỮ LIỆU SBD, MÃ ĐỀ, PHẦN I-II-III THEO CẤU HÌNH MẪU PHIẾU
-// ==============================================================================
-window.ham_26_5e_doc_du_lieu_theo_mau = function (template, scoreBubble, cauTruc, inLog) {
-    const THRESH = 0.22;
-
-    const pickChoice = (xs, y, labels) => {
-        const values = xs.map(x => scoreBubble(x, y));
-        const maxVal = Math.max(...values);
-        return maxVal < THRESH ? '-' : labels[values.indexOf(maxVal)];
+    return (x, y, zone = 'answer') => {
+        const p = mapPoint(x, y);
+        return chamTaiPx(p.x, p.y, zone, true);
     };
-
-    
-
-    // A. SBD (gọi hàm riêng 26.5g) & Mã đề
-    const student_no = window.ham_26_5g_doc_so_bao_danh(template.sbd, scoreBubble, inLog);
-    const code = window.ham_26_5h_doc_ma_de(template.maDe, scoreBubble, inLog);
-    
-
-    // B. Phần I (gọi hàm riêng 26.5i)
-    const part1 = window.ham_26_5i_doc_phan_1(template.part1, scoreBubble, cauTruc?.p1_so_cau, inLog);
-
-    // C. Phần II (gọi hàm riêng 26.5j -> chuỗi "1._SĐS     2.ĐĐĐS...")
-    const part2 = window.ham_26_5j_doc_phan_2(template.part2, scoreBubble, cauTruc?.p2_so_cau, inLog);
-
-    // D. Phần III (gọi hàm riêng 26.5k -> chuỗi "1.12,5     2.-3...")
-    const part3 = window.ham_26_5k_doc_phan_3(template.part3, scoreBubble, cauTruc?.p3_so_cau, inLog);
-
-    return { student_no, code, part1, part2, part3 };
 };
-
-
-
-
 
 
 
 window.ham_26_5f_ve_khung_vung_quet = function (debugCtx, mapPoint, cfg, label, color, lineW, inLog) {
     if (!debugCtx || !cfg) return;
 
-    let x0, y0, x1, y1;
-    if (Array.isArray(cfg.box) && cfg.box.length === 4) {
-        [x0, y0, x1, y1] = cfg.box;
+    let tl, tr, br, bl, descBox = '';
+    const baseKey = label?.split(':')[0]?.trim();
+    const quad = (baseKey && typeof window.ham_26_0_lay_tu_giac_header_hieu_chinh === 'function' && window.OMR_HeaderQuads?.[baseKey])
+        ? window.ham_26_0_lay_tu_giac_header_hieu_chinh(baseKey, window.OMR_TEMPLATES?.[window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025'] || window.OMR_TEMPLATES?.bgd2025, inLog)
+        : (cfg.quad || window.OMR_HeaderQuads?.[baseKey]);
+
+    if (Array.isArray(quad) && quad.length === 4) {
+        const [qTL, qTR, qBR, qBL] = quad;
+        tl = mapPoint(qTL[0], qTL[1]);
+        tr = mapPoint(qTR[0], qTR[1]);
+        br = mapPoint(qBR[0], qBR[1]);
+        bl = mapPoint(qBL[0], qBL[1]);
+        descBox = `Tứ giác[${qTL.map(n => n.toFixed(1))}..${qBR.map(n => n.toFixed(1))}]`;
+    } else if (Array.isArray(cfg.box) && cfg.box.length === 4) {
+        const [x0, y0, x1, y1] = cfg.box;
+        tl = mapPoint(x0, y0);
+        tr = mapPoint(x1, y0);
+        br = mapPoint(x1, y1);
+        bl = mapPoint(x0, y1);
+        descBox = `Mẫu[${x0}, ${y0}, ${x1}, ${y1}]`;
     } else if (cfg.xs?.length && cfg.ys?.length) {
         const padX = cfg.xs.length > 1 ? Math.abs(cfg.xs[1] - cfg.xs[0]) * 0.6 : 20;
         const padY = cfg.ys.length > 1 ? Math.abs(cfg.ys[1] - cfg.ys[0]) * 0.6 : 20;
-        x0 = Math.min(...cfg.xs) - padX;
-        x1 = Math.max(...cfg.xs) + padX;
-        y0 = Math.min(...cfg.ys) - padY;
-        y1 = Math.max(...cfg.ys) + padY;
+        const x0 = Math.min(...cfg.xs) - padX;
+        const x1 = Math.max(...cfg.xs) + padX;
+        const y0 = Math.min(...cfg.ys) - padY;
+        const y1 = Math.max(...cfg.ys) + padY;
+        tl = mapPoint(x0, y0);
+        tr = mapPoint(x1, y0);
+        br = mapPoint(x1, y1);
+        bl = mapPoint(x0, y1);
+        descBox = `Mẫu[${x0.toFixed(1)}, ${y0.toFixed(1)}, ${x1.toFixed(1)}, ${y1.toFixed(1)}]`;
     } else {
         if (typeof inLog === 'function') inLog(`⚠️ Không có tọa độ khung cho: ${label}`, "#ff9800");
         return;
     }
-
-    const tl = mapPoint(x0, y0);
-    const tr = mapPoint(x1, y0);
-    const br = mapPoint(x1, y1);
-    const bl = mapPoint(x0, y1);
 
     debugCtx.save();
     debugCtx.strokeStyle = color;
@@ -1339,6 +980,13 @@ window.ham_26_5f_ve_khung_vung_quet = function (debugCtx, mapPoint, cfg, label, 
     debugCtx.stroke();
     debugCtx.setLineDash([]);
 
+    [tl, tr, br, bl].forEach((pt) => {
+        debugCtx.fillStyle = color;
+        debugCtx.beginPath();
+        debugCtx.arc(pt.x, pt.y, Math.max(3.5, lineW * 1.4), 0, Math.PI * 2);
+        debugCtx.fill();
+    });
+
     const fontSize = Math.max(14, Math.min(28, Math.round(debugCtx.canvas.width / 85)));
     debugCtx.font = `bold ${fontSize}px monospace`;
     const textW = debugCtx.measureText(label).width;
@@ -1350,8 +998,16 @@ window.ham_26_5f_ve_khung_vung_quet = function (debugCtx, mapPoint, cfg, label, 
     debugCtx.fillStyle = '#ffffff';
     debugCtx.fillText(label, boxX + 2, boxY);
     debugCtx.restore();
-};
 
+    if (typeof inLog === 'function') {
+        const wVung = Math.round(Math.hypot(tr.x - tl.x, tr.y - tl.y));
+        const hVung = Math.round(Math.hypot(bl.x - tl.x, bl.y - tl.y));
+        inLog(
+            `🖼️ [26.5f] Khung "${label}": ${descBox} => Ảnh TL(${Math.round(tl.x)}, ${Math.round(tl.y)}) → BR(${Math.round(br.x)}, ${Math.round(br.y)}) | ${wVung}x${hVung} px`,
+            color
+        );
+    }
+};
 
 
 
@@ -1458,313 +1114,6 @@ window.ham_26_5h_doc_ma_de = function (maDeCfg, scoreBubble, inLog) {
     }).join('');
 };
 
-window.ham_26_5i_doc_phan_1 = function (p1Cfg, scoreBubble, soCauCanDoc, inLog) {
-    if (!p1Cfg || !p1Cfg.colXs?.length || !p1Cfg.blockOffsets?.length) return '';
-
-    const tongCau = soCauCanDoc
-        ? Math.min(soCauCanDoc, p1Cfg.maxQuestions || 40)
-        : (p1Cfg.maxQuestions || 40);
-    const perBlock = p1Cfg.perBlock || 10;
-    const labels = p1Cfg.labels || ['A', 'B', 'C', 'D'];
-    const penCfg = window.OMR_PenConfig || { darknessThresh: 0.20, areaRatioThresh: 0.25 };
-    const areaThresh = Number(penCfg.areaRatioThresh) || 0.25;
-    const darkThresh = Number(penCfg.darknessThresh) || 0.20;
-
-    let ketQua = '';
-
-    for (let q = 0; q < tongCau; q++) {
-        const blockIdx = Math.floor(q / perBlock);
-        const rowIdx = q % perBlock;
-        const offsetX = p1Cfg.blockOffsets[blockIdx] ?? 0;
-        const y = p1Cfg.startY + rowIdx * p1Cfg.stepY;
-
-        const choices = p1Cfg.colXs.map((baseX, idx) => {
-            const raw = scoreBubble(baseX + offsetX, y);
-            const info = (typeof raw === 'object' && raw !== null)
-                ? raw
-                : { score: Number(raw) || 0, areaRatio: Number(raw) || 0, avgDarkness: Number(raw) || 0, isMarked: (Number(raw) || 0) >= areaThresh };
-            return {
-                label: labels[idx],
-                areaRatio: info.areaRatio,
-                avgDarkness: info.avgDarkness,
-                score: info.score,
-                isMarked: info.isMarked || (info.areaRatio >= areaThresh && info.avgDarkness >= darkThresh * 0.85)
-            };
-        });
-
-        // Ưu tiên các ô có diện tích đậm cao hơn ngưỡng; sắp xếp theo tỷ lệ diện tích đậm giảm dần
-        const sorted = [...choices].sort((a, b) => (b.areaRatio - a.areaRatio) || (b.score - a.score));
-        const best = sorted[0];
-        const second = sorted[1];
-
-        const chon = best.isMarked ? best.label : '_';
-        ketQua += (q === 0 ? '' : '  ') + `${q + 1}.${chon}`;
-
-        if (typeof inLog === 'function' && (chon === '_' || Math.abs(best.areaRatio - second.areaRatio) < 0.06)) {
-            const mau = chon === '_' ? '#ff9800' : '#ffc107';
-            inLog(`   • P.I Câu ${q + 1}: [${chon}] (S_đậm nhất: ${best.label}=${(best.areaRatio * 100).toFixed(0)}% | Nhì: ${second.label}=${(second.areaRatio * 100).toFixed(0)}%)`, mau);
-        }
-    }
-
-    return ketQua;
-};
-
-window.ham_26_5j_doc_phan_2 = function (p2Cfg, scoreBubble, soCauCanDoc, inLog) {
-    if (!p2Cfg || !p2Cfg.questionXs?.length) return '';
-
-    const tongCau = soCauCanDoc
-        ? Math.min(soCauCanDoc, p2Cfg.questionXs.length)
-        : p2Cfg.questionXs.length;
-    const labels = p2Cfg.labels || ['Đ', 'S'];
-    const subLabels = ['a', 'b', 'c', 'd'];
-    const penCfg = window.OMR_PenConfig || { darknessThresh: 0.20, areaRatioThresh: 0.25 };
-    const areaThresh = Number(penCfg.areaRatioThresh) || 0.25;
-    const darkThresh = Number(penCfg.darknessThresh) || 0.20;
-
-    const toInfo = (raw) => (typeof raw === 'object' && raw !== null)
-        ? {
-            areaRatio: raw.areaRatio || 0,
-            avgDarkness: raw.avgDarkness || 0,
-            score: raw.score || 0,
-            isMarked: Boolean(raw.isMarked || ((raw.areaRatio || 0) >= areaThresh && (raw.avgDarkness || 0) >= darkThresh * 0.85))
-        }
-        : {
-            areaRatio: Number(raw) || 0,
-            avgDarkness: Number(raw) || 0,
-            score: Number(raw) || 0,
-            isMarked: (Number(raw) || 0) >= areaThresh
-        };
-
-    const ketQua = [];
-    const canChuY = [];
-
-    for (let q = 0; q < tongCau; q++) {
-        const [xDung, xSai] = p2Cfg.questionXs[q];
-        let cauStr = '';
-
-        for (let r = 0; r < 4; r++) {
-            const y = p2Cfg.startY + r * p2Cfg.stepY;
-            const dInfo = toInfo(scoreBubble(xDung, y));
-            const sInfo = toInfo(scoreBubble(xSai, y));
-
-            let chon = '_';
-            if (dInfo.isMarked && sInfo.isMarked) {
-                // Cả Đ và S đều vượt ngưỡng -> lấy ô có tỷ lệ diện tích đậm cao hơn
-                chon = dInfo.areaRatio >= sInfo.areaRatio ? labels[0] : labels[1];
-            } else if (dInfo.isMarked) {
-                chon = labels[0];
-            } else if (sInfo.isMarked) {
-                chon = labels[1];
-            }
-
-            cauStr += chon;
-            if (chon === '_') {
-                canChuY.push(`${q + 1}${subLabels[r]}(_)`);
-            }
-        }
-
-        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽'];
-        const prefix = circledNums[q] || `(${q + 1})`;
-        ketQua.push(`${prefix}${cauStr}`);
-    }
-
-    if (typeof inLog === 'function' && canChuY.length > 0) {
-        inLog(`   • P.II bỏ trống (${canChuY.length} ý): ${canChuY.join(', ')}`, "#ff9800");
-    }
-
-    return ketQua.join('     ');
-};
-
-
-
-window.ham_26_5k_doc_phan_3 = function (p3Cfg, scoreBubble, soCauCanDoc, inLog) {
-    if (!p3Cfg || !p3Cfg.baseXs?.length || !p3Cfg.colOffsets?.length) return '';
-
-    const tongCau = soCauCanDoc
-        ? Math.min(soCauCanDoc, p3Cfg.baseXs.length)
-        : p3Cfg.baseXs.length;
-    const penCfg = window.OMR_PenConfig || { darknessThresh: 0.20, areaRatioThresh: 0.25 };
-    const areaThresh = Number(penCfg.areaRatioThresh) || 0.25;
-    const darkThresh = Number(penCfg.darknessThresh) || 0.20;
-    const ketQua = [];
-
-    window.OMR_Part3_Cells = [];
-    window.OMR_Part3_ColErrors = [];
-
-    const checkCell = (x, y) => {
-        const raw = scoreBubble(x, y);
-        if (typeof raw === 'object' && raw !== null) {
-            const areaRatio = Number(raw.areaRatio) || 0;
-            const avgDarkness = Number(raw.avgDarkness) || 0;
-            const score = Number(raw.score) || 0;
-            const marked = Boolean(
-                raw.isMarked ||
-                (areaRatio >= areaThresh && avgDarkness >= darkThresh * 0.85)
-            );
-            return { marked, areaRatio, avgDarkness, score };
-        }
-        const v = Number(raw) || 0;
-        return { marked: v >= areaThresh, areaRatio: v, avgDarkness: v, score: v };
-    };
-
-    const xuLyCotSo = (colX, colIdx, qIdx) => {
-        const colCells = [];
-        for (let r = 0; r < 10; r++) {
-            const y = p3Cfg.startY + r * p3Cfg.stepY;
-            const cInfo = checkCell(colX, y);
-            colCells.push({ digit: String(r), x: colX, y, ...cInfo });
-        }
-
-        const markedCells = colCells.filter((c) => c.marked);
-        if (markedCells.length === 0) {
-            return { digit: '', colIdx, isError: false, cells: [] };
-        }
-
-        const sorted = [...markedCells].sort((a, b) =>
-            (b.areaRatio - a.areaRatio) ||
-            (b.avgDarkness - a.avgDarkness) ||
-            (b.score - a.score)
-        );
-
-        if (sorted.length >= 2) {
-            const c1 = sorted[0];
-            const c2 = sorted[1];
-            const diffArea = Math.abs(c1.areaRatio - c2.areaRatio);
-            const diffDark = Math.abs(c1.avgDarkness - c2.avgDarkness);
-
-            if (diffArea < 0.04 && diffDark < 0.04) {
-                if (typeof inLog === 'function') {
-                    inLog(
-                        `❌ LỖI P.III Câu ${qIdx + 1} Cột ${colIdx + 1}: Tô 2 ô cùng cột ngang nhau [${c1.digit} & ${c2.digit}] -> Sai!`,
-                        "#ff4444"
-                    );
-                }
-                return {
-                    digit: '!',
-                    colIdx,
-                    isError: true,
-                    cells: [
-                        { x: c1.x, y: c1.y, isConflict: true },
-                        { x: c2.x, y: c2.y, isConflict: true }
-                    ]
-                };
-            }
-        }
-
-        const best = sorted[0];
-        return {
-            digit: best.digit,
-            colIdx,
-            isError: false,
-            cells: [{ x: best.x, y: best.y, isConflict: false }]
-        };
-    };
-
-    for (let q = 0; q < tongCau; q++) {
-        const base = p3Cfg.baseXs[q];
-        const colErrors = [];
-        const cellsTo = [];
-
-        const isNegative = p3Cfg.minusY != null
-            ? checkCell(base + p3Cfg.colOffsets[0], p3Cfg.minusY).marked
-            : false;
-
-        let commaCol = -1;
-        if (p3Cfg.commaY != null && Array.isArray(p3Cfg.commaCols)) {
-            const commaMarked = [];
-            for (const cIdx of p3Cfg.commaCols) {
-                if (p3Cfg.colOffsets[cIdx] != null) {
-                    const cx = base + p3Cfg.colOffsets[cIdx];
-                    const cInfo = checkCell(cx, p3Cfg.commaY);
-                    if (cInfo.marked) {
-                        commaMarked.push({ colIdx: cIdx, x: cx, y: p3Cfg.commaY, ...cInfo });
-                    }
-                }
-            }
-            if (commaMarked.length >= 2) {
-                commaMarked.sort((a, b) => (b.areaRatio - a.areaRatio) || (b.score - a.score));
-                if (Math.abs(commaMarked[0].areaRatio - commaMarked[1].areaRatio) < 0.04) {
-                    commaCol = -2;
-                    colErrors.push('Cột dấu phẩy');
-                    cellsTo.push({ x: commaMarked[0].x, y: commaMarked[0].y, isConflict: true });
-                    cellsTo.push({ x: commaMarked[1].x, y: commaMarked[1].y, isConflict: true });
-                } else {
-                    commaCol = commaMarked[0].colIdx;
-                }
-            } else if (commaMarked.length === 1) {
-                commaCol = commaMarked[0].colIdx;
-            }
-        }
-
-        const colResults = p3Cfg.colOffsets.map((off, colIdx) => {
-            const res = xuLyCotSo(base + off, colIdx, q);
-            if (res.isError) {
-                colErrors.push(`Cột ${colIdx + 1}`);
-            }
-            res.cells.forEach((pt) => cellsTo.push(pt));
-            return res;
-        });
-
-        const activeDigitCols = colResults
-            .map((r, idx) => (r.digit && r.digit !== '!' ? { col: idx, digit: r.digit } : null))
-            .filter(Boolean);
-
-        // Chỉ báo lỗi cột khi có cột tô 2 ô ngang nhau (ERR_2O) hoặc có dấu phẩy nhưng không có chữ số nào đứng sau cột dấu phẩy
-        let wrongCol = false;
-        if (commaCol >= 0) {
-            const hasDigitBeforeComma = activeDigitCols.some(d => d.col < commaCol);
-            const hasDigitAfterComma = activeDigitCols.some(d => d.col > commaCol);
-            if (!hasDigitBeforeComma || !hasDigitAfterComma) {
-                wrongCol = true;
-            }
-        }
-
-        let giaTri = '';
-        if (colErrors.length > 0 || commaCol === -2) {
-            giaTri = 'ERR_2O';
-        } else if (wrongCol) {
-            giaTri = 'ERR_COL';
-            if (typeof inLog === 'function') {
-                inLog(`❌ LỖI P.III Câu ${q + 1}: Tô dấu phẩy sai vị trí cột -> Tính Sai!`, "#ff4444");
-            }
-        } else {
-            let parts = [];
-            if (isNegative) parts.push('-');
-
-            for (let col = 0; col < colResults.length; col++) {
-                if (col === commaCol && parts.length > 0 && !parts.includes(',')) {
-                    parts.push(',');
-                }
-                if (colResults[col].digit) {
-                    parts.push(colResults[col].digit);
-                }
-            }
-
-            giaTri = parts.join('').replace(/^,+|,+$/g, '');
-            if (giaTri === '-' || !giaTri) giaTri = '_';
-        }
-
-        if (isNegative && p3Cfg.minusY != null) {
-            cellsTo.unshift({ x: base + p3Cfg.colOffsets[0], y: p3Cfg.minusY, isConflict: false });
-        }
-        if (commaCol >= 0 && p3Cfg.commaY != null) {
-            cellsTo.push({ x: base + p3Cfg.colOffsets[commaCol], y: p3Cfg.commaY, isConflict: false });
-        }
-
-        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻'];
-        const prefix = circledNums[q] || `(${q + 1})`;
-        window.OMR_Part3_Cells[q] = cellsTo;
-        window.OMR_Part3_ColErrors[q] = colErrors;
-        ketQua.push(`${prefix}${giaTri}`);
-
-        if (typeof inLog === 'function' && giaTri === '_') {
-            inLog(`   • P.III Câu ${q + 1}: [_] (Chưa đạt ngưỡng diện tích đậm)`, "#ff9800");
-        }
-    }
-
-    return ketQua.join('     ');
-};
-
 
 
 
@@ -1845,746 +1194,336 @@ window.ham_26_5m_cat_anh_ten_hoc_sinh = function (rectified, sbd = '') {
 
 
 
-// ==============================================================================
-// HÀM CON 26.5l: TỰ KÉO / NẮN ẢNH CHỤP VỀ ĐÚNG TỶ LỆ MẪU PHIẾU GỐC (KHÔNG NGOẠI SUY)
-// ==============================================================================
-window.ham_26_5n_keo_anh_ve_mau_goc = function (srcCanvas, rawCorners, template, inLog) {
-    if (!srcCanvas || !srcCanvas.width || !srcCanvas.height || !Array.isArray(rawCorners) || rawCorners.length < 4 || !template) {
-        return null;
-    }
 
-    const refW = template.refWidth || 1552;
-    const refH = template.refHeight || 2254;
-    const anchors = template.anchors || [
-        [96.7, 96.9],
-        [1454.4, 96.9],
-        [96.7, 2157.1],
-        [1454.4, 2157.1]
+window.ham_26_5p_tim_4_goc_vung = function (integralData, width, height, roughMapRefToImg, boxRef, scale, padRef = 55) {
+    const [x0, y0, x1, y1] = boxRef;
+    const refCorners = [
+        [x0, y0], // TL
+        [x1, y0], // TR
+        [x0, y1], // BL
+        [x1, y1]  // BR
     ];
 
-    // Giữ đúng tỷ lệ mẫu gốc (refW x refH), giới hạn cạnh dài nhất 1800px
-    const outScale = Math.min(1, 1800 / Math.max(refW, refH));
-    const dstW = Math.max(1, Math.round(refW * outScale));
-    const dstH = Math.max(1, Math.round(refH * outScale));
-
-    // Ánh xạ trực tiếp 4 điểm neo trên canvas đích -> 4 mốc góc thực tế trên ảnh nguồn
-    const dstAnchors = anchors.map(([ax, ay]) => [ax * outScale, ay * outScale]);
-    const mapDstToSrc = window.ham_26_5c_tao_ham_anh_xa_homography(dstAnchors, rawCorners);
-
-    const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
-    const srcData = srcCtx.getImageData(0, 0, srcCanvas.width, srcCanvas.height).data;
-    const srcW = srcCanvas.width;
-    const srcH = srcCanvas.height;
-
-    const dstCanvas = document.createElement('canvas');
-    dstCanvas.width = dstW;
-    dstCanvas.height = dstH;
-    const dstCtx = dstCanvas.getContext('2d', { willReadFrequently: true });
-    const dstImg = dstCtx.createImageData(dstW, dstH);
-    const dstData = dstImg.data;
-
-    for (let y = 0; y < dstH; y++) {
-        for (let x = 0; x < dstW; x++) {
-            const pt = mapDstToSrc(x, y);
-            const sx = pt.x;
-            const sy = pt.y;
-            const dIdx = (y * dstW + x) * 4;
-
-            if (sx < 0 || sx >= srcW - 1 || sy < 0 || sy >= srcH - 1) {
-                dstData[dIdx] = 255;
-                dstData[dIdx + 1] = 255;
-                dstData[dIdx + 2] = 255;
-                dstData[dIdx + 3] = 255;
-                continue;
-            }
-
-            const x0 = Math.floor(sx);
-            const y0 = Math.floor(sy);
-            const x1 = x0 + 1;
-            const y1 = y0 + 1;
-            const wx = sx - x0;
-            const wy = sy - y0;
-
-            const p00 = (y0 * srcW + x0) * 4;
-            const p10 = (y0 * srcW + x1) * 4;
-            const p01 = (y1 * srcW + x0) * 4;
-            const p11 = (y1 * srcW + x1) * 4;
-
-            for (let cCh = 0; cCh < 3; cCh++) {
-                const top = srcData[p00 + cCh] * (1 - wx) + srcData[p10 + cCh] * wx;
-                const bot = srcData[p01 + cCh] * (1 - wx) + srcData[p11 + cCh] * wx;
-                dstData[dIdx + cCh] = Math.round(top * (1 - wy) + bot * wy);
-            }
-            dstData[dIdx + 3] = 255;
-        }
+    const projected = refCorners.map(([rx, ry]) => roughMapRefToImg(rx, ry));
+    if (!integralData || !integralData.integral || !integralData.stride) {
+        return projected;
     }
 
-    dstCtx.putImageData(dstImg, 0, 0);
-
-    const mapPointRectified = (refX, refY) => ({
-        x: refX * outScale,
-        y: refY * outScale
-    });
-
-    if (typeof inLog === 'function') {
-        inLog(`🧲 Đã kéo nắn ảnh chuẩn theo 4 mốc góc (${dstW}x${dstH} px)`, "#00ff00");
-    }
-
-    return {
-        canvas: dstCanvas,
-        ctx: dstCtx,
-        width: dstW,
-        height: dstH,
-        outScale,
-        mapPoint: mapPointRectified
+    const { integral, stride } = integralData;
+    const rectSum = (ax0, ay0, ax1, ay1) => {
+        ax0 = Math.max(0, Math.min(width, Math.round(ax0)));
+        ay0 = Math.max(0, Math.min(height, Math.round(ay0)));
+        ax1 = Math.max(0, Math.min(width, Math.round(ax1)));
+        ay1 = Math.max(0, Math.min(height, Math.round(ay1)));
+        const area = Math.max(1, (ax1 - ax0) * (ay1 - ay0));
+        const sum = integral[ay1 * stride + ax1] - integral[ay0 * stride + ax1] - integral[ay1 * stride + ax0] + integral[ay0 * stride + ax0];
+        return { sum, area };
     };
+
+    const padPx = Math.max(14, Math.round(padRef * scale));
+    const sizes = [18, 26, 34, 44].map(v => Math.max(8, Math.round(v * scale)));
+    const step = Math.max(2, Math.round(2.5 * scale));
+
+    return projected.map((pt, idx) => {
+        const cx = pt.x;
+        const cy = pt.y;
+        const xMin = Math.max(0, Math.round(cx - padPx));
+        const xMax = Math.min(width, Math.round(cx + padPx));
+        const yMin = Math.max(0, Math.round(cy - padPx));
+        const yMax = Math.min(height, Math.round(cy + padPx));
+
+        const scanLeftToRight = (idx === 0 || idx === 2);
+        const scanTopToBottom = (idx === 0 || idx === 1);
+        const outerX = scanLeftToRight ? xMin : xMax;
+        const outerY = scanTopToBottom ? yMin : yMax;
+
+        let best = { score: 0, x: cx, y: cy, distFromOuter: Infinity };
+
+        for (const size of sizes) {
+            const half = size / 2;
+            const outerHalf = size * 1.1;
+            const ys = [];
+            const xs = [];
+
+            if (scanTopToBottom) {
+                for (let y = yMin + half; y <= yMax - half; y += step) ys.push(y);
+            } else {
+                for (let y = yMax - half; y >= yMin + half; y -= step) ys.push(y);
+            }
+
+            if (scanLeftToRight) {
+                for (let x = xMin + half; x <= xMax - half; x += step) xs.push(x);
+            } else {
+                for (let x = xMax - half; x >= xMin + half; x -= step) xs.push(x);
+            }
+
+            for (const y of ys) {
+                for (const x of xs) {
+                    const inner = rectSum(x - half, y - half, x + half, y + half);
+                    const outer = rectSum(x - outerHalf, y - outerHalf, x + outerHalf, y + outerHalf);
+                    const innerMean = inner.sum / inner.area;
+                    const ringMean = (outer.sum - inner.sum) / Math.max(1, outer.area - inner.area);
+                    const contrast = innerMean - ringMean;
+
+                    if (innerMean > 70 && contrast > 42) {
+                        const distFromOuter = Math.hypot(x - outerX, y - outerY);
+                        const isOuterAnchor = best.score <= 42 || (distFromOuter + 8 * scale < best.distFromOuter && contrast >= best.score * 0.85);
+                        const isStronger = contrast > best.score * 1.3;
+                        if (isOuterAnchor || isStronger) {
+                            best = { score: contrast, x, y, distFromOuter };
+                        }
+                    }
+                }
+            }
+        }
+
+        // Chỉ nhận điểm dò cục bộ nếu nằm hợp lý quanh vị trí chiếu thô (tránh nhảy nhầm sang ô tô/chữ)
+        if (best.score > 42 && Math.hypot(best.x - cx, best.y - cy) <= padPx * 0.9) {
+            return { x: best.x, y: best.y };
+        }
+        return { x: cx, y: cy };
+    });
 };
 
+window.ham_26_5q_tim_4_goc_tieu_de = function (integralData, width, height, roughMapRefToImg, headerCornersRef, scale, searchRadiusRef = 65, inLog = null, sheetTopCorners = null) {
+    // 2 góc trên lấy thẳng từ 2 mốc góc trên của giấy tổng (không quét tìm)
+    const topLeft = (sheetTopCorners && sheetTopCorners[0]) || roughMapRefToImg(headerCornersRef[0][0], headerCornersRef[0][1]);
+    const topRight = (sheetTopCorners && sheetTopCorners[1]) || roughMapRefToImg(headerCornersRef[1][0], headerCornersRef[1][1]);
 
+    const blEst = roughMapRefToImg(headerCornersRef[2][0], headerCornersRef[2][1]);
+    const brEst = roughMapRefToImg(headerCornersRef[3][0], headerCornersRef[3][1]);
 
-
-// ==============================================================================
-// HÀM CHÍNH 26.5: ĐIỀU PHỐI QUÉT PHIẾU THEO MẪU ĐÃ CHỌN & TỰ KÉO VỀ TỶ LỆ GỐC
-// ==============================================================================
-window.ham_26_5_loi_nhan_dien_homography = function (imgElement) {
-    const status = document.getElementById('omr_camera_status');
-    if (status) {
-        status.innerText = "⚙️ Đang phân tích ảnh...";
-        status.style.background = "#fd7e14";
+    if (!integralData || !integralData.integral || !integralData.stride) {
+        return [topLeft, topRight, blEst, brEst];
     }
 
-    const logBox = document.getElementById('omr_scan_logs');
-    if (logBox) logBox.innerHTML = "";
-
-    let scrollTimer = null;
-    const inLog = (msg, color = "#fff") => {
-        if (!logBox) return;
-        logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-            logBox.scrollTop = logBox.scrollHeight;
-        }, 30);
+    const { integral, stride } = integralData;
+    const rectSum = (x0, y0, x1, y1) => {
+        x0 = Math.max(0, Math.min(width, Math.round(x0)));
+        y0 = Math.max(0, Math.min(height, Math.round(y0)));
+        x1 = Math.max(0, Math.min(width, Math.round(x1)));
+        y1 = Math.max(0, Math.min(height, Math.round(y1)));
+        const area = Math.max(1, (x1 - x0) * (y1 - y0));
+        const sum = integral[y1 * stride + x1] - integral[y0 * stride + x1] - integral[y1 * stride + x0] + integral[y0 * stride + x0];
+        return { sum, area };
     };
 
-    const debugCanvas = document.getElementById('omr_canvas_debug');
-    let debugCtx = null;
+    const radiusPx = Math.max(18, Math.round(searchRadiusRef * scale));
+    const sizes = [16, 22, 30, 40].map(v => Math.max(8, Math.round(v * scale)));
+    const step = Math.max(2, Math.round(2.5 * scale));
 
-    try {
-        // 1. Chọn cấu hình mẫu phiếu từ Nhiệm vụ hiện tại (mặc định bgd2025)
-        const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
-        const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
-        inLog(`--- QUÉT PHIẾU: ${template.ten} (${maMau}) ---`, "#00ffcc");
+    const timMotGocDuoi = (estPt, name, isLeft) => {
+        const xMin = Math.max(0, Math.round(estPt.x - radiusPx));
+        const xMax = Math.min(width, Math.round(estPt.x + radiusPx));
+        const yMin = Math.max(0, Math.round(estPt.y - radiusPx));
+        const yMax = Math.min(height, Math.round(estPt.y + radiusPx));
+        const outerX = isLeft ? xMin : xMax;
 
-        // 2. Nạp ảnh vào Canvas (Tự động thu về tối đa 1800px để tránh lỗi Array buffer allocation failed)
-        const MAX_DIM = 1800;
-        const origW = imgElement.naturalWidth;
-        const origH = imgElement.naturalHeight;
-        const resizeRatio = Math.min(1, MAX_DIM / Math.max(origW, origH));
-
-        const c = document.createElement('canvas');
-        const ctx = c.getContext('2d', { willReadFrequently: true });
-        c.width = Math.max(1, Math.round(origW * resizeRatio));
-        c.height = Math.max(1, Math.round(origH * resizeRatio));
-        ctx.drawImage(imgElement, 0, 0, c.width, c.height);
-
-        if (debugCanvas) {
-            debugCanvas.width = c.width;
-            debugCanvas.height = c.height;
-            debugCtx = debugCanvas.getContext('2d');
-            debugCtx.clearRect(0, 0, debugCanvas.width, debugCanvas.height);
-        }
-
-        const px = ctx.getImageData(0, 0, c.width, c.height).data;
-        const lineW = Math.max(2, Math.round(Math.min(c.width, c.height) / 300));
-        inLog(`Kích thước ảnh: ${origW}x${origH} -> Xử lý ở: ${c.width}x${c.height} px`);
-
-        // 3. Tính Integral Image & Tìm 4 mốc góc
-        const integralData = window.ham_26_5a_tinh_integral_image(px, c.width, c.height);
-        const corners = window.ham_26_5b_tim_4_moc_goc(integralData, c.width, c.height, template, debugCtx, lineW, inLog);
-
-        if (corners.some(x => !x)) {
-            throw new Error('Không xác định đủ 4 ô vuông đen ở các góc. Kiểm tra khung vàng/đỏ trên ảnh.');
-        }
-
-        // Vẽ khung tứ giác nối 4 mốc trên ảnh gốc trước khi kéo nắn
-        if (debugCtx) {
-            debugCtx.save();
-            debugCtx.strokeStyle = '#00e5ff';
-            debugCtx.lineWidth = lineW;
-            debugCtx.beginPath();
-            debugCtx.moveTo(corners[0].x, corners[0].y);
-            debugCtx.lineTo(corners[1].x, corners[1].y);
-            debugCtx.lineTo(corners[3].x, corners[3].y);
-            debugCtx.lineTo(corners[2].x, corners[2].y);
-            debugCtx.closePath();
-            debugCtx.stroke();
-            debugCtx.restore();
-        }
-
-        // Ánh xạ từ tọa độ ảnh đã thu nhỏ (c) -> hệ tọa độ mẫu chuẩn (refWidth x refHeight)
-        const invToTemplate = window.ham_26_5c_tao_ham_anh_xa_homography(
-            corners.map(p => [p.x, p.y]),
-            template.anchors.map(([x, y]) => ({ x, y }))
-        );
-
-        // // 4. Tự kéo / nắn ảnh chụp về đúng tỷ lệ mẫu phiếu gốc ngay khi đủ 4 điểm neo
-        // const rectified = typeof window.ham_26_5n_keo_anh_ve_mau_goc === 'function'
-        //     ? window.ham_26_5n_keo_anh_ve_mau_goc(c, invToTemplate, template, inLog)
-        //     : null;
-
-        const rectified = typeof window.ham_26_5n_keo_anh_ve_mau_goc === 'function'
-            ? window.ham_26_5n_keo_anh_ve_mau_goc(c, corners, template, inLog)
-            : null;
-
-
-
-        // Giải phóng canvas ảnh thô ban đầu
-        c.width = 0;
-        c.height = 0;
-
-        let workPx, workW, workH, mapPoint, scale, workLineW;
-
-        if (rectified && rectified.canvas) {
-            workW = rectified.width;
-            workH = rectified.height;
-            scale = rectified.outScale;
-            mapPoint = rectified.mapPoint;
-            workLineW = Math.max(2, Math.round(Math.min(workW, workH) / 300));
-
-            // Cập nhật ảnh hiển thị & canvas debug theo đúng tỷ lệ mẫu phiếu đã kéo
-            const imgEl = document.getElementById('omr_static_image');
-            if (imgEl) {
-                imgEl.onload = null;
-                imgEl.src = rectified.canvas.toDataURL('image/jpeg', 0.95);
-            }
-
-            if (debugCanvas) {
-                debugCanvas.width = workW;
-                debugCanvas.height = workH;
-                debugCtx = debugCanvas.getContext('2d');
-                debugCtx.clearRect(0, 0, workW, workH);
-            }
-
-            workPx = rectified.ctx.getImageData(0, 0, workW, workH).data;
-        } else {
-            // Dự phòng nếu chưa gắn hàm kéo ảnh: quét trực tiếp trên canvas hiện tại
-            throw new Error('Không thể tự kéo ảnh về tỷ lệ mẫu phiếu gốc (thiếu ham_26_5n_keo_anh_ve_mau_goc).');
-        }
-
-        window.OMR_MapPoint = mapPoint;
-        window.OMR_InvMapPoint = (rx, ry) => ({
-            x: (rx / workW) * (template.refWidth || 1552),
-            y: (ry / workH) * (template.refHeight || 2254)
-        });
-        // Tăng bán kính ô tròn xanh dương để bao rộng vùng tô (chống lệch tâm / phiếu giãn)
-        window.OMR_BubbleRadius = Math.max(8, Math.round(16 * scale));
-
-        const scoreBubble = window.ham_26_5d_tao_bo_cham_o_to(workPx, workW, workH, mapPoint, scale, debugCtx, inLog);
-
-        // Vẽ lại khung 4 góc định vị cả phiếu trên debugCtx sau khi kéo nắn
-        if (debugCtx) {
-            const anchors = template.anchors || [
-                [96.7, 96.9],
-                [1454.4, 96.9],
-                [96.7, 2157.1],
-                [1454.4, 2157.1]
-            ];
-            const pts4 = anchors.map(([ax, ay]) => mapPoint(ax, ay));
-
-            debugCtx.save();
-            debugCtx.strokeStyle = '#00e5ff';
-            debugCtx.lineWidth = Math.max(2, workLineW);
-            debugCtx.beginPath();
-            debugCtx.moveTo(pts4[0].x, pts4[0].y);
-            debugCtx.lineTo(pts4[1].x, pts4[1].y);
-            debugCtx.lineTo(pts4[3].x, pts4[3].y);
-            debugCtx.lineTo(pts4[2].x, pts4[2].y);
-            debugCtx.closePath();
-            debugCtx.stroke();
-
-            // Đánh dấu 4 điểm neo góc phiếu
-            pts4.forEach((pt) => {
-                debugCtx.fillStyle = '#ff0000';
-                debugCtx.beginPath();
-                debugCtx.arc(pt.x, pt.y, Math.max(4, workLineW * 2), 0, Math.PI * 2);
-                debugCtx.fill();
-            });
-            debugCtx.restore();
-        }
-
-
-        // 5. Đọc dữ liệu theo cấu trúc nhiệm vụ
-        const kq = window.ham_26_5e_doc_du_lieu_theo_mau(template, scoreBubble, window.OMR_CurrentTask?.cau_truc_diem, inLog);
-
-        const logKhung = (tenVung, cfg, mauLog) => {
-            if (!cfg?.box || cfg.box.length !== 4) return;
-            const [x0, y0, x1, y1] = cfg.box;
-            const tl = mapPoint(x0, y0);
-            const tr = mapPoint(x1, y0);
-            const br = mapPoint(x1, y1);
-            const bl = mapPoint(x0, y1);
-            const wVung = Math.round(Math.hypot(tr.x - tl.x, tr.y - tl.y));
-            const hVung = Math.round(Math.hypot(bl.x - tl.x, bl.y - tl.y));
-
-            inLog(`📦 ${tenVung} (Ảnh): Kích thước ${wVung} x ${hVung} px`, mauLog);
-            inLog(`   ↳ TL(${Math.round(tl.x)}, ${Math.round(tl.y)}) | TR(${Math.round(tr.x)}, ${Math.round(tr.y)}) | BR(${Math.round(br.x)}, ${Math.round(br.y)}) | BL(${Math.round(bl.x)}, ${Math.round(bl.y)})`, mauLog);
+        let best = {
+            score: 0,
+            x: estPt.x,
+            y: estPt.y,
+            distFromOuter: Infinity
         };
 
-        if (debugCtx) {
-            const soCauP1 = Math.min(
-                window.OMR_CurrentTask?.cau_truc_diem?.p1_so_cau || template.part1.maxQuestions || 40,
-                template.part1.maxQuestions || 40
-            );
-            window.ham_26_5f_ve_khung_vung_quet(debugCtx, mapPoint, template.sbd?.GhiSBD, `GhiSBD`, '#03a9f4', workLineW, inLog);
-            window.ham_26_5f_ve_khung_vung_quet(debugCtx, mapPoint, template.sbd?.ToSBD, `ToSBD: ${kq.student_no}`, '#ff9800', workLineW, inLog);
-            window.ham_26_5f_ve_khung_vung_quet(debugCtx, mapPoint, template.maDe?.GhiMaDe, `GhiMaDe`, '#ab47bc', workLineW, inLog);
-            window.ham_26_5f_ve_khung_vung_quet(debugCtx, mapPoint, template.maDe?.ToMaDe, `ToMaDe: ${kq.code}`, '#e91e63', workLineW, inLog);
-            window.ham_26_5f_ve_khung_vung_quet(debugCtx, mapPoint, template.part1, `Phần I (${soCauP1} câu)`, '#28a745', workLineW, inLog);
+        for (const size of sizes) {
+            const half = size / 2;
+            const outerHalf = size * 1.1;
 
-            window.ham_26_5f_ve_khung_vung_quet(
-                debugCtx,
-                mapPoint,
-                template.part2,
-                `Phần II (${window.OMR_CurrentTask?.cau_truc_diem?.p2_so_cau || template.part2.questionXs.length} câu)`,
-                '#9c27b0',
-                workLineW,
-                inLog
-            );
+            for (let y = yMin + half; y <= yMax - half; y += step) {
+                for (let x = xMin + half; x <= xMax - half; x += step) {
+                    const inner = rectSum(x - half, y - half, x + half, y + half);
+                    const outer = rectSum(x - outerHalf, y - outerHalf, x + outerHalf, y + outerHalf);
+                    const innerMean = inner.sum / inner.area;
+                    const ringMean = (outer.sum - inner.sum) / Math.max(1, outer.area - inner.area);
+                    const contrast = innerMean - ringMean;
 
-            window.ham_26_5f_ve_khung_vung_quet(
-                debugCtx,
-                mapPoint,
-                template.part3,
-                `Phần III (${window.OMR_CurrentTask?.cau_truc_diem?.p3_so_cau || template.part3.baseXs.length} câu)`,
-                '#00bcd4',
-                workLineW,
-                inLog
-            );
-        }
+                    if (innerMean > 70 && contrast > 45) {
+                        const distToEst = Math.hypot(x - estPt.x, y - estPt.y);
+                        const bestDistToEst = Math.hypot(best.x - estPt.x, best.y - estPt.y);
+                        const isBetterContrast = contrast > best.score * 1.08;
+                        const isCloserWithSimilarContrast = Math.abs(contrast - best.score) <= 6 && distToEst < bestDistToEst;
+                        const distFromOuter = Math.hypot(x - outerX, y - yMax);
 
-        logKhung("GhiSBD", template.sbd?.GhiSBD, "#4fc3f7");
-        logKhung("ToSBD", template.sbd?.ToSBD, "#ff9800");
-        logKhung("GhiMaDe", template.maDe?.GhiMaDe, "#ce93d8");
-        logKhung("ToMaDe", template.maDe?.ToMaDe, "#e91e63");
-
-        if (template.sbd?.box?.length === 4) {
-            const [x0, y0, x1, y1] = template.sbd.box;
-            const tl = mapPoint(x0, y0);
-            const tr = mapPoint(x1, y0);
-            const br = mapPoint(x1, y1);
-            const bl = mapPoint(x0, y1);
-            const wSbd = Math.round(Math.hypot(tr.x - tl.x, tr.y - tl.y));
-            const hSbd = Math.round(Math.hypot(bl.x - tl.x, bl.y - tl.y));
-
-            inLog(`📦 Vùng SBD (Ảnh): Kích thước ${wSbd} x ${hSbd} px`, "#ff9800");
-            inLog(`   ↳ TL(${Math.round(tl.x)}, ${Math.round(tl.y)}) | TR(${Math.round(tr.x)}, ${Math.round(tr.y)}) | BR(${Math.round(br.x)}, ${Math.round(br.y)}) | BL(${Math.round(bl.x)}, ${Math.round(bl.y)})`, "#ffcc80");
-        }
-
-        // 6. Xuất kết quả ra giao diện
-        inLog(`✅ SBD: ${kq.student_no} | Mã đề: ${kq.code}`, "#00ff00");
-        document.getElementById('kq_sbd').value = kq.student_no;
-        document.getElementById('kq_made').value = kq.code;
-        document.getElementById('kq_tho_p1').value = kq.part1;
-        document.getElementById('kq_tho_p2').value = kq.part2 ?? '';
-        document.getElementById('kq_tho_p3').value = kq.part3 ?? '';
-
-        if (status) {
-            status.innerText = "✅ Quét thành công! Vui lòng kiểm tra và Tính điểm.";
-            status.style.background = "#28a745";
-        }
-        // Cắt ảnh vùng tên học sinh & dò tên theo SBD trước khi giải phóng canvas
-        try {
-            if (typeof window.ham_26_5m_cat_anh_ten_hoc_sinh === 'function') {
-                window.ham_26_5m_cat_anh_ten_hoc_sinh(rectified, kq.student_no);
+                        if (best.score <= 45 || isBetterContrast || isCloserWithSimilarContrast) {
+                            best = { score: contrast, x, y, distFromOuter };
+                        }
+                    }
+                }
             }
-        } catch (errCrop) {
-            inLog(`⚠️ Không cắt được ảnh tên: ${errCrop.message}`, "#ff9800");
         }
 
-
-        // Giải phóng canvas đã kéo sau khi xử lý xong
-        rectified.canvas.width = 0;
-        rectified.canvas.height = 0;
-
-        // Cắt ảnh vùng tên học sinh & dò tên theo SBD (nếu có) trước khi giải phóng canvas
-        if (typeof window.ham_26_5m_cat_anh_ten_hoc_sinh === 'function') {
-            window.ham_26_5m_cat_anh_ten_hoc_sinh(rectified, kq.student_no);
+        if (best.score > 45) {
+            if (typeof inLog === 'function') {
+                inLog(
+                    `   ↳ ${name}: (${Math.round(best.x)}, ${Math.round(best.y)}) [lệch ước tính ${Math.round(Math.hypot(best.x - estPt.x, best.y - estPt.y))}px | tương phản ${Math.round(best.score)}]`,
+                    "#00e5ff"
+                );
+            }
+            return { x: best.x, y: best.y };
         }
 
-
-        // Tự động tính điểm & vẽ đối chiếu ngay sau khi quét/nạp ảnh xong
-        if (typeof window.ham_26_6_cham_diem === 'function') {
-            setTimeout(() => {
-                window.ham_26_6_cham_diem({ silentNoKey: true });
-            }, 30);
+        if (typeof inLog === 'function') {
+            inLog(`   ↳ ${name}: dùng vị trí ước tính (${Math.round(estPt.x)}, ${Math.round(estPt.y)})`, "#ffc107");
         }
+        return { x: estPt.x, y: estPt.y };
+    };
 
+    const botLeft = timMotGocDuoi(blEst, 'BL_TieuDe', true);
+    const botRight = timMotGocDuoi(brEst, 'BR_TieuDe', false);
 
-
-    } catch (err) {
-        if (status) {
-            status.innerText = "🔴 " + err.message;
-            status.style.background = "#dc3545";
-        }
-        inLog(`LỖI: ${err.message}`, "#ff0000");
-    }
+    return [topLeft, topRight, botLeft, botRight];
 };
 
+// ==============================================================================
+// VẼ RIÊNG KHUNG TỔNG / KHUNG TIÊU ĐỀ (MẶC ĐỊNH TẮT KHUNG TIÊU ĐỀ ĐỂ RÀ SOÁT)
+// ==============================================================================
+window.ham_26_5r_ve_khung_tong_va_tieu_de = function (ctx, lineW, {
+    tongCorners = null,
+    tieuDeCorners = null,
+    tongLabel = 'KHUNG TỔNG',
+    tieuDeLabel = 'KHUNG TIÊU ĐỀ',
+    drawTong = true,
+    drawTieuDe = false
+} = {}, inLog = null) {
+    if (!ctx) return;
+    const lw = Math.max(2, lineW || 2);
+    const cw = ctx.canvas?.width || 1552;
+    const ch = ctx.canvas?.height || 2254;
+    const fontSize = Math.max(13, Math.min(26, Math.round(cw / 88)));
 
+    const veTuGiac = (pts, strokeStyle, fillDotStyle, label, dash = []) => {
+        if (!Array.isArray(pts) || pts.length < 4 || pts.some(p => !p || typeof p.x !== 'number' || typeof p.y !== 'number')) {
+            return;
+        }
+        const order = [pts[0], pts[1], pts[3], pts[2]];
 
-
-
-
-window.ham_26_6a_ve_doi_chieu_zipgrade = function (dGoc, cauTruc, arr_p1, arr_p2, arr_p3) {
-    const canvas = document.getElementById('omr_canvas_debug');
-    const mapPoint = window.OMR_MapPoint;
-    if (!canvas || !canvas.width || typeof mapPoint !== 'function') return;
-
-    const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
-    const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
-    if (!template) return;
-
-    const ctx = canvas.getContext('2d');
-    const r = window.OMR_BubbleRadius || Math.max(8, Math.round(canvas.width / 150));
-    const lw = Math.max(2.5, Math.round(r * 0.28));
-    const workLineW = Math.max(2, Math.round(Math.min(canvas.width, canvas.height) / 300));
-    const scale = Math.max(0.45, Math.min(2.5, r / 16));
-
-    // 1. Xóa sạch lớp vẽ cũ, vẽ lại khung 4 góc + khung vùng quét
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const anchors = template.anchors || [
-        [96.7, 96.9],
-        [1454.4, 96.9],
-        [96.7, 2157.1],
-        [1454.4, 2157.1]
-    ];
-    const pts4 = anchors.map(([ax, ay]) => mapPoint(ax, ay));
-    ctx.save();
-    ctx.strokeStyle = '#00e5ff';
-    ctx.lineWidth = workLineW;
-    ctx.beginPath();
-    ctx.moveTo(pts4[0].x, pts4[0].y);
-    ctx.lineTo(pts4[1].x, pts4[1].y);
-    ctx.lineTo(pts4[3].x, pts4[3].y);
-    ctx.lineTo(pts4[2].x, pts4[2].y);
-    ctx.closePath();
-    ctx.stroke();
-    pts4.forEach((pt) => {
-        ctx.fillStyle = '#ff0000';
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, Math.max(4, workLineW * 2), 0, Math.PI * 2);
-        ctx.fill();
-    });
-    ctx.restore();
-
-    if (typeof window.ham_26_5f_ve_khung_vung_quet === 'function') {
-        const sbdVal = (document.getElementById('kq_sbd')?.value || '').trim();
-        const codeVal = (document.getElementById('kq_made')?.value || '').trim();
-        const soCauP1 = Math.min(cauTruc?.p1_so_cau || template.part1.maxQuestions || 40, template.part1.maxQuestions || 40);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.sbd?.GhiSBD, `GhiSBD`, '#03a9f4', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.sbd?.ToSBD, `ToSBD: ${sbdVal}`, '#ff9800', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.maDe?.GhiMaDe, `GhiMaDe`, '#ab47bc', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.maDe?.ToMaDe, `ToMaDe: ${codeVal}`, '#e91e63', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.part1, `Phần I (${soCauP1} câu)`, '#28a745', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.part2, `Phần II (${cauTruc?.p2_so_cau || template.part2.questionXs.length} câu)`, '#9c27b0', workLineW);
-        window.ham_26_5f_ve_khung_vung_quet(ctx, mapPoint, template.part3, `Phần III (${cauTruc?.p3_so_cau || template.part3.baseXs.length} câu)`, '#00bcd4', workLineW);
-    }
-
-    // 2. Vẽ lại vòng tròn xanh dương định vị mặc định cho toàn bộ các ô
-    const veVongXanhDuong = (refX, refY) => {
-        const p = mapPoint(refX, refY);
         ctx.save();
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(0, 180, 255, 0.72)';
-        ctx.lineWidth = Math.max(1.3, 1.2 * scale);
+        ctx.moveTo(order[0].x, order[0].y);
+        ctx.lineTo(order[1].x, order[1].y);
+        ctx.lineTo(order[2].x, order[2].y);
+        ctx.lineTo(order[3].x, order[3].y);
+        ctx.closePath();
         ctx.stroke();
-        ctx.restore();
-    };
+        ctx.setLineDash([]);
 
-    if (template.sbd?.ToSBD) {
-        template.sbd.ToSBD.xs.forEach(x => template.sbd.ToSBD.ys.forEach(y => veVongXanhDuong(x, y)));
-    }
-    if (template.maDe?.ToMaDe) {
-        template.maDe.ToMaDe.xs.slice(0, 4).forEach(x => template.maDe.ToMaDe.ys.forEach(y => veVongXanhDuong(x, y)));
-    }
-    if (template.part1 && cauTruc.p1_so_cau > 0) {
-        const p1 = template.part1;
-        const perBlock = p1.perBlock || 10;
-        for (let q = 0; q < cauTruc.p1_so_cau; q++) {
-            const offsetX = p1.blockOffsets[Math.floor(q / perBlock)] ?? 0;
-            const y = p1.startY + (q % perBlock) * p1.stepY;
-            p1.colXs.forEach(bx => veVongXanhDuong(bx + offsetX, y));
-        }
-    }
-    if (template.part2 && cauTruc.p2_so_cau > 0) {
-        const p2 = template.part2;
-        for (let q = 0; q < cauTruc.p2_so_cau; q++) {
-            const xs = p2.questionXs?.[q];
-            if (!xs) continue;
-            for (let sub = 0; sub < 4; sub++) {
-                const y = p2.startY + sub * p2.stepY;
-                veVongXanhDuong(xs[0], y);
-                veVongXanhDuong(xs[1], y);
-            }
-        }
-    }
-    if (template.part3 && cauTruc.p3_so_cau > 0) {
-        const p3 = template.part3;
-        for (let i = 0; i < cauTruc.p3_so_cau; i++) {
-            const base = p3.baseXs?.[i];
-            if (base == null) continue;
-            p3.colOffsets.forEach((off, idx) => {
-                if (p3.minusY != null && idx === 0) veVongXanhDuong(base + off, p3.minusY);
-                if (p3.commaY != null && Array.isArray(p3.commaCols) && p3.commaCols.includes(idx)) {
-                    veVongXanhDuong(base + off, p3.commaY);
-                }
-                for (let d = 0; d < 10; d++) {
-                    veVongXanhDuong(base + off, p3.startY + d * p3.stepY);
-                }
+        if (fillDotStyle) {
+            order.forEach((pt) => {
+                ctx.fillStyle = fillDotStyle;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, Math.max(4, lw * 1.8), 0, Math.PI * 2);
+                ctx.fill();
             });
         }
-    }
 
-    // 3. Vẽ đối chiếu kết quả:
-    // - 'correct_key': Ô đáp án khi HS tô đúng -> xanh dương
-    // - 'wrong_key'  : Ô đáp án khi HS tô sai HOẶC không tô -> vòng vàng có dấu '!'
-    // - 'right'      : Ô HS tô đúng -> tròn xanh lá có tick '✓'
-    // - 'wrong'      : Ô HS tô sai -> tròn đỏ có dấu '✕'
-    const veOChuan = (x, y, type) => {
-        const p = mapPoint(x, y);
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        if (type === 'correct_key') {
-            ctx.fillStyle = 'rgba(0, 176, 255, 0.25)';
-            ctx.strokeStyle = '#00b0ff';
-            ctx.lineWidth = lw * 0.9;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-        } else if (type === 'wrong_key') {
-            ctx.fillStyle = 'rgba(255, 214, 0, 0.22)';
-            ctx.strokeStyle = '#ffd600';
-            ctx.lineWidth = lw * 1.15;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#ffea00';
-            ctx.strokeStyle = '#ffea00';
-            ctx.lineWidth = Math.max(2, lw * 1.05);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y - r * 0.52);
-            ctx.lineTo(p.x, p.y + r * 0.12);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y + r * 0.42, Math.max(1.8, r * 0.12), 0, Math.PI * 2);
-            ctx.fill();
-        } else if (type === 'right') {
-            ctx.strokeStyle = '#00e676';
-            ctx.lineWidth = lw * 1.15;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(p.x - r * 0.48, p.y + r * 0.04);
-            ctx.lineTo(p.x - r * 0.12, p.y + r * 0.42);
-            ctx.lineTo(p.x + r * 0.52, p.y - r * 0.38);
-            ctx.stroke();
-        } else if (type === 'wrong') {
-            ctx.fillStyle = 'rgba(255, 59, 48, 0.18)';
-            ctx.strokeStyle = '#ff3b30';
-            ctx.lineWidth = lw * 1.15;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            const d = r * 0.44;
-            ctx.beginPath();
-            ctx.moveTo(p.x - d, p.y - d);
-            ctx.lineTo(p.x + d, p.y + d);
-            ctx.moveTo(p.x + d, p.y - d);
-            ctx.lineTo(p.x - d, p.y + d);
-            ctx.stroke();
+        if (label) {
+            const lx = Math.max(4, Math.min(order[0].x, cw - 180));
+            const ly = Math.max(fontSize + 8, order[0].y - 6);
+            ctx.font = `bold ${fontSize}px monospace`;
+            const tw = ctx.measureText(label).width;
+            ctx.fillStyle = strokeStyle;
+            ctx.fillRect(lx - 2, ly - fontSize, tw + 8, fontSize + 6);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText(label, lx + 2, ly);
         }
-
         ctx.restore();
     };
 
-    const isBlocked = (key) => window.OMR_BubbleStates?.[key] === 'blocked';
-
-    // PHẦN I
-    if (cauTruc.p1_so_cau > 0 && template.part1) {
-        const p1 = template.part1;
-        const da_p1 = dGoc.dap_an_p1 || '';
-        const labels = p1.labels || ['A', 'B', 'C', 'D'];
-        const perBlock = p1.perBlock || 10;
-
-        for (let q = 0; q < cauTruc.p1_so_cau; q++) {
-            const offsetX = p1.blockOffsets[Math.floor(q / perBlock)] ?? 0;
-            const y = p1.startY + (q % perBlock) * p1.stepY;
-            const chonRaw = String(arr_p1[q] || '_').trim().toUpperCase();
-            const dung = String(da_p1.charAt(q) || '').trim().toUpperCase();
-
-            let ch = [...chonRaw].find(c => labels.includes(c)) || '';
-            if (ch && isBlocked(`p1:${q}:${ch}`)) {
-                ch = '';
-            }
-
-            const hasMarked = Boolean(ch);
-            const isRight = hasMarked && ch === dung;
-            const needShowAlertKey = Boolean(dung) && !isRight;
-
-            const idxDung = labels.indexOf(dung);
-            if (idxDung >= 0) {
-                veOChuan(p1.colXs[idxDung] + offsetX, y, needShowAlertKey ? 'wrong_key' : 'correct_key');
-            }
-
-            if (hasMarked) {
-                const idxChon = labels.indexOf(ch);
-                if (idxChon >= 0) {
-                    veOChuan(p1.colXs[idxChon] + offsetX, y, isRight ? 'right' : 'wrong');
-                }
-            }
-        }
+    if (drawTong) {
+        veTuGiac(tongCorners, '#00e5ff', '#ff0000', tongLabel, []);
+    }
+    if (drawTieuDe) {
+        veTuGiac(tieuDeCorners, '#f59e0b', '#ffeb3b', tieuDeLabel, [lw * 3, lw * 2]);
     }
 
-    // PHẦN II
-    if (cauTruc.p2_so_cau > 0 && template.part2) {
-        const p2 = template.part2;
-        const da_p2 = dGoc.dap_an_p2 || [];
-        const labels = p2.labels || ['Đ', 'S'];
-
-        for (let q = 0; q < cauTruc.p2_so_cau; q++) {
-            const xs = p2.questionXs?.[q];
-            if (!xs) continue;
-            const [xDung, xSai] = xs;
-            const chon4Y = arr_p2[q] || '____';
-            const dung4Y = da_p2[q] || '____';
-
-            for (let sub = 0; sub < 4; sub++) {
-                const y = p2.startY + sub * p2.stepY;
-                let c = chon4Y.charAt(sub);
-                const d = dung4Y.charAt(sub);
-
-                if (c === labels[0] && isBlocked(`p2:${q}:${sub}:${labels[0]}`)) c = '_';
-                if (c === labels[1] && isBlocked(`p2:${q}:${sub}:${labels[1]}`)) c = '_';
-
-                const hasMarked = (c === 'Đ' || c === 'S');
-                const isRight = hasMarked && (d === 'Đ' || d === 'S') && c === d;
-                const needShowAlertKey = (d === 'Đ' || d === 'S') && !isRight;
-
-                if (d === 'Đ') veOChuan(xDung, y, needShowAlertKey ? 'wrong_key' : 'correct_key');
-                else if (d === 'S') veOChuan(xSai, y, needShowAlertKey ? 'wrong_key' : 'correct_key');
-
-                if (c === 'Đ') {
-                    veOChuan(xDung, y, d === 'Đ' ? 'right' : 'wrong');
-                } else if (c === 'S') {
-                    veOChuan(xSai, y, d === 'S' ? 'right' : 'wrong');
-                }
-            }
+    if (typeof window.ham_26_5s_log_thong_tin_khung === 'function') {
+        window.ham_26_5s_log_thong_tin_khung({
+            stage: `26.5r (drawTong=${Boolean(drawTong)}, drawTieuDe=${Boolean(drawTieuDe)})`,
+            canvasSize: { width: cw, height: ch },
+            tongCorners: drawTong ? tongCorners : null,
+            tieuDeCorners: drawTieuDe ? tieuDeCorners : null
+        }, inLog);
+    }
+};
+// ==============================================================================
+// HÀM RÀ SOÁT & LOG THÔNG TIN CÁC KHUNG
+// ==============================================================================
+window.ham_26_5s_log_thong_tin_khung = function (info = {}, inLog = null) {
+    const logK = (msg, color = "#00e5ff") => {
+        if (typeof inLog === 'function') {
+            inLog(msg, color);
+            return;
         }
+        const logBox = document.getElementById('omr_scan_logs');
+        if (logBox) {
+            logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    };
+
+    const {
+        stage = 'KHÔNG RÕ BƯỚC',
+        canvasSize = null,
+        tongCorners = null,
+        tieuDeCorners = null,
+        searchZones = null,
+        extraBoxes = null
+    } = info || {};
+
+    logK(`📐 [RÀ SOÁT KHUNG - ${stage}]${canvasSize ? ` Canvas: ${canvasSize.width}x${canvasSize.height} px` : ''}`, "#00ffcc");
+
+    if (Array.isArray(searchZones) && searchZones.length > 0) {
+        searchZones.forEach((z) => {
+            if (!z || !Array.isArray(z.zone)) return;
+            const [xMin, xMax, yMin, yMax] = z.pxBox || [];
+            logK(
+                `   • Vùng dò mốc [${z.name}]: tỷ lệ [${z.zone.join(', ')}]${xMin != null ? ` => PX [${xMin}..${xMax}, ${yMin}..${yMax}] (${xMax - xMin}x${yMax - yMin} px)` : ''}`,
+                "#ffd600"
+            );
+        });
     }
 
-
-    // PHẦN III
-    if (cauTruc.p3_so_cau > 0 && template.part3) {
-        const p3 = template.part3;
-        const da_p3 = dGoc.dap_an_p3 || [];
-
-        const veChuoiPart3 = (base, rawStr, mode) => {
-            if (!rawStr || rawStr === '_' || rawStr === 'ERR_2O') return;
-            let colIdx = 0;
-
-            if (rawStr.startsWith('-')) {
-                if (p3.minusY != null && p3.colOffsets[colIdx] != null) {
-                    veOChuan(base + p3.colOffsets[colIdx], p3.minusY, mode);
-                }
-                colIdx++;
-            }
-
-            const body = rawStr.startsWith('-') ? rawStr.slice(1) : rawStr;
-            for (let k = 0; k < body.length && colIdx < p3.colOffsets.length; k++) {
-                const ch = body.charAt(k);
-                if (ch === ',') {
-                    if (p3.commaY != null && p3.colOffsets[colIdx] != null) {
-                        veOChuan(base + p3.colOffsets[colIdx], p3.commaY, mode);
-                    }
-                    colIdx++;
-                } else {
-                    const digitVal = parseInt(ch, 10);
-                    if (!Number.isNaN(digitVal) && digitVal >= 0 && digitVal <= 9) {
-                        veOChuan(base + p3.colOffsets[colIdx], p3.startY + digitVal * p3.stepY, mode);
-                    }
-                    colIdx++;
-                }
-            }
-        };
-
-        for (let i = 0; i < cauTruc.p3_so_cau; i++) {
-            const base = p3.baseXs?.[i];
-            if (base == null) continue;
-
-            const dungStr = String(da_p3[i] || '').replace(/\s/g, '').replace(/\./g, ',');
-            const markedCells = Array.isArray(window.OMR_Part3_Cells?.[i])
-                ? window.OMR_Part3_Cells[i].filter(pt => {
-                    if (p3.minusY != null && Math.abs(pt.y - p3.minusY) < 6) {
-                        return !isBlocked(`p3:${i}:minus`);
-                    }
-                    if (p3.commaY != null && Math.abs(pt.y - p3.commaY) < 6) {
-                        const cIdx = p3.colOffsets.findIndex(off => Math.abs((base + off) - pt.x) < 6);
-                        return !isBlocked(`p3:${i}:${cIdx}:comma`);
-                    }
-                    const cIdx = p3.colOffsets.findIndex(off => Math.abs((base + off) - pt.x) < 6);
-                    const dVal = Math.round((pt.y - p3.startY) / p3.stepY);
-                    return !isBlocked(`p3:${i}:${cIdx}:${dVal}`);
-                })
-                : [];
-
-            const hasDoubleMarkError = markedCells.some(pt => pt.isConflict);
-            const chonStr = String(arr_p3[i] || '').replace(/\s/g, '').replace(/\./g, ',');
-            const hasMarked = markedCells.length > 0 || (Boolean(chonStr && chonStr !== '_') && (!Array.isArray(window.OMR_Part3_Cells?.[i]) || window.OMR_Part3_Cells[i].length === 0));
-            const isRight = !hasDoubleMarkError && chonStr !== 'ERR_2O' && hasMarked && dungStr !== '' && chonStr === dungStr;
-            const needShowAlertKey = dungStr !== '' && dungStr !== '_' && !isRight;
-
-            if (dungStr && dungStr !== '_') {
-                veChuoiPart3(base, dungStr, needShowAlertKey ? 'wrong_key' : 'correct_key');
-            }
-
-            if (hasMarked) {
-                const statusType = isRight ? 'right' : 'wrong';
-                if (markedCells.length > 0) {
-                    markedCells.forEach(pt => veOChuan(pt.x, pt.y, statusType));
-                } else {
-                    veChuoiPart3(base, chonStr, statusType);
-                }
-            }
+    const logTuGiac = (tenKhung, pts, mau = "#00e5ff") => {
+        if (!Array.isArray(pts) || pts.length < 4 || pts.some(p => !p || typeof p.x !== 'number' || typeof p.y !== 'number')) {
+            logK(`   • ${tenKhung}: chưa có đủ 4 điểm hợp lệ`, "#ff9800");
+            return;
         }
+        const [tl, tr, bl, br] = pts;
+        const wTop = Math.round(Math.hypot(tr.x - tl.x, tr.y - tl.y));
+        const wBot = Math.round(Math.hypot(br.x - bl.x, br.y - bl.y));
+        const hLeft = Math.round(Math.hypot(bl.x - tl.x, bl.y - tl.y));
+        const hRight = Math.round(Math.hypot(br.x - tr.x, br.y - tr.y));
+
+        logK(
+            `   • ${tenKhung}: TL(${Math.round(tl.x)}, ${Math.round(tl.y)}) | TR(${Math.round(tr.x)}, ${Math.round(tr.y)}) | BR(${Math.round(br.x)}, ${Math.round(br.y)}) | BL(${Math.round(bl.x)}, ${Math.round(bl.y)})`,
+            mau
+        );
+        logK(
+            `     ↳ Cạnh trên=${wTop}px, dưới=${wBot}px | trái=${hLeft}px, phải=${hRight}px`,
+            "#cbd5e1"
+        );
+    };
+
+    if (tongCorners) logTuGiac('Khung tổng (4 mốc)', tongCorners, "#00e5ff");
+    if (tieuDeCorners) logTuGiac('Khung tiêu đề (4 góc)', tieuDeCorners, "#f59e0b");
+
+    if (Array.isArray(extraBoxes) && extraBoxes.length > 0) {
+        extraBoxes.forEach((b) => {
+            if (!b) return;
+            logK(`   • Khung [${b.label}]: ${b.desc || ''}`, b.color || "#94a3b8");
+        });
     }
-
-
-    
-
 };
 
 
 
 
-
-
-
-
-
-
-
+// VẼ KHUNG CHI TIẾT & TỔNG ĐIỂM (26.6b) + LOG THÔNG TIN KHUNG
+// ==============================================================================
 window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') {
     const logBox = document.getElementById('omr_scan_logs');
     const logB = (msg, color = "#00e5ff") => {
@@ -2602,7 +1541,6 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
 
         const ctx = canvas.getContext('2d');
 
-        // 1. KHUNG CHI TIẾT HÌNH CHỮ NHẬT CHUẨN (X: 105.6 -> 711.1 | Y: 135.1 -> 465.1), NỀN TRONG SUỐT
         const xMin = 105.6;
         const xMax = 711.1;
         const yMin = 135.1;
@@ -2617,7 +1555,8 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
         const detW = Math.max(140, Math.hypot(detTr.x - detTl.x, detTr.y - detTl.y));
         const detH = Math.max(100, Math.hypot(detBl.x - detTl.x, detBl.y - detTl.y));
 
-        // Bắt đầu từ cỡ chữ lớn (ước lượng theo chiều cao khung) và tinh chỉnh khớp khít chiều cao detH
+        logB(`🖼️ [26.6b] Khung Chi tiết: Mẫu[${xMin}, ${yMin}, ${xMax}, ${yMax}] => Ảnh(${Math.round(detX)}, ${Math.round(detY)}) | ${Math.round(detW)}x${Math.round(detH)} px`, "#38bdf8");
+
         let baseFont = Math.max(12, Math.round(detH / 12));
         let padX = Math.max(6, Math.round(baseFont * 0.45));
         let padY = Math.max(4, Math.round(baseFont * 0.3));
@@ -2673,7 +1612,6 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
         let allLines = buildDetailLines(baseFont);
         let contentH = allLines.reduce((sum, l) => sum + l.h, 0);
 
-        // 1. Phóng to cỡ chữ lên cho đến khi gần chạm hết chiều cao khung detH
         while (contentH + padY * 2 < detH * 0.96 && baseFont < 42) {
             const nextFont = baseFont + 1;
             const nextPadX = Math.max(6, Math.round(nextFont * 0.45));
@@ -2693,7 +1631,6 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
             }
         }
 
-        // 2. Nếu ban đầu đã vượt chiều cao khung thì hạ dần cho vừa khít
         while (contentH + padY * 2 > detH && baseFont > 8) {
             baseFont -= 1;
             padX = Math.max(5, Math.round(baseFont * 0.45));
@@ -2703,13 +1640,10 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
             contentH = allLines.reduce((sum, l) => sum + l.h, 0);
         }
 
-        // Căn đều khoảng cách dọc nếu còn dư vài pixel để phủ trọn chiều cao khung
         const extraSpace = Math.max(0, detH - padY * 2 - contentH);
         const extraPerLine = allLines.length > 1 ? extraSpace / (allLines.length - 1) : 0;
 
-        // ctx.restore();
         ctx.save();
-        // Nền trắng mờ ~50% để chữ tách biệt rõ khỏi phần bên dưới mà vẫn nhìn xuyên qua được
         ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
         ctx.strokeStyle = 'rgba(13, 110, 253, 0.8)';
         ctx.lineWidth = 2;
@@ -2733,7 +1667,6 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
         }
         ctx.restore();
 
-        // 2. KHUNG TỔNG ĐIỂM FONT CỰC TO (X: 767.7 -> 1007.4 | Y: 139.0 -> 448.8)
         const finalScoreText = tongDiemText || (groupsData.find(g => g.isFinal)?.headerText || '').replace(/^Điểm:\s*/i, '');
         if (finalScoreText) {
             const scTl = mapPoint(767.7, 139.0);
@@ -2744,6 +1677,8 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
             const scY = Math.max(4, Math.min(scTl.y, scTr.y));
             const scW = Math.max(80, Math.hypot(scTr.x - scTl.x, scTr.y - scTl.y));
             const scH = Math.max(80, Math.hypot(scBl.x - scTl.x, scBl.y - scTl.y));
+
+            logB(`🖼️ [26.6b] Khung Tổng điểm: Mẫu[767.7, 139.0, 1007.4, 448.8] => Ảnh(${Math.round(scX)}, ${Math.round(scY)}) | ${Math.round(scW)}x${Math.round(scH)} px`, "#198754");
 
             ctx.save();
             ctx.fillStyle = 'rgba(232, 245, 233, 0.95)';
@@ -2775,277 +1710,558 @@ window.ham_26_6b_ve_chi_tiet_len_anh = function (groupsData, tongDiemText = '') 
 
 
 
-window.ham_26_6_cham_diem = function (options = {}) {
-    const silentNoKey = Boolean(options && options.silentNoKey);
-    const logBox = document.getElementById('omr_scan_logs');
-    const logCham = (msg, color = "#00e5ff") => {
-        if (!logBox) return;
-        logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
-        logBox.scrollTop = logBox.scrollHeight;
-    };
 
-    const fmtDiem = (val) => (Math.round(val * 100) / 100).toString().replace('.', ',');
 
-    try {
-        let task = window.OMR_CurrentTask;
-        let keys = window.OMR_CurrentKeys;
-        if (!task || !keys) {
-            if (!silentNoKey) {
-                alert("Không tìm thấy cấu hình đáp án trong bộ nhớ.");
-            }
-            return;
-        }
+// window.ham_26_6_cham_diem = function (options = {}) {
+//     const silentNoKey = Boolean(options && options.silentNoKey);
+//     const logBox = document.getElementById('omr_scan_logs');
+//     const logCham = (msg, color = "#00e5ff") => {
+//         if (!logBox) return;
+//         logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
+//         logBox.scrollTop = logBox.scrollHeight;
+//     };
 
-        let sbd = (document.getElementById('kq_sbd')?.value || '').trim();
-        let maDe = (document.getElementById('kq_made')?.value || '').trim();
-        let cauTruc = task.cau_truc_diem || {};
+//     const fmtDiem = (val) => (Math.round(val * 100) / 100).toString().replace('.', ',');
 
-        let dGoc = keys.find(k => String(k.ma_de) === String(maDe));
-        if (!dGoc) {
-            logCham(`❌ Không tìm thấy đáp án cho mã đề [${maDe}].`, "#ff4444");
-            if (!silentNoKey) {
-                alert(`Cảnh báo: Mã đề [${maDe}] chưa có đáp án trong hệ thống! Vui lòng sửa lại mã đề.`);
-            }
-            return;
-        }
+//     try {
+//         let task = window.OMR_CurrentTask;
+//         let keys = window.OMR_CurrentKeys;
+//         if (!task || !keys) {
+//             if (!silentNoKey) {
+//                 alert("Không tìm thấy cấu hình đáp án trong bộ nhớ.");
+//             }
+//             return;
+//         }
 
-        let bl_p1 = (document.getElementById('kq_tho_p1')?.value || '').trim();
-        let bl_p2 = (document.getElementById('kq_tho_p2')?.value || '').trim();
-        let bl_p3 = (document.getElementById('kq_tho_p3')?.value || '').trim();
+//         let sbd = (document.getElementById('kq_sbd')?.value || '').trim();
+//         let maDe = (document.getElementById('kq_made')?.value || '').trim();
+//         let cauTruc = task.cau_truc_diem || {};
 
-        let arr_p1 = [];
-        let arr_p2 = [];
-        let arr_p3 = [];
-        let diemP1 = 0, diemP2 = 0, diemP3 = 0;
-        let soDungP1 = 0, soDungP3 = 0;
+//         let dGoc = keys.find(k => String(k.ma_de) === String(maDe));
+//         if (!dGoc) {
+//             logCham(`❌ Không tìm thấy đáp án cho mã đề [${maDe}].`, "#ff4444");
+//             if (!silentNoKey) {
+//                 alert(`Cảnh báo: Mã đề [${maDe}] chưa có đáp án trong hệ thống! Vui lòng sửa lại mã đề.`);
+//             }
+//             return;
+//         }
 
-        let htmlChiTiet = '';
-        const groupsData = [];
+//         let bl_p1 = (document.getElementById('kq_tho_p1')?.value || '').trim();
+//         let bl_p2 = (document.getElementById('kq_tho_p2')?.value || '').trim();
+//         let bl_p3 = (document.getElementById('kq_tho_p3')?.value || '').trim();
 
-        // 1. PHẦN 1
-        if (cauTruc.p1_so_cau > 0) {
-            let da_p1 = dGoc.dap_an_p1 || "";
-            let diemMoiCau1 = cauTruc.p1_diem_moi_cau || 0;
-            arr_p1 = bl_p1
-                .split(/\s{2,}/)
-                .map(item => (item.split('.')[1] || '_').trim());
+//         let arr_p1 = [];
+//         let arr_p2 = [];
+//         let arr_p3 = [];
+//         let diemP1 = 0, diemP2 = 0, diemP3 = 0;
+//         let soDungP1 = 0, soDungP3 = 0;
 
-            htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-bottom: 4px;">Phần 1:</div>`;
-            const itemsP1 = [];
+//         let htmlChiTiet = '';
+//         const groupsData = [];
 
-            for (let i = 0; i < cauTruc.p1_so_cau; i++) {
-                let chon = arr_p1[i] || "_";
-                let dung = da_p1.charAt(i) || "_";
-                let isRight = (chon.length === 1 && chon !== '_' && chon === dung);
+//         // 1. PHẦN 1
+//         if (cauTruc.p1_so_cau > 0) {
+//             let da_p1 = dGoc.dap_an_p1 || "";
+//             let diemMoiCau1 = cauTruc.p1_diem_moi_cau || 0;
+//             arr_p1 = bl_p1
+//                 .split(/\s{2,}/)
+//                 .map(item => (item.split('.')[1] || '_').trim());
 
-                if (isRight) {
-                    diemP1 += diemMoiCau1;
-                    soDungP1++;
-                    const dongTxt = `${i + 1}.${chon} (Đúng: ${fmtDiem(diemMoiCau1)}đ)`;
-                    htmlChiTiet += `<div style="color: #0d6efd;">${dongTxt}</div>`;
-                    itemsP1.push({ text: dongTxt, color: '#0d6efd' });
-                } else {
-                    const dongTxt = `${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --> Sai)`;
-                    htmlChiTiet += `<div style="color: #e05353;">${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --&gt; Sai)</div>`;
-                    itemsP1.push({ text: dongTxt, color: '#e05353' });
-                }
-            }
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-bottom: 4px;">Phần 1:</div>`;
+//             const itemsP1 = [];
 
-            diemP1 = Math.round(diemP1 * 100) / 100;
-            const head1 = `Phần 1: ${fmtDiem(diemP1)} (đúng ${soDungP1}/${cauTruc.p1_so_cau})`;
-            const subRows1 = [];
+//             for (let i = 0; i < cauTruc.p1_so_cau; i++) {
+//                 let chon = arr_p1[i] || "_";
+//                 let dung = da_p1.charAt(i) || "_";
+//                 let isRight = (chon.length === 1 && chon !== '_' && chon === dung);
 
-            // Tối đa 4 dòng x 3 câu/dòng = 12 câu trên khung đầu phiếu
-            const maxRowsP1 = 4;
-            for (let row = 0; row < maxRowsP1; row++) {
-                const start = row * 3;
-                if (start >= itemsP1.length) break;
-                const chunk = itemsP1.slice(start, start + 3);
-                const segs = [];
-                chunk.forEach((it, idx) => {
-                    const sep = idx < chunk.length - 1 ? '  |  ' : '';
-                    segs.push({ text: it.text + sep, color: it.color });
-                });
-                subRows1.push(segs);
-            }
-            groupsData.push({ headerText: head1, subRows: subRows1, isFinal: false });
-        }
+//                 if (isRight) {
+//                     diemP1 += diemMoiCau1;
+//                     soDungP1++;
+//                     const dongTxt = `${i + 1}.${chon} (Đúng: ${fmtDiem(diemMoiCau1)}đ)`;
+//                     htmlChiTiet += `<div style="color: #0d6efd;">${dongTxt}</div>`;
+//                     itemsP1.push({ text: dongTxt, color: '#0d6efd' });
+//                 } else {
+//                     const dongTxt = `${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --> Sai)`;
+//                     htmlChiTiet += `<div style="color: #e05353;">${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --&gt; Sai)</div>`;
+//                     itemsP1.push({ text: dongTxt, color: '#e05353' });
+//                 }
+//             }
 
-        // 2. PHẦN 2
-        if (cauTruc.p2_so_cau > 0) {
-            let da_p2 = dGoc.dap_an_p2 || [];
-            let baremP2 = cauTruc.p2_diem_muc_do || [0.1, 0.25, 0.5, 1.0];
-            arr_p2 = bl_p2
-                .split(/\s{2,}|\|/)
-                .map(item => {
-                    let cleaned = item.trim().replace(/^[①②③④⑤⑥⑦⑧❶❷❸❹❺❻❼❽]\s*/, '');
-                    if (/^\d+\./.test(cleaned)) {
-                        cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
-                    }
-                    return cleaned.trim() || '____';
-                })
-                .filter(Boolean);
+//             diemP1 = Math.round(diemP1 * 100) / 100;
+//             const head1 = `Phần 1: ${fmtDiem(diemP1)} (đúng ${soDungP1}/${cauTruc.p1_so_cau})`;
+//             const subRows1 = [];
 
-            htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 8px; margin-bottom: 4px;">Phần 2:</div>`;
-            const itemsP2 = [];
+//             // Tối đa 4 dòng x 3 câu/dòng = 12 câu trên khung đầu phiếu
+//             const maxRowsP1 = 4;
+//             for (let row = 0; row < maxRowsP1; row++) {
+//                 const start = row * 3;
+//                 if (start >= itemsP1.length) break;
+//                 const chunk = itemsP1.slice(start, start + 3);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '  |  ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows1.push(segs);
+//             }
+//             groupsData.push({ headerText: head1, subRows: subRows1, isFinal: false });
+//         }
 
-            for (let i = 0; i < cauTruc.p2_so_cau; i++) {
-                let chon4Y = arr_p2[i] || "____";
-                let dung4Y = da_p2[i] || "____";
-                let soYRight = 0;
-                for (let sub = 0; sub < 4; sub++) {
-                    let c = chon4Y.charAt(sub);
-                    let d = dung4Y.charAt(sub);
-                    if (c && d && c !== '_' && c === d) soYRight++;
-                }
-                let diemCau2 = (soYRight > 0 && soYRight <= 4) ? (baremP2[soYRight - 1] || 0) : 0;
-                diemP2 += diemCau2;
+//         // 2. PHẦN 2
+//         if (cauTruc.p2_so_cau > 0) {
+//             let da_p2 = dGoc.dap_an_p2 || [];
+//             let baremP2 = cauTruc.p2_diem_muc_do || [0.1, 0.25, 0.5, 1.0];
+//             arr_p2 = bl_p2
+//                 .split(/\s{2,}|\|/)
+//                 .map(item => {
+//                     let cleaned = item.trim().replace(/^[①②③④⑤⑥⑦⑧❶❷❸❹❺❻❼❽]\s*/, '');
+//                     if (/^\d+\./.test(cleaned)) {
+//                         cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
+//                     }
+//                     return cleaned.trim() || '____';
+//                 })
+//                 .filter(Boolean);
 
-                let mauDong = soYRight === 4 ? '#0d6efd' : '#e05353';
-                const dongTxt = `${i + 1}>${chon4Y} (ĐA: ${dung4Y} --> đúng ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)`;
-                htmlChiTiet += `<div style="color: ${mauDong};">${i + 1}&gt;${chon4Y} (ĐA: ${dung4Y} --&gt; đúng ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)</div>`;
-                itemsP2.push({ text: dongTxt, color: mauDong });
-            }
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 8px; margin-bottom: 4px;">Phần 2:</div>`;
+//             const itemsP2 = [];
 
-            diemP2 = Math.round(diemP2 * 100) / 100;
-            const head2 = `Phần 2:  ${fmtDiem(diemP2)}`;
-            const subRows2 = [];
-            for (let start = 0; start < itemsP2.length; start += 2) {
-                const chunk = itemsP2.slice(start, start + 2);
-                const segs = [];
-                chunk.forEach((it, idx) => {
-                    const sep = idx < chunk.length - 1 ? '   |   ' : '';
-                    segs.push({ text: it.text + sep, color: it.color });
-                });
-                subRows2.push(segs);
-            }
-            groupsData.push({ headerText: head2, subRows: subRows2, isFinal: false });
-        }
+//             for (let i = 0; i < cauTruc.p2_so_cau; i++) {
+//                 let chon4Y = arr_p2[i] || "____";
+//                 let dung4Y = da_p2[i] || "____";
+//                 let soYRight = 0;
+//                 for (let sub = 0; sub < 4; sub++) {
+//                     let c = chon4Y.charAt(sub);
+//                     let d = dung4Y.charAt(sub);
+//                     if (c && d && c !== '_' && c === d) soYRight++;
+//                 }
+//                 let diemCau2 = (soYRight > 0 && soYRight <= 4) ? (baremP2[soYRight - 1] || 0) : 0;
+//                 diemP2 += diemCau2;
 
-        // 3. PHẦN 3
-        if (cauTruc.p3_so_cau > 0) {
-            let da_p3 = dGoc.dap_an_p3 || [];
-            let diemMoiCau3 = cauTruc.p3_diem_moi_cau || 0;
-            arr_p3 = bl_p3
-                .split(/\s{2,}|\|/)
-                .map(item => {
-                    let cleaned = item.trim().replace(/^[①②③④⑤⑥❶❷❸❹❺❻]\s*/, '');
-                    if (/^\d+\./.test(cleaned)) {
-                        cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
-                    }
-                    return cleaned.replace(/\s/g, '').replace(/\./g, ',');
-                })
-                .filter(Boolean);
+//                 let mauDong = soYRight === 4 ? '#0d6efd' : '#e05353';
+//                 const dongTxt = `${i + 1}>${chon4Y} (ĐA: ${dung4Y} --> đúng ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)`;
+//                 htmlChiTiet += `<div style="color: ${mauDong};">${i + 1}&gt;${chon4Y} (ĐA: ${dung4Y} --&gt; đúng ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)</div>`;
+//                 itemsP2.push({ text: dongTxt, color: mauDong });
+//             }
 
-            htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 8px; margin-bottom: 4px;">Phần 3:</div>`;
-            const itemsP3 = [];
+//             diemP2 = Math.round(diemP2 * 100) / 100;
+//             const head2 = `Phần 2:  ${fmtDiem(diemP2)}`;
+//             const subRows2 = [];
+//             for (let start = 0; start < itemsP2.length; start += 2) {
+//                 const chunk = itemsP2.slice(start, start + 2);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '   |   ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows2.push(segs);
+//             }
+//             groupsData.push({ headerText: head2, subRows: subRows2, isFinal: false });
+//         }
 
-            for (let i = 0; i < cauTruc.p3_so_cau; i++) {
-                let chon = arr_p3[i] || "_";
-                let dung = String(da_p3[i] || "").replace(/\s/g, '').replace(/\./g, ',');
-                let isRight = (chon !== "" && chon !== "_" && dung !== "" && chon === dung);
+//         // 3. PHẦN 3
+//         if (cauTruc.p3_so_cau > 0) {
+//             let da_p3 = dGoc.dap_an_p3 || [];
+//             let diemMoiCau3 = cauTruc.p3_diem_moi_cau || 0;
+//             arr_p3 = bl_p3
+//                 .split(/\s{2,}|\|/)
+//                 .map(item => {
+//                     let cleaned = item.trim().replace(/^[①②③④⑤⑥❶❷❸❹❺❻]\s*/, '');
+//                     if (/^\d+\./.test(cleaned)) {
+//                         cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
+//                     }
+//                     return cleaned.replace(/\s/g, '').replace(/\./g, ',');
+//                 })
+//                 .filter(Boolean);
 
-                if (isRight) {
-                    diemP3 += diemMoiCau3;
-                    soDungP3++;
-                    const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung} --> Đúng: ${fmtDiem(diemMoiCau3)}đ)`;
-                    htmlChiTiet += `<div style="color: #0d6efd;">${i + 1}&gt; ${chon} (ĐA: ${dung} --&gt; Đúng: ${fmtDiem(diemMoiCau3)}đ)</div>`;
-                    itemsP3.push({ text: dongTxt, color: '#0d6efd' });
-                } else {
-                    const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung || '_'} --> Sai)`;
-                    htmlChiTiet += `<div style="color: #e05353;">${i + 1}> ${chon} (ĐA: ${dung || '_'} --&gt; Sai)</div>`;
-                    itemsP3.push({ text: dongTxt, color: '#e05353' });
-                }
-            }
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 8px; margin-bottom: 4px;">Phần 3:</div>`;
+//             const itemsP3 = [];
 
-            diemP3 = Math.round(diemP3 * 100) / 100;
-            const head3 = `Phần 3: ${fmtDiem(diemP3)} (đúng ${soDungP3}/${cauTruc.p3_so_cau})`;
-            const subRows3 = [];
-            for (let start = 0; start < itemsP3.length; start += 3) {
-                const chunk = itemsP3.slice(start, start + 3);
-                const segs = [];
-                chunk.forEach((it, idx) => {
-                    const sep = idx < chunk.length - 1 ? '   |   ' : '';
-                    segs.push({ text: it.text + sep, color: it.color });
-                });
-                subRows3.push(segs);
-            }
-            groupsData.push({ headerText: head3, subRows: subRows3, isFinal: false });
-        }
+//             for (let i = 0; i < cauTruc.p3_so_cau; i++) {
+//                 let chon = arr_p3[i] || "_";
+//                 let dung = String(da_p3[i] || "").replace(/\s/g, '').replace(/\./g, ',');
+//                 let isRight = (chon !== "" && chon !== "_" && dung !== "" && chon === dung);
 
-        let tongDiem = Math.round((diemP1 + diemP2 + diemP3) * 100) / 100;
-        const tongStr = `Điểm: ${fmtDiem(tongDiem)}`;
+//                 if (isRight) {
+//                     diemP3 += diemMoiCau3;
+//                     soDungP3++;
+//                     const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung} --> Đúng: ${fmtDiem(diemMoiCau3)}đ)`;
+//                     htmlChiTiet += `<div style="color: #0d6efd;">${i + 1}&gt; ${chon} (ĐA: ${dung} --&gt; Đúng: ${fmtDiem(diemMoiCau3)}đ)</div>`;
+//                     itemsP3.push({ text: dongTxt, color: '#0d6efd' });
+//                 } else {
+//                     const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung || '_'} --> Sai)`;
+//                     htmlChiTiet += `<div style="color: #e05353;">${i + 1}> ${chon} (ĐA: ${dung || '_'} --&gt; Sai)</div>`;
+//                     itemsP3.push({ text: dongTxt, color: '#e05353' });
+//                 }
+//             }
 
-        htmlChiTiet += `<div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #adb5bd; font-size: 16px; font-weight: 800; color: #111;">`;
-        if (cauTruc.p1_so_cau > 0) {
-            htmlChiTiet += `<div>phần 1: ${fmtDiem(diemP1)} (đúng ${soDungP1}/${cauTruc.p1_so_cau})</div>`;
-        }
-        if (cauTruc.p2_so_cau > 0) {
-            htmlChiTiet += `<div>phần 2: ${fmtDiem(diemP2)}</div>`;
-        }
-        if (cauTruc.p3_so_cau > 0) {
-            htmlChiTiet += `<div>phần 3: ${fmtDiem(diemP3)} (đúng ${soDungP3}/${cauTruc.p3_so_cau})</div>`;
-        }
-        htmlChiTiet += `<div style="font-size: 18px; color: #198754; margin-top: 4px;">${tongStr}</div>`;
-        htmlChiTiet += `</div>`;
+//             diemP3 = Math.round(diemP3 * 100) / 100;
+//             const head3 = `Phần 3: ${fmtDiem(diemP3)} (đúng ${soDungP3}/${cauTruc.p3_so_cau})`;
+//             const subRows3 = [];
+//             for (let start = 0; start < itemsP3.length; start += 3) {
+//                 const chunk = itemsP3.slice(start, start + 3);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '   |   ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows3.push(segs);
+//             }
+//             groupsData.push({ headerText: head3, subRows: subRows3, isFinal: false });
+//         }
 
-        groupsData.push({ headerText: tongStr, subRows: [], isFinal: true });
+//         let tongDiem = Math.round((diemP1 + diemP2 + diemP3) * 100) / 100;
+//         const tongStr = `Điểm: ${fmtDiem(tongDiem)}`;
 
-        const chiTietEl = document.getElementById('kq_chi_tiet_cham');
-        if (chiTietEl) {
-            chiTietEl.innerHTML = htmlChiTiet;
-            chiTietEl.style.display = 'block';
-        }
+//         htmlChiTiet += `<div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #adb5bd; font-size: 16px; font-weight: 800; color: #111;">`;
+//         if (cauTruc.p1_so_cau > 0) {
+//             htmlChiTiet += `<div>phần 1: ${fmtDiem(diemP1)} (đúng ${soDungP1}/${cauTruc.p1_so_cau})</div>`;
+//         }
+//         if (cauTruc.p2_so_cau > 0) {
+//             htmlChiTiet += `<div>phần 2: ${fmtDiem(diemP2)}</div>`;
+//         }
+//         if (cauTruc.p3_so_cau > 0) {
+//             htmlChiTiet += `<div>phần 3: ${fmtDiem(diemP3)} (đúng ${soDungP3}/${cauTruc.p3_so_cau})</div>`;
+//         }
+//         htmlChiTiet += `<div style="font-size: 18px; color: #198754; margin-top: 4px;">${tongStr}</div>`;
+//         htmlChiTiet += `</div>`;
 
-        if (typeof window.ham_26_6a_ve_doi_chieu_zipgrade === 'function') {
-            window.ham_26_6a_ve_doi_chieu_zipgrade(dGoc, cauTruc, arr_p1, arr_p2, arr_p3);
-        }
+//         groupsData.push({ headerText: tongStr, subRows: [], isFinal: true });
 
-        if (typeof window.ham_26_6b_ve_chi_tiet_len_anh === 'function') {
-            window.ham_26_6b_ve_chi_tiet_len_anh(groupsData);
-        }
+//         const chiTietEl = document.getElementById('kq_chi_tiet_cham');
+//         if (chiTietEl) {
+//             chiTietEl.innerHTML = htmlChiTiet;
+//             chiTietEl.style.display = 'block';
+//         }
 
-        let diemEl = document.getElementById('kq_tong_diem');
-        if (diemEl) {
-            diemEl.innerText = fmtDiem(tongDiem);
-            diemEl.style.transform = 'scale(1.2)';
-            setTimeout(() => { diemEl.style.transform = 'scale(1)'; }, 200);
-        }
+//         if (typeof window.ham_26_6a_ve_doi_chieu_zipgrade === 'function') {
+//             window.ham_26_6a_ve_doi_chieu_zipgrade(dGoc, cauTruc, arr_p1, arr_p2, arr_p3);
+//         }
 
-        // Lưu kết quả phiếu vào danh sách chấm nhiều ảnh (nếu có)
-        if (typeof window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai === 'function') {
-            window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai({
-                sbd,
-                maDe,
-                arr_p1,
-                arr_p2,
-                arr_p3,
-                diemP1: Math.round(diemP1 * 100) / 100,
-                diemP2: Math.round(diemP2 * 100) / 100,
-                diemP3: Math.round(diemP3 * 100) / 100,
-                tongDiem,
-                soDungP1,
-                soDungP3,
-                chiTietText: chiTietEl?.innerText || ''
-            });
-        }
+//         if (typeof window.ham_26_6b_ve_chi_tiet_len_anh === 'function') {
+//             window.ham_26_6b_ve_chi_tiet_len_anh(groupsData);
+//         }
 
-        let btnLuu = document.getElementById('btn_luu_ket_qua');
-        if (btnLuu) {
-            btnLuu.disabled = false;
-            btnLuu.style.opacity = '1';
-            btnLuu.onclick = function () {
-                if (typeof window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai === 'function') {
-                    window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai();
-                } else {
-                    alert(`Đã lưu thành công SBD ${sbd} với ${fmtDiem(tongDiem)} điểm!`);
-                }
-            };
-        }
-    } catch (err) {
-        logCham(`❌ LỖI TÍNH ĐIỂM: ${err.message}`, "#ff4444");
-    }
-};
+//         let diemEl = document.getElementById('kq_tong_diem');
+//         if (diemEl) {
+//             diemEl.innerText = fmtDiem(tongDiem);
+//             diemEl.style.transform = 'scale(1.2)';
+//             setTimeout(() => { diemEl.style.transform = 'scale(1)'; }, 200);
+//         }
+
+//         // Lưu kết quả phiếu vào danh sách chấm nhiều ảnh (nếu có)
+//         if (typeof window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai === 'function') {
+//             window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai({
+//                 sbd,
+//                 maDe,
+//                 arr_p1,
+//                 arr_p2,
+//                 arr_p3,
+//                 diemP1: Math.round(diemP1 * 100) / 100,
+//                 diemP2: Math.round(diemP2 * 100) / 100,
+//                 diemP3: Math.round(diemP3 * 100) / 100,
+//                 tongDiem,
+//                 soDungP1,
+//                 soDungP3,
+//                 chiTietText: chiTietEl?.innerText || ''
+//             });
+//         }
+
+//         let btnLuu = document.getElementById('btn_luu_ket_qua');
+//         if (btnLuu) {
+//             btnLuu.disabled = false;
+//             btnLuu.style.opacity = '1';
+//             btnLuu.onclick = function () {
+//                 if (typeof window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai === 'function') {
+//                     window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai();
+//                 } else {
+//                     alert(`Đã lưu thành công SBD ${sbd} với ${fmtDiem(tongDiem)} điểm!`);
+//                 }
+//             };
+//         }
+//     } catch (err) {
+//         logCham(`❌ LỖI TÍNH ĐIỂM: ${err.message}`, "#ff4444");
+//     }
+// };
+
+
+
+// window.ham_26_6_cham_diem = function (options = {}) {
+//     const silentNoKey = Boolean(options && options.silentNoKey);
+//     const logBox = document.getElementById('omr_scan_logs');
+//     const logCham = (msg, color = "#00e5ff") => {
+//         if (!logBox) return;
+//         logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
+//         logBox.scrollTop = logBox.scrollHeight;
+//     };
+
+//     const fmtDiem = (val) => (Math.round(val * 100) / 100).toString().replace('.', ',');
+//     const grid2ColStyle = 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px;';
+
+//     try {
+//         let task = window.OMR_CurrentTask;
+//         let keys = window.OMR_CurrentKeys;
+//         if (!task || !keys) {
+//             if (!silentNoKey) {
+//                 alert("Không tìm thấy cấu hình đáp án trong bộ nhớ.");
+//             }
+//             return;
+//         }
+
+//         let sbd = (document.getElementById('kq_sbd')?.value || '').trim();
+//         let maDe = (document.getElementById('kq_made')?.value || '').trim();
+//         let cauTruc = task.cau_truc_diem || {};
+
+//         let dGoc = keys.find(k => String(k.ma_de) === String(maDe));
+//         if (!dGoc) {
+//             logCham(`❌ Không tìm thấy đáp án cho mã đề [${maDe}].`, "#ff4444");
+//             if (!silentNoKey) {
+//                 alert(`Cảnh báo: Mã đề [${maDe}] chưa có đáp án trong hệ thống! Vui lòng sửa lại mã đề.`);
+//             }
+//             return;
+//         }
+
+//         let bl_p1 = (document.getElementById('kq_tho_p1')?.value || '').trim();
+//         let bl_p2 = (document.getElementById('kq_tho_p2')?.value || '').trim();
+//         let bl_p3 = (document.getElementById('kq_tho_p3')?.value || '').trim();
+
+//         let arr_p1 = [];
+//         let arr_p2 = [];
+//         let arr_p3 = [];
+//         let diemP1 = 0, diemP2 = 0, diemP3 = 0;
+//         let soDungP1 = 0, soDungP3 = 0;
+
+//         let htmlChiTiet = '';
+//         const groupsData = [];
+
+//         // 1. PHẦN 1 (2 CỘT)
+//         if (cauTruc.p1_so_cau > 0) {
+//             let da_p1 = dGoc.dap_an_p1 || "";
+//             let diemMoiCau1 = cauTruc.p1_diem_moi_cau || 0;
+//             arr_p1 = bl_p1
+//                 .split(/\s{2,}/)
+//                 .map(item => (item.split('.')[1] || '_').trim());
+
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-bottom: 3px;">Phần 1:</div>`;
+//             htmlChiTiet += `<div style="${grid2ColStyle}">`;
+//             const itemsP1 = [];
+
+//             for (let i = 0; i < cauTruc.p1_so_cau; i++) {
+//                 let chon = arr_p1[i] || "_";
+//                 let dung = da_p1.charAt(i) || "_";
+//                 let isRight = (chon.length === 1 && chon !== '_' && chon === dung);
+
+//                 if (isRight) {
+//                     diemP1 += diemMoiCau1;
+//                     soDungP1++;
+//                     const dongTxt = `${i + 1}.${chon} (Đúng: ${fmtDiem(diemMoiCau1)}đ)`;
+//                     htmlChiTiet += `<div style="color: #0d6efd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${dongTxt}</div>`;
+//                     itemsP1.push({ text: dongTxt, color: '#0d6efd' });
+//                 } else {
+//                     const dongTxt = `${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --> Sai)`;
+//                     htmlChiTiet += `<div style="color: #e05353; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${i + 1}.${chon} (ĐA: ${i + 1}.${dung} --&gt; Sai)</div>`;
+//                     itemsP1.push({ text: dongTxt, color: '#e05353' });
+//                 }
+//             }
+//             htmlChiTiet += `</div>`;
+
+//             diemP1 = Math.round(diemP1 * 100) / 100;
+//             const head1 = `Phần 1: ${fmtDiem(diemP1)} (đúng ${soDungP1}/${cauTruc.p1_so_cau})`;
+//             const subRows1 = [];
+
+//             const maxRowsP1 = 4;
+//             for (let row = 0; row < maxRowsP1; row++) {
+//                 const start = row * 3;
+//                 if (start >= itemsP1.length) break;
+//                 const chunk = itemsP1.slice(start, start + 3);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '  |  ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows1.push(segs);
+//             }
+//             groupsData.push({ headerText: head1, subRows: subRows1, isFinal: false });
+//         }
+
+//         // 2. PHẦN 2 (2 CỘT)
+//         if (cauTruc.p2_so_cau > 0) {
+//             let da_p2 = dGoc.dap_an_p2 || [];
+//             let baremP2 = cauTruc.p2_diem_muc_do || [0.1, 0.25, 0.5, 1.0];
+//             arr_p2 = bl_p2
+//                 .split(/\s{2,}|\|/)
+//                 .map(item => {
+//                     let cleaned = item.trim().replace(/^[①②③④⑤⑥⑦⑧❶❷❸❹❺❻❼❽]\s*/, '');
+//                     if (/^\d+\./.test(cleaned)) {
+//                         cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
+//                     }
+//                     return cleaned.trim() || '____';
+//                 })
+//                 .filter(Boolean);
+
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 6px; margin-bottom: 3px;">Phần 2:</div>`;
+//             htmlChiTiet += `<div style="${grid2ColStyle}">`;
+//             const itemsP2 = [];
+
+//             for (let i = 0; i < cauTruc.p2_so_cau; i++) {
+//                 let chon4Y = arr_p2[i] || "____";
+//                 let dung4Y = da_p2[i] || "____";
+//                 let soYRight = 0;
+//                 for (let sub = 0; sub < 4; sub++) {
+//                     let c = chon4Y.charAt(sub);
+//                     let d = dung4Y.charAt(sub);
+//                     if (c && d && c !== '_' && c === d) soYRight++;
+//                 }
+//                 let diemCau2 = (soYRight > 0 && soYRight <= 4) ? (baremP2[soYRight - 1] || 0) : 0;
+//                 diemP2 += diemCau2;
+
+//                 let mauDong = soYRight === 4 ? '#0d6efd' : '#e05353';
+//                 const dongTxt = `${i + 1}>${chon4Y} (ĐA: ${dung4Y} --> đúng ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)`;
+//                 htmlChiTiet += `<div style="color: ${mauDong}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${i + 1}&gt;${chon4Y} (ĐA: ${dung4Y} --&gt; ${soYRight}/4 ý: ${fmtDiem(diemCau2)}đ)</div>`;
+//                 itemsP2.push({ text: dongTxt, color: mauDong });
+//             }
+//             htmlChiTiet += `</div>`;
+
+//             diemP2 = Math.round(diemP2 * 100) / 100;
+//             const head2 = `Phần 2:  ${fmtDiem(diemP2)}`;
+//             const subRows2 = [];
+//             for (let start = 0; start < itemsP2.length; start += 2) {
+//                 const chunk = itemsP2.slice(start, start + 2);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '   |   ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows2.push(segs);
+//             }
+//             groupsData.push({ headerText: head2, subRows: subRows2, isFinal: false });
+//         }
+
+//         // 3. PHẦN 3 (2 CỘT)
+//         if (cauTruc.p3_so_cau > 0) {
+//             let da_p3 = dGoc.dap_an_p3 || [];
+//             let diemMoiCau3 = cauTruc.p3_diem_moi_cau || 0;
+//             arr_p3 = bl_p3
+//                 .split(/\s{2,}|\|/)
+//                 .map(item => {
+//                     let cleaned = item.trim().replace(/^[①②③④⑤⑥❶❷❸❹❺❻]\s*/, '');
+//                     if (/^\d+\./.test(cleaned)) {
+//                         cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
+//                     }
+//                     return cleaned.replace(/\s/g, '').replace(/\./g, ',');
+//                 })
+//                 .filter(Boolean);
+
+//             htmlChiTiet += `<div style="font-weight: 800; color: #212529; margin-top: 6px; margin-bottom: 3px;">Phần 3:</div>`;
+//             htmlChiTiet += `<div style="${grid2ColStyle}">`;
+//             const itemsP3 = [];
+
+//             for (let i = 0; i < cauTruc.p3_so_cau; i++) {
+//                 let chon = arr_p3[i] || "_";
+//                 let dung = String(da_p3[i] || "").replace(/\s/g, '').replace(/\./g, ',');
+//                 let isRight = (chon !== "" && chon !== "_" && dung !== "" && chon === dung);
+
+//                 if (isRight) {
+//                     diemP3 += diemMoiCau3;
+//                     soDungP3++;
+//                     const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung} --> Đúng: ${fmtDiem(diemMoiCau3)}đ)`;
+//                     htmlChiTiet += `<div style="color: #0d6efd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${i + 1}&gt; ${chon} (ĐA: ${dung} --&gt; Đúng: ${fmtDiem(diemMoiCau3)}đ)</div>`;
+//                     itemsP3.push({ text: dongTxt, color: '#0d6efd' });
+//                 } else {
+//                     const dongTxt = `${i + 1}> ${chon} (ĐA: ${dung || '_'} --> Sai)`;
+//                     htmlChiTiet += `<div style="color: #e05353; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${i + 1}&gt; ${chon} (ĐA: ${dung || '_'} --&gt; Sai)</div>`;
+//                     itemsP3.push({ text: dongTxt, color: '#e05353' });
+//                 }
+//             }
+//             htmlChiTiet += `</div>`;
+
+//             diemP3 = Math.round(diemP3 * 100) / 100;
+//             const head3 = `Phần 3: ${fmtDiem(diemP3)} (đúng ${soDungP3}/${cauTruc.p3_so_cau})`;
+//             const subRows3 = [];
+//             for (let start = 0; start < itemsP3.length; start += 3) {
+//                 const chunk = itemsP3.slice(start, start + 3);
+//                 const segs = [];
+//                 chunk.forEach((it, idx) => {
+//                     const sep = idx < chunk.length - 1 ? '   |   ' : '';
+//                     segs.push({ text: it.text + sep, color: it.color });
+//                 });
+//                 subRows3.push(segs);
+//             }
+//             groupsData.push({ headerText: head3, subRows: subRows3, isFinal: false });
+//         }
+
+//         let tongDiem = Math.round((diemP1 + diemP2 + diemP3) * 100) / 100;
+//         const tongStr = `Điểm: ${fmtDiem(tongDiem)}`;
+
+//         htmlChiTiet += `<div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed #adb5bd; font-size: 14px; font-weight: 800; color: #111; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;">`;
+//         if (cauTruc.p1_so_cau > 0) {
+//             htmlChiTiet += `<span>Phần 1: ${fmtDiem(diemP1)} (${soDungP1}/${cauTruc.p1_so_cau})</span>`;
+//         }
+//         if (cauTruc.p2_so_cau > 0) {
+//             htmlChiTiet += `<span>Phần 2: ${fmtDiem(diemP2)}</span>`;
+//         }
+//         if (cauTruc.p3_so_cau > 0) {
+//             htmlChiTiet += `<span>Phần 3: ${fmtDiem(diemP3)} (${soDungP3}/${cauTruc.p3_so_cau})</span>`;
+//         }
+//         htmlChiTiet += `<span style="font-size: 16px; color: #198754;">${tongStr}</span>`;
+//         htmlChiTiet += `</div>`;
+
+//         groupsData.push({ headerText: tongStr, subRows: [], isFinal: true });
+
+//         const chiTietEl = document.getElementById('kq_chi_tiet_cham');
+//         if (chiTietEl) {
+//             chiTietEl.innerHTML = htmlChiTiet;
+//             chiTietEl.style.display = 'block';
+//         }
+
+//         if (typeof window.ham_26_6a_ve_doi_chieu_zipgrade === 'function') {
+//             window.ham_26_6a_ve_doi_chieu_zipgrade(dGoc, cauTruc, arr_p1, arr_p2, arr_p3);
+//         }
+
+//         if (typeof window.ham_26_6b_ve_chi_tiet_len_anh === 'function') {
+//             window.ham_26_6b_ve_chi_tiet_len_anh(groupsData);
+//         }
+
+//         let diemEl = document.getElementById('kq_tong_diem');
+//         if (diemEl) {
+//             diemEl.innerText = fmtDiem(tongDiem);
+//             diemEl.style.transform = 'scale(1.15)';
+//             setTimeout(() => { diemEl.style.transform = 'scale(1)'; }, 200);
+//         }
+
+//         if (typeof window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai === 'function') {
+//             window.ham_26_10_4_cap_nhat_ket_qua_phieu_hien_tai({
+//                 sbd,
+//                 maDe,
+//                 arr_p1,
+//                 arr_p2,
+//                 arr_p3,
+//                 diemP1: Math.round(diemP1 * 100) / 100,
+//                 diemP2: Math.round(diemP2 * 100) / 100,
+//                 diemP3: Math.round(diemP3 * 100) / 100,
+//                 tongDiem,
+//                 soDungP1,
+//                 soDungP3,
+//                 chiTietText: chiTietEl?.innerText || ''
+//             });
+//         }
+
+//         let btnLuu = document.getElementById('btn_luu_ket_qua');
+//         if (btnLuu) {
+//             btnLuu.disabled = false;
+//             btnLuu.style.opacity = '1';
+//             btnLuu.onclick = function () {
+//                 if (typeof window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai === 'function') {
+//                     window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai();
+//                 } else {
+//                     alert(`Đã lưu thành công SBD ${sbd} với ${fmtDiem(tongDiem)} điểm!`);
+//                 }
+//             };
+//         }
+//     } catch (err) {
+//         logCham(`❌ LỖI TÍNH ĐIỂM: ${err.message}`, "#ff4444");
+//     }
+// };
 
 
 // ==============================================================================
@@ -3176,10 +2392,12 @@ window.ham_26_7_bat_dau_do_4_goc = function () {
 // ==============================================================================
 // KHỐI 26.8: PHÓNG TO / THU NHỎ ẢNH PHIẾU BẰNG CTRL + LĂN CHUỘT
 // ==============================================================================
-window.OMR_ZoomState = { scale: 1, tx: 0, ty: 0 };
+window.OMR_ZoomState = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
+window.OMR_IsCropping = false;
+window.OMR_CropRectNorm = null; // { left, top, right, bottom } chuẩn hóa 0..1 trên ảnh gốc
 
 window.ham_26_8_1_ap_dung_zoom = function () {
-    const { scale, tx, ty } = window.OMR_ZoomState;
+    const { scale, tx, ty } = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
     const transformVal = `translate(${tx}px, ${ty}px) scale(${scale})`;
 
     ['omr_static_image', 'omr_canvas_debug'].forEach((id) => {
@@ -3189,6 +2407,10 @@ window.ham_26_8_1_ap_dung_zoom = function () {
             el.style.transform = transformVal;
         }
     });
+
+    if (window.OMR_IsCropping && typeof window.ham_26_8_8_ve_khung_crop === 'function') {
+        window.ham_26_8_8_ve_khung_crop();
+    }
 };
 
 window.ham_26_8_2_reset_zoom = function () {
@@ -3196,18 +2418,15 @@ window.ham_26_8_2_reset_zoom = function () {
     window.ham_26_8_1_ap_dung_zoom();
 };
 
-
 window.ham_26_8_3_thiet_lap_zoom_anh = function () {
     const container = document.getElementById('omr_camera_container');
     if (!container) return;
 
-    // Cho phép kéo mượt trên màn hình cảm ứng khi không ở chế độ đo 4 góc
     container.style.touchAction = 'none';
 
     if (container.dataset.zoomPanBound === '1') return;
     container.dataset.zoomPanBound = '1';
 
-    // Zoom bằng Ctrl + lăn chuột
     container.addEventListener('wheel', function (e) {
         if (!e.ctrlKey) return;
 
@@ -3242,7 +2461,6 @@ window.ham_26_8_3_thiet_lap_zoom_anh = function () {
         }
     }, { passive: false });
 
-    // Kéo ảnh qua trái/phải/lên/xuống bằng chuột hoặc tay trên điện thoại
     let isDragging = false;
     let startX = 0;
     let startY = 0;
@@ -3251,7 +2469,7 @@ window.ham_26_8_3_thiet_lap_zoom_anh = function () {
     let movedDistance = 0;
 
     container.addEventListener('pointerdown', function (e) {
-        if (window.OMR_IsPicking) return; // Đang đo 4 góc thì nhường cho click đo điểm
+        if (window.OMR_IsPicking || window.OMR_IsCropping) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
         const imgEl = document.getElementById('omr_static_image');
@@ -3269,13 +2487,12 @@ window.ham_26_8_3_thiet_lap_zoom_anh = function () {
     });
 
     container.addEventListener('pointermove', function (e) {
-        if (!isDragging || window.OMR_IsPicking) return;
+        if (!isDragging || window.OMR_IsPicking || window.OMR_IsCropping) return;
 
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         movedDistance = Math.hypot(dx, dy);
 
-        // Giới hạn biên kéo để ảnh không bị kéo văng hẳn khỏi khung
         const rect = container.getBoundingClientRect();
         const st = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
         const maxPanX = Math.max(rect.width * 0.75, rect.width * (st.scale - 0.35));
@@ -3305,6 +2522,396 @@ window.ham_26_8_3_thiet_lap_zoom_anh = function () {
     container.addEventListener('pointerleave', endDrag);
 };
 
+window.ham_26_8_8_ve_khung_crop = function () {
+    const container = document.getElementById('omr_camera_container');
+    if (!container) return;
+
+    let overlay = document.getElementById('omr_crop_selection_overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'omr_crop_selection_overlay';
+        overlay.style.position = 'absolute';
+        overlay.style.inset = '0';
+        overlay.style.zIndex = '6';
+        overlay.style.pointerEvents = 'none';
+        overlay.style.display = 'none';
+        container.appendChild(overlay);
+    }
+
+    const imgEl = document.getElementById('omr_static_image');
+    const r = window.OMR_CropRectNorm;
+    if (!window.OMR_IsCropping || !r || !imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) {
+        overlay.style.display = 'none';
+        overlay.innerHTML = '';
+        return;
+    }
+
+    const cRect = container.getBoundingClientRect();
+    const natW = imgEl.naturalWidth;
+    const natH = imgEl.naturalHeight;
+    const baseScale = Math.min(cRect.width / natW, cRect.height / natH);
+    const drawW = natW * baseScale;
+    const drawH = natH * baseScale;
+    const drawX = (cRect.width - drawW) / 2;
+    const drawY = (cRect.height - drawH) / 2;
+
+    const st = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
+    const sc = Number(st.scale) || 1;
+    const tx = Number(st.tx) || 0;
+    const ty = Number(st.ty) || 0;
+
+    const imgPtToCss = (nx, ny) => ({
+        x: tx + (drawX + nx * drawW) * sc,
+        y: ty + (drawY + ny * drawH) * sc
+    });
+
+    const pTL = imgPtToCss(r.left, r.top);
+    const pBR = imgPtToCss(r.right, r.bottom);
+
+    const boxLeft = Math.max(0, Math.min(cRect.width, pTL.x));
+    const boxTop = Math.max(0, Math.min(cRect.height, pTL.y));
+    const boxW = Math.max(12, Math.min(cRect.width - boxLeft, pBR.x - pTL.x));
+    const boxH = Math.max(12, Math.min(cRect.height - boxTop, pBR.y - pTL.y));
+
+    const edgeStyle = 'position:absolute;background:#38bdf8;border-radius:3px;box-shadow:0 0 3px rgba(0,0,0,0.8);';
+    const cornerStyle = 'position:absolute;width:12px;height:12px;background:#facc15;border:2px solid #0f172a;border-radius:2px;box-sizing:border-box;';
+
+    overlay.innerHTML = `
+        <div id="omr_crop_box" style="
+            position:absolute;
+            left:${boxLeft.toFixed(1)}px;
+            top:${boxTop.toFixed(1)}px;
+            width:${boxW.toFixed(1)}px;
+            height:${boxH.toFixed(1)}px;
+            border:2px solid #38bdf8;
+            box-shadow:0 0 0 9999px rgba(0,0,0,0.48);
+            box-sizing:border-box;
+        ">
+            <div style="${edgeStyle} top:-4px; left:50%; transform:translateX(-50%); width:36px; height:6px;"></div>
+            <div style="${edgeStyle} bottom:-4px; left:50%; transform:translateX(-50%); width:36px; height:6px;"></div>
+            <div style="${edgeStyle} left:-4px; top:50%; transform:translateY(-50%); width:6px; height:36px;"></div>
+            <div style="${edgeStyle} right:-4px; top:50%; transform:translateY(-50%); width:6px; height:36px;"></div>
+
+            <div style="${cornerStyle} top:-6px; left:-6px;"></div>
+            <div style="${cornerStyle} top:-6px; right:-6px;"></div>
+            <div style="${cornerStyle} bottom:-6px; left:-6px;"></div>
+            <div style="${cornerStyle} bottom:-6px; right:-6px;"></div>
+        </div>
+    `;
+    overlay.style.display = 'block';
+};
+
+window.ham_26_8_7_bat_tat_crop_phieu = function (forceEnable = null) {
+    const imgEl = document.getElementById('omr_static_image');
+    const container = document.getElementById('omr_camera_container');
+    const btnCrop = document.getElementById('btn_crop_phieu');
+    const cropBar = document.getElementById('omr_confirm_crop_bar');
+
+    const isVisible = imgEl && window.getComputedStyle(imgEl).display !== 'none' && imgEl.src;
+    if (!isVisible) {
+        alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi crop!");
+        return;
+    }
+
+    if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') {
+        window.ham_26_7_bat_dau_do_4_goc();
+    }
+
+    const nextState = typeof forceEnable === 'boolean' ? forceEnable : !window.OMR_IsCropping;
+    window.OMR_IsCropping = nextState;
+
+    if (nextState) {
+        window.OMR_IsEditingBubbles = false;
+        if (typeof window.ham_26_9_1_cap_nhat_nut_che_do === 'function') {
+            window.ham_26_9_1_cap_nhat_nut_che_do();
+        }
+
+        window.OMR_CropRectNorm = { left: 0, top: 0, right: 1, bottom: 1 };
+
+        if (cropBar) cropBar.style.display = 'flex';
+        if (btnCrop) {
+            btnCrop.innerText = '✂️ Đang crop';
+            btnCrop.style.background = '#0284c7';
+        }
+
+        if (container) {
+            container.style.touchAction = 'none';
+            container.style.cursor = 'crosshair';
+
+            if (!container.dataset.cropEdgeBound) {
+                container.dataset.cropEdgeBound = '1';
+                let activeHandle = null;
+                let activePointerId = null;
+                let startClientX = 0;
+                let startClientY = 0;
+                let startRect = null;
+
+                const getBoxCssRect = () => {
+                    const cRect = container.getBoundingClientRect();
+                    const natW = imgEl.naturalWidth || 1;
+                    const natH = imgEl.naturalHeight || 1;
+                    const baseScale = Math.min(cRect.width / natW, cRect.height / natH);
+                    const drawW = natW * baseScale;
+                    const drawH = natH * baseScale;
+                    const drawX = (cRect.width - drawW) / 2;
+                    const drawY = (cRect.height - drawH) / 2;
+
+                    const st = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
+                    const sc = Number(st.scale) || 1;
+                    const tx = Number(st.tx) || 0;
+                    const ty = Number(st.ty) || 0;
+
+                    const r = window.OMR_CropRectNorm || { left: 0, top: 0, right: 1, bottom: 1 };
+                    const toCss = (nx, ny) => ({
+                        x: tx + (drawX + nx * drawW) * sc,
+                        y: ty + (drawY + ny * drawH) * sc
+                    });
+                    const p0 = toCss(r.left, r.top);
+                    const p1 = toCss(r.right, r.bottom);
+                    return {
+                        cRect,
+                        drawW: Math.max(1, drawW * sc),
+                        drawH: Math.max(1, drawH * sc),
+                        left: p0.x,
+                        top: p0.y,
+                        right: p1.x,
+                        bottom: p1.y
+                    };
+                };
+
+                const detectHandle = (clientX, clientY) => {
+                    const b = getBoxCssRect();
+                    const x = clientX - b.cRect.left;
+                    const y = clientY - b.cRect.top;
+                    const tol = 24;
+
+                    const nearL = Math.abs(x - b.left) <= tol && y >= b.top - tol && y <= b.bottom + tol;
+                    const nearR = Math.abs(x - b.right) <= tol && y >= b.top - tol && y <= b.bottom + tol;
+                    const nearT = Math.abs(y - b.top) <= tol && x >= b.left - tol && x <= b.right + tol;
+                    const nearB = Math.abs(y - b.bottom) <= tol && x >= b.left - tol && x <= b.right + tol;
+
+                    if (nearT && nearL) return 'tl';
+                    if (nearT && nearR) return 'tr';
+                    if (nearB && nearL) return 'bl';
+                    if (nearB && nearR) return 'br';
+                    if (nearT) return 'top';
+                    if (nearB) return 'bottom';
+                    if (nearL) return 'left';
+                    if (nearR) return 'right';
+                    if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return 'move';
+                    return null;
+                };
+
+                const cursorMap = {
+                    top: 'ns-resize',
+                    bottom: 'ns-resize',
+                    left: 'ew-resize',
+                    right: 'ew-resize',
+                    tl: 'nwse-resize',
+                    br: 'nwse-resize',
+                    tr: 'nesw-resize',
+                    bl: 'nesw-resize',
+                    move: 'move'
+                };
+
+                container.addEventListener('pointerdown', (e) => {
+                    if (!window.OMR_IsCropping) return;
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+                    const h = detectHandle(e.clientX, e.clientY);
+                    if (!h) return;
+
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+
+                    activeHandle = h;
+                    activePointerId = e.pointerId;
+                    startClientX = e.clientX;
+                    startClientY = e.clientY;
+                    startRect = { ...(window.OMR_CropRectNorm || { left: 0, top: 0, right: 1, bottom: 1 }) };
+                    container.style.cursor = cursorMap[h] || 'crosshair';
+
+                    try { container.setPointerCapture(e.pointerId); } catch (_) { }
+                }, true);
+
+                const handleMove = (e) => {
+                    if (!window.OMR_IsCropping) return;
+
+                    if (!activeHandle) {
+                        const h = detectHandle(e.clientX, e.clientY);
+                        container.style.cursor = h ? cursorMap[h] : 'crosshair';
+                        return;
+                    }
+
+                    if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+
+                    const b = getBoxCssRect();
+                    const dNormX = (e.clientX - startClientX) / b.drawW;
+                    const dNormY = (e.clientY - startClientY) / b.drawH;
+                    const minSize = 0.04;
+                    const next = { ...startRect };
+
+                    if (activeHandle === 'move') {
+                        const w = startRect.right - startRect.left;
+                        const h = startRect.bottom - startRect.top;
+                        const nl = Math.max(0, Math.min(1 - w, startRect.left + dNormX));
+                        const nt = Math.max(0, Math.min(1 - h, startRect.top + dNormY));
+                        next.left = nl;
+                        next.right = nl + w;
+                        next.top = nt;
+                        next.bottom = nt + h;
+                    } else {
+                        if (activeHandle.includes('l') || activeHandle === 'left') {
+                            next.left = Math.max(0, Math.min(startRect.right - minSize, startRect.left + dNormX));
+                        }
+                        if (activeHandle.includes('r') || activeHandle === 'right') {
+                            next.right = Math.min(1, Math.max(startRect.left + minSize, startRect.right + dNormX));
+                        }
+                        if (activeHandle.includes('t') || activeHandle === 'top') {
+                            next.top = Math.max(0, Math.min(startRect.bottom - minSize, startRect.top + dNormY));
+                        }
+                        if (activeHandle.includes('b') || activeHandle === 'bottom') {
+                            next.bottom = Math.min(1, Math.max(startRect.top + minSize, startRect.bottom + dNormY));
+                        }
+                    }
+
+                    window.OMR_CropRectNorm = next;
+                    if (typeof window.ham_26_8_8_ve_khung_crop === 'function') {
+                        window.ham_26_8_8_ve_khung_crop();
+                    }
+                };
+
+                const endEdgeDrag = (e) => {
+                    if (!activeHandle) return;
+                    if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) {
+                        return;
+                    }
+
+                    if (e) {
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                    }
+
+                    if (activePointerId !== null) {
+                        try { container.releasePointerCapture(activePointerId); } catch (_) { }
+                    }
+
+                    activeHandle = null;
+                    activePointerId = null;
+                    startRect = null;
+                    container.style.cursor = window.OMR_IsCropping ? 'crosshair' : 'default';
+                };
+
+                container.addEventListener('pointermove', handleMove, true);
+                window.addEventListener('pointermove', handleMove, true);
+                container.addEventListener('pointerup', endEdgeDrag, true);
+                container.addEventListener('pointercancel', endEdgeDrag, true);
+                window.addEventListener('pointerup', endEdgeDrag, true);
+                window.addEventListener('pointercancel', endEdgeDrag, true);
+            }
+        }
+        if (typeof window.ham_26_8_8_ve_khung_crop === 'function') {
+            window.ham_26_8_8_ve_khung_crop();
+        }
+    } else {
+        if (cropBar) cropBar.style.display = 'none';
+        if (btnCrop) {
+            btnCrop.innerText = '✂️ Crop phiếu';
+            btnCrop.style.background = '#14b8a6';
+        }
+        if (container) container.style.cursor = 'default';
+        if (typeof window.ham_26_8_8_ve_khung_crop === 'function') {
+            window.ham_26_8_8_ve_khung_crop();
+        }
+    }
+};
+
+window.ham_26_8_9_luu_anh_crop = function (mode = 'overwrite') {
+    const imgEl = document.getElementById('omr_static_image');
+    const r = window.OMR_CropRectNorm;
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight || !r) {
+        alert("Chưa có khung crop hợp lệ!");
+        return;
+    }
+
+    const natW = imgEl.naturalWidth;
+    const natH = imgEl.naturalHeight;
+    const sx = Math.max(0, Math.floor(r.left * natW));
+    const sy = Math.max(0, Math.floor(r.top * natH));
+    const ex = Math.min(natW, Math.ceil(r.right * natW));
+    const ey = Math.min(natH, Math.ceil(r.bottom * natH));
+    const sw = Math.max(1, ex - sx);
+    const sh = Math.max(1, ey - sy);
+
+    const outC = document.createElement('canvas');
+    outC.width = sw;
+    outC.height = sh;
+    const outCtx = outC.getContext('2d');
+    outCtx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, sw, sh);
+    const croppedUrl = outC.toDataURL('image/jpeg', 0.98);
+    outC.width = 0;
+    outC.height = 0;
+
+    const baseName = String(window.OMR_CurrentImageName || 'phieu_omr')
+        .trim()
+        .replace(/\s*\(\d+\)$/, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '_') || 'phieu_omr';
+
+    if (mode === 'new') {
+        const fileName = `${baseName}_crop.jpg`;
+        const a = document.createElement('a');
+        a.href = croppedUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    window.ham_26_8_7_bat_tat_crop_phieu(false);
+    if (typeof window.ham_26_8_2_reset_zoom === 'function') {
+        window.ham_26_8_2_reset_zoom();
+    }
+
+    if (Array.isArray(window.OMR_BatchItems) && window.OMR_BatchIndex >= 0 && window.OMR_BatchItems[window.OMR_BatchIndex]) {
+        const curItem = window.OMR_BatchItems[window.OMR_BatchIndex];
+        curItem.srcDataUrl = croppedUrl;
+        curItem.graded = false;
+        curItem.gradedImageDataUrl = '';
+    }
+
+    // Tự động bắt 4 mốc và chấm sau khi crop
+    imgEl.onload = () => {
+        requestAnimationFrame(() => {
+            if (typeof window.ham_26_5_loi_nhan_dien_homography === 'function') {
+                window.ham_26_5_loi_nhan_dien_homography(imgEl);
+            }
+        });
+    };
+
+    imgEl.dataset.omrStitchAllParts = '0';
+    imgEl.src = croppedUrl;
+
+    const status = document.getElementById('omr_camera_status');
+    if (status) {
+        status.innerText = mode === 'new'
+            ? `💾 Đã lưu ${baseName}_crop.jpg & đang tự bắt ảnh chấm...`
+            : "♻️ Đã lưu crop & đang tự bắt ảnh chấm...";
+        status.style.background = "#198754";
+    }
+};
+
+window.ham_26_8_10_huy_crop_phieu = function () {
+    window.OMR_CropRectNorm = null;
+    window.ham_26_8_7_bat_tat_crop_phieu(false);
+};
+
 
 
 // ==============================================================================
@@ -3316,6 +2923,10 @@ window.OMR_SavedScanSnapshot = null;
 
 window.OMR_EditAction = 'paint'; // 'paint' (tô/xóa ô mới tô) | 'block' (loại ô HS đã tô tránh bắt nhầm)
 window.OMR_BubbleStates = {};
+
+
+
+
 
 window.ham_26_9_1_cap_nhat_nut_che_do = function () {
     const btnPaint = document.getElementById('btn_che_do_to_o');
@@ -3348,18 +2959,116 @@ window.ham_26_9_2_chup_snapshot_hien_tai = function () {
 };
 
 
+// window.ham_26_9_3_bat_tat_che_do_to = function () {
+//     const canvas = document.getElementById('omr_canvas_debug');
+//     const container = document.getElementById('omr_camera_container');
+//     if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') {
+//         alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi tô/xóa ô!");
+//         return;
+//     }
+//     if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') {
+//         window.ham_26_7_bat_dau_do_4_goc();
+//     }
+
+//     if (window.OMR_IsEditingBubbles && window.OMR_EditAction === 'paint') {
+//         window.OMR_IsEditingBubbles = false;
+//         if (container) container.style.cursor = "grab";
+//     } else {
+//         if (!window.OMR_SavedScanSnapshot && typeof window.ham_26_9_2_chup_snapshot_hien_tai === 'function') {
+//             window.OMR_SavedScanSnapshot = window.ham_26_9_2_chup_snapshot_hien_tai();
+//         }
+//         window.OMR_IsEditingBubbles = true;
+//         window.OMR_EditAction = 'paint';
+//         if (container) container.style.cursor = "pointer";
+//     }
+//     window.ham_26_9_1_cap_nhat_nut_che_do();
+// };
+
+
+// window.ham_26_9_4_bat_tat_che_do_loai_o = function () {
+//     const canvas = document.getElementById('omr_canvas_debug');
+//     const container = document.getElementById('omr_camera_container');
+//     if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') {
+//         alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi loại ô tô!");
+//         return;
+//     }
+//     if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') {
+//         window.ham_26_7_bat_dau_do_4_goc();
+//     }
+
+//     if (window.OMR_IsEditingBubbles && window.OMR_EditAction === 'block') {
+//         window.OMR_IsEditingBubbles = false;
+//         if (container) container.style.cursor = "grab";
+//     } else {
+//         if (!window.OMR_SavedScanSnapshot && typeof window.ham_26_9_2_chup_snapshot_hien_tai === 'function') {
+//             window.OMR_SavedScanSnapshot = window.ham_26_9_2_chup_snapshot_hien_tai();
+//         }
+//         window.OMR_IsEditingBubbles = true;
+//         window.OMR_EditAction = 'block';
+//         if (container) container.style.cursor = "not-allowed";
+//     }
+//     window.ham_26_9_1_cap_nhat_nut_che_do();
+// };
+
+const coTheChinhSuaTrenPhieu = (canvas) => {
+    if (!canvas || !canvas.width) return false;
+    if (typeof window.OMR_InvMapPoint === 'function') return true;
+    const imgEl = document.getElementById('omr_static_image');
+    return Boolean(
+        imgEl?.dataset?.omrStitchAllParts === '1' ||
+        window.OMR_RectifiedMeta ||
+        window.OMR_StitchedP1Grid ||
+        window.OMR_StitchedP2Grid ||
+        window.OMR_StitchedP3Grid ||
+        window.OMR_StitchedSbdGrid ||
+        window.OMR_StitchedMaDeGrid
+    );
+};
+
+// window.ham_26_9_3_bat_tat_che_do_to = function () {
+//     const canvas = document.getElementById('omr_canvas_debug');
+//     const container = document.getElementById('omr_camera_container');
+//     if (!coTheChinhSuaTrenPhieu(canvas)) {
+//         alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi tô/xóa ô!");
+//         return;
+//     }
+//     if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') {
+//         window.ham_26_7_bat_dau_do_4_goc();
+//     }
+
+//     if (window.OMR_IsEditingBubbles && window.OMR_EditAction === 'paint') {
+//         window.OMR_IsEditingBubbles = false;
+//         if (container) container.style.cursor = "grab";
+//     } else {
+//         if (!window.OMR_SavedScanSnapshot && typeof window.ham_26_9_2_chup_snapshot_hien_tai === 'function') {
+//             window.OMR_SavedScanSnapshot = window.ham_26_9_2_chup_snapshot_hien_tai();
+//         }
+//         window.OMR_IsEditingBubbles = true;
+//         window.OMR_EditAction = 'paint';
+//         if (container) container.style.cursor = "pointer";
+//     }
+//     window.ham_26_9_1_cap_nhat_nut_che_do();
+// };
+
+
 window.ham_26_9_3_bat_tat_che_do_to = function () {
     const canvas = document.getElementById('omr_canvas_debug');
     const container = document.getElementById('omr_camera_container');
-    if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') {
-        alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi tô/xóa ô!");
+    const imgEl = document.getElementById('omr_static_image');
+    const isStitched = imgEl?.dataset?.omrStitchAllParts === '1' || Boolean(window.OMR_RectifiedMeta);
+
+    if (!canvas || !canvas.width || (!isStitched && typeof window.OMR_InvMapPoint !== 'function')) {
+        alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi sửa ô tô!");
         return;
     }
+
     if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') {
         window.ham_26_7_bat_dau_do_4_goc();
     }
 
-    if (window.OMR_IsEditingBubbles && window.OMR_EditAction === 'paint') {
+    window.OMR_EditAction = 'toggle';
+
+    if (window.OMR_IsEditingBubbles) {
         window.OMR_IsEditingBubbles = false;
         if (container) container.style.cursor = "grab";
     } else {
@@ -3367,17 +3076,31 @@ window.ham_26_9_3_bat_tat_che_do_to = function () {
             window.OMR_SavedScanSnapshot = window.ham_26_9_2_chup_snapshot_hien_tai();
         }
         window.OMR_IsEditingBubbles = true;
-        window.OMR_EditAction = 'paint';
         if (container) container.style.cursor = "pointer";
     }
-    window.ham_26_9_1_cap_nhat_nut_che_do();
+
+    const btnPaint = document.getElementById('btn_che_do_to_o');
+    const btnBlock = document.getElementById('btn_loai_o_bat_nham');
+    if (btnPaint) {
+        btnPaint.innerText = window.OMR_IsEditingBubbles ? "✅ Đang sửa ô tô" : "✏️ Tô / Xóa tô";
+        btnPaint.style.background = window.OMR_IsEditingBubbles ? "#198754" : "#6f42c1";
+    }
+    if (btnBlock) {
+        btnBlock.style.display = 'none';
+    }
 };
+
+window.ham_26_9_4_bat_tat_che_do_loai_o = function () {
+    window.ham_26_9_3_bat_tat_che_do_to();
+};
+
+
 
 
 window.ham_26_9_4_bat_tat_che_do_loai_o = function () {
     const canvas = document.getElementById('omr_canvas_debug');
     const container = document.getElementById('omr_camera_container');
-    if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') {
+    if (!coTheChinhSuaTrenPhieu(canvas)) {
         alert("Vui lòng tải ảnh hoặc chụp phiếu trước khi loại ô tô!");
         return;
     }
@@ -3399,8 +3122,6 @@ window.ham_26_9_4_bat_tat_che_do_loai_o = function () {
     window.ham_26_9_1_cap_nhat_nut_che_do();
 };
 
-
-
 window.ham_26_9_5_tao_key_o = function (hit) {
     if (!hit) return '';
     if (hit.zone === 'sbd') return `sbd:${hit.col}:${hit.val}`;
@@ -3417,14 +3138,196 @@ window.ham_26_9_5_tao_key_o = function (hit) {
 
 
 
-window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
+// window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
+//     const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
+//     const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
+//     const cauTruc = window.OMR_CurrentTask?.cau_truc_diem || {};
+//     if (!template) return null;
+
+//     let best = null;
+//     let minDist = 24; // Bán kính bắt điểm chạm trong hệ tọa độ 1552x2254
+
+//     const checkPoint = (x, y, meta) => {
+//         const d = Math.hypot(refX - x, refY - y);
+//         if (d <= minDist) {
+//             minDist = d;
+//             best = { ...meta, x, y, dist: d };
+//         }
+//     };
+
+//     // 1. SBD (8 cột x 10 số)
+//     if (template.sbd?.ToSBD) {
+//         template.sbd.ToSBD.xs.forEach((x, col) => {
+//             template.sbd.ToSBD.ys.forEach((y, digit) => {
+//                 checkPoint(x, y, { zone: 'sbd', col, val: String(digit) });
+//             });
+//         });
+//     }
+
+//     // 2. Mã đề (4 cột x 10 số)
+//     if (template.maDe?.ToMaDe) {
+//         template.maDe.ToMaDe.xs.slice(0, 4).forEach((x, col) => {
+//             template.maDe.ToMaDe.ys.forEach((y, digit) => {
+//                 checkPoint(x, y, { zone: 'made', col, val: String(digit) });
+//             });
+//         });
+//     }
+
+//     // 3. Phần I
+//     const soCauP1 = cauTruc.p1_so_cau || template.part1?.maxQuestions || 40;
+//     if (template.part1 && soCauP1 > 0) {
+//         const p1 = template.part1;
+//         const perBlock = p1.perBlock || 10;
+//         const labels = p1.labels || ['A', 'B', 'C', 'D'];
+//         for (let q = 0; q < soCauP1; q++) {
+//             const offsetX = p1.blockOffsets[Math.floor(q / perBlock)] ?? 0;
+//             const y = p1.startY + (q % perBlock) * p1.stepY;
+//             p1.colXs.forEach((bx, idx) => {
+//                 checkPoint(bx + offsetX, y, { zone: 'p1', q, val: labels[idx] });
+//             });
+//         }
+//     }
+
+//     // 4. Phần II
+//     const soCauP2 = cauTruc.p2_so_cau || template.part2?.questionXs?.length || 0;
+//     if (template.part2 && soCauP2 > 0) {
+//         const p2 = template.part2;
+//         const labels = p2.labels || ['Đ', 'S'];
+//         for (let q = 0; q < soCauP2; q++) {
+//             const xs = p2.questionXs?.[q];
+//             if (!xs) continue;
+//             for (let sub = 0; sub < 4; sub++) {
+//                 const y = p2.startY + sub * p2.stepY;
+//                 checkPoint(xs[0], y, { zone: 'p2', q, sub, val: labels[0] });
+//                 checkPoint(xs[1], y, { zone: 'p2', q, sub, val: labels[1] });
+//             }
+//         }
+//     }
+
+//     // 5. Phần III
+//     const soCauP3 = cauTruc.p3_so_cau || template.part3?.baseXs?.length || 0;
+//     if (template.part3 && soCauP3 > 0) {
+//         const p3 = template.part3;
+//         for (let q = 0; q < soCauP3; q++) {
+//             const base = p3.baseXs?.[q];
+//             if (base == null) continue;
+//             p3.colOffsets.forEach((off, col) => {
+//                 if (p3.minusY != null && col === 0) {
+//                     checkPoint(base + off, p3.minusY, { zone: 'p3', q, col, val: '-' });
+//                 }
+//                 if (p3.commaY != null && Array.isArray(p3.commaCols) && p3.commaCols.includes(col)) {
+//                     checkPoint(base + off, p3.commaY, { zone: 'p3', q, col, val: ',' });
+//                 }
+//                 for (let d = 0; d < 10; d++) {
+//                     checkPoint(base + off, p3.startY + d * p3.stepY, { zone: 'p3', q, col, val: String(d) });
+//                 }
+//             });
+//         }
+//     }
+
+//     return best;
+// };
+
+
+window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY, stitchedPx = null) {
     const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
     const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
     const cauTruc = window.OMR_CurrentTask?.cau_truc_diem || {};
     if (!template) return null;
 
+    // Ưu tiên dò trực tiếp theo tọa độ pixel trên phiếu ghép nếu đang ở phiếu ghép và có lưới ô
+    const imgEl = document.getElementById('omr_static_image');
+    const isStitched = imgEl?.dataset?.omrStitchAllParts === '1' || Boolean(window.OMR_RectifiedMeta);
+    if (isStitched && stitchedPx && typeof stitchedPx.px === 'number' && typeof stitchedPx.py === 'number') {
+        const { px, py } = stitchedPx;
+        let bestPx = null;
+        let minPxDist = 26;
+
+        const checkStitchedCell = (cx, cy, meta) => {
+            if (typeof cx !== 'number' || typeof cy !== 'number') return;
+            const d = Math.hypot(px - cx, py - cy);
+            if (d <= minPxDist) {
+                minPxDist = d;
+                bestPx = { ...meta, x: meta.refX ?? refX, y: meta.refY ?? refY, pxX: cx, pxY: cy, dist: d };
+            }
+        };
+
+        const sbdGrid = window.OMR_StitchedSbdGrid?.gridPts;
+        if (Array.isArray(sbdGrid)) {
+            sbdGrid.forEach((row, digit) => {
+                (row || []).forEach((pt, col) => {
+                    checkStitchedCell(pt.x, pt.y, {
+                        zone: 'sbd',
+                        col: pt.col ?? col,
+                        val: String(pt.digit ?? digit),
+                        refX: pt.refX,
+                        refY: pt.refY
+                    });
+                });
+            });
+        }
+
+        const madeGrid = window.OMR_StitchedMaDeGrid?.gridPts;
+        if (Array.isArray(madeGrid)) {
+            madeGrid.forEach((row, digit) => {
+                (row || []).forEach((pt, col) => {
+                    checkStitchedCell(pt.x, pt.y, {
+                        zone: 'made',
+                        col: pt.col ?? col,
+                        val: String(pt.digit ?? digit),
+                        refX: pt.refX,
+                        refY: pt.refY
+                    });
+                });
+            });
+        }
+
+        const p1Cells = window.OMR_StitchedP1Grid?.cells;
+        if (Array.isArray(p1Cells)) {
+            p1Cells.forEach((cell) => {
+                checkStitchedCell(cell.x, cell.y, {
+                    zone: 'p1',
+                    q: cell.q,
+                    val: String(cell.choice || ''),
+                    refX: cell.refX,
+                    refY: cell.refY
+                });
+            });
+        }
+
+        const p2Cells = window.OMR_StitchedP2Grid?.cells;
+        if (Array.isArray(p2Cells)) {
+            p2Cells.forEach((cell) => {
+                checkStitchedCell(cell.x, cell.y, {
+                    zone: 'p2',
+                    q: cell.q,
+                    sub: cell.sub,
+                    val: String(cell.choice || ''),
+                    refX: cell.refX,
+                    refY: cell.refY
+                });
+            });
+        }
+
+        const p3Cells = window.OMR_StitchedP3Grid?.cells;
+        if (Array.isArray(p3Cells)) {
+            p3Cells.forEach((cell) => {
+                checkStitchedCell(cell.x, cell.y, {
+                    zone: 'p3',
+                    q: cell.q,
+                    col: cell.col,
+                    val: String(cell.char || ''),
+                    refX: cell.refX,
+                    refY: cell.refY
+                });
+            });
+        }
+
+        if (bestPx) return bestPx;
+    }
+
     let best = null;
-    let minDist = 24; // Bán kính bắt điểm chạm trong hệ tọa độ 1552x2254
+    let minDist = 24;
 
     const checkPoint = (x, y, meta) => {
         const d = Math.hypot(refX - x, refY - y);
@@ -3434,7 +3337,6 @@ window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
         }
     };
 
-    // 1. SBD (8 cột x 10 số)
     if (template.sbd?.ToSBD) {
         template.sbd.ToSBD.xs.forEach((x, col) => {
             template.sbd.ToSBD.ys.forEach((y, digit) => {
@@ -3443,7 +3345,6 @@ window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
         });
     }
 
-    // 2. Mã đề (4 cột x 10 số)
     if (template.maDe?.ToMaDe) {
         template.maDe.ToMaDe.xs.slice(0, 4).forEach((x, col) => {
             template.maDe.ToMaDe.ys.forEach((y, digit) => {
@@ -3452,7 +3353,6 @@ window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
         });
     }
 
-    // 3. Phần I
     const soCauP1 = cauTruc.p1_so_cau || template.part1?.maxQuestions || 40;
     if (template.part1 && soCauP1 > 0) {
         const p1 = template.part1;
@@ -3467,7 +3367,6 @@ window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
         }
     }
 
-    // 4. Phần II
     const soCauP2 = cauTruc.p2_so_cau || template.part2?.questionXs?.length || 0;
     if (template.part2 && soCauP2 > 0) {
         const p2 = template.part2;
@@ -3483,7 +3382,6 @@ window.ham_26_9_6_tim_o_gan_nhat = function (refX, refY) {
         }
     }
 
-    // 5. Phần III
     const soCauP3 = cauTruc.p3_so_cau || template.part3?.baseXs?.length || 0;
     if (template.part3 && soCauP3 > 0) {
         const p3 = template.part3;
@@ -3520,237 +3418,427 @@ window.ham_26_9_7_ap_dung_trang_thai_o = function (key, detectedMarked, detected
 };
 
 
-window.ham_26_9_8_ap_dung_thao_tac_o = function (hit) {
-    if (!hit) return;
+
+
+
+window.ham_26_9_8b_luu_nen_goc_phieu_ghep = function (imgEl = null) {
+    const targetImg = imgEl || document.getElementById('omr_static_image');
+    if (!targetImg || !targetImg.naturalWidth || !targetImg.naturalHeight) return null;
+
+    const w = targetImg.naturalWidth;
+    const h = targetImg.naturalHeight;
+
+    // Chỉ lưu lần đầu cho từng ảnh ghép mới để tránh lưu đè lên nét đã sửa
+    if (
+        window.OMR_StitchedCleanCanvas &&
+        window.OMR_StitchedCleanCanvas.width === w &&
+        window.OMR_StitchedCleanCanvas.height === h &&
+        window.OMR_StitchedCleanSourceUrl === targetImg.src
+    ) {
+        return window.OMR_StitchedCleanCanvas;
+    }
+
+    const cleanC = document.createElement('canvas');
+    cleanC.width = w;
+    cleanC.height = h;
+    const cleanCtx = cleanC.getContext('2d');
+    cleanCtx.drawImage(targetImg, 0, 0, w, h);
+
+    window.OMR_StitchedCleanCanvas = cleanC;
+    window.OMR_StitchedCleanSourceUrl = targetImg.src;
+    return cleanC;
+};
+
+window.OMR_MarkedCellsSet = window.OMR_MarkedCellsSet || new Set();
+
+window.ham_26_9_8c_dong_bo_o_dang_to_tu_ket_qua_hien_tai = function () {
+    const set = new Set();
     const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
     const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
     const cauTruc = window.OMR_CurrentTask?.cau_truc_diem || {};
-    const key = typeof window.ham_26_9_5_tao_key_o === 'function' ? window.ham_26_9_5_tao_key_o(hit) : '';
 
-    window.OMR_BubbleStates = window.OMR_BubbleStates || {};
-    window.OMR_ManualBubbleOverrides = window.OMR_ManualBubbleOverrides || {};
-
-    let moTa = '';
-    let forceRemove = false;
-
-    if (window.OMR_EditAction === 'block' && key) {
-        if (window.OMR_BubbleStates[key] === 'blocked') {
-            delete window.OMR_BubbleStates[key];
-            delete window.OMR_ManualBubbleOverrides[key];
-            moTa = `Đã mở lại ô ${key}`;
-        } else {
-            window.OMR_BubbleStates[key] = 'blocked';
-            window.OMR_ManualBubbleOverrides[key] = 'blocked';
-            forceRemove = true;
-            moTa = `Đã loại ô tô (${key}) -> coi như không tô`;
-        }
-    } else if (key && window.OMR_BubbleStates[key] === 'blocked') {
-        delete window.OMR_BubbleStates[key];
-        delete window.OMR_ManualBubbleOverrides[key];
+    const sbdVal = (document.getElementById('kq_sbd')?.value || '').trim();
+    for (let c = 0; c < sbdVal.length; c++) {
+        const ch = sbdVal.charAt(c);
+        if (/^[0-9]$/.test(ch)) set.add(`sbd:${c}:${ch}`);
     }
 
-    if (hit.zone === 'sbd') {
-        const el = document.getElementById('kq_sbd');
-        const cols = template?.sbd?.ToSBD?.xs?.length || 8;
-        const arr = (el?.value || '').padEnd(cols, '?').slice(0, cols).split('');
-        if (forceRemove) {
-            if (arr[hit.col] === hit.val) arr[hit.col] = '?';
-        } else {
-            const isSame = arr[hit.col] === hit.val;
-            arr[hit.col] = isSame ? '?' : hit.val;
-            if (key) {
-                if (isSame) {
-                    delete window.OMR_BubbleStates[key];
-                    delete window.OMR_ManualBubbleOverrides[key];
-                } else {
-                    window.OMR_BubbleStates[key] = 'force_on';
-                    window.OMR_ManualBubbleOverrides[key] = 'force_on';
-                }
+    const madeVal = (document.getElementById('kq_made')?.value || '').trim();
+    for (let c = 0; c < madeVal.length; c++) {
+        const ch = madeVal.charAt(c);
+        if (/^[0-9]$/.test(ch)) set.add(`made:${c}:${ch}`);
+    }
+
+    const p1Val = (document.getElementById('kq_tho_p1')?.value || '').trim();
+    if (p1Val) {
+        p1Val.split(/\s{2,}/).filter(Boolean).forEach((item) => {
+            const parts = item.split('.');
+            const qNum = parseInt(parts[0], 10) - 1;
+            const ch = (parts[1] || '').trim().toUpperCase();
+            if (!Number.isNaN(qNum) && qNum >= 0 && ['A', 'B', 'C', 'D'].includes(ch)) {
+                set.add(`p1:${qNum}:${ch}`);
             }
-            moTa = isSame ? `Xóa tô SBD cột ${hit.col + 1}` : `Tô SBD cột ${hit.col + 1} = ${hit.val}`;
-        }
-        if (el) el.value = arr.join('');
-    } else if (hit.zone === 'made') {
-        const el = document.getElementById('kq_made');
-        const cols = Math.min(4, template?.maDe?.ToMaDe?.xs?.length || 4);
-        const arr = (el?.value || '').padEnd(cols, '?').slice(0, cols).split('');
-        if (forceRemove) {
-            if (arr[hit.col] === hit.val) arr[hit.col] = '?';
-        } else {
-            const isSame = arr[hit.col] === hit.val;
-            arr[hit.col] = isSame ? '?' : hit.val;
-            if (key) {
-                if (isSame) {
-                    delete window.OMR_BubbleStates[key];
-                    delete window.OMR_ManualBubbleOverrides[key];
-                } else {
-                    window.OMR_BubbleStates[key] = 'force_on';
-                    window.OMR_ManualBubbleOverrides[key] = 'force_on';
-                }
-            }
-            moTa = isSame ? `Xóa tô Mã đề cột ${hit.col + 1}` : `Tô Mã đề cột ${hit.col + 1} = ${hit.val}`;
-        }
-        if (el) el.value = arr.join('');
-    } else if (hit.zone === 'p1') {
-        const el = document.getElementById('kq_tho_p1');
-        const soCau = cauTruc.p1_so_cau || template?.part1?.maxQuestions || 40;
-        const rawItems = (el?.value || '').trim().split(/\s{2,}/).filter(Boolean);
-        const ansArr = Array.from({ length: soCau }, (_, i) => {
-            const part = rawItems[i]?.split('.')[1]?.trim();
-            return part || '_';
         });
-        if (forceRemove) {
-            if (ansArr[hit.q] === hit.val) ansArr[hit.q] = '_';
-        } else {
-            const isSame = ansArr[hit.q] === hit.val;
-            ansArr[hit.q] = isSame ? '_' : hit.val;
-            if (key) {
-                if (isSame) {
-                    delete window.OMR_BubbleStates[key];
-                    delete window.OMR_ManualBubbleOverrides[key];
-                } else {
-                    window.OMR_BubbleStates[key] = 'force_on';
-                    window.OMR_ManualBubbleOverrides[key] = 'force_on';
-                }
-            }
-            moTa = isSame ? `Xóa tô P.I Câu ${hit.q + 1}` : `Tô P.I Câu ${hit.q + 1} = ${hit.val}`;
-        }
-        if (el) el.value = ansArr.map((v, i) => `${i + 1}.${v}`).join('  ');
-    } else if (hit.zone === 'p2') {
-        const el = document.getElementById('kq_tho_p2');
-        const soCau = cauTruc.p2_so_cau || template?.part2?.questionXs?.length || 8;
-        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽'];
-        const subNames = ['a', 'b', 'c', 'd'];
-        const rawItems = (el?.value || '').trim().split(/\s{2,}|\|/).filter(Boolean);
-        const ansArr = Array.from({ length: soCau }, (_, i) => {
-            let cleaned = (rawItems[i] || '').trim().replace(/^[①②③④⑤⑥⑦⑧❶❷❸❹❺❻❼❽]\s*/, '');
+    }
+
+    const p2Val = (document.getElementById('kq_tho_p2')?.value || '').trim();
+    if (p2Val) {
+        const items2 = p2Val.split(/\s{2,}|\|/).filter(Boolean);
+        items2.forEach((item, qIdx) => {
+            let cleaned = item.trim().replace(/^[①②③④⑤⑥⑦⑧❶❷❸❹❺❻❼❽]\s*/, '');
             if (/^\d+\./.test(cleaned)) cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
-            return (cleaned || '____').padEnd(4, '_').slice(0, 4);
-        });
-        const chars = ansArr[hit.q].split('');
-        if (forceRemove) {
-            if (chars[hit.sub] === hit.val) chars[hit.sub] = '_';
-        } else {
-            const isSame = chars[hit.sub] === hit.val;
-            chars[hit.sub] = isSame ? '_' : hit.val;
-            if (key) {
-                if (isSame) {
-                    delete window.OMR_BubbleStates[key];
-                    delete window.OMR_ManualBubbleOverrides[key];
-                } else {
-                    window.OMR_BubbleStates[key] = 'force_on';
-                    window.OMR_ManualBubbleOverrides[key] = 'force_on';
-                }
+            cleaned = cleaned.trim();
+            for (let sub = 0; sub < 4; sub++) {
+                const ch = cleaned.charAt(sub);
+                if (ch === 'Đ' || ch === 'S') set.add(`p2:${qIdx}:${sub}:${ch}`);
             }
-            moTa = isSame
-                ? `Xóa tô P.II Câu ${hit.q + 1}${subNames[hit.sub]}`
-                : `Tô P.II Câu ${hit.q + 1}${subNames[hit.sub]} = ${hit.val}`;
-        }
-        ansArr[hit.q] = chars.join('');
-        if (el) {
-            el.value = ansArr.map((str, i) => `${circledNums[i] || `(${i + 1})`}${str}`).join('     ');
-        }
-    } else if (hit.zone === 'p3') {
-        const el = document.getElementById('kq_tho_p3');
-        const p3 = template?.part3;
-        const soCau = cauTruc.p3_so_cau || p3?.baseXs?.length || 6;
-        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻'];
+        });
+    }
 
-        window.OMR_Part3_Cells = window.OMR_Part3_Cells || [];
-        let cells = Array.isArray(window.OMR_Part3_Cells[hit.q]) ? [...window.OMR_Part3_Cells[hit.q]] : [];
-
-        if (cells.length === 0 && p3) {
-            const rawItems = (el?.value || '').trim().split(/\s{2,}|\|/).filter(Boolean);
-            let curStr = (rawItems[hit.q] || '').trim().replace(/^[①②③④⑤⑥❶❷❸❹❺❻]\s*/, '');
-            if (/^\d+\./.test(curStr)) curStr = curStr.slice(curStr.indexOf('.') + 1);
-            curStr = curStr.replace(/\s/g, '').replace(/\./g, ',');
-            if (curStr && curStr !== '_') {
-                const base = p3.baseXs[hit.q];
-                let cIdx = 0;
-                if (curStr.startsWith('-') && p3.minusY != null) {
-                    cells.push({ x: base + p3.colOffsets[cIdx++], y: p3.minusY });
+    const p3 = template?.part3;
+    if (Array.isArray(window.OMR_Part3_Cells)) {
+        window.OMR_Part3_Cells.forEach((qCells, qIdx) => {
+            if (!Array.isArray(qCells) || !p3) return;
+            qCells.forEach((pt) => {
+                if (p3.minusY != null && Math.abs(pt.y - p3.minusY) < 6) {
+                    set.add(`p3:${qIdx}:minus`);
+                    return;
                 }
-                const body = curStr.startsWith('-') ? curStr.slice(1) : curStr;
-                for (let k = 0; k < body.length && cIdx < p3.colOffsets.length; k++) {
-                    const ch = body.charAt(k);
-                    if (ch === ',' && p3.commaY != null) {
-                        cells.push({ x: base + p3.colOffsets[cIdx++], y: p3.commaY });
-                    } else {
-                        const dVal = parseInt(ch, 10);
-                        if (!Number.isNaN(dVal)) {
-                            cells.push({ x: base + p3.colOffsets[cIdx++], y: p3.startY + dVal * p3.stepY });
-                        }
+                if (p3.commaY != null && Math.abs(pt.y - p3.commaY) < 6) {
+                    const cIdx = (p3.colOffsets || []).findIndex(off => Math.abs((p3.baseXs[qIdx] + off) - pt.x) < 8);
+                    if (cIdx >= 0) set.add(`p3:${qIdx}:${cIdx}:comma`);
+                    return;
+                }
+                const cIdx = (p3.colOffsets || []).findIndex(off => Math.abs((p3.baseXs[qIdx] + off) - pt.x) < 8);
+                const dVal = Math.round((pt.y - p3.startY) / p3.stepY);
+                if (cIdx >= 0 && dVal >= 0 && dVal <= 9) {
+                    set.add(`p3:${qIdx}:${cIdx}:${dVal}`);
+                }
+            });
+        });
+    }
+
+    window.OMR_MarkedCellsSet = set;
+    return set;
+};
+
+
+window.ham_26_9_8d_cap_nhat_ket_qua_vung = function (zone, qTarget = null) {
+    const set = window.OMR_MarkedCellsSet || new Set();
+    const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
+    const template = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
+    const cauTruc = window.OMR_CurrentTask?.cau_truc_diem || {};
+
+    if (zone === 'sbd') {
+        const numCols = window.OMR_StitchedSbdGrid?.gridPts?.[0]?.length || template?.sbd?.ToSBD?.xs?.length || 8;
+        const numRows = window.OMR_StitchedSbdGrid?.gridPts?.length || template?.sbd?.ToSBD?.ys?.length || 10;
+        const digits = [];
+        for (let c = 0; c < numCols; c++) {
+            const markedInCol = [];
+            for (let r = 0; r < numRows; r++) {
+                if (set.has(`sbd:${c}:${r}`)) markedInCol.push(String(r));
+            }
+            // 1 cột tô >= 2 ô -> coi như sai ('?')
+            digits.push(markedInCol.length === 1 ? markedInCol[0] : '?');
+        }
+        const el = document.getElementById('kq_sbd');
+        if (el) el.value = digits.join('');
+    }
+
+    if (zone === 'made') {
+        const numCols = window.OMR_StitchedMaDeGrid?.gridPts?.[0]?.length || Math.min(4, template?.maDe?.ToMaDe?.xs?.length || 4);
+        const numRows = window.OMR_StitchedMaDeGrid?.gridPts?.length || template?.maDe?.ToMaDe?.ys?.length || 10;
+        const digits = [];
+        for (let c = 0; c < numCols; c++) {
+            const markedInCol = [];
+            for (let r = 0; r < numRows; r++) {
+                if (set.has(`made:${c}:${r}`)) markedInCol.push(String(r));
+            }
+            // 1 cột tô >= 2 ô -> coi như sai ('?')
+            digits.push(markedInCol.length === 1 ? markedInCol[0] : '?');
+        }
+        const el = document.getElementById('kq_made');
+        if (el) el.value = digits.join('');
+    }
+
+    if (zone === 'p1') {
+        const soCau = Number(cauTruc.p1_so_cau) || template?.part1?.maxQuestions || 40;
+        const labels = template?.part1?.labels || ['A', 'B', 'C', 'D'];
+        const circledNums = [
+            '❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽', '❾', '❿',
+            '⓫', '⓬', '⓭', '⓮', '⓯', '⓰', '⓱', '⓲', '⓳', '⓴',
+            '㉑', '㉒', '㉓', '㉔', '㉕', '㉖', '㉗', '㉘', '㉙', '㉚',
+            '㉛', '㉜', '㉝', '㉞', '㉟', '㊱', '㊲', '㊳', '㊴', '㊵'
+        ];
+        const tokens = [];
+        for (let q = 0; q < soCau; q++) {
+            const markedChoices = labels.filter(lb => set.has(`p1:${q}:${lb}`));
+            // 1 câu ABCD tô >= 2 ô cùng hàng -> coi như sai ('_')
+            const chon = markedChoices.length === 1 ? markedChoices[0] : '_';
+            const prefix = circledNums[q] || `(${q + 1})`;
+            tokens.push(`${prefix}.${chon}`);
+        }
+        const el = document.getElementById('kq_tho_p1');
+        if (el) el.value = tokens.join('  ');
+    }
+
+    if (zone === 'p2') {
+        const soCau = Number(cauTruc.p2_so_cau) || template?.part2?.questionXs?.length || 8;
+        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻', '❼', '❽'];
+        const tokens = [];
+        for (let q = 0; q < soCau; q++) {
+            let cauStr = '';
+            for (let sub = 0; sub < 4; sub++) {
+                const hasD = set.has(`p2:${q}:${sub}:Đ`);
+                const hasS = set.has(`p2:${q}:${sub}:S`);
+                // 1 ý tô cả Đ lẫn S -> coi như sai ('_')
+                if (hasD && hasS) cauStr += '_';
+                else if (hasD) cauStr += 'Đ';
+                else if (hasS) cauStr += 'S';
+                else cauStr += '_';
+            }
+            tokens.push(`${circledNums[q] || `(${q + 1})`}${cauStr}`);
+        }
+        const el = document.getElementById('kq_tho_p2');
+        if (el) el.value = tokens.join('     ');
+    }
+
+    if (zone === 'p3') {
+        const p3 = template?.part3;
+        const soCau = Number(cauTruc.p3_so_cau) || p3?.baseXs?.length || 6;
+        const numCols = p3?.colOffsets?.length || 4;
+        const circledNums = ['❶', '❷', '❸', '❹', '❺', '❻'];
+        const p3Cells = window.OMR_StitchedP3Grid?.cells || [];
+        window.OMR_Part3_Cells = window.OMR_Part3_Cells || [];
+
+        const tokens = [];
+        for (let q = 0; q < soCau; q++) {
+            const hasMinus = set.has(`p3:${q}:minus`);
+            let commaCol = -1;
+            let commaCount = 0;
+            const colDigits = [];
+            let hasDoubleInCol = false;
+            const activeCols = new Set();
+            const qSavedCells = [];
+
+            if (hasMinus) {
+                activeCols.add(0);
+                const mCell = p3Cells.find(c => c.q === q && c.char === '-');
+                if (mCell) qSavedCells.push({ x: mCell.x, y: mCell.y, isConflict: false });
+            }
+
+            for (let col = 0; col < numCols; col++) {
+                if (set.has(`p3:${q}:${col}:comma`)) {
+                    commaCol = col;
+                    commaCount++;
+                    activeCols.add(col);
+                    const cCell = p3Cells.find(c => c.q === q && c.col === col && c.char === ',');
+                    if (cCell) qSavedCells.push({ x: cCell.x, y: cCell.y, isConflict: false });
+                }
+
+                const digitsInCol = [];
+                for (let d = 0; d <= 9; d++) {
+                    if (set.has(`p3:${q}:${col}:${d}`)) {
+                        digitsInCol.push(String(d));
+                        const dCell = p3Cells.find(c => c.q === q && c.col === col && c.char === String(d));
+                        if (dCell) qSavedCells.push({ x: dCell.x, y: dCell.y, isConflict: false });
                     }
                 }
+
+                if (digitsInCol.length >= 2) {
+                    hasDoubleInCol = true;
+                    activeCols.add(col);
+                } else if (digitsInCol.length === 1) {
+                    colDigits[col] = digitsInCol[0];
+                    activeCols.add(col);
+                }
             }
+
+            window.OMR_Part3_Cells[q] = qSavedCells;
+
+            let valStr = '_';
+            if (hasDoubleInCol || commaCount >= 2) {
+                // 1 cột tô 2 ô -> coi như sai
+                valStr = 'ERR_2O';
+            } else if (activeCols.size > 0) {
+                const sortedCols = [...activeCols].sort((a, b) => a - b);
+                // Tô bỏ cột tính từ trái sang (không liền mạch từ cột đầu tiên sang cột cuối cùng) -> sai
+                let hasGap = false;
+                for (let c = sortedCols[0]; c <= sortedCols[sortedCols.length - 1]; c++) {
+                    if (!activeCols.has(c)) {
+                        hasGap = true;
+                        break;
+                    }
+                }
+
+                if (hasGap) {
+                    valStr = 'ERR_COL';
+                } else {
+                    let s = hasMinus ? '-' : '';
+                    for (let col = 0; col < numCols; col++) {
+                        if (col === commaCol) {
+                            if (!s || s === '-') s += '0';
+                            s += ',';
+                        }
+                        if (colDigits[col] != null) {
+                            s += colDigits[col];
+                        }
+                    }
+                    valStr = (!s || s === '-') ? '_' : s;
+                }
+            }
+
+            if (qTarget === q && window.OMR_LastEditLogFn) {
+                window.OMR_LastEditLogFn(q, valStr);
+            }
+            tokens.push(`${circledNums[q] || `(${q + 1})`}${valStr}`);
         }
 
-        if (forceRemove) {
-            cells = cells.filter(pt => !(Math.abs(pt.x - hit.x) < 6 && Math.abs(pt.y - hit.y) < 6));
+        const el = document.getElementById('kq_tho_p3');
+        if (el) el.value = tokens.join('     ');
+    }
+};
+
+window.OMR_TeacherAddedSet = window.OMR_TeacherAddedSet || new Set();
+window.OMR_StudentErasedSet = window.OMR_StudentErasedSet || new Set();
+window.OMR_PreTeacherPaintCanvas = window.OMR_PreTeacherPaintCanvas || null;
+
+window.ham_26_9_8e_luu_nen_truoc_khi_gv_to = function (imgEl) {
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return null;
+    const w = imgEl.naturalWidth;
+    const h = imgEl.naturalHeight;
+
+    const preC = document.createElement('canvas');
+    preC.width = w;
+    preC.height = h;
+    const preCtx = preC.getContext('2d');
+    preCtx.drawImage(imgEl, 0, 0, w, h);
+    window.OMR_PreTeacherPaintCanvas = preC;
+    return preC;
+};
+
+window.OMR_CellManualState = window.OMR_CellManualState || {};
+
+window.ham_26_9_8a_ve_hoac_xoa_tron_tren_anh_ghep = function (hit, mode, radiusPx = 12, onDone = null) {
+    const imgEl = document.getElementById('omr_static_image');
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+
+    const w = imgEl.naturalWidth;
+    const h = imgEl.naturalHeight;
+
+    const tpl = window.OMR_TEMPLATES?.[window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025']
+        || window.OMR_TEMPLATES?.bgd2025;
+    const refW = tpl?.refWidth || 1552;
+    const refH = tpl?.refHeight || 2254;
+    const meta = window.OMR_RectifiedMeta || {};
+    const marginCfg = window.OMR_MarginConfig || { topCm: 1.5, botCm: 1.5, sheetHeightCm: 26.5 };
+    const padTopRef = typeof meta.padTopRef === 'number'
+        ? meta.padTopRef
+        : Math.round((Number(marginCfg.topCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+    const padBotRef = typeof meta.padBotRef === 'number'
+        ? meta.padBotRef
+        : Math.round((Number(marginCfg.botCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+    const totalRefH = Math.max(1, refH + padTopRef + padBotRef);
+    const pxPerRefX = Number(meta.pxPerRefX) > 0 ? Number(meta.pxPerRefX) : (w / refW);
+    const pxPerRefY = Number(meta.pxPerRefY) > 0 ? Number(meta.pxPerRefY) : (h / totalRefH);
+
+    const px = (typeof hit.pxX === 'number') ? hit.pxX : (hit.x * pxPerRefX);
+    const py = (typeof hit.pxY === 'number') ? hit.pxY : ((hit.y + padTopRef) * pxPerRefY);
+    const r = Math.max(5, Math.round(radiusPx || 12));
+
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(imgEl, 0, 0, w, h);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, Math.PI * 2);
+    if (mode === 'gv_paint') {
+        ctx.fillStyle = '#3a3a3a'; // Tô: vẽ ô tròn xám đen
+    } else {
+        ctx.fillStyle = '#e5e7eb'; // Xóa: vẽ ô tròn xám trắng
+    }
+    ctx.fill();
+    ctx.restore();
+
+    const nextUrl = c.toDataURL('image/jpeg', 0.96);
+    c.width = 0;
+    c.height = 0;
+
+    window.OMR_LastBakedImage = nextUrl;
+    imgEl.onload = () => {
+        imgEl.onload = null;
+        if (typeof onDone === 'function') onDone(imgEl);
+    };
+    imgEl.dataset.omrStitchAllParts = '1';
+    imgEl.src = nextUrl;
+};
+
+window.ham_26_9_8_ap_dung_thao_tac_o = function (hit) {
+    if (!hit) return;
+    const key = typeof window.ham_26_9_5_tao_key_o === 'function' ? window.ham_26_9_5_tao_key_o(hit) : '';
+    if (!key) return;
+
+    if (!window.OMR_MarkedCellsSet || window.OMR_MarkedCellsSet.size === 0) {
+        if (typeof window.ham_26_9_8c_dong_bo_o_dang_to_tu_ket_qua_hien_tai === 'function') {
+            window.ham_26_9_8c_dong_bo_o_dang_to_tu_ket_qua_hien_tai();
         } else {
-            const exactIdx = cells.findIndex(pt => Math.abs(pt.x - hit.x) < 4 && Math.abs(pt.y - hit.y) < 4);
-            let isRemoved = false;
-            if (exactIdx >= 0) {
-                cells.splice(exactIdx, 1);
-                isRemoved = true;
-                if (key) {
-                    delete window.OMR_BubbleStates[key];
-                    delete window.OMR_ManualBubbleOverrides[key];
-                }
-            } else {
-                cells = cells.filter(pt => Math.abs(pt.x - hit.x) >= 4);
-                cells.push({ x: hit.x, y: hit.y });
-                if (key) {
-                    window.OMR_BubbleStates[key] = 'force_on';
-                    window.OMR_ManualBubbleOverrides[key] = 'force_on';
-                }
-            }
-            moTa = isRemoved ? `Xóa tô P.III Câu ${hit.q + 1} (${hit.val})` : `Tô P.III Câu ${hit.q + 1} (${hit.val})`;
-        }
-
-        cells.sort((a, b) => a.x - b.x);
-        window.OMR_Part3_Cells[hit.q] = cells;
-
-        const decoded = cells.map(pt => {
-            if (p3.minusY != null && Math.abs(pt.y - p3.minusY) < 6) return '-';
-            if (p3.commaY != null && Math.abs(pt.y - p3.commaY) < 6) return ',';
-            const digit = Math.round((pt.y - p3.startY) / p3.stepY);
-            return (digit >= 0 && digit <= 9) ? String(digit) : '';
-        }).join('');
-        const finalVal = decoded && decoded !== '-' ? decoded : '_';
-
-        const rawItems = (el?.value || '').trim().split(/\s{2,}|\|/).filter(Boolean);
-        const ansArr = Array.from({ length: soCau }, (_, i) => {
-            if (i === hit.q) return finalVal;
-            let cleaned = (rawItems[i] || '').trim().replace(/^[①②③④⑤⑥❶❷❸❹❺❻]\s*/, '');
-            if (/^\d+\./.test(cleaned)) cleaned = cleaned.slice(cleaned.indexOf('.') + 1);
-            return cleaned || '_';
-        });
-        if (el) {
-            el.value = ansArr.map((v, i) => `${circledNums[i] || `(${i + 1})`}${v}`).join('     ');
+            window.OMR_MarkedCellsSet = new Set();
         }
     }
+
+    window.OMR_CellManualState = window.OMR_CellManualState || {};
+    const markedSet = window.OMR_MarkedCellsSet;
+    const stateMap = window.OMR_CellManualState;
+
+    // Xác định trạng thái hiện tại của ô: đã tô ('marked') hay chưa tô ('unmarked')
+    const curState = stateMap[key] || (markedSet.has(key) ? 'marked' : 'unmarked');
+
+    let visualMode = 'gv_paint';
+    let moTa = '';
+
+    if (curState === 'marked') {
+        // Đang tô / HS đã tô được ghi nhận -> xóa ô, vẽ tròn xám trắng, cập nhật thành chưa tô
+        markedSet.delete(key);
+        stateMap[key] = 'unmarked';
+        visualMode = 'erase_hs';
+        moTa = `Xóa ô [${key}] (vẽ xám trắng -> chưa tô)`;
+    } else {
+        // Đang chưa tô -> tô ô, vẽ tròn xám đen, cập nhật thành đã tô
+        markedSet.add(key);
+        stateMap[key] = 'marked';
+        visualMode = 'gv_paint';
+        moTa = `Tô ô [${key}] (vẽ xám đen -> đã tô)`;
+    }
+
+    const radiusMap = {
+        sbd: window.OMR_StitchedSbdGrid?.radiusPx || 11,
+        made: window.OMR_StitchedMaDeGrid?.radiusPx || 11,
+        p1: window.OMR_StitchedP1Grid?.radiusPx || 13,
+        p2: window.OMR_StitchedP2Grid?.radiusPx || 13,
+        p3: window.OMR_StitchedP3Grid?.radiusPx || 12
+    };
 
     const editBar = document.getElementById('omr_confirm_edit_bar');
     const editMsg = document.getElementById('omr_confirm_edit_msg');
     if (editBar) editBar.style.display = 'flex';
-    if (editMsg) editMsg.innerText = `✏️ ${moTa}. Lưu cập nhật tô mới?`;
+    if (editMsg) editMsg.innerText = `✏️ ${moTa}. Đang quét & chấm lại phiếu ghép...`;
 
     const logBox = document.getElementById('omr_scan_logs');
     if (logBox && moTa) {
-        logBox.insertAdjacentHTML('beforeend', `<div style="color:#ffd600;">✏️ ${moTa}</div>`);
+        logBox.insertAdjacentHTML('beforeend', `<div style="color:#ffd600;">✏️ ${moTa} → Chạy lại quét đọc phiếu ghép</div>`);
         logBox.scrollTop = logBox.scrollHeight;
     }
 
-    if (typeof window.ham_26_6_cham_diem === 'function') {
-        window.ham_26_6_cham_diem({ silentNoKey: true });
-    }
+    window.ham_26_9_8a_ve_hoac_xoa_tron_tren_anh_ghep(hit, visualMode, radiusMap[hit.zone] || 12, (updatedImgEl) => {
+        if (typeof window.ham_26_5_chinh_xu_ly_phieu_ghep === 'function') {
+            window.ham_26_5_chinh_xu_ly_phieu_ghep(updatedImgEl);
+        }
+        if (editMsg) editMsg.innerText = `✏️ ${moTa}. Lưu cập nhật tô mới?`;
+    });
 };
-
-
-
-
-
 
 window.ham_26_9_9_luu_cap_nhat_to = async function () {
     let savedFileName = '';
@@ -3835,6 +3923,35 @@ window.ham_26_9_10_huy_cap_nhat_to = function () {
 
 
 
+// window.ham_26_9_11_thiet_lap_to_truc_tiep = function () {
+//     const container = document.getElementById('omr_camera_container');
+//     if (!container || container.dataset.directPaintBound === '1') return;
+//     container.dataset.directPaintBound = '1';
+
+//     container.addEventListener('click', function (e) {
+//         if (!window.OMR_IsEditingBubbles || window.OMR_IsPicking || window.OMR_JustDragged) return;
+
+//         const canvas = document.getElementById('omr_canvas_debug');
+//         if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') return;
+
+//         // Tính chính xác tọa độ trên canvas kể cả khi đang zoom hoặc kéo pan
+//         const rect = canvas.getBoundingClientRect();
+//         const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+//         const offsetX = (rect.width - canvas.width * scale) / 2;
+//         const offsetY = (rect.height - canvas.height * scale) / 2;
+
+//         const imgX = (e.clientX - rect.left - offsetX) / scale;
+//         const imgY = (e.clientY - rect.top - offsetY) / scale;
+//         if (imgX < 0 || imgX > canvas.width || imgY < 0 || imgY > canvas.height) return;
+
+//         const refPt = window.OMR_InvMapPoint(imgX, imgY);
+//         const hit = window.ham_26_9_6_tim_o_gan_nhat(refPt.x, refPt.y);
+//         if (hit) {
+//             window.ham_26_9_8_ap_dung_thao_tac_o(hit);
+//         }
+//     });
+// };
+
 window.ham_26_9_11_thiet_lap_to_truc_tiep = function () {
     const container = document.getElementById('omr_camera_container');
     if (!container || container.dataset.directPaintBound === '1') return;
@@ -3844,7 +3961,11 @@ window.ham_26_9_11_thiet_lap_to_truc_tiep = function () {
         if (!window.OMR_IsEditingBubbles || window.OMR_IsPicking || window.OMR_JustDragged) return;
 
         const canvas = document.getElementById('omr_canvas_debug');
-        if (!canvas || !canvas.width || typeof window.OMR_InvMapPoint !== 'function') return;
+        const imgEl = document.getElementById('omr_static_image');
+        const isStitched = imgEl?.dataset?.omrStitchAllParts === '1' || Boolean(window.OMR_RectifiedMeta);
+
+        if (!canvas || !canvas.width) return;
+        if (!isStitched && typeof window.OMR_InvMapPoint !== 'function') return;
 
         // Tính chính xác tọa độ trên canvas kể cả khi đang zoom hoặc kéo pan
         const rect = canvas.getBoundingClientRect();
@@ -3856,13 +3977,39 @@ window.ham_26_9_11_thiet_lap_to_truc_tiep = function () {
         const imgY = (e.clientY - rect.top - offsetY) / scale;
         if (imgX < 0 || imgX > canvas.width || imgY < 0 || imgY > canvas.height) return;
 
-        const refPt = window.OMR_InvMapPoint(imgX, imgY);
-        const hit = window.ham_26_9_6_tim_o_gan_nhat(refPt.x, refPt.y);
+        let refPt = null;
+        if (!isStitched && typeof window.OMR_InvMapPoint === 'function') {
+            refPt = window.OMR_InvMapPoint(imgX, imgY);
+        } else {
+            const maMau = window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025';
+            const tpl = window.OMR_TEMPLATES?.[maMau] || window.OMR_TEMPLATES?.bgd2025;
+            const refW = tpl?.refWidth || 1552;
+            const refH = tpl?.refHeight || 2254;
+            const meta = window.OMR_RectifiedMeta || {};
+            const marginCfg = window.OMR_MarginConfig || { topCm: 1.5, botCm: 1.5, sheetHeightCm: 26.5 };
+            const padTopRef = typeof meta.padTopRef === 'number'
+                ? meta.padTopRef
+                : Math.round((Number(marginCfg.topCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+            const padBotRef = typeof meta.padBotRef === 'number'
+                ? meta.padBotRef
+                : Math.round((Number(marginCfg.botCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+            const totalRefH = Math.max(1, refH + padTopRef + padBotRef);
+            const pxPerRefX = Number(meta.pxPerRefX) > 0 ? Number(meta.pxPerRefX) : (canvas.width / refW);
+            const pxPerRefY = Number(meta.pxPerRefY) > 0 ? Number(meta.pxPerRefY) : (canvas.height / totalRefH);
+
+            refPt = {
+                x: imgX / pxPerRefX,
+                y: (imgY / pxPerRefY) - padTopRef
+            };
+        }
+
+        const hit = window.ham_26_9_6_tim_o_gan_nhat(refPt.x, refPt.y, { px: imgX, py: imgY });
         if (hit) {
             window.ham_26_9_8_ap_dung_thao_tac_o(hit);
         }
     });
 };
+
 
 
 window.ham_26_9_12_lay_khoa_anh_hien_tai = function () {
@@ -4066,37 +4213,131 @@ window.ham_26_9_14_tai_anh_phieu_da_sua = function () {
 
 
 
+window.OMR_StudentMapBySbd = window.OMR_StudentMapBySbd || new Map();
+
+window.ham_26_10_0_nap_ds_hoc_sinh_sbd_tu_db = async function (taskObj = null) {
+    const task = taskObj || window.OMR_CurrentTask || {};
+    const dsLopTask = Array.isArray(task.danh_sach_lop)
+        ? task.danh_sach_lop.filter(m => m && m !== 'VANG_LAI')
+        : [];
+
+    const mapLopTen = new Map();
+    if (Array.isArray(window.tempDsLop)) {
+        window.tempDsLop.forEach((l) => {
+            const ma = String(l.ma_lop || l.ma || l.id || '').trim();
+            if (ma) mapLopTen.set(ma, String(l.ten_lop || l.ten || ma).trim());
+        });
+    }
+
+    let rows = [];
+    if (typeof _supabase !== 'undefined' && _supabase) {
+        const { data, error } = await _supabase
+            .from('hoc_sinh')
+            .select('uid, ten, sdt, sbd, danh_sach_ma_lop, vai_tro, trang_thai')
+            .eq('vai_tro', 'hocsinh');
+        if (error) throw error;
+        rows = data || [];
+    }
+
+    const filtered = dsLopTask.length > 0
+        ? rows.filter((hs) => {
+            let arrLop = [];
+            try {
+                arrLop = typeof hs.danh_sach_ma_lop === 'string'
+                    ? JSON.parse(hs.danh_sach_ma_lop)
+                    : (hs.danh_sach_ma_lop || []);
+            } catch (_) { }
+            return Array.isArray(arrLop) && arrLop.some(m => dsLopTask.includes(m));
+        })
+        : rows;
+
+    const mapBySbd = new Map();
+    const mappedList = filtered.map((hs) => {
+        let arrLop = [];
+        try {
+            arrLop = typeof hs.danh_sach_ma_lop === 'string'
+                ? JSON.parse(hs.danh_sach_ma_lop)
+                : (hs.danh_sach_ma_lop || []);
+        } catch (_) { }
+        const maLopChinh = dsLopTask.find(m => arrLop.includes(m)) || arrLop[0] || '';
+        const tenLop = mapLopTen.get(maLopChinh) || maLopChinh;
+        const sbd = String(hs.sbd ?? '').trim();
+
+        const item = {
+            uid: hs.uid,
+            sbd,
+            ho_ten: String(hs.ten ?? '').trim(),
+            sdt: String(hs.sdt ?? '').trim(),
+            lop: tenLop,
+            ma_lop: maLopChinh
+        };
+
+        if (sbd) {
+            mapBySbd.set(sbd, item);
+            const norm = sbd.replace(/^0+/, '');
+            if (norm && !mapBySbd.has(norm)) mapBySbd.set(norm, item);
+        }
+        return item;
+    });
+
+    window.OMR_StudentMapBySbd = mapBySbd;
+    window.OMR_StudentList = mappedList;
+    window.DS_HOC_SINH = mappedList;
+    if (task && typeof task === 'object') {
+        task.danh_sach_hoc_sinh = mappedList;
+    }
+
+    return mappedList;
+};
+
+
+
 
 
 window.OMR_BatchItems = [];
 window.OMR_BatchIndex = -1;
 
 window.ham_26_10_1_tra_cuu_hoc_sinh = function (sbd) {
-    const cleanSbd = String(sbd || '').trim();
-    if (!cleanSbd) return { hoTen: '', lop: '' };
-
-    const ds = window.OMR_CurrentTask?.danh_sach_hoc_sinh
-        || window.OMR_StudentList
-        || window.DS_HOC_SINH
-        || [];
-
-    if (Array.isArray(ds) && ds.length > 0) {
-        const found = ds.find((hs) => {
-            const ma = String(hs.sbd || hs.so_bao_danh || hs.ma_hs || '').trim();
-            return ma === cleanSbd || ma.replace(/^0+/, '') === cleanSbd.replace(/^0+/, '');
-        });
-        if (found) {
-            return {
-                hoTen: String(found.ho_ten || found.hoTen || found.ten || '').trim(),
-                lop: String(found.lop || found.ten_lop || found.class || '').trim()
-            };
-        }
+    const cleanSbd = String(sbd ?? '').trim();
+    if (!cleanSbd || /[?!]/.test(cleanSbd)) {
+        return { uid: '', hoTen: '', lop: '', sdt: '', sbd: cleanSbd, matched: false };
     }
-    return { hoTen: '', lop: '' };
+
+    const normSbd = cleanSbd.replace(/^0+/, '');
+    const mapBySbd = window.OMR_StudentMapBySbd;
+
+    let found = null;
+    if (mapBySbd instanceof Map && mapBySbd.size > 0) {
+        found = mapBySbd.get(cleanSbd) || (normSbd ? mapBySbd.get(normSbd) : null) || null;
+    }
+
+    if (!found) {
+        const ds = window.OMR_CurrentTask?.danh_sach_hoc_sinh
+            || window.OMR_StudentList
+            || window.DS_HOC_SINH
+            || [];
+        found = ds.find((hs) => {
+            const ma = String(hs?.sbd ?? hs?.so_bao_danh ?? hs?.ma_hs ?? '').trim();
+            return ma && (ma === cleanSbd || (normSbd && ma.replace(/^0+/, '') === normSbd));
+        }) || null;
+    }
+
+    if (!found) {
+        return { uid: '', hoTen: '', lop: '', sdt: '', sbd: cleanSbd, matched: false };
+    }
+
+    return {
+        uid: found.uid || '',
+        hoTen: String(found.ho_ten ?? found.hoTen ?? found.ten ?? '').trim(),
+        lop: String(found.lop ?? found.ten_lop ?? found.class ?? '').trim(),
+        sdt: String(found.sdt ?? '').trim(),
+        sbd: String(found.sbd ?? cleanSbd).trim(),
+        matched: true
+    };
 };
 
-window.ham_26_10_2_tao_ten_file_phieu = function (item) {
-    const cleanPart = (str, fallback) => {
+window.ham_26_10_2_tao_ten_file_phieu = function (item, usedNames = null) {
+    const cleanPart = (str, fallback = '') => {
         const val = String(str ?? '')
             .trim()
             .replace(/[\\/:*?"<>|]+/g, '')
@@ -4104,19 +4345,57 @@ window.ham_26_10_2_tao_ten_file_phieu = function (item) {
         return val || fallback;
     };
 
-    const sbd = cleanPart(item?.sbd || document.getElementById('kq_sbd')?.value, 'KhongSBD');
-    const infoHs = window.ham_26_10_1_tra_cuu_hoc_sinh(sbd);
-    const hoTen = cleanPart(item?.hoTen || infoHs.hoTen, 'ChuaRoTen');
-    const lop = cleanPart(item?.lop || infoHs.lop, 'ChuaRoLop');
-    const maDe = cleanPart(item?.maDe || document.getElementById('kq_made')?.value, 'KhongMaDe');
+    const sbdRaw = String(item?.sbd ?? document.getElementById('kq_sbd')?.value ?? '').trim();
+    const sbd = cleanPart(sbdRaw, 'Không SBD');
+
+    const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+        ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbdRaw)
+        : { hoTen: '', lop: '' };
+
+    const hoTenRaw = String(item?.hoTen ?? infoHs.hoTen ?? '').trim();
+    const hasHoTen = Boolean(hoTenRaw);
+    const hoTen = cleanPart(hoTenRaw, 'Không Tên');
+    const lop = cleanPart(item?.lop ?? infoHs.lop ?? '', 'Không Lớp');
+    const maDe = cleanPart(item?.maDe ?? document.getElementById('kq_made')?.value ?? '', 'Không Mã Đề');
 
     const rawDiem = item?.tongDiem != null
         ? (Math.round(Number(item.tongDiem) * 100) / 100).toString().replace('.', ',')
         : (document.getElementById('kq_tong_diem')?.innerText || '').trim();
     const diem = cleanPart(rawDiem === '-.-' ? '' : rawDiem, '0');
 
-    return `${sbd}-${hoTen}-${lop}-${maDe}-${diem}.jpg`;
+    const rawFileGoc = String(
+        item?.baseName ||
+        item?.fileName ||
+        window.OMR_CurrentImageName ||
+        'phieu_omr'
+    ).trim().replace(/\.[^/.]+$/, '');
+    const tenFileGoc = cleanPart(rawFileGoc, 'phieu_omr');
+
+    const baseName = hasHoTen
+        ? `${sbd}-${hoTen}-${lop}-${maDe}-${diem}-${tenFileGoc}`
+        : `${tenFileGoc}-${sbd}-Không Tên-${maDe}-${diem}`;
+
+    const ext = '.jpg';
+    window.OMR_UsedGradedFileNames = window.OMR_UsedGradedFileNames || new Set();
+    const registry = usedNames instanceof Set ? usedNames : window.OMR_UsedGradedFileNames;
+
+    let candidate = `${baseName}${ext}`;
+    if (!registry.has(candidate.toLowerCase())) {
+        registry.add(candidate.toLowerCase());
+        return candidate;
+    }
+
+    let counter = 2;
+    while (true) {
+        const nextName = `${baseName}_${String(counter).padStart(2, '0')}${ext}`;
+        if (!registry.has(nextName.toLowerCase())) {
+            registry.add(nextName.toLowerCase());
+            return nextName;
+        }
+        counter++;
+    }
 };
+
 
 window.ham_26_10_3_xuat_anh_da_cham_dataurl = function () {
     const imgEl = document.getElementById('omr_static_image');
@@ -4274,11 +4553,26 @@ window.ham_26_10_6_nap_nhieu_anh = async function (input) {
     window.ham_26_10_5_cap_nhat_thanh_dieu_huong();
     await window.ham_26_10_7_hien_thi_va_cham_phieu(0);
 };
-
 window.ham_26_10_7_hien_thi_va_cham_phieu = function (idx) {
     return new Promise((resolve) => {
         const total = window.OMR_BatchItems.length;
         if (idx < 0 || idx >= total) return resolve();
+
+        // Đóng khung & thanh xác nhận crop đang mở trên phiếu cũ khi chuyển sang phiếu khác
+        window.OMR_IsCropping = false;
+        window.OMR_CropRectNorm = null;
+        if (typeof window.ham_26_8_8_ve_khung_crop === 'function') {
+            window.ham_26_8_8_ve_khung_crop();
+        }
+        const cropBar = document.getElementById('omr_confirm_crop_bar');
+        if (cropBar) cropBar.style.display = 'none';
+        const btnCrop = document.getElementById('btn_crop_phieu');
+        if (btnCrop) {
+            btnCrop.innerText = '✂️ Crop phiếu';
+            btnCrop.style.background = '#14b8a6';
+        }
+        const container = document.getElementById('omr_camera_container');
+        if (container) container.style.cursor = 'default';
 
         window.OMR_BatchIndex = idx;
         const item = window.OMR_BatchItems[idx];
@@ -4302,10 +4596,14 @@ window.ham_26_10_7_hien_thi_va_cham_phieu = function (idx) {
             debugCanvas.getContext('2d').clearRect(0, 0, debugCanvas.width, debugCanvas.height);
         }
 
+        
         window.OMR_Part3_Cells = [];
         window.OMR_BubbleStates = {};
         window.OMR_ManualBubbleOverrides = {};
         window.OMR_SavedScanSnapshot = null;
+        window.OMR_StitchedCleanCanvas = null;
+        window.OMR_StitchedCleanSourceUrl = '';
+
 
         const editBar = document.getElementById('omr_confirm_edit_bar');
         if (editBar) editBar.style.display = 'none';
@@ -4332,9 +4630,13 @@ window.ham_26_10_7_hien_thi_va_cham_phieu = function (idx) {
                 setTimeout(resolve, 100);
             });
         };
+
+        imgEl.dataset.omrStitchAllParts = '0';
+
         imgEl.src = item.srcDataUrl;
     });
 };
+
 
 window.ham_26_10_8_chuyen_phieu = async function (direction) {
     const total = window.OMR_BatchItems.length;
@@ -4465,128 +4767,8 @@ window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai = function () {
     }
 };
 
-// window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
-//     const folderName = typeof window.ham_26_10_14_lay_ten_thu_muc_bai_cham === 'function'
-//         ? window.ham_26_10_14_lay_ten_thu_muc_bai_cham()
-//         : 'CHAM_OMR';
-//     const status = document.getElementById('omr_camera_status');
-//     const filesToSave = [];
-
-//     if (window.OMR_BatchItems && window.OMR_BatchItems.length > 0) {
-//         for (let i = 0; i < window.OMR_BatchItems.length; i++) {
-//             if (!window.OMR_BatchItems[i].graded || !window.OMR_BatchItems[i].gradedImageDataUrl) {
-//                 await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
-//             }
-//         }
-//         for (let i = 0; i < window.OMR_BatchItems.length; i++) {
-//             const it = window.OMR_BatchItems[i];
-//             const gradedUrl = it.gradedImageDataUrl || window.ham_26_10_3_xuat_anh_da_cham_dataurl();
-//             if (gradedUrl) {
-//                 filesToSave.push({
-//                     fileName: window.ham_26_10_2_tao_ten_file_phieu(it),
-//                     dataUrl: gradedUrl
-//                 });
-//             }
-//             const origUrl = window.ham_26_10_16_lay_anh_goc_dataurl(it);
-//             if (origUrl) {
-//                 filesToSave.push({
-//                     fileName: window.ham_26_10_15_tao_ten_file_anh_goc(it),
-//                     dataUrl: origUrl
-//                 });
-//             }
-//         }
-//     } else {
-//         const gradedUrl = window.ham_26_10_3_xuat_anh_da_cham_dataurl();
-//         if (!gradedUrl) {
-//             alert("Chưa có ảnh phiếu đã chấm để lưu!");
-//             return;
-//         }
-//         const curItem = window.OMR_BatchItems?.[window.OMR_BatchIndex] || null;
-//         filesToSave.push({
-//             fileName: window.ham_26_10_2_tao_ten_file_phieu(curItem),
-//             dataUrl: gradedUrl
-//         });
-//         const origUrl = window.ham_26_10_16_lay_anh_goc_dataurl(curItem);
-//         if (origUrl) {
-//             filesToSave.push({
-//                 fileName: window.ham_26_10_15_tao_ten_file_anh_goc(curItem),
-//                 dataUrl: origUrl
-//             });
-//         }
-//     }
-
-//     if (filesToSave.length === 0) {
-//         alert("Không có ảnh nào để lưu!");
-//         return;
-//     }
-
-//     const dataUrlToBlob = (dataUrl) => {
-//         const parts = dataUrl.split(',');
-//         const mimeMatch = parts[0].match(/:(.*?);/);
-//         const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-//         const bstr = atob(parts[1]);
-//         let n = bstr.length;
-//         const u8arr = new Uint8Array(n);
-//         while (n--) u8arr[n] = bstr.charCodeAt(n);
-//         return new Blob([u8arr], { type: mime });
-//     };
-
-//     if (typeof window.showDirectoryPicker === 'function') {
-//         try {
-//             const rootDirHandle = await window.showDirectoryPicker({
-//                 id: 'omr_desktop_root_dir',
-//                 startIn: 'desktop',
-//                 mode: 'readwrite'
-//             });
-
-//             const targetDirHandle = rootDirHandle.name === folderName
-//                 ? rootDirHandle
-//                 : await rootDirHandle.getDirectoryHandle(folderName, { create: true });
-
-//             for (let i = 0; i < filesToSave.length; i++) {
-//                 const { fileName, dataUrl } = filesToSave[i];
-//                 const fileHandle = await targetDirHandle.getFileHandle(fileName, { create: true });
-//                 const writable = await fileHandle.createWritable();
-//                 await writable.write(dataUrlToBlob(dataUrl));
-//                 await writable.close();
-//             }
-
-//             if (status) {
-//                 status.innerText = `✅ Đã lưu ${filesToSave.length} file (ảnh chấm + ảnh gốc) vào "${folderName}"`;
-//                 status.style.background = "#198754";
-//             }
-//             alert(`Đã lưu ${filesToSave.length} file (gồm cả ảnh chấm chi tiết và ảnh gốc) vào:\n${rootDirHandle.name}\\${folderName}`);
-//             return;
-//         } catch (err) {
-//             if (err && err.name === 'AbortError') {
-//                 return;
-//             }
-//         }
-//     }
-
-//     for (let i = 0; i < filesToSave.length; i++) {
-//         const { fileName, dataUrl } = filesToSave[i];
-//         const a = document.createElement('a');
-//         a.href = dataUrl;
-//         a.download = fileName;
-//         document.body.appendChild(a);
-//         a.click();
-//         document.body.removeChild(a);
-//         await new Promise(r => setTimeout(r, 200));
-//     }
-
-//     if (status) {
-//         status.innerText = `💾 Đã tải ${filesToSave.length} file (Thư mục: ${folderName})`;
-//         status.style.background = "#198754";
-//     }
-// };
-
-
 
 window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
-    const folderName = typeof window.ham_26_10_14_lay_ten_thu_muc_bai_cham === 'function'
-        ? window.ham_26_10_14_lay_ten_thu_muc_bai_cham()
-        : 'CHAM_OMR';
     const status = document.getElementById('omr_camera_status');
     const filesToSave = [];
     const usedFileNames = new Set();
@@ -4617,7 +4799,7 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
             const it = window.OMR_BatchItems[i];
             const gradedUrl = it.gradedImageDataUrl || window.ham_26_10_3_xuat_anh_da_cham_dataurl();
             if (gradedUrl) {
-                pushUniqueFile(window.ham_26_10_2_tao_ten_file_phieu(it), gradedUrl);
+                pushUniqueFile(window.ham_26_10_2_tao_ten_file_phieu(it, usedFileNames), gradedUrl);
             }
             const origUrl = window.ham_26_10_16_lay_anh_goc_dataurl(it);
             if (origUrl) {
@@ -4631,7 +4813,7 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
             return;
         }
         const curItem = window.OMR_BatchItems?.[window.OMR_BatchIndex] || null;
-        pushUniqueFile(window.ham_26_10_2_tao_ten_file_phieu(curItem), gradedUrl);
+        pushUniqueFile(window.ham_26_10_2_tao_ten_file_phieu(curItem, usedFileNames), gradedUrl);
         const origUrl = window.ham_26_10_16_lay_anh_goc_dataurl(curItem);
         if (origUrl) {
             pushUniqueFile(window.ham_26_10_15_tao_ten_file_anh_goc(curItem, usedFileNames), origUrl);
@@ -4656,15 +4838,9 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
 
     if (typeof window.showDirectoryPicker === 'function') {
         try {
-            const rootDirHandle = await window.showDirectoryPicker({
-                id: 'omr_desktop_root_dir',
-                startIn: 'desktop',
+            const targetDirHandle = await window.showDirectoryPicker({
                 mode: 'readwrite'
             });
-
-            const targetDirHandle = rootDirHandle.name === folderName
-                ? rootDirHandle
-                : await rootDirHandle.getDirectoryHandle(folderName, { create: true });
 
             for (let i = 0; i < filesToSave.length; i++) {
                 const { fileName, dataUrl } = filesToSave[i];
@@ -4675,10 +4851,10 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
             }
 
             if (status) {
-                status.innerText = `✅ Đã lưu ${filesToSave.length} file (ảnh chấm + ảnh gốc) vào "${folderName}"`;
+                status.innerText = `✅ Đã lưu ${filesToSave.length} file vào "${targetDirHandle.name}"`;
                 status.style.background = "#198754";
             }
-            alert(`Đã lưu ${filesToSave.length} file (gồm cả ảnh chấm chi tiết và ảnh gốc) vào:\n${rootDirHandle.name}\\${folderName}`);
+            alert(`Đã lưu ${filesToSave.length} file vào thư mục "${targetDirHandle.name}".`);
             return;
         } catch (err) {
             if (err && err.name === 'AbortError') {
@@ -4699,7 +4875,7 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function () {
     }
 
     if (status) {
-        status.innerText = `💾 Đã tải ${filesToSave.length} file (Thư mục: ${folderName})`;
+        status.innerText = `💾 Đã tải ${filesToSave.length} file xuống máy`;
         status.style.background = "#198754";
     }
 };
@@ -5040,8 +5216,65 @@ window.ham_26_10_14_lay_ten_thu_muc_bai_cham = function () {
 // };
 
 
+// window.ham_26_10_15_tao_ten_file_anh_goc = function (item, usedNames = null) {
+//     const cleanPart = (str, fallback) => {
+//         const val = String(str ?? '')
+//             .trim()
+//             .replace(/[\\/:*?"<>|]+/g, '')
+//             .replace(/\s+/g, ' ');
+//         return val || fallback;
+//     };
+
+//     const sbd = cleanPart(item?.sbd || document.getElementById('kq_sbd')?.value, 'KhongSBD');
+//     const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+//         ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbd)
+//         : { hoTen: '', lop: '' };
+//     const hoTen = cleanPart(item?.hoTen || infoHs.hoTen, 'ChuaRoTen');
+//     const lop = cleanPart(item?.lop || infoHs.lop, 'ChuaRoLop');
+//     const maDe = cleanPart(item?.maDe || document.getElementById('kq_made')?.value, 'KhongMaDe');
+
+//     const baseFileName = `_AnhGoc-${sbd}-${hoTen}-${lop}-${maDe}`;
+//     const ext = '.jpg';
+
+//     window.OMR_UsedOrigFileNames = window.OMR_UsedOrigFileNames || new Set();
+//     const registry = usedNames instanceof Set ? usedNames : window.OMR_UsedOrigFileNames;
+
+//     let candidate = `${baseFileName}${ext}`;
+//     if (!registry.has(candidate.toLowerCase())) {
+//         registry.add(candidate.toLowerCase());
+//         return candidate;
+//     }
+
+//     // Nếu trùng tên: ưu tiên gắn tên file gốc rút gọn / chỉ số phiếu / số thứ tự tăng dần
+//     const rawHint = cleanPart(item?.baseName || item?.fileName || window.OMR_CurrentImageName || '', '');
+//     const hintPart = rawHint
+//         ? rawHint.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 20)
+//         : '';
+
+//     if (hintPart) {
+//         const hintedName = `${baseFileName}_${hintPart}${ext}`;
+//         if (!registry.has(hintedName.toLowerCase())) {
+//             registry.add(hintedName.toLowerCase());
+//             return hintedName;
+//         }
+//     }
+
+//     let counter = 2;
+//     while (true) {
+//         const suffix = `_${String(counter).padStart(2, '0')}`;
+//         candidate = `${baseFileName}${suffix}${ext}`;
+//         if (!registry.has(candidate.toLowerCase())) {
+//             registry.add(candidate.toLowerCase());
+//             return candidate;
+//         }
+//         counter++;
+//     }
+// };
+
+
+
 window.ham_26_10_15_tao_ten_file_anh_goc = function (item, usedNames = null) {
-    const cleanPart = (str, fallback) => {
+    const cleanPart = (str, fallback = '') => {
         const val = String(str ?? '')
             .trim()
             .replace(/[\\/:*?"<>|]+/g, '')
@@ -5049,52 +5282,51 @@ window.ham_26_10_15_tao_ten_file_anh_goc = function (item, usedNames = null) {
         return val || fallback;
     };
 
-    const sbd = cleanPart(item?.sbd || document.getElementById('kq_sbd')?.value, 'KhongSBD');
+    const sbdRaw = String(item?.sbd ?? document.getElementById('kq_sbd')?.value ?? '').trim();
+    const sbd = cleanPart(sbdRaw, 'Không SBD');
+
     const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
-        ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbd)
+        ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbdRaw)
         : { hoTen: '', lop: '' };
-    const hoTen = cleanPart(item?.hoTen || infoHs.hoTen, 'ChuaRoTen');
-    const lop = cleanPart(item?.lop || infoHs.lop, 'ChuaRoLop');
-    const maDe = cleanPart(item?.maDe || document.getElementById('kq_made')?.value, 'KhongMaDe');
 
-    const baseFileName = `_AnhGoc-${sbd}-${hoTen}-${lop}-${maDe}`;
+    const hoTenRaw = String(item?.hoTen ?? infoHs.hoTen ?? '').trim();
+    const hasHoTen = Boolean(hoTenRaw);
+    const hoTen = cleanPart(hoTenRaw, 'Không Tên');
+    const lop = cleanPart(item?.lop ?? infoHs.lop ?? '', 'Không Lớp');
+    const maDe = cleanPart(item?.maDe ?? document.getElementById('kq_made')?.value ?? '', 'Không Mã Đề');
+
+    const rawFileGoc = String(
+        item?.baseName ||
+        item?.fileName ||
+        window.OMR_CurrentImageName ||
+        'phieu_omr'
+    ).trim().replace(/\.[^/.]+$/, '');
+    const tenFileGoc = cleanPart(rawFileGoc, 'phieu_omr');
+
+    const baseName = hasHoTen
+        ? `_Goc-${sbd}-${hoTen}-${lop}-${maDe}-${tenFileGoc}`
+        : `_Goc-${tenFileGoc}-${sbd}-Không Tên-${maDe}`;
+
     const ext = '.jpg';
-
     window.OMR_UsedOrigFileNames = window.OMR_UsedOrigFileNames || new Set();
     const registry = usedNames instanceof Set ? usedNames : window.OMR_UsedOrigFileNames;
 
-    let candidate = `${baseFileName}${ext}`;
+    let candidate = `${baseName}${ext}`;
     if (!registry.has(candidate.toLowerCase())) {
         registry.add(candidate.toLowerCase());
         return candidate;
     }
 
-    // Nếu trùng tên: ưu tiên gắn tên file gốc rút gọn / chỉ số phiếu / số thứ tự tăng dần
-    const rawHint = cleanPart(item?.baseName || item?.fileName || window.OMR_CurrentImageName || '', '');
-    const hintPart = rawHint
-        ? rawHint.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 20)
-        : '';
-
-    if (hintPart) {
-        const hintedName = `${baseFileName}_${hintPart}${ext}`;
-        if (!registry.has(hintedName.toLowerCase())) {
-            registry.add(hintedName.toLowerCase());
-            return hintedName;
-        }
-    }
-
     let counter = 2;
     while (true) {
-        const suffix = `_${String(counter).padStart(2, '0')}`;
-        candidate = `${baseFileName}${suffix}${ext}`;
-        if (!registry.has(candidate.toLowerCase())) {
-            registry.add(candidate.toLowerCase());
-            return candidate;
+        const nextName = `${baseName}_${String(counter).padStart(2, '0')}${ext}`;
+        if (!registry.has(nextName.toLowerCase())) {
+            registry.add(nextName.toLowerCase());
+            return nextName;
         }
         counter++;
     }
 };
-
 
 
 
@@ -5115,8 +5347,6 @@ window.ham_26_10_16_lay_anh_goc_dataurl = function (item) {
     ctx.drawImage(imgEl, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', 0.95);
 };
-
-
 
 
 

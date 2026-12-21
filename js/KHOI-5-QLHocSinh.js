@@ -805,6 +805,7 @@ window.ham_5_10_ve_bang_hoc_sinh = async function () {
                         <th class="th-wrap" style="max-width: 200px;" onclick="ham_5_11_thay_doi_sort('ten')">Họ và Tên ${cot === 'ten' ? iconSort : '↕'}</th>
                         <th class="th-wrap" style="max-width: 100px;" onclick="ham_5_11_thay_doi_sort('sdt')">SĐT ${cot === 'sdt' ? iconSort : '↕'}</th>
                         <th class="th-wrap" style="max-width: 100px;" onclick="ham_5_11_thay_doi_sort('mat_khau')">Mật khẩu ${cot === 'mat_khau' ? iconSort : '↕'}</th>
+                        <th class="th-wrap" style="max-width: 100px; text-align: center;" onclick="ham_5_11_thay_doi_sort('sbd')">SBD ${cot === 'sbd' ? iconSort : '↕'}</th>
                         <th class="th-wrap" style="max-width: 130px;" onclick="ham_5_11_thay_doi_sort('truong')">Trường ${cot === 'truong' ? iconSort : '↕'}</th>
                         <th class="th-wrap" style="max-width: 90px;" onclick="ham_5_11_thay_doi_sort('tinh')">Tỉnh ${cot === 'tinh' ? iconSort : '↕'}</th>
                         <th class="th-wrap" style="max-width: 60px; text-align: center;" onclick="ham_5_11_thay_doi_sort('khoi_lop')">Khối ${cot === 'khoi_lop' ? iconSort : '↕'}</th>
@@ -861,6 +862,11 @@ window.ham_5_10_ve_bang_hoc_sinh = async function () {
                                     style="padding: 4px 8px; border-radius: 4px; border: 1px solid #ccc; cursor: pointer; background: ${hs.trang_thai == 1 ? '#fff1f0' : '#e6ffed'}; color: ${hs.trang_thai == 1 ? '#dc3545' : '#28a745'}; font-weight: bold; font-size:12px;">
                                 ${hs.trang_thai == 1 ? '🔒 Khóa' : '🔓 Mở'}
                             </button>
+                            <button onclick="window.ham_5_13_mo_popup_sua_hoc_sinh('${hs.uid}')"
+            style="padding: 4px 8px; border-radius: 4px; border: 1px solid #007bff; cursor: pointer; background: #007bff; color: white; font-weight: bold; font-size:12px; transition:0.2s;"
+            onmouseover="this.style.background='#0056b3'" onmouseout="this.style.background='#007bff'">
+        ✏️ Sửa
+    </button>
                             <button onclick="ham_5_12_xoa_hoc_sinh('${hs.uid}')"
                                     style="padding: 4px 8px; border-radius: 4px; border: 1px solid #dc3545; cursor: pointer; background: #dc3545; color: white; font-weight: bold; font-size:12px; transition:0.2s;"
                                     onmouseover="this.style.background='#c82333'" onmouseout="this.style.background='#dc3545'">
@@ -878,6 +884,7 @@ window.ham_5_10_ve_bang_hoc_sinh = async function () {
                     <td class="td-wrap" style="font-weight: bold; color: #1a73e8; max-width: 200px;">${hs.ten}</td>
                     <td class="td-wrap" style="font-weight: bold; max-width: 100px;">${hs.sdt}</td>
                     <td class="td-wrap" style="color: #666; max-width: 100px;">${hs.mat_khau}</td>
+                    <td class="td-wrap" style="text-align: center; font-weight: bold; color: #0056b3; max-width: 100px;">${hs.sbd || '-'}</td>
                     <td class="td-wrap" style="max-width: 130px;">${hs.truong || '-'}</td>
                     <td class="td-wrap" style="max-width: 90px;">${hs.tinh || '-'}</td>
                     <td class="td-wrap" style="text-align: center; max-width: 60px;">${hs.khoi_lop || '-'}</td>
@@ -1146,3 +1153,268 @@ async function ham_5_3_khoa_mo_tai_khoan(uid, trangThaiMoi, tenHS) {
     }
 }
 
+
+window.AvatarSuaHsTam = null;
+
+// =====================================================================
+// HÀM 5.15: CHỌN & NÉN AVATAR NGAY TRONG POPUP SỬA HỌC SINH
+// =====================================================================
+window.ham_5_15_chon_avatar_sua_hs = async function (inputElem) {
+    if (!inputElem || !inputElem.files || inputElem.files.length === 0) return;
+    const file = inputElem.files[0];
+    inputElem.value = '';
+
+    const statusEl = document.getElementById('sua_hs_avatar_status');
+    if (statusEl) {
+        statusEl.style.color = '#d97706';
+        statusEl.innerText = '⏳ Đang xử lý ảnh...';
+    }
+
+    try {
+        let finalBase64 = null;
+
+        if (typeof window.ham_20_25_xu_ly_mang_anh_dau_vao === 'function') {
+            const processed = await window.ham_20_25_xu_ly_mang_anh_dau_vao([file]);
+            if (processed && processed.length > 0) {
+                finalBase64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(processed[0]);
+                });
+            }
+        }
+
+        if (!finalBase64 && typeof window.ham_4_22_nen_anh_base64 === 'function') {
+            finalBase64 = await window.ham_4_22_nen_anh_base64(file);
+        }
+
+        if (!finalBase64) {
+            finalBase64 = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const size = Math.min(img.width, img.height);
+                        const sx = (img.width - size) / 2;
+                        const sy = (img.height - size) / 2;
+                        const c = document.createElement('canvas');
+                        c.width = 300;
+                        c.height = 300;
+                        const ctx = c.getContext('2d');
+                        ctx.drawImage(img, sx, sy, size, size, 0, 0, 300, 300);
+                        resolve(c.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.onerror = reject;
+                    img.src = reader.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.AvatarSuaHsTam = finalBase64;
+        const preview = document.getElementById('sua_hs_avatar_preview');
+        if (preview) preview.src = finalBase64;
+
+        if (statusEl) {
+            statusEl.style.color = '#198754';
+            statusEl.innerText = '✅ Đã chọn ảnh mới (nhấn Lưu để áp dụng)';
+        }
+    } catch (err) {
+        if (statusEl) {
+            statusEl.style.color = '#dc3545';
+            statusEl.innerText = '❌ Lỗi ảnh: ' + (err.message || err);
+        }
+    }
+};
+
+// =====================================================================
+// HÀM 5.13: MỞ POPUP SỬA HỌC SINH NGAY LẬP TỨC (KÈM SBD & AVATAR)
+// =====================================================================
+window.ham_5_13_mo_popup_sua_hoc_sinh = function (uidHocSinh) {
+    const hs = (BangHocSinhState.duLieu || []).find(item => item.uid === uidHocSinh);
+    if (!hs) {
+        alert("Không tìm thấy thông tin học sinh trên hệ thống!");
+        return;
+    }
+
+    window.AvatarSuaHsTam = null;
+    document.getElementById('modal-sua-thong-tin-hs')?.remove();
+
+    const escAttr = (v) => String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const avatarDefault = `https://ui-avatars.com/api/?name=${encodeURIComponent(hs.ten || 'HS')}&background=random&color=fff&size=120`;
+    const avatarSrc = hs.anh_dai_dien || avatarDefault;
+
+    const modal = document.createElement('div');
+    modal.id = 'modal-sua-thong-tin-hs';
+    modal.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.65); z-index:99999; display:flex; justify-content:center; align-items:center; padding:15px; box-sizing:border-box; backdrop-filter:blur(2px);';
+
+    modal.innerHTML = `
+        <div style="background:#fff; width:100%; max-width:540px; border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,0.28); overflow:hidden; position:relative;">
+            <div style="background:linear-gradient(135deg, #007bff, #6f42c1); color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:17px; font-weight:800;">✏️ SỬA THÔNG TIN HỌC SINH</h3>
+                <button type="button" onclick="window.AvatarSuaHsTam=null; document.getElementById('modal-sua-thong-tin-hs')?.remove();" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:50%; font-weight:bold; cursor:pointer;">✖</button>
+            </div>
+
+            <div style="padding:18px 20px 8px; display:flex; align-items:center; gap:16px; border-bottom:1px dashed #e2e8f0;">
+                <div style="position:relative; flex-shrink:0;">
+                    <img id="sua_hs_avatar_preview" src="${escAttr(avatarSrc)}" style="width:76px; height:76px; object-fit:cover; border-radius:50%; border:3px solid #007bff; background:#f8f9fa;">
+                    <button type="button" onclick="document.getElementById('sua_hs_input_avatar')?.click()" title="Đổi ảnh đại diện" style="position:absolute; bottom:-2px; right:-2px; width:28px; height:28px; border-radius:50%; border:2px solid #fff; background:#ffc107; color:#000; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center;">📷</button>
+                    <input type="file" id="sua_hs_input_avatar" accept="image/*" style="display:none;" onchange="window.ham_5_15_chon_avatar_sua_hs(this)">
+                </div>
+                <div style="flex:1; font-size:12px; color:#475569;">
+                    <div style="font-weight:800; color:#0f172a; font-size:14px;">Ảnh đại diện học sinh</div>
+                    <div style="margin-top:3px;">Bấm biểu tượng máy ảnh để chọn ảnh mới (tự động cắt vuông &amp; nén).</div>
+                    <div id="sua_hs_avatar_status" style="margin-top:4px; font-weight:700; min-height:16px;"></div>
+                </div>
+            </div>
+
+            <div style="padding:16px 20px; display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px;">
+                <div style="grid-column:span 2;">
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Họ và Tên (*):</label>
+                    <input type="text" id="sua_hs_ten" value="${escAttr(hs.ten)}" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-weight:700; color:#1a73e8;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#0056b3; display:block; margin-bottom:4px;">Số báo danh (SBD):</label>
+                    <input type="text" id="sua_hs_sbd" value="${escAttr(hs.sbd)}" placeholder="VD: 001001" style="width:100%; padding:9px 10px; border:1.5px solid #0056b3; border-radius:6px; box-sizing:border-box; font-weight:800; color:#0056b3; background:#f0f7ff;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Tên đăng nhập / SĐT (*):</label>
+                    <input type="text" id="sua_hs_sdt" value="${escAttr(hs.sdt)}" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-weight:600;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Mật khẩu (*):</label>
+                    <input type="text" id="sua_hs_mat_khau" value="${escAttr(hs.mat_khau)}" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; color:#d35400; font-weight:700;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Khối:</label>
+                    <input type="text" id="sua_hs_khoi" value="${escAttr(hs.khoi_lop)}" placeholder="VD: 12" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Trường:</label>
+                    <input type="text" id="sua_hs_truong" value="${escAttr(hs.truong)}" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+                </div>
+
+                <div>
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Tỉnh / TP:</label>
+                    <input type="text" id="sua_hs_tinh" value="${escAttr(hs.tinh)}" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+                </div>
+
+                <div style="grid-column:span 2;">
+                    <label style="font-weight:700; color:#334155; display:block; margin-bottom:4px;">Trạng thái tài khoản:</label>
+                    <select id="sua_hs_trang_thai" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-weight:700; background:#fff;">
+                        <option value="1" ${hs.trang_thai == 1 ? 'selected' : ''}>Mở (Đang hoạt động)</option>
+                        <option value="0" ${hs.trang_thai == 0 ? 'selected' : ''}>Khóa</option>
+                        <option value="2" ${hs.trang_thai == 2 ? 'selected' : ''}>Chờ duyệt</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="sua_hs_error" style="display:none; color:#dc3545; font-size:12px; font-weight:700; padding:0 20px 10px;"></div>
+
+            <div style="padding:14px 20px; background:#f8f9fa; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" onclick="window.AvatarSuaHsTam=null; document.getElementById('modal-sua-thong-tin-hs')?.remove();" style="padding:9px 16px; background:#6c757d; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">Hủy</button>
+                <button type="button" onclick="window.ham_5_14_luu_sua_hoc_sinh('${uidHocSinh}', this)" style="padding:9px 20px; background:#28a745; color:#fff; border:none; border-radius:6px; font-weight:800; cursor:pointer;">💾 Lưu</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+};
+
+// =====================================================================
+// HÀM 5.14: LƯU THÔNG TIN + SBD + AVATAR LÊN SUPABASE
+// =====================================================================
+window.ham_5_14_luu_sua_hoc_sinh = async function (uidHocSinh, btnLuu) {
+    const errEl = document.getElementById('sua_hs_error');
+    const showErr = (msg) => {
+        if (!errEl) return alert(msg);
+        errEl.innerText = msg;
+        errEl.style.display = 'block';
+    };
+    if (errEl) errEl.style.display = 'none';
+
+    const tenMoi = (document.getElementById('sua_hs_ten')?.value || '').trim();
+    const sbdMoi = (document.getElementById('sua_hs_sbd')?.value || '').trim();
+    const sdtMoi = (document.getElementById('sua_hs_sdt')?.value || '').trim();
+    const matKhauMoi = (document.getElementById('sua_hs_mat_khau')?.value || '').trim();
+    const khoiMoi = (document.getElementById('sua_hs_khoi')?.value || '').trim();
+    const truongMoi = (document.getElementById('sua_hs_truong')?.value || '').trim();
+    const tinhMoi = (document.getElementById('sua_hs_tinh')?.value || '').trim();
+    const trangThaiMoi = parseInt(document.getElementById('sua_hs_trang_thai')?.value ?? '1', 10);
+
+    if (!tenMoi || !sdtMoi || !matKhauMoi) {
+        showErr("Vui lòng nhập đầy đủ Họ và Tên, Tên đăng nhập/SĐT và Mật khẩu!");
+        return;
+    }
+
+    const oldHtml = btnLuu.innerHTML;
+    btnLuu.disabled = true;
+    btnLuu.innerHTML = "⏳ Đang lưu...";
+
+    try {
+        if (sbdMoi) {
+            const { data: trungSbd, error: errCheckSbd } = await _supabase
+                .from('hoc_sinh')
+                .select('uid, ten')
+                .eq('sbd', sbdMoi)
+                .neq('uid', uidHocSinh);
+
+            if (errCheckSbd) throw errCheckSbd;
+            if (trungSbd && trungSbd.length > 0) {
+                throw new Error(`SBD "${sbdMoi}" đã được gán cho học sinh "${trungSbd[0].ten}"!`);
+            }
+        }
+
+        const payload = {
+            ten: tenMoi,
+            sbd: sbdMoi || null,
+            sdt: sdtMoi,
+            mat_khau: matKhauMoi,
+            khoi_lop: khoiMoi || null,
+            truong: truongMoi || null,
+            tinh: tinhMoi || null,
+            trang_thai: trangThaiMoi
+        };
+
+        if (window.AvatarSuaHsTam) {
+            payload.anh_dai_dien = window.AvatarSuaHsTam;
+        }
+
+        const { error } = await _supabase
+            .from('hoc_sinh')
+            .update(payload)
+            .eq('uid', uidHocSinh);
+
+        if (error) throw error;
+
+        const idx = (BangHocSinhState.duLieu || []).findIndex(item => item.uid === uidHocSinh);
+        if (idx !== -1) {
+            BangHocSinhState.duLieu[idx] = {
+                ...BangHocSinhState.duLieu[idx],
+                ...payload
+            };
+        }
+
+        window.AvatarSuaHsTam = null;
+        document.getElementById('modal-sua-thong-tin-hs')?.remove();
+        if (typeof window.ham_5_10_ve_bang_hoc_sinh === 'function') {
+            window.ham_5_10_ve_bang_hoc_sinh();
+        }
+    } catch (err) {
+        showErr("❌ " + (err.message || err));
+        btnLuu.disabled = false;
+        btnLuu.innerHTML = oldHtml;
+    }
+};

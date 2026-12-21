@@ -1,0 +1,139 @@
+{
+  "maDe": "K11-CK1-2627-MATRAN-THUTHIEM-DEONSO-1-PHAN1",
+  "tenDe": "K11-CK1-2627-matran-thuthiem-deonso-1-phan1",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[1D3H1-2]",
+      "maCau": "q_9582689595",
+      "ma_goc": "2612-2276",
+      "kieuCau": "TN",
+      "cauDan": "Giá trị của giới hạn $\\displaystyle \\lim \\frac{50n^3 - 12n^2 + 7}{2 - 25n^3 + 54n}$ bằng:",
+      "paA": "$2$",
+      "paB": "$-2$",
+      "paC": "$\\displaystyle -\\frac{1}{2}$",
+      "paD": "$25$"
+    },
+    {
+      "id_Cau": "[1H4H3-2]",
+      "maCau": "q_45db7e53e4",
+      "ma_goc": "2612-2277",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lăng trụ tam giác $ABC.DEF$. Gọi $I$ và $J$ lần lượt là trung điểm của $AB$ và $AC$. Đường thẳng $IJ$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(DEF)$",
+      "paB": "$(ABED)$",
+      "paC": "$(ABC)$",
+      "paD": "$(ACFD)$"
+    },
+    {
+      "id_Cau": "[1D2H2-6]",
+      "maCau": "q_878014f996",
+      "ma_goc": "2612-2278",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_1 = -2$ và $d = 3$. Giá trị của $S_{12}$ là:",
+      "paA": "$192$",
+      "paB": "$156$",
+      "paC": "$174$",
+      "paD": "$348$"
+    },
+    {
+      "id_Cau": "[1D5N1-4]",
+      "maCau": "q_fd284ba1c0",
+      "ma_goc": "2612-2279",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về chiều cao (đơn vị: cm) của $40$ học sinh lớp $11A$ như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_fd284ba1c0_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa mốt của mẫu số liệu trên là:",
+      "paA": "$[165; 170)$",
+      "paB": "$[150; 155)$",
+      "paC": "$[155; 160)$",
+      "paD": "$[160; 165)$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_f4d464a110",
+      "ma_goc": "2612-2280",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\sin x = \\displaystyle \\frac{\\sqrt{3}}{2}$ là:",
+      "paA": "$x = \\pm\\displaystyle \\frac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\displaystyle \\frac{\\pi}{3} + k2\\pi$ và $x = \\displaystyle \\frac{2\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\displaystyle \\frac{\\pi}{3} + k\\pi\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\displaystyle \\frac{\\pi}{6} + k2\\pi$ và $x = \\displaystyle \\frac{5\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H2-2]",
+      "maCau": "q_3d0538863f",
+      "ma_goc": "2612-2281",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_3 = 11$ và $u_7 = 23$. Công sai $d$ của cấp số cộng đã cho là:",
+      "paA": "$d = 3$",
+      "paB": "$d = -3$",
+      "paC": "$d = 4$",
+      "paD": "$d = 12$"
+    },
+    {
+      "id_Cau": "[1D3H2-3]",
+      "maCau": "q_62ed128774",
+      "ma_goc": "2612-2282",
+      "kieuCau": "TN",
+      "cauDan": "Biết $\\displaystyle \\lim_{x \\to 2} \\frac{x^3 + x^2 - 12}{x^2 - 5x + 6} = \\frac{a}{b}$ (với $\\displaystyle \\frac{a}{b}$ là phân số tối giản, $b > 0$). Giá trị của $a - b$ bằng:",
+      "paA": "$15$",
+      "paB": "$17$",
+      "paC": "$-15$",
+      "paD": "$-17$"
+    },
+    {
+      "id_Cau": "[1H4H4-2]",
+      "maCau": "q_36df7d5bff",
+      "ma_goc": "2612-2283",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.EFGH$. Gọi $M, N, P$ lần lượt là trung điểm của các cạnh $AB, AD, AE$. Mặt phẳng $(MNP)$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(BDF)$",
+      "paB": "$(BCH)$",
+      "paC": "$(BDE)$",
+      "paD": "$(BCD)$"
+    },
+    {
+      "id_Cau": "[1D5N1-2]",
+      "maCau": "q_1e18655d58",
+      "ma_goc": "2612-2284",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về thời gian hoàn thành một bài kiểm tra (đơn vị: phút):\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_1e18655d58_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị đại diện của nhóm $[15; 20)$ là:",
+      "paA": "$5$",
+      "paB": "$17{,}5$",
+      "paC": "$20$",
+      "paD": "$15$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_e5fd55840e",
+      "ma_goc": "2612-2285",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\cos\\displaystyle \\frac{x}{3} = \\frac{1}{2}$ là:",
+      "paA": "$x = \\pm\\pi + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\pm\\displaystyle \\frac{\\pi}{3} + k6\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\pm\\displaystyle \\frac{\\pi}{9} + k\\frac{2\\pi}{3}\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\pm\\pi + k6\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H3-4]",
+      "maCau": "q_0bd1f9e397",
+      "ma_goc": "2612-2286",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = 3$. Số hạng thứ $5$ của cấp số nhân là:",
+      "paA": "$162$",
+      "paB": "$54$",
+      "paC": "$14$",
+      "paD": "$486$"
+    },
+    {
+      "id_Cau": "[1D2H2-4]",
+      "maCau": "q_cb29a49860",
+      "ma_goc": "2612-2287",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 3$ và công sai $d = 4$. Số hạng thứ $10$ của cấp số cộng đó bằng:",
+      "paA": "$40$",
+      "paB": "$35$",
+      "paC": "$43$",
+      "paD": "$39$"
+    }
+  ]
+}

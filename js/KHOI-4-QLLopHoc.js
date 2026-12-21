@@ -2413,7 +2413,7 @@ window.ham_4_12_hien_form_sua_lop = async function (maLop) {
         // 1. TẢI TẤT CẢ HỌC SINH TỪ DATABASE
         const { data: dsHS, error } = await _supabase
             .from('hoc_sinh')
-            .select('uid, ten, sdt, truong, danh_sach_ma_lop, anh_dai_dien')
+            .select('uid, ten, sdt, sbd, truong, danh_sach_ma_lop, anh_dai_dien')
             .eq('vai_tro', 'hocsinh');
 
         if (error) throw error;
@@ -2476,6 +2476,54 @@ window.ham_4_12_hien_form_sua_lop = async function (maLop) {
                     </div>
                 </div>
 
+                <!-- KHU VỰC 1.5: NHẬP SBD HÀNG LOẠT CHO LỚP -->
+<div style="margin-bottom: 25px; background: #f0f9ff; padding: 18px 20px; border-radius: 8px; border: 1.5px dashed #0284c7;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <div>
+            <h4 style="margin: 0; color: #0369a1; font-size: 15px;">🪪 Nhập SBD cho cả lớp (Excel)</h4>
+            <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+                1. Export DS lớp → 2. Điền SBD &amp; Import xem trước → 3. Nhấn Lưu để cập nhật lên hệ thống.
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <button type="button" onclick="window.ham_4_12_1_xuat_excel_sbd_lop('${maLop}', '${lop.ten_lop.replace(/'/g, "\\'")}')"
+                    style="padding: 8px 14px; background: #0284c7; color: #fff; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                📤 Export Excel DS lớp
+            </button>
+
+            <label style="padding: 8px 14px; background: #0d9488; color: #fff; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; margin: 0;">
+                📥 Import Excel (Xem trước)
+                <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="window.ham_4_12_2_nap_excel_sbd_preview(this, '${maLop}')">
+            </label>
+
+            <button type="button" id="btn_luu_sbd_lop_preview" onclick="window.ham_4_12_3_luu_sbd_lop_tu_preview('${maLop}', this)"
+                    style="padding: 8px 16px; background: #198754; color: #fff; border: none; border-radius: 6px; font-weight: 800; font-size: 12px; cursor: pointer;">
+                💾 Lưu SBD
+            </button>
+        </div>
+    </div>
+
+    <div id="sua_lop_sbd_status" style="font-size: 12px; font-weight: 700; color: #0f766e; margin-bottom: 8px;">
+        Đang hiển thị ${dsTrong.length} học sinh trong lớp. Có thể Import file Excel đã điền SBD để xem trước trước khi Lưu.
+    </div>
+
+    <div id="sua_lop_sbd_preview_wrap" style="max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid #bae6fd; border-radius: 6px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead style="position: sticky; top: 0; background: #e0f2fe; color: #0c4a6e; z-index: 1;">
+                <tr>
+                    <th style="padding: 7px 6px; width: 46px; text-align: center; border-bottom: 1px solid #bae6fd;">STT</th>
+                    <th style="padding: 7px 8px; width: 130px; text-align: left; border-bottom: 1px solid #bae6fd;">SBD</th>
+                    <th style="padding: 7px 8px; text-align: left; border-bottom: 1px solid #bae6fd;">Họ và tên</th>
+                    <th style="padding: 7px 8px; width: 130px; text-align: left; border-bottom: 1px solid #bae6fd;">Tên ĐN / SĐT</th>
+                    <th style="padding: 7px 8px; width: 120px; text-align: center; border-bottom: 1px solid #bae6fd;">Trạng thái khớp</th>
+                </tr>
+            </thead>
+            <tbody id="sua_lop_sbd_preview_tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+
                 <!-- KHU VỰC 2: ĐIỀU PHỐI HỌC SINH -->
                 <div style="margin-bottom: 15px;">
                     <label style="font-weight: bold; font-size: 14px; color: #1a73e8; display: block; margin-bottom: 8px;">👥 Điều phối học sinh (Hệ thống tự động cập nhật danh sách khi bấm Thêm/Rút):</label>
@@ -2513,11 +2561,277 @@ window.ham_4_12_hien_form_sua_lop = async function (maLop) {
         // 4. KÍCH HOẠT VẼ DANH SÁCH HỌC SINH 2 CỘT
         window.ham_4_9_1_render_danh_sach();
 
+        window.ham_4_12_0_render_preview_sbd_lop(dsTrong);
+
+
+
+
     } catch (error) {
         vungLamViec.innerHTML = `<p style="color: red; text-align: center;">Lỗi tải dữ liệu: ${error.message}</p>
                                  <div style="text-align: center;"><button onclick="ham_4_1_ve_quan_ly_lop()" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 6px; cursor: pointer;">Quay lại</button></div>`;
     }
 };
+
+
+
+window.SuaLopSbdPreviewState = {
+    maLop: '',
+    rows: []
+};
+
+
+
+window.ham_4_12_0_render_preview_sbd_lop = function (rows = null) {
+    const tbody = document.getElementById('sua_lop_sbd_preview_tbody');
+    if (!tbody) return;
+
+    if (Array.isArray(rows)) {
+        window.SuaLopSbdPreviewState.rows = rows.map((hs) => ({
+            uid: hs.uid || '',
+            ten: String(hs.ten || '').trim(),
+            sdt: String(hs.sdt || '').trim(),
+            sbd: String(hs.sbd ?? '').trim(),
+            matched: Boolean(hs.uid)
+        }));
+    }
+
+    const list = window.SuaLopSbdPreviewState.rows || [];
+    if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:12px; text-align:center; color:#64748b;">Chưa có dữ liệu học sinh để xem trước.</td></tr>`;
+        return;
+    }
+
+    const esc = (v) => String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;');
+
+    tbody.innerHTML = list.map((r, i) => `
+        <tr style="border-bottom:1px solid #f1f5f9;">
+            <td style="padding:6px; text-align:center; font-weight:700; color:#475569;">${i + 1}</td>
+            <td style="padding:5px 6px;">
+                <input type="text" value="${esc(r.sbd)}" placeholder="Nhập SBD"
+                       onchange="window.SuaLopSbdPreviewState.rows[${i}].sbd = this.value.trim()"
+                       style="width:100%; padding:5px 7px; border:1px solid #0284c7; border-radius:4px; font-weight:800; color:#0369a1; box-sizing:border-box;">
+            </td>
+            <td style="padding:6px 8px; font-weight:700; color:#0f172a;">${esc(r.ten)}</td>
+            <td style="padding:6px 8px; color:#334155;">${esc(r.sdt)}</td>
+            <td style="padding:6px 8px; text-align:center; font-weight:700; color:${r.matched ? '#15803d' : '#dc2626'};">
+                ${r.matched ? '✅ Khớp HS' : '⚠️ Chưa khớp'}
+            </td>
+        </tr>
+    `).join('');
+};
+window.ham_4_12_0_dam_bao_xlsx = async function () {
+    if (window.XLSX && XLSX.utils.book_new().Workbook) return window.XLSX;
+    if (!window.XLSX) {
+        await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
+            s.onload = resolve;
+            s.onerror = () => reject(new Error('Không tải được thư viện xuất Excel có định dạng.'));
+            document.head.appendChild(s);
+        });
+    }
+    return window.XLSX;
+};
+
+window.ham_4_12_1_xuat_excel_sbd_lop = async function (maLop, tenLop = '') {
+    try {
+        const XLSX = await window.ham_4_12_0_dam_bao_xlsx();
+        const dsLop = (window.ChiTietLopState?.dsTrong || []).slice()
+            .sort((a, b) => (typeof window.ham_ho_tro_so_sanh_ten_vn === 'function')
+                ? window.ham_ho_tro_so_sanh_ten_vn(a.ten, b.ten)
+                : String(a.ten || '').localeCompare(String(b.ten || ''), 'vi'));
+
+        const rows = [['STT', 'SBD', 'Họ và tên', 'Tên ĐN / SĐT', 'UID']];
+        dsLop.forEach((hs, idx) => {
+            rows.push([
+                idx + 1,
+                String(hs.sbd ?? '').trim(),
+                String(hs.ten || '').trim(),
+                String(hs.sdt || '').trim(),
+                String(hs.uid || '').trim()
+            ]);
+        });
+
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws['!cols'] = [{ wch: 6 }, { wch: 16 }, { wch: 28 }, { wch: 18 }, { wch: 36 }];
+
+        const sbdFill = { fgColor: { rgb: 'E0F2FE' } };
+        const sbdBorder = {
+            top: { style: 'thin', color: { rgb: 'BAE6FD' } },
+            bottom: { style: 'thin', color: { rgb: 'BAE6FD' } },
+            left: { style: 'thin', color: { rgb: 'BAE6FD' } },
+            right: { style: 'thin', color: { rgb: 'BAE6FD' } }
+        };
+
+        const range = XLSX.utils.decode_range(ws['!ref']);
+        for (let r = 0; r <= range.e.r; r++) {
+            const cellSbd = ws[XLSX.utils.encode_cell({ c: 1, r })];
+            if (cellSbd) {
+                cellSbd.v = String(cellSbd.v ?? '');
+                cellSbd.t = 's';
+                cellSbd.z = '@';
+                if (r > 0) {
+                    cellSbd.s = {
+                        fill: sbdFill,
+                        border: sbdBorder,
+                        alignment: { horizontal: 'center', vertical: 'center' },
+                        font: { bold: true, color: { rgb: '0C4A6E' } }
+                    };
+                }
+            }
+
+            if (r > 0) {
+                const cellSdt = ws[XLSX.utils.encode_cell({ c: 3, r })];
+                if (cellSdt) {
+                    cellSdt.v = String(cellSdt.v ?? '');
+                    cellSdt.t = 's';
+                    cellSdt.z = '@';
+                }
+            }
+        }
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'DS_SBD_Lop');
+        const safeName = String(tenLop || maLop).replace(/[\\/:*?"<>|]+/g, '_');
+        XLSX.writeFile(wb, `SBD_Lop_${safeName}.xlsx`, { cellStyles: true });
+    } catch (err) {
+        alert('❌ Lỗi export Excel: ' + (err.message || err));
+    }
+};
+
+window.ham_4_12_2_nap_excel_sbd_preview = async function (input, maLop) {
+    if (!input || !input.files || input.files.length === 0) return;
+    const file = input.files[0];
+    input.value = '';
+
+    const statusEl = document.getElementById('sua_lop_sbd_status');
+
+    try {
+        const XLSX = await window.ham_4_12_0_dam_bao_xlsx();
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array', raw: false });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rawRows = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
+
+        const normKey = (k) => String(k || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '');
+
+        const dsLop = window.ChiTietLopState?.dsTrong || [];
+        const byUid = new Map(dsLop.map(h => [String(h.uid || '').trim(), h]));
+        const bySdt = new Map(dsLop.filter(h => h.sdt).map(h => [String(h.sdt).trim(), h]));
+        const byTen = new Map(dsLop.filter(h => h.ten).map(h => [String(h.ten).trim().toLowerCase(), h]));
+
+        const previewRows = [];
+        for (const row of rawRows) {
+            let uid = '', sbd = '', ten = '', sdt = '';
+            for (const [rk, rv] of Object.entries(row)) {
+                const nk = normKey(rk);
+                const val = String(rv ?? '').trim();
+                if (nk === 'uid') uid = val;
+                else if (['sbd', 'sobaodanh'].includes(nk)) sbd = val;
+                else if (['hoten', 'hovaten', 'tenhocsinh', 'ten'].includes(nk)) ten = val;
+                else if (['tendnsdt', 'tendangnhap', 'sdt', 'taikhoan', 'username'].includes(nk)) sdt = val;
+            }
+
+            const matched = (uid && byUid.get(uid))
+                || (sdt && bySdt.get(sdt))
+                || (ten && byTen.get(ten.toLowerCase()))
+                || null;
+
+            if (!uid && !sbd && !ten && !sdt) continue;
+
+            previewRows.push({
+                uid: matched?.uid || uid,
+                ten: matched?.ten || ten,
+                sdt: matched?.sdt || sdt,
+                sbd,
+                matched: Boolean(matched)
+            });
+        }
+
+        window.SuaLopSbdPreviewState = { maLop, rows: previewRows };
+        window.ham_4_12_0_render_preview_sbd_lop();
+
+        const matchedCnt = previewRows.filter(r => r.matched).length;
+        if (statusEl) {
+            statusEl.style.color = '#0369a1';
+            statusEl.innerText = `📥 Đã nạp "${file.name}": ${previewRows.length} dòng (${matchedCnt} khớp HS trong lớp). Kiểm tra rồi nhấn "Lưu SBD".`;
+        }
+    } catch (err) {
+        if (statusEl) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerText = '❌ Lỗi import Excel: ' + (err.message || err);
+        }
+    }
+};
+
+window.ham_4_12_3_luu_sbd_lop_tu_preview = async function (maLop, btn) {
+    const rows = window.SuaLopSbdPreviewState?.rows || [];
+    const validRows = rows.filter(r => r.matched && r.uid);
+    const statusEl = document.getElementById('sua_lop_sbd_status');
+
+    if (validRows.length === 0) {
+        alert('⚠️ Không có dòng học sinh hợp lệ nào để lưu SBD!');
+        return;
+    }
+
+    // Cảnh báo nếu trùng SBD trong danh sách xem trước
+    const seen = new Map();
+    const dupList = [];
+    validRows.forEach((r) => {
+        if (!r.sbd) return;
+        seen.set(r.sbd, (seen.get(r.sbd) || 0) + 1);
+    });
+    seen.forEach((cnt, code) => {
+        if (cnt > 1) dupList.push(`${code} (${cnt} HS)`);
+    });
+    if (dupList.length > 0 && !confirm(`⚠️ Phát hiện trùng SBD: ${dupList.join(', ')}. Vẫn tiếp tục lưu?`)) {
+        return;
+    }
+
+    const oldHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Đang lưu...';
+
+    try {
+        for (const r of validRows) {
+            const { error } = await _supabase
+                .from('hoc_sinh')
+                .update({ sbd: r.sbd || null })
+                .eq('uid', r.uid);
+            if (error) throw error;
+
+            const inState = (window.ChiTietLopState?.dsTrong || []).find(h => h.uid === r.uid);
+            if (inState) inState.sbd = r.sbd;
+
+            const inBang = (BangHocSinhState?.duLieu || []).find(h => h.uid === r.uid);
+            if (inBang) inBang.sbd = r.sbd;
+        }
+
+        if (statusEl) {
+            statusEl.style.color = '#15803d';
+            statusEl.innerText = `✅ Đã lưu SBD cho ${validRows.length} học sinh của lớp ${maLop}.`;
+        }
+        alert(`✅ Đã cập nhật SBD cho ${validRows.length} học sinh!`);
+    } catch (err) {
+        if (statusEl) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerText = '❌ Lỗi lưu SBD: ' + (err.message || err);
+        }
+        alert('❌ Lỗi lưu SBD: ' + (err.message || err));
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+    }
+};
+
+
 
 // =====================================================================
 // HÀM 4.13: LƯU TÊN VÀ TRẠNG THÁI LỚP (CẬP NHẬT CẢ BẢNG LỚP HỌC)
