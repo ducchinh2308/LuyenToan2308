@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T09:56:57.134Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_137bd3c7a5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $u_7 = u_1 + 6d \\Leftrightarrow -13 = 5 + 6d \\Leftrightarrow 6d = -18 \\Leftrightarrow d = -3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_2c5b6b4934",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\displaystyle \\lim_{x \\to 2} \\frac{x^2 - 4}{x^3 + 2x^2 - 4x - 8} = \\lim_{x \\to 2} \\frac{(x - 2)(x + 2)}{(x - 2)(x + 2)^2} = \\lim_{x \\to 2} \\frac{1}{x + 2} = \\frac{1}{4}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_7d27fa9d43",
+      "dapAn": "A",
+      "loiGiaiHtml": "Vì $PQ \\parallel EF$ và $PR \\parallel EB$ (tính chất đường trung bình của tam giác) nên $(PQR) \\parallel (BEF)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_3959d47940",
+      "dapAn": "C",
+      "loiGiaiHtml": "Cỡ mẫu $n = 60$, vị trí $Q_3$ là $\\displaystyle \\frac{3n}{4} = \\frac{3 \\cdot 60}{4} = 45$.\\\\\r\n\t\tTần số tích lũy đến nhóm $2$ ($[5; 10)$) là $8 + 16 = 24 < 45$; đến nhóm $3$ ($[10; 15)$) là $24 + 22 = 46 > 45$.\\\\\r\n\t\tVậy $Q_3$ thuộc nhóm $[10; 15)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9d1bdfc042",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\cos 3x = \\displaystyle -\\frac{\\sqrt{2}}{2} = \\cos\\frac{3\\pi}{4} \\Leftrightarrow 3x = \\pm\\frac{3\\pi}{4} + k2\\pi \\Leftrightarrow x = \\pm\\frac{\\pi}{4} + k\\frac{2\\pi}{3}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_22b64884b2",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $u_{12} = u_1 + 11d = -3 + 11 \\cdot 4 = 41$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_14137e1bb5",
+      "dapAn": "D",
+      "loiGiaiHtml": "Chia cả tử và mẫu cho $n^2$, ta được $\\displaystyle \\lim \\frac{10n^2 - 3n + 2}{2n^2 + 5n - 1} = \\lim \\frac{10 - \\frac{3}{n} + \\frac{2}{n^2}}{2 + \\frac{5}{n} - \\frac{1}{n^2}} = \\frac{10}{2} = 5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_94a6fdcbee",
+      "dapAn": "B",
+      "loiGiaiHtml": "Áp dụng công thức số hạng tổng quát của cấp số nhân, ta có $u_5 = u_1 \\cdot q^4 = 4 \\cdot (-2)^4 = 4 \\cdot 16 = 64$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a758742c20",
+      "dapAn": "C",
+      "loiGiaiHtml": "Độ dài của nhóm $[8; 9{,}5)$ là $9{,}5 - 8 = 1{,}5$.\\\\\r\n\t\tGiá trị đại diện của nhóm $[8; 9{,}5)$ là $\\displaystyle \\frac{8 + 9{,}5}{2} = 8{,}75$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e44d3b56f8",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì $IJ$ là đường trung bình của $\\triangle CBD$ nên $IJ \\parallel BD$.\\\\\r\n\t\tLại có $BD \\parallel FH \\subset (EFGH)$ nên $IJ \\parallel (EFGH)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_9c4aa75803",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\sin x = \\displaystyle -\\frac{\\sqrt{3}}{2} = \\sin\\left(-\\frac{\\pi}{3}\\right) \\Leftrightarrow \\begin{cases} x = \\displaystyle -\\frac{\\pi}{3} + k2\\pi \\\\ x = \\displaystyle \\frac{4\\pi}{3} + k2\\pi \\end{cases}\\ (k \\in \\mathbb{Z})$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_d93a1c039b",
+      "dapAn": "B",
+      "loiGiaiHtml": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{10} = \\frac{10}{2}\\bigl[2u_1 + (10 - 1)d\\bigr] = 5\\bigl[2\\cdot 6 + 9\\cdot(-3)\\bigr] = 5\\cdot(-15) = -75$.\\\\"
+    }
+  ]
+}
