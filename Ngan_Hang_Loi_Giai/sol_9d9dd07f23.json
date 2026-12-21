@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9d9dd07f23",
+  "dapAn": "B",
+  "loiGiai": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng, ta có $\\displaystyle S_{10} = \\frac{10}{2}\\bigl[2u_1 + (10 - 1)d\\bigr] = 5\\bigl[2\\cdot 4 + 9\\cdot(-2)\\bigr] = 5\\cdot(-10) = -50$.\\\\"
+}

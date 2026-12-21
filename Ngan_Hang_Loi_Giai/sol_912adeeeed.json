@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_912adeeeed",
+  "dapAn": "D",
+  "loiGiai": "Chia cả tử và mẫu cho $n^2$, ta được $\\displaystyle \\lim \\frac{6n^2 - 5n + 1}{2n^2 + 3n - 4} = \\lim \\frac{6 - \\frac{5}{n} + \\frac{1}{n^2}}{2 + \\frac{3}{n} - \\frac{4}{n^2}} = \\frac{6}{2} = 3$.\\\\"
+}

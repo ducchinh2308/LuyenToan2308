@@ -1,0 +1,139 @@
+{
+  "maDe": "K11-CK1-2627-MATRAN-THUTHIEM-DEONSO-2-PHAN1",
+  "tenDe": "K11-CK1-2627-matran-thuthiem-deonso-2-phan1",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[1D2H2-2]",
+      "maCau": "q_dfd79dc595",
+      "ma_goc": "2612-2288",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_1 = 7$ và $u_6 = -8$. Công sai $d$ của cấp số cộng đã cho là:",
+      "paA": "$d = -15$",
+      "paB": "$d = 3$",
+      "paC": "$d = -2{,}5$",
+      "paD": "$d = -3$"
+    },
+    {
+      "id_Cau": "[1D3H2-3]",
+      "maCau": "q_b68e707bcd",
+      "ma_goc": "2612-2289",
+      "kieuCau": "TN",
+      "cauDan": "Giá trị của giới hạn $\\displaystyle \\lim_{x \\to 1} \\frac{x^2 - 1}{x^3 + 2x^2 - x - 2}$ bằng:",
+      "paA": "$\\displaystyle \\frac{2}{3}$",
+      "paB": "$\\displaystyle \\frac{1}{3}$",
+      "paC": "$0$",
+      "paD": "$\\displaystyle \\frac{1}{2}$"
+    },
+    {
+      "id_Cau": "[1H4H4-2]",
+      "maCau": "q_0d7a836ca2",
+      "ma_goc": "2612-2290",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lăng trụ tam giác $ABC.DEF$. Gọi $P, Q, R$ lần lượt là trung điểm của các cạnh $AB, AC, AD$. Mặt phẳng $(PQR)$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(BCD)$",
+      "paB": "$(DEF)$",
+      "paC": "$(BCE)$",
+      "paD": "$(BCF)$"
+    },
+    {
+      "id_Cau": "[1D5H2-3]",
+      "maCau": "q_47fcfa0afc",
+      "ma_goc": "2612-2291",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về quãng đường chạy bộ (đơn vị: km) trong một tuần của $50$ người như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_47fcfa0afc_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa tứ phân vị thứ ba $Q_3$ của mẫu số liệu trên là:",
+      "paA": "$[15; 20)$",
+      "paB": "$[5; 10)$",
+      "paC": "$[10; 15)$",
+      "paD": "$[20; 25)$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_09c1573b3f",
+      "ma_goc": "2612-2292",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\cos 4x = \\displaystyle -\\frac{1}{2}$ là:",
+      "paA": "$x = \\pm\\displaystyle \\frac{\\pi}{12} + k\\frac{\\pi}{2}\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\pm\\displaystyle \\frac{2\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\pm\\displaystyle \\frac{\\pi}{6} + k\\frac{\\pi}{2}\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\pm\\displaystyle \\frac{\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H2-4]",
+      "maCau": "q_8ad5d55b3f",
+      "ma_goc": "2612-2293",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có $u_1 = -5$ và $d = 3$. Giá trị của $u_{15}$ bằng:",
+      "paA": "$37$",
+      "paB": "$40$",
+      "paC": "$42$",
+      "paD": "$-47$"
+    },
+    {
+      "id_Cau": "[1D3H1-2]",
+      "maCau": "q_450e604277",
+      "ma_goc": "2612-2294",
+      "kieuCau": "TN",
+      "cauDan": "Giá trị của giới hạn $\\displaystyle \\lim \\frac{6n^2 - 5n + 1}{2n^2 + 3n - 4}$ bằng:",
+      "paA": "$-3$",
+      "paB": "$6$",
+      "paC": "$\\displaystyle \\frac{1}{2}$",
+      "paD": "$3$"
+    },
+    {
+      "id_Cau": "[1D2H3-4]",
+      "maCau": "q_e7522de10d",
+      "ma_goc": "2612-2295",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = -2$. Số hạng thứ $6$ của cấp số nhân là:",
+      "paA": "$-192$",
+      "paB": "$-96$",
+      "paC": "$96$",
+      "paD": "$-7$"
+    },
+    {
+      "id_Cau": "[1D5N1-2]",
+      "maCau": "q_773ba64cbd",
+      "ma_goc": "2612-2296",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm về điểm thi học kỳ môn Toán của lớp $11B$:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_773ba64cbd_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tĐộ dài và giá trị đại diện của nhóm $[7; 8{,}5)$ lần lượt là:",
+      "paA": "$7{,}75$ và $1{,}5$",
+      "paB": "$1{,}5$ và $7{,}5$",
+      "paC": "$1{,}5$ và $7{,}75$",
+      "paD": "$1$ và $7{,}75$"
+    },
+    {
+      "id_Cau": "[1H4H3-2]",
+      "maCau": "q_2e930f8990",
+      "ma_goc": "2612-2297",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.EFGH$. Gọi $I, J, K$ lần lượt là trung điểm của các cạnh $AB, AD, AE$. Đường thẳng $IJ$ song song với mặt phẳng nào sau đây?",
+      "paA": "$(ABFE)$",
+      "paB": "$(EFGH)$",
+      "paC": "$(ABCD)$",
+      "paD": "$(ADHE)$"
+    },
+    {
+      "id_Cau": "[1D1N5-3]",
+      "maCau": "q_936f04f5db",
+      "ma_goc": "2612-2298",
+      "kieuCau": "TN",
+      "cauDan": "Nghiệm của phương trình $\\sin x = \\displaystyle -\\frac{\\sqrt{2}}{2}$ là:",
+      "paA": "$x = \\displaystyle \\frac{\\pi}{4} + k2\\pi$ và $x = \\displaystyle \\frac{3\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paB": "$x = \\pm\\displaystyle \\frac{\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$",
+      "paC": "$x = \\displaystyle -\\frac{\\pi}{4} + k\\pi\\ (k \\in \\mathbb{Z})$",
+      "paD": "$x = \\displaystyle -\\frac{\\pi}{4} + k2\\pi$ và $x = \\displaystyle \\frac{5\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$"
+    },
+    {
+      "id_Cau": "[1D2H2-6]",
+      "maCau": "q_c76a9dd85f",
+      "ma_goc": "2612-2299",
+      "kieuCau": "TN",
+      "cauDan": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 4$ và công sai $d = -2$. Tổng của $10$ số hạng đầu tiên của cấp số cộng đó bằng:",
+      "paA": "$130$",
+      "paB": "$-50$",
+      "paC": "$-40$",
+      "paD": "$-100$"
+    }
+  ]
+}
