@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7f62560b9a",
+  "dapAn": "D",
+  "loiGiai": "Cỡ mẫu $n = 60 \\Rightarrow \\displaystyle \\frac{n}{4} = 15$.\\\\\r\n\t\tTần số tích lũy nhóm $[10;15)$ là $8 < 15$, nhóm $[15;20)$ là $8 + 14 = 22 \\ge 15$, nên nhóm chứa $Q_1$ là $[15;20)$.\\\\"
+}

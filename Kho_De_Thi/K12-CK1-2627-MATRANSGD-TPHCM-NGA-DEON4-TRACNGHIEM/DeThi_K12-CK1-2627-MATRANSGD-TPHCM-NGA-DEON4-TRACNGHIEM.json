@@ -1,0 +1,139 @@
+{
+  "maDe": "K12-CK1-2627-MATRANSGD-TPHCM-NGA-DEON4-TRACNGHIEM",
+  "tenDe": "K12-CK1-2627-MatranSGD-TPHCM-Nga-Deon4-TracNghiem",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2H2N2-2]",
+      "maCau": "q_9c9385a42c",
+      "ma_goc": "2612-2324",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho điểm $N(4;-2;-3)$. Hình chiếu vuông góc của điểm $N$ lên mặt phẳng $(Oyz)$ có tọa độ là",
+      "paA": "$(4;0;0)$",
+      "paB": "$(0;-2;-3)$",
+      "paC": "$(4;-2;0)$",
+      "paD": "$(4;0;-3)$"
+    },
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_e1e7eaa5da",
+      "ma_goc": "2612-2325",
+      "kieuCau": "TN",
+      "cauDan": "Đường tiệm cận xiên của đồ thị hàm số $\\displaystyle y = \\frac{3x^2 - 5x + 4}{x - 2}$ có phương trình là",
+      "paA": "$y = 3x - 5$",
+      "paB": "$y = 3x - 1$",
+      "paC": "$y = 3x + 1$",
+      "paD": "$y = 3x + 2$"
+    },
+    {
+      "id_Cau": "[2D3N1-2]",
+      "maCau": "q_e166d5379d",
+      "ma_goc": "2612-2326",
+      "kieuCau": "TN",
+      "cauDan": "Thống kê thời gian chạy $100\\text{ m}$ (đơn vị: giây) của các vận động viên trong một câu lạc bộ điền kinh được cho trong bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_e166d5379d_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tKhoảng biến thiên của mẫu số liệu ghép nhóm trên bằng",
+      "paA": "$8$",
+      "paB": "$6$",
+      "paC": "$2$",
+      "paD": "$10$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_76ecd5c0e1",
+      "ma_goc": "2612-2327",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_76ecd5c0e1_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số đã cho đồng biến trên khoảng nào dưới đây?",
+      "paA": "$(-\\infty;-2)$",
+      "paB": "$(-3;4)$",
+      "paC": "$(1;+\\infty)$",
+      "paD": "$(-2;1)$"
+    },
+    {
+      "id_Cau": "[2H2N1-2]",
+      "maCau": "q_f25114049a",
+      "ma_goc": "2612-2328",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình hộp $ABCD.A'B'C'D'$. Tổng $\\vec{AD} + \\vec{D'C'} + \\vec{BB'}$ bằng vectơ nào dưới đây?",
+      "paA": "$\\vec{CA'}$",
+      "paB": "$\\vec{BD'}$",
+      "paC": "$\\vec{AC'}$",
+      "paD": "$\\vec{A'C}$"
+    },
+    {
+      "id_Cau": "[2D3N2-1]",
+      "maCau": "q_95dcb20651",
+      "ma_goc": "2612-2329",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai mẫu số liệu ghép nhóm $A$ và $B$ có cùng số trung bình. Biết phương sai của mẫu $A$ là $s_A^2 = 25$ và độ lệch chuẩn của mẫu $B$ là $s_B = 3$. Phát biểu nào sau đây là \\textbf{đúng}?",
+      "paA": "Độ lệch chuẩn của mẫu $A$ lớn hơn độ lệch chuẩn của mẫu $B$, nên mẫu $A$ có mức độ phân tán lớn hơn mẫu $B$",
+      "paB": "Độ lệch chuẩn của mẫu $A$ nhỏ hơn độ lệch chuẩn của mẫu $B$, nên mẫu $A$ có mức độ phân tán nhỏ hơn mẫu $B$",
+      "paC": "Phương sai của mẫu $A$ nhỏ hơn phương sai của mẫu $B$, nên mẫu $B$ có mức độ phân tán lớn hơn mẫu $A$",
+      "paD": "Độ lệch chuẩn của mẫu $A$ bằng $625$ và lớn hơn độ lệch chuẩn của mẫu $B$"
+    },
+    {
+      "id_Cau": "[2D1N2-2]",
+      "maCau": "q_088879bf7a",
+      "ma_goc": "2612-2330",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_088879bf7a_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tĐiểm cực đại của hàm số đã cho là",
+      "paA": "$x = 1$",
+      "paB": "$x = -1$",
+      "paC": "$x = 3$",
+      "paD": "$x = 0$"
+    },
+    {
+      "id_Cau": "[2D1N5-1]",
+      "maCau": "q_b3440418b6",
+      "ma_goc": "2612-2331",
+      "kieuCau": "TN",
+      "cauDan": "Bảng biến thiên dưới đây là của hàm số nào?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_b3440418b6_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$\\displaystyle y = \\frac{2x + 1}{x + 1}$",
+      "paB": "$\\displaystyle y = \\frac{2x + 3}{x - 1}$",
+      "paC": "$\\displaystyle y = \\frac{x + 3}{x + 1}$",
+      "paD": "$\\displaystyle y = \\frac{2x + 3}{x + 1}$"
+    },
+    {
+      "id_Cau": "[2H2H2-4]",
+      "maCau": "q_f33d8ce00e",
+      "ma_goc": "2612-2332",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (2;-1;2)$ và $\\vec{v} = (1;2;-2)$. Côsin của góc giữa hai vectơ $\\vec{u}$ và $\\vec{v}$ bằng",
+      "paA": "$\\displaystyle \\frac{4}{9}$",
+      "paB": "$\\displaystyle -\\frac{4}{9}$",
+      "paC": "$\\displaystyle \\frac{2}{9}$",
+      "paD": "$\\displaystyle -\\frac{2}{3}$"
+    },
+    {
+      "id_Cau": "[2D1N3-2]",
+      "maCau": "q_3c68790120",
+      "ma_goc": "2612-2333",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2;4]$ và có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_3c68790120_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị nhỏ nhất của hàm số $y = f(x)$ trên đoạn $[-2;4]$ bằng",
+      "paA": "$-3$",
+      "paB": "$0$",
+      "paC": "$2$",
+      "paD": "$6$"
+    },
+    {
+      "id_Cau": "[2D3N1-3]",
+      "maCau": "q_b67ef5dc59",
+      "ma_goc": "2612-2334",
+      "kieuCau": "TN",
+      "cauDan": "Đo chiều cao (đơn vị: cm) của $60$ cây giống trong một vườn ươm, ta thu được mẫu số liệu ghép nhóm sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_b67ef5dc59_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa tứ phân vị thứ nhất $Q_1$ của mẫu số liệu trên là",
+      "paA": "$[10;15)$",
+      "paB": "$[20;25)$",
+      "paC": "$[25;30)$",
+      "paD": "$[15;20)$"
+    },
+    {
+      "id_Cau": "[2D1H2-1]",
+      "maCau": "q_0ef7b95a6c",
+      "ma_goc": "2612-2335",
+      "kieuCau": "TN",
+      "cauDan": "Gọi $y_{\\text{CĐ}}$ và $y_{\\text{CT}}$ lần lượt là giá trị cực đại và giá trị cực tiểu của hàm số $\\displaystyle y = \\frac{x^2 + 2x + 5}{x + 1}$. Giá trị của biểu thức $T = 3y_{\\text{CĐ}} - y_{\\text{CT}}$ bằng",
+      "paA": "$16$",
+      "paB": "$-8$",
+      "paC": "$-16$",
+      "paD": "$8$"
+    }
+  ]
+}
