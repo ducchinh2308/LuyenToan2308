@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_6a8a4c5c01",
+  "dapAn": "B",
+  "loiGiai": "Quan sát đồ thị, từ trái sang phải đồ thị đi xuống trên các khoảng $(-1;0)$? Chú ý: hàm $y = -x^4 + 2x^2 + 1$ có $y' = -4x^3 + 4x = 0 \\Leftrightarrow x \\in \\{-1;0;1\\}$, trên $(0;1)$ có $y' > 0$ (đồ thị đi lên) và trên $(1;+\\infty)$ có $y' < 0$ (đồ thị đi xuống), trên $(-1;0)$ có $y' < 0$ (đồ thị đi xuống).\\\\"
+}

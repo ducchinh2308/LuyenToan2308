@@ -1,0 +1,139 @@
+{
+  "maDe": "K12-CK1-2627-MATRANSGD-TPHCM-NGA-DEON5-TRACNGHIEM",
+  "tenDe": "K12-CK1-2627-MatranSGD-TPHCM-Nga-Deon5-TracNghiem",
+  "thoiGian": 45,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[2H2N2-3]",
+      "maCau": "q_29fde22803",
+      "ma_goc": "2612-2336",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho vectơ $\\vec{b} = 3\\vec{k} - 2\\vec{i} + 4\\vec{j}$. Tọa độ của vectơ $\\vec{b}$ là",
+      "paA": "$(3;-2;4)$",
+      "paB": "$(-2;4;3)$",
+      "paC": "$(-2;3;4)$",
+      "paD": "$(4;-2;3)$"
+    },
+    {
+      "id_Cau": "[2D1N4-1]",
+      "maCau": "q_7131231a68",
+      "ma_goc": "2612-2337",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_7131231a68_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tĐường tiệm cận ngang của đồ thị hàm số đã cho có phương trình là",
+      "paA": "$x = -2$",
+      "paB": "$y = -2$",
+      "paC": "$x = 3$",
+      "paD": "$y = 3$"
+    },
+    {
+      "id_Cau": "[2D3N1-1]",
+      "maCau": "q_8376971143",
+      "ma_goc": "2612-2338",
+      "kieuCau": "TN",
+      "cauDan": "Thống kê thời gian hoàn thành một bài kiểm tra (đơn vị: phút) của các học sinh lớp 12C được cho trong bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_8376971143_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị đại diện của nhóm có tần số lớn nhất trong mẫu số liệu ghép nhóm trên bằng",
+      "paA": "$32{,}5$",
+      "paB": "$15$",
+      "paC": "$30$",
+      "paD": "$35$"
+    },
+    {
+      "id_Cau": "[2D1N1-2]",
+      "maCau": "q_dec0a9b698",
+      "ma_goc": "2612-2339",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_dec0a9b698_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tHàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+      "paA": "$(-\\infty;-1)$",
+      "paB": "$(0;1)$",
+      "paC": "$(-1;0)$",
+      "paD": "$(-1;1)$"
+    },
+    {
+      "id_Cau": "[2H2N1-3]",
+      "maCau": "q_52bdfa556f",
+      "ma_goc": "2612-2340",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai vectơ $\\vec{BD}$ và $\\vec{B'C'}$ bằng",
+      "paA": "$45^\\circ$",
+      "paB": "$30^\\circ$",
+      "paC": "$60^\\circ$",
+      "paD": "$90^\\circ$"
+    },
+    {
+      "id_Cau": "[2D3N2-1]",
+      "maCau": "q_0348799377",
+      "ma_goc": "2612-2341",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu ghép nhóm có cỡ mẫu $n$, số trung bình $\\overline{x}$, gồm $k$ nhóm với các giá trị đại diện lần lượt là $c_1, c_2, \\ldots, c_k$ và các tần số tương ứng là $n_1, n_2, \\ldots, n_k$. Độ lệch chuẩn $s$ của mẫu số liệu ghép nhóm này được tính bằng công thức nào sau đây?",
+      "paA": "$\\displaystyle s = \\sqrt{\\frac{1}{n}\\big[n_1(c_1 - \\overline{x})^2 + n_2(c_2 - \\overline{x})^2 + \\cdots + n_k(c_k - \\overline{x})^2\\big]}$",
+      "paB": "$\\displaystyle s = \\frac{1}{n}\\big[n_1(c_1 - \\overline{x})^2 + n_2(c_2 - \\overline{x})^2 + \\cdots + n_k(c_k - \\overline{x})^2\\big]$",
+      "paC": "$\\displaystyle s = \\sqrt{\\frac{1}{n}\\big[(c_1 - \\overline{x})^2 + (c_2 - \\overline{x})^2 + \\cdots + (c_k - \\overline{x})^2\\big]}$",
+      "paD": "$\\displaystyle s = \\frac{1}{n}\\big[n_1(c_1 - \\overline{x}) + n_2(c_2 - \\overline{x}) + \\cdots + n_k(c_k - \\overline{x})\\big]$"
+    },
+    {
+      "id_Cau": "[2D1N2-2]",
+      "maCau": "q_b516a6f71d",
+      "ma_goc": "2612-2342",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_b516a6f71d_cd_tikz_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị cực tiểu của hàm số đã cho bằng",
+      "paA": "$-1$",
+      "paB": "$2$",
+      "paC": "$5$",
+      "paD": "$-4$"
+    },
+    {
+      "id_Cau": "[2D1N5-1]",
+      "maCau": "q_9eb10fb3b2",
+      "ma_goc": "2612-2343",
+      "kieuCau": "TN",
+      "cauDan": "Đồ thị ở hình vẽ bên dưới là của hàm số nào trong các hàm số sau?\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_9eb10fb3b2_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}",
+      "paA": "$y = -x^3 + 3x + 1$",
+      "paB": "$y = x^3 - 3x + 1$",
+      "paC": "$y = x^3 - 3x - 1$",
+      "paD": "$y = x^3 + 3x + 1$"
+    },
+    {
+      "id_Cau": "[2H2H2-4]",
+      "maCau": "q_cdfaf7ebbc",
+      "ma_goc": "2612-2344",
+      "kieuCau": "TN",
+      "cauDan": "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (1;2;-1)$ và $\\vec{b} = (-2;1;0)$. Độ dài của vectơ $\\vec{c} = 2\\vec{a} + \\vec{b}$ bằng",
+      "paA": "$\\sqrt{29}$",
+      "paB": "$29$",
+      "paC": "$5$",
+      "paD": "$\\sqrt{21}$"
+    },
+    {
+      "id_Cau": "[2D1N3-2]",
+      "maCau": "q_c0b2faf62e",
+      "ma_goc": "2612-2345",
+      "kieuCau": "TN",
+      "cauDan": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2;3]$ và có đồ thị như hình vẽ bên dưới.\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_c0b2faf62e_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tGiá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-2;3]$ bằng",
+      "paA": "$2$",
+      "paB": "$-1$",
+      "paC": "$3$",
+      "paD": "$-2$"
+    },
+    {
+      "id_Cau": "[2D3N1-3]",
+      "maCau": "q_822c5e6dbe",
+      "ma_goc": "2612-2346",
+      "kieuCau": "TN",
+      "cauDan": "Khảo sát thời gian sử dụng điện thoại mỗi ngày (đơn vị: phút) của $80$ học sinh khối 12, ta thu được mẫu số liệu ghép nhóm như bảng sau:\r\n\t\\begin{center}\r\n\t\t<img src='HinhAnh/q_822c5e6dbe_cd_tab_1.png' style='max-width: 100%; height: auto; display: block; margin: 10px auto;' />\r\n\t\\end{center}\r\n\tNhóm chứa tứ phân vị thứ ba $Q_3$ của mẫu số liệu trên là",
+      "paA": "$[80;100)$",
+      "paB": "$[60;80)$",
+      "paC": "$[120;140)$",
+      "paD": "$[100;120)$"
+    },
+    {
+      "id_Cau": "[2D1H2-1]",
+      "maCau": "q_0a99031864",
+      "ma_goc": "2612-2347",
+      "kieuCau": "TN",
+      "cauDan": "Gọi $y_{\\text{CĐ}}$ và $y_{\\text{CT}}$ lần lượt là giá trị cực đại và giá trị cực tiểu của hàm số $y = -x^3 + 3x^2 + 9x + 1$. Giá trị của biểu thức $T = y_{\\text{CĐ}} + 2y_{\\text{CT}}$ bằng",
+      "paA": "$36$",
+      "paB": "$20$",
+      "paC": "$-20$",
+      "paD": "$12$"
+    }
+  ]
+}

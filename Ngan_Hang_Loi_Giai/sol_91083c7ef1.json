@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_91083c7ef1",
+  "dapAn": "D",
+  "loiGiai": "Cỡ mẫu $n = 80 \\Rightarrow \\displaystyle \\frac{3n}{4} = 60$.\\\\\r\n\t\tTần số tích lũy đến nhóm $[80;100)$ là $10 + 18 + 24 = 52 < 60$, đến nhóm $[100;120)$ là $52 + 16 = 68 \\ge 60$, nên nhóm chứa $Q_3$ là $[100;120)$.\\\\"
+}

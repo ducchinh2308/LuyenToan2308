@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_a849ff760b",
+  "dapAn": "B",
+  "loiGiai": "Ta có $y' = -3x^2 + 6x + 9 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực tiểu tại $x = -1$ với $y_{\\text{CT}} = -4$ và đạt cực đại tại $x = 3$ với $y_{\\text{CĐ}} = 28$.\\\\\r\n\t\tSuy ra $T = 28 + 2(-4) = 20$.\\\\"
+}

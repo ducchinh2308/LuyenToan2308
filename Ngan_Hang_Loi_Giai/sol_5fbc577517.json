@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_5fbc577517",
+  "dapAn": "A",
+  "loiGiai": "Theo định nghĩa, độ lệch chuẩn $s$ là căn bậc hai số học của phương sai $s^2$: $\\displaystyle s = \\sqrt{\\frac{1}{n}\\big[n_1(c_1 - \\overline{x})^2 + n_2(c_2 - \\overline{x})^2 + \\cdots + n_k(c_k - \\overline{x})^2\\big]}$.\\\\"
+}
