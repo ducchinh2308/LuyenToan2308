@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T12:17:24.915Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_d1cae71877",
+      "dapAn": "C",
+      "loiGiaiHtml": "Nghiệm của mẫu số $3x - 6 = 0 \\Leftrightarrow x = 2$ (không là nghiệm của tử số), nên tiệm cận đứng của đồ thị hàm số là $x = 2$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_7f55b567e2",
+      "dapAn": "A",
+      "loiGiaiHtml": "Cỡ mẫu $n = 4 + 10 + 16 + 11 + 4 = 45$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_bc22d9e49f",
+      "dapAn": "B",
+      "loiGiaiHtml": "Vì tam giác $ABC$ đều cạnh $2a$ nên $\\widehat{ABC} = 60^\\circ \\Rightarrow (\\vec{AB}, \\vec{BC}) = 180^\\circ - 60^\\circ = 120^\\circ$.\\\\\r\n\t\tSuy ra $\\displaystyle \\vec{AB}\\cdot\\vec{BC} = AB \\cdot BC \\cdot \\cos 120^\\circ = 2a \\cdot 2a \\cdot \\left(-\\frac{1}{2}\\right) = -2a^2$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_3322f16ee8",
+      "dapAn": "D",
+      "loiGiaiHtml": "Quan sát đồ thị, hàm số đạt cực đại tại $x = 2$ với giá trị cực đại $y_{\\text{CĐ}} = 3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_0465cd097b",
+      "dapAn": "B",
+      "loiGiaiHtml": "Độ lệch chuẩn $s = \\sqrt{s^2} = \\sqrt{6{,}25} = 2{,}5$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_8bfad72c97",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên, $y' < 0$ trên các khoảng $(-\\infty;-2)$ và $(2;+\\infty)$, nên hàm số nghịch biến trên $(2;+\\infty)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_6902fa9c22",
+      "dapAn": "D",
+      "loiGiaiHtml": "Ta có $\\vec{MN} = (-1 - 2; 2 - (-3); 5 - 1) = (-3;5;4)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_529d798a59",
+      "dapAn": "C",
+      "loiGiaiHtml": "Nhóm đầu tiên có chứa dữ liệu là $[4;6)$ với đầu mút trái $4$, nhóm cuối cùng có chứa dữ liệu là $[8;10]$ với đầu mút phải $10$, nên khoảng biến thiên $R = 10 - 4 = 6$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_5be89b0871",
+      "dapAn": "B",
+      "loiGiaiHtml": "Đồ thị có tiệm cận đứng $x = -1$, tiệm cận ngang $y = 1$ (loại A, D), đồng thời đồng biến trên từng khoảng xác định và đi qua điểm $(0;-1)$, nên chỉ có $\\displaystyle y = \\frac{x - 1}{x + 1}$ thỏa mãn.\\\\"
+    },
+    {
+      "maBaoMat": "sol_a5ee6dc42d",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $2\\vec{a} = (2;-4;4) \\Rightarrow 2\\vec{a} - \\vec{b} = (0;-5;5)$.\\\\\r\n\t\tSuy ra $(2\\vec{a} - \\vec{b})\\cdot\\vec{c} = 0\\cdot 0 + (-5)\\cdot 1 + 5\\cdot(-3) = -20$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_876c445e44",
+      "dapAn": "D",
+      "loiGiaiHtml": "Từ bảng biến thiên trên đoạn $[-3;3]$, ta có $\\displaystyle \\max_{[-3;3]} f(x) = f(-3) = 6$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_c601b5d332",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\displaystyle y = -x - 1 - \\frac{4}{x + 1} \\Rightarrow y' = -1 + \\frac{4}{(x + 1)^2} = 0 \\Leftrightarrow (x + 1)^2 = 4 \\Leftrightarrow x = -3$ hoặc $x = 1$.\\\\\r\n\t\tLập bảng xét dấu $y'$: hàm số đạt cực tiểu tại $x_2 = -3$ và đạt cực đại tại $x_1 = 1$.\\\\\r\n\t\tSuy ra $P = 3(1) - 2(-3) = 9$.\\\\"
+    }
+  ]
+}

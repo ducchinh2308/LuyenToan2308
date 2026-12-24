@@ -1,0 +1,65 @@
+{
+  "thoiGianGhep": "2026-12-21T12:16:05.536Z",
+  "danhSachLoiGiai": [
+    {
+      "maBaoMat": "sol_19a8f19356",
+      "dapAn": "B",
+      "loiGiaiHtml": "Hình chiếu vuông góc của điểm $N(x;y;z)$ lên mặt phẳng $(Oyz)$ là $N'(0;y;z) = (0;-2;-3)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_6d7dcc81d5",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\displaystyle y = \\frac{3x^2 - 5x + 4}{x - 2} = 3x + 1 + \\frac{6}{x - 2}$.\\\\\r\n\t\tSuy ra đường tiệm cận xiên của đồ thị hàm số là $y = 3x + 1$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_6a05c87e1c",
+      "dapAn": "A",
+      "loiGiaiHtml": "Đầu mút trái của nhóm đầu tiên là $11$, đầu mút phải của nhóm cuối cùng là $19$ (tần số đều khác $0$) nên khoảng biến thiên là $R = 19 - 11 = 8$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_19dccc4093",
+      "dapAn": "D",
+      "loiGiaiHtml": "Trên khoảng $(-2;1)$, ta có $y' > 0$ nên hàm số đồng biến trên $(-2;1)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_be47048d5f",
+      "dapAn": "C",
+      "loiGiaiHtml": "Vì $ABCD.A'B'C'D'$ là hình hộp nên $\\vec{D'C'} = \\vec{DC}$ và $\\vec{BB'} = \\vec{CC'}$.\\\\\r\n\t\tSuy ra $\\vec{AD} + \\vec{D'C'} + \\vec{BB'} = \\vec{AD} + \\vec{DC} + \\vec{CC'} = \\vec{AC'}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_aa6b2ec76c",
+      "dapAn": "A",
+      "loiGiaiHtml": "Ta có $s_A = \\sqrt{s_A^2} = \\sqrt{25} = 5 > s_B = 3$.\\\\\r\n\t\tĐộ lệch chuẩn càng lớn thì mức độ phân tán của mẫu số liệu càng lớn, nên mẫu $A$ có mức độ phân tán lớn hơn mẫu $B$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_cd5ba156fb",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào đồ thị, hàm số đạt cực đại tại $x = 1$ (với giá trị cực đại $y_{\\text{CĐ}} = 3$).\\\\"
+    },
+    {
+      "maBaoMat": "sol_bf6807e12d",
+      "dapAn": "D",
+      "loiGiaiHtml": "Bảng biến thiên cho thấy đồ thị có tiệm cận đứng $x = -1$, tiệm cận ngang $y = 2$ và $y' < 0$ trên từng khoảng xác định.\\\\\r\n\t\tTrong các phương án, chỉ có hàm số $\\displaystyle y = \\frac{2x + 3}{x + 1}$ có $\\displaystyle y' = \\frac{-1}{(x + 1)^2} < 0$ thỏa mãn.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e43b75d98d",
+      "dapAn": "B",
+      "loiGiaiHtml": "Ta có $\\vec{u}\\cdot\\vec{v} = 2\\cdot 1 + (-1)\\cdot 2 + 2\\cdot(-2) = -4$, $\\left|\\vec{u}\\right| = 3$, $\\left|\\vec{v}\\right| = 3$.\\\\\r\n\t\tSuy ra $\\displaystyle \\cos(\\vec{u},\\vec{v}) = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left|\\vec{u}\\right|\\cdot\\left|\\vec{v}\\right|} = -\\frac{4}{9}$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_e1afe8d675",
+      "dapAn": "A",
+      "loiGiaiHtml": "Dựa vào bảng biến thiên trên đoạn $[-2;4]$, ta có $\\displaystyle \\min_{[-2;4]} f(x) = f(2) = -3$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_7f62560b9a",
+      "dapAn": "D",
+      "loiGiaiHtml": "Cỡ mẫu $n = 60 \\Rightarrow \\displaystyle \\frac{n}{4} = 15$.\\\\\r\n\t\tTần số tích lũy nhóm $[10;15)$ là $8 < 15$, nhóm $[15;20)$ là $8 + 14 = 22 \\ge 15$, nên nhóm chứa $Q_1$ là $[15;20)$.\\\\"
+    },
+    {
+      "maBaoMat": "sol_fe321f10f2",
+      "dapAn": "C",
+      "loiGiaiHtml": "Ta có $\\displaystyle y' = \\frac{x^2 + 2x - 3}{(x + 1)^2} = 0 \\Leftrightarrow x = -3$ hoặc $x = 1$.\\\\\r\n\t\tXét dấu $y'$: hàm số đạt cực đại tại $x = -3$ với $y_{\\text{CĐ}} = -4$ và đạt cực tiểu tại $x = 1$ với $y_{\\text{CT}} = 4$.\\\\\r\n\t\tSuy ra $T = 3(-4) - 4 = -16$.\\\\"
+    }
+  ]
+}
