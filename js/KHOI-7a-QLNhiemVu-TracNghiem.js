@@ -1144,16 +1144,62 @@ async function ham_7a_7_luu_cap_nhat_nhiem_vu_trac_nghiem(maNhiemVu, btnNode) {
 // ==============================================================
 // Hàm 7.8: Xóa Nhiệm Vụ (Có cảnh báo an toàn)
 // ==============================================================
+// async function ham_7a_8_xoa_nhiem_vu_trac_nghiem(maNhiemVu) {
+//     // 1. Cảnh báo nguy hiểm trước khi thực thi
+//     const loiCanhBao = `⚠️ CẢNH BÁO NGUY HIỂM:\n\nThầy có chắc chắn muốn xóa vĩnh viễn nhiệm vụ [ ${maNhiemVu} ] không?\n\nLưu ý: Hành động này KHÔNG THỂ HOÀN TÁC. Toàn bộ kết quả thi, lịch sử làm bài của học sinh thuộc nhiệm vụ này cũng có thể bị xóa sạch!`;
+
+//     if (!confirm(loiCanhBao)) {
+//         return; // Nếu thầy bấm "Hủy / Cancel" thì dừng lại, không làm gì cả
+//     }
+
+//     try {
+//         // 2. Gửi lệnh Delete lên Supabase
+//         const { error } = await _supabase
+//             .from('nhiem_vu_trac_nghiem')
+//             .delete()
+//             .eq('ma_nhiem_vu', maNhiemVu);
+
+//         if (error) throw error;
+
+//         // 3. Thông báo thành công và tải lại bảng
+//         alert('🗑️ Đã xóa nhiệm vụ thành công!');
+//         ham_7a_2_tai_danh_sach_nhiem_vu_trac_nghiem();
+
+//     } catch (error) {
+//         alert('❌ Lỗi hệ thống khi xóa nhiệm vụ: ' + error.message);
+//     }
+// }
+
+
 async function ham_7a_8_xoa_nhiem_vu_trac_nghiem(maNhiemVu) {
-    // 1. Cảnh báo nguy hiểm trước khi thực thi
+    const nvHienTai = (window.BangNhiemVuState?.duLieu || []).find(nv => nv.ma_nhiem_vu === maNhiemVu);
+    const laNhiemVuOmr = Boolean(
+        nvHienTai?.metadata?.nguon === 'omr' ||
+        nvHienTai?.metadata?.ma_omr ||
+        nvHienTai?.cau_hinh_dap_an?.nguon === 'omr' ||
+        String(maNhiemVu || '').startsWith('NV_OMR_')
+    );
+
+    if (laNhiemVuOmr && typeof window.ham_26_12_xoa_lien_ket_nhiem_vu === 'function') {
+        try {
+            const daXoa = await window.ham_26_12_xoa_lien_ket_nhiem_vu({ maTn: maNhiemVu });
+            if (!daXoa) return;
+            alert('🗑️ Đã xóa nhiệm vụ trắc nghiệm và bài thi OMR liên kết!');
+            ham_7a_2_tai_danh_sach_nhiem_vu_trac_nghiem();
+            return;
+        } catch (error) {
+            alert('❌ Lỗi hệ thống khi xóa liên kết OMR/TN: ' + error.message);
+            return;
+        }
+    }
+
     const loiCanhBao = `⚠️ CẢNH BÁO NGUY HIỂM:\n\nThầy có chắc chắn muốn xóa vĩnh viễn nhiệm vụ [ ${maNhiemVu} ] không?\n\nLưu ý: Hành động này KHÔNG THỂ HOÀN TÁC. Toàn bộ kết quả thi, lịch sử làm bài của học sinh thuộc nhiệm vụ này cũng có thể bị xóa sạch!`;
 
     if (!confirm(loiCanhBao)) {
-        return; // Nếu thầy bấm "Hủy / Cancel" thì dừng lại, không làm gì cả
+        return;
     }
 
     try {
-        // 2. Gửi lệnh Delete lên Supabase
         const { error } = await _supabase
             .from('nhiem_vu_trac_nghiem')
             .delete()
@@ -1161,14 +1207,14 @@ async function ham_7a_8_xoa_nhiem_vu_trac_nghiem(maNhiemVu) {
 
         if (error) throw error;
 
-        // 3. Thông báo thành công và tải lại bảng
         alert('🗑️ Đã xóa nhiệm vụ thành công!');
         ham_7a_2_tai_danh_sach_nhiem_vu_trac_nghiem();
-
     } catch (error) {
         alert('❌ Lỗi hệ thống khi xóa nhiệm vụ: ' + error.message);
     }
 }
+
+
 
 
 // ==============================================================
@@ -2033,7 +2079,12 @@ window.ham_7a_12_copy_text_combobox_trac_nghiem = function(idSelect, btnNode) {
 
 // BẪY LỖI SỐ 2: BẮT CÁC LỖI NGẦM TRONG HÀM TẢI DỮ LIỆU (ASYNC/AWAIT)
 window.onunhandledrejection = function (event) {
-    alert(`🚨 LỖI TẢI DỮ LIỆU NGẦM (PROMISE):\n\nChi tiết: ${event.reason}\n\nHãy chụp màn hình này lại!`);
+    const r = event.reason;
+    const msg = typeof r === 'string'
+        ? r
+        : (r?.message || JSON.stringify(r, null, 2) || String(r));
+    console.error('[UNHANDLED REJECTION]', r);
+    alert(`🚨 LỖI TẢI DỮ LIỆU NGẦM (PROMISE):\n\nChi tiết: ${msg}\n\nHãy chụp màn hình này lại!`);
 };
 
 
@@ -3366,6 +3417,9 @@ window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
                         <button onclick="ham_7a_22_sub_soi_bai_lam_trac_nghiem(${indexGoc})" style="padding: 6px 10px; background: #3182ce; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.2s;">
                             👁️ SOI BÀI
                         </button>
+                        <button onclick="ham_7a_22_xoa_bai_lam_hoc_sinh(${indexGoc})" style="padding: 5px 10px; background: #dc2626; color: white; border: none; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+                            🗑️ XÓA BÀI
+                        </button>
                     </td>
                 </tr>
             `;
@@ -3616,6 +3670,10 @@ window.ham_7a_21_sub_danh_sach_chua_lam_trac_nghiem = function () {
     });
 };
 
+
+
+
+
 // =====================================================================
 // HÀM 7a.26 (MỚI): FORM NHẬP ĐIỂM GIẤY TRỰC TIẾP
 // =====================================================================
@@ -3683,9 +3741,554 @@ window.ham_7a_26_nhap_diem_giay = function (uidHocSinh, tenHocSinh, idKetQua, di
 // =====================================================================
 // 🌟 HÀM SUB 3: SOI CHI TIẾT BÀI LÀM ĐÃ ĐƯỢC MAP THEO KHỐI DỮ LIỆU THỰC TẾ
 // =====================================================================
+// window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
+//     const { mangDaLam } = window.DataThongKeHienTai;
+//     const hs = mangDaLam[indexHocSinh];
+
+//     let mangCauTraLoi = [];
+//     try {
+//         mangCauTraLoi = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
+//     } catch (e) { }
+
+//     let htmlMaTranGrid = '';
+//     let soCauDung = 0;
+
+//     if (mangCauTraLoi.length === 0) {
+//         htmlMaTranGrid = `<p style="grid-column: span 5; text-align:center; color:#718096; padding:15px;">Hệ thống không tìm thấy lịch sử tích đáp án.</p>`;
+//     } else {
+//         mangCauTraLoi.forEach((cau, idx) => {
+//             const trangThai = (cau.ketQua || "").trim();
+
+//             let bgHop = "#fff5f5";
+//             let borderHop = "#feb2b2";
+//             let chuHop = "#c53030";
+//             let iconKq = "❌";
+
+//             if (trangThai === "Đúng") {
+//                 soCauDung++;
+//                 bgHop = "#f0fff4";
+//                 borderHop = "#9ae6b4";
+//                 chuHop = "#22543d";
+//                 iconKq = "🟢";
+//             } else if (trangThai === "Bỏ trống") {
+//                 bgHop = "#f7fafc";
+//                 borderHop = "#cbd5e0";
+//                 chuHop = "#4a5568";
+//                 iconKq = "⚪";
+//             }
+
+//             // 🌟 ĐÃ SỬA: Biến mỗi ô thành một nút bấm
+//             htmlMaTranGrid += `
+//                 <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')" 
+//                      title="Bấm để xem chi tiết câu này"
+//                      style="background: ${bgHop}; border: 1px solid ${borderHop}; border-radius: 6px; padding: 10px 5px; text-align: center; color: ${chuHop}; font-family: sans-serif; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);"
+//                      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';" 
+//                      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 1px 2px rgba(0,0,0,0.05)';">
+//                     <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color:#718096;">Câu ${idx + 1}</div>
+//                     <div style="font-size: 16px; font-weight: 900; margin: 4px 0;">${iconKq}</div>
+//                     <div style="font-size: 10px; color: #4a5568; font-weight:bold;">ĐA: <span style="background:white; padding:1px 4px; border-radius:2px; border:1px solid #cbd5e0;">${cau.luaChonHS || '-'}</span></div>
+//                 </div>
+//             `;
+//         });
+//     }
+
+//     const tongSoCau = mangCauTraLoi.length;
+//     const tyLeDung = tongSoCau > 0 ? ((soCauDung / tongSoCau) * 100).toFixed(0) : 0;
+
+//     Swal.fire({
+//         title: `👀 BÀI LÀM: ${hs.ten.toUpperCase()}`,
+//         html: `
+//             <div style="text-align: left; background: white;">
+//                 <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; font-size: 13px; color: #2b6cb0; margin-bottom: 15px; display:flex; justify-content:space-between; align-items: center; font-weight:bold;">
+//                     <div>
+//                         <div style="margin-bottom: 4px;">🎯 Đúng: ${soCauDung} / ${tongSoCau} câu</div>
+//                         <div>📈 Tỷ lệ chính xác: ${tyLeDung}%</div>
+//                     </div>
+//                     <button onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, null)" style="padding: 8px 12px; background: #2b6cb0; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+//                         MỞ FULL ĐỀ
+//                     </button>
+//                 </div>
+
+//                 <div style="font-size: 12px; color: #4a5568; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">🧩 Chi tiết từng câu hỏi (Bấm vào ô để xem):</div>
+                
+//                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px;">
+//                     ${htmlMaTranGrid}
+//                 </div>
+//             </div>
+//         `,
+//         showCancelButton: false,
+//         confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//         confirmButtonColor: '#4a5568',
+//         width: '450px'
+//     }).then((result) => {
+//         if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//     });
+// };
+
+// // =====================================================================
+// // 🌟 HÀM CẦU NỐI: TẢI ĐỀ GỐC (Bản Clone hoàn chỉnh từ form Học Sinh)
+// // =====================================================================
+// window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (indexHocSinh, maCauScroll) {
+//     Swal.fire({
+//         title: 'Đang tải dữ liệu bài làm...',
+//         html: 'Hệ thống đang đồng bộ câu hỏi và đáp án từ kho lưu trữ...',
+//         didOpen: () => Swal.showLoading()
+//     });
+
+//     try {
+//         const { maNhiemVu, mangDaLam } = window.DataThongKeHienTai;
+//         const hs = mangDaLam[indexHocSinh];
+
+//         // 1. Kéo nhiệm vụ và mã học liệu
+//         const { data: nvData, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
+//         if (errNV) throw errNV;
+
+//         const { data: hlData, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('*').eq('ma_hoc_lieu', nvData.ma_hoc_lieu).single();
+//         if (errHL) throw errHL;
+
+//         // ==============================================================
+//         // 2. TẢI FILE ĐỀ THI TỪ GITHUB (Sao chép logic 1:1 từ Học Sinh)
+//         // ==============================================================
+//         let urlFileGitHub = hlData.url_github;
+//         if (!urlFileGitHub) {
+//             let maDeGoc = nvData.ma_hoc_lieu;
+//             if (maDeGoc.startsWith("HL_DE_")) maDeGoc = maDeGoc.replace("HL_DE_", "");
+//             urlFileGitHub = `https://ducchinh2308.github.io/LuyenToan2308/Kho_De_Thi/${maDeGoc}/DeThi_${maDeGoc}.json`;
+//         }
+
+//         const resDe = await fetch(urlFileGitHub);
+//         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
+//         const dataGitHub = await resDe.json();
+
+//         // ==============================================================
+//         // 3. TẢI FILE GIẢI BÓNG MA (Luôn tải đối với Quyền Giáo Viên)
+//         // ==============================================================
+//         let dataGiaiGop = null;
+//         if (hlData.url_file_giai) {
+//             try {
+//                 const resGiai = await fetch(hlData.url_file_giai);
+//                 if (resGiai.ok) dataGiaiGop = await resGiai.json();
+//             } catch (e) { console.error("Không tải được file bóng ma", e); }
+//         }
+
+//         // ==============================================================
+//         // 4. RÁP BẢN ĐỒ VÀ BƠM NỘI DUNG VÀO KHUNG XƯƠNG SUPABASE
+//         // ==============================================================
+//         let dsKhungXuong = hlData.danh_sach_cau_hoi;
+//         if (typeof dsKhungXuong === 'string') dsKhungXuong = JSON.parse(dsKhungXuong);
+
+//         const deThiHoanChinh = (dsKhungXuong || []).map(mapItem => {
+//             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
+
+//             let htmlLoiGiaiChiTiet = null;
+//             if (dataGiaiGop) {
+//                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
+//                 if (matchGiai) htmlLoiGiaiChiTiet = matchGiai.loiGiaiHtml;
+//             }
+
+//             return {
+//                 ...mapItem,
+//                 ...noiDung,
+//                 // Quyền Giáo viên: Không cần tẩy trắng dap_an
+//                 dap_an: mapItem.dap_an,
+//                 loiGiaiHtml: htmlLoiGiaiChiTiet
+//             };
+//         });
+
+//         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
+
+//         // ==============================================================
+//         // 5. MÔ PHỎNG DỮ LIỆU BÀI LÀM VÀ MỞ FULL-SCREEN
+//         // ==============================================================
+//         let chiTiet = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
+
+//         let ketQuaMock = {
+//             tong_diem: hs.diem,
+//             chi_tiet_lam_bai: chiTiet
+//         };
+
+//         Swal.close();
+
+//         // Ép cờ choPhepXemDapAn = true và choPhepXemLoiGiai = true đối với GV
+//         ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQuaMock, deThiHoanChinh, nvData, baseUrlHinhAnh, true, true);
+
+//         // ==============================================================
+//         // 6. TÍNH NĂNG AUTO-SCROLL THÔNG MINH
+//         // ==============================================================
+//         if (maCauScroll) {
+//             setTimeout(() => {
+//                 const theCauHoi = document.getElementById('review-cau-' + maCauScroll);
+//                 if (theCauHoi) {
+//                     theCauHoi.scrollIntoView({ behavior: 'smooth', block: 'center' });
+//                     theCauHoi.style.transition = "all 0.5s ease-in-out";
+//                     theCauHoi.style.boxShadow = "0 0 15px 3px rgba(220, 53, 69, 0.6)";
+//                     theCauHoi.style.transform = "scale(1.02)";
+
+//                     setTimeout(() => {
+//                         theCauHoi.style.boxShadow = "0 4px 8px rgba(0,0,0,0.05)";
+//                         theCauHoi.style.transform = "scale(1)";
+//                     }, 2500);
+//                 }
+//             }, 600);
+//         }
+
+//     } catch (error) {
+//         Swal.fire('Lỗi', 'Không thể mở bài thi: ' + error.message, 'error');
+//     }
+// };
+
+
+
+
+// window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
+//     const { mangDaLam, maNhiemVu } = window.DataThongKeHienTai || {};
+//     const hs = (mangDaLam || [])[indexHocSinh];
+//     if (!hs) return;
+
+//     let rawChiTiet = [];
+//     try {
+//         rawChiTiet = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
+//     } catch (e) { rawChiTiet = []; }
+
+//     const metaOmr = Array.isArray(rawChiTiet)
+//         ? (rawChiTiet.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || null)
+//         : null;
+//     const mangCauTraLoi = Array.isArray(rawChiTiet)
+//         ? rawChiTiet.filter(x => !(x && x._omr_meta === true))
+//         : [];
+
+//     const laBaiOmr = Boolean(
+//         metaOmr ||
+//         String(maNhiemVu || '').startsWith('NV_OMR_') ||
+//         hs.thoiGianLamBai === 'Quét OMR' ||
+//         String(hs.thoiGianLamBai || '').includes('OMR')
+//     );
+
+//     let htmlNutOmr = '';
+//     if (laBaiOmr) {
+//         const anhGoc = metaOmr?.anh_goc_path || '';
+//         const anhCham = metaOmr?.anh_cham_path || '';
+//         htmlNutOmr = `
+//             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+//                 <button type="button" ${anhGoc ? '' : 'disabled'}
+//                     onclick="window.ham_26_12_mo_anh_omr_modal('ảnh gốc', '${anhGoc}')"
+//                     style="flex:1; min-width:140px; padding:8px 10px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer; ${anhGoc ? '' : 'opacity:0.5;cursor:not-allowed;'}">
+//                     🖼️ Xem ảnh gốc
+//                 </button>
+//                 <button type="button" ${anhCham ? '' : 'disabled'}
+//                     onclick="window.ham_26_12_mo_anh_omr_modal('ảnh chấm chi tiết', '${anhCham}')"
+//                     style="flex:1; min-width:140px; padding:8px 10px; background:#16a34a; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer; ${anhCham ? '' : 'opacity:0.5;cursor:not-allowed;'}">
+//                     🧾 Xem ảnh chấm chi tiết
+//                 </button>
+//             </div>
+//         `;
+//     }
+
+//     let htmlMaTranGrid = '';
+//     let soCauDung = 0;
+
+//     if (mangCauTraLoi.length === 0) {
+//         htmlMaTranGrid = laBaiOmr
+//             ? `<p style="grid-column: span 5; text-align:center; color:#475569; padding:12px;">Bài chấm OMR — dùng 2 nút ở trên để xem ảnh gốc và ảnh chấm chi tiết.</p>`
+//             : `<p style="grid-column: span 5; text-align:center; color:#718096; padding:15px;">Hệ thống không tìm thấy lịch sử tích đáp án.</p>`;
+//     } else {
+//         mangCauTraLoi.forEach((cau, idx) => {
+//             const trangThai = (cau.ketQua || "").trim();
+//             let bgHop = "#fff5f5", borderHop = "#feb2b2", chuHop = "#c53030", iconKq = "❌";
+//             if (trangThai === "Đúng") { soCauDung++; bgHop = "#f0fff4"; borderHop = "#9ae6b4"; chuHop = "#22543d"; iconKq = "🟢"; }
+//             else if (trangThai === "Bỏ trống") { bgHop = "#f7fafc"; borderHop = "#cbd5e0"; chuHop = "#4a5568"; iconKq = "⚪"; }
+
+//             htmlMaTranGrid += `
+//                 <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')"
+//                      title="Bấm để xem chi tiết câu này"
+//                      style="background: ${bgHop}; border: 1px solid ${borderHop}; border-radius: 6px; padding: 10px 5px; text-align: center; color: ${chuHop}; font-family: sans-serif; cursor: pointer;">
+//                     <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color:#718096;">Câu ${idx + 1}</div>
+//                     <div style="font-size: 16px; font-weight: 900; margin: 4px 0;">${iconKq}</div>
+//                     <div style="font-size: 10px; color: #4a5568; font-weight:bold;">ĐA: <span style="background:white; padding:1px 4px; border-radius:2px; border:1px solid #cbd5e0;">${cau.luaChonHS || '-'}</span></div>
+//                 </div>
+//             `;
+//         });
+//     }
+
+//     const tongSoCau = mangCauTraLoi.length;
+//     const tyLeDung = tongSoCau > 0 ? ((soCauDung / tongSoCau) * 100).toFixed(0) : 0;
+
+//     Swal.fire({
+//         title: `👀 BÀI LÀM: ${(hs.ten || '').toUpperCase()}`,
+//         html: `
+//             <div style="text-align: left; background: white;">
+//                 <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; font-size: 13px; color: #2b6cb0; margin-bottom: 12px; display:flex; justify-content:space-between; align-items: center; font-weight:bold;">
+//                     <div>
+//                         <div style="margin-bottom: 4px;">🎯 Đúng: ${soCauDung} / ${tongSoCau} câu</div>
+//                         <div>📈 Tỷ lệ chính xác: ${tyLeDung}%</div>
+//                     </div>
+//                     ${!laBaiOmr ? `<button onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, null)" style="padding: 8px 12px; background: #2b6cb0; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">MỞ FULL ĐỀ</button>` : ''}
+//                 </div>
+//                 ${htmlNutOmr}
+//                 <div style="font-size: 12px; color: #4a5568; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">🧩 Chi tiết từng câu hỏi:</div>
+//                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px;">
+//                     ${htmlMaTranGrid}
+//                 </div>
+//             </div>
+//         `,
+//         showCancelButton: false,
+//         confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//         confirmButtonColor: '#4a5568',
+//         width: '460px'
+//     }).then((result) => {
+//         if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//     });
+// };
+
+
+
+// window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
+//     const { mangDaLam, maNhiemVu } = window.DataThongKeHienTai || {};
+//     const hs = (mangDaLam || [])[indexHocSinh];
+//     if (!hs) return;
+
+//     const omrInfo = typeof window.ham_7a_22_omr_nhan_dien_bai === 'function'
+//         ? window.ham_7a_22_omr_nhan_dien_bai(hs, maNhiemVu)
+//         : { isOmr: false };
+
+//     if (omrInfo.isOmr && typeof window.ham_7a_22_omr_render_html === 'function') {
+//         Swal.fire({
+//             title: `👀 BÀI LÀM: ${(hs.ten || '').toUpperCase()}`,
+//             html: window.ham_7a_22_omr_render_html(hs, omrInfo),
+//             showCancelButton: false,
+//             confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//             confirmButtonColor: '#4a5568',
+//             width: '480px'
+//         }).then((result) => {
+//             if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//         });
+//         return;
+//     }
+
+//     let mangCauTraLoi = [];
+//     try {
+//         mangCauTraLoi = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
+//     } catch (e) { }
+
+//     let htmlMaTranGrid = '';
+//     let soCauDung = 0;
+
+//     if (mangCauTraLoi.length === 0) {
+//         htmlMaTranGrid = `<p style="grid-column: span 5; text-align:center; color:#718096; padding:15px;">Hệ thống không tìm thấy lịch sử tích đáp án.</p>`;
+//     } else {
+//         mangCauTraLoi.forEach((cau, idx) => {
+//             const trangThai = (cau.ketQua || "").trim();
+
+//             let bgHop = "#fff5f5";
+//             let borderHop = "#feb2b2";
+//             let chuHop = "#c53030";
+//             let iconKq = "❌";
+
+//             if (trangThai === "Đúng") {
+//                 soCauDung++;
+//                 bgHop = "#f0fff4";
+//                 borderHop = "#9ae6b4";
+//                 chuHop = "#22543d";
+//                 iconKq = "🟢";
+//             } else if (trangThai === "Bỏ trống") {
+//                 bgHop = "#f7fafc";
+//                 borderHop = "#cbd5e0";
+//                 chuHop = "#4a5568";
+//                 iconKq = "⚪";
+//             }
+
+//             htmlMaTranGrid += `
+//                 <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')"
+//                      title="Bấm để xem chi tiết câu này"
+//                      style="background: ${bgHop}; border: 1px solid ${borderHop}; border-radius: 6px; padding: 10px 5px; text-align: center; color: ${chuHop}; font-family: sans-serif; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);"
+//                      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';"
+//                      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 1px 2px rgba(0,0,0,0.05)';">
+//                     <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color:#718096;">Câu ${idx + 1}</div>
+//                     <div style="font-size: 16px; font-weight: 900; margin: 4px 0;">${iconKq}</div>
+//                     <div style="font-size: 10px; color: #4a5568; font-weight:bold;">ĐA: <span style="background:white; padding:1px 4px; border-radius:2px; border:1px solid #cbd5e0;">${cau.luaChonHS || '-'}</span></div>
+//                 </div>
+//             `;
+//         });
+//     }
+
+//     const tongSoCau = mangCauTraLoi.length;
+//     const tyLeDung = tongSoCau > 0 ? ((soCauDung / tongSoCau) * 100).toFixed(0) : 0;
+
+//     Swal.fire({
+//         title: `👀 BÀI LÀM: ${hs.ten.toUpperCase()}`,
+//         html: `
+//             <div style="text-align: left; background: white;">
+//                 <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; font-size: 13px; color: #2b6cb0; margin-bottom: 15px; display:flex; justify-content:space-between; align-items: center; font-weight:bold;">
+//                     <div>
+//                         <div style="margin-bottom: 4px;">🎯 Đúng: ${soCauDung} / ${tongSoCau} câu</div>
+//                         <div>📈 Tỷ lệ chính xác: ${tyLeDung}%</div>
+//                     </div>
+//                     <button onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, null)" style="padding: 8px 12px; background: #2b6cb0; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+//                         MỞ FULL ĐỀ
+//                     </button>
+//                 </div>
+
+//                 <div style="font-size: 12px; color: #4a5568; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">🧩 Chi tiết từng câu hỏi (Bấm vào ô để xem):</div>
+
+//                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px;">
+//                     ${htmlMaTranGrid}
+//                 </div>
+//             </div>
+//         `,
+//         showCancelButton: false,
+//         confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//         confirmButtonColor: '#4a5568',
+//         width: '450px'
+//     }).then((result) => {
+//         if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//     });
+// };
+
+
+// window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
+//     const { mangDaLam, maNhiemVu } = window.DataThongKeHienTai || {};
+//     const hs = (mangDaLam || [])[indexHocSinh];
+//     if (!hs) return;
+
+//     const omrInfo = typeof window.ham_7a_22_omr_nhan_dien_bai === 'function'
+//         ? window.ham_7a_22_omr_nhan_dien_bai(hs, maNhiemVu)
+//         : { isOmr: false };
+
+//     if (omrInfo.isOmr && typeof window.ham_7a_22_omr_render_html === 'function') {
+//         Swal.fire({
+//             title: `👀 BÀI LÀM: ${(hs.ten || '').toUpperCase()}`,
+//             html: window.ham_7a_22_omr_render_html(hs, omrInfo),
+//             showCancelButton: false,
+//             confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//             confirmButtonColor: '#4a5568',
+//             width: '480px',
+//             didOpen: () => {
+//                 if (typeof window.ham_7a_22_gan_nut_min_max_popup === 'function') {
+//                     window.ham_7a_22_gan_nut_min_max_popup('480px');
+//                 }
+//             }
+//         }).then((result) => {
+//             if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//         });
+//         return;
+//     }
+
+//     let mangCauTraLoi = [];
+//     try {
+//         mangCauTraLoi = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
+//     } catch (e) { }
+
+//     let htmlMaTranGrid = '';
+//     let soCauDung = 0;
+
+//     if (mangCauTraLoi.length === 0) {
+//         htmlMaTranGrid = `<p style="grid-column: span 5; text-align:center; color:#718096; padding:15px;">Hệ thống không tìm thấy lịch sử tích đáp án.</p>`;
+//     } else {
+//         mangCauTraLoi.forEach((cau, idx) => {
+//             const trangThai = (cau.ketQua || "").trim();
+
+//             let bgHop = "#fff5f5";
+//             let borderHop = "#feb2b2";
+//             let chuHop = "#c53030";
+//             let iconKq = "❌";
+
+//             if (trangThai === "Đúng") {
+//                 soCauDung++;
+//                 bgHop = "#f0fff4";
+//                 borderHop = "#9ae6b4";
+//                 chuHop = "#22543d";
+//                 iconKq = "🟢";
+//             } else if (trangThai === "Bỏ trống") {
+//                 bgHop = "#f7fafc";
+//                 borderHop = "#cbd5e0";
+//                 chuHop = "#4a5568";
+//                 iconKq = "⚪";
+//             }
+
+//             htmlMaTranGrid += `
+//                 <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')"
+//                      title="Bấm để xem chi tiết câu này"
+//                      style="background: ${bgHop}; border: 1px solid ${borderHop}; border-radius: 6px; padding: 10px 5px; text-align: center; color: ${chuHop}; font-family: sans-serif; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);"
+//                      onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';"
+//                      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 1px 2px rgba(0,0,0,0.05)';">
+//                     <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color:#718096;">Câu ${idx + 1}</div>
+//                     <div style="font-size: 16px; font-weight: 900; margin: 4px 0;">${iconKq}</div>
+//                     <div style="font-size: 10px; color: #4a5568; font-weight:bold;">ĐA: <span style="background:white; padding:1px 4px; border-radius:2px; border:1px solid #cbd5e0;">${cau.luaChonHS || '-'}</span></div>
+//                 </div>
+//             `;
+//         });
+//     }
+
+//     const tongSoCau = mangCauTraLoi.length;
+//     const tyLeDung = tongSoCau > 0 ? ((soCauDung / tongSoCau) * 100).toFixed(0) : 0;
+
+//     Swal.fire({
+//         title: `👀 BÀI LÀM: ${hs.ten.toUpperCase()}`,
+//         html: `
+//             <div style="text-align: left; background: white;">
+//                 <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; font-size: 13px; color: #2b6cb0; margin-bottom: 15px; display:flex; justify-content:space-between; align-items: center; font-weight:bold;">
+//                     <div>
+//                         <div style="margin-bottom: 4px;">🎯 Đúng: ${soCauDung} / ${tongSoCau} câu</div>
+//                         <div>📈 Tỷ lệ chính xác: ${tyLeDung}%</div>
+//                     </div>
+//                     <button onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, null)" style="padding: 8px 12px; background: #2b6cb0; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+//                         MỞ FULL ĐỀ
+//                     </button>
+//                 </div>
+
+//                 <div style="font-size: 12px; color: #4a5568; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">🧩 Chi tiết từng câu hỏi (Bấm vào ô để xem):</div>
+
+//                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px;">
+//                     ${htmlMaTranGrid}
+//                 </div>
+//             </div>
+//         `,
+//         showCancelButton: false,
+//         confirmButtonText: '⬅️ Quay lại danh sách lớp',
+//         confirmButtonColor: '#4a5568',
+//         width: '450px',
+//         didOpen: () => {
+//             if (typeof window.ham_7a_22_gan_nut_min_max_popup === 'function') {
+//                 window.ham_7a_22_gan_nut_min_max_popup('450px');
+//             }
+//         }
+//     }).then((result) => {
+//         if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+//     });
+// };
+
+
+
 window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
-    const { mangDaLam } = window.DataThongKeHienTai;
-    const hs = mangDaLam[indexHocSinh];
+    const { mangDaLam, maNhiemVu } = window.DataThongKeHienTai || {};
+    const hs = (mangDaLam || [])[indexHocSinh];
+    if (!hs) return;
+
+    const omrInfo = typeof window.ham_7a_22_omr_nhan_dien_bai === 'function'
+        ? window.ham_7a_22_omr_nhan_dien_bai(hs, maNhiemVu)
+        : { isOmr: false };
+
+    const thanhDieuKhienOmr = typeof window.ham_7a_22_thanh_dieu_khien_cua_so === 'function'
+        ? window.ham_7a_22_thanh_dieu_khien_cua_so('480px')
+        : '';
+
+    const thanhDieuKhienTn = typeof window.ham_7a_22_thanh_dieu_khien_cua_so === 'function'
+        ? window.ham_7a_22_thanh_dieu_khien_cua_so('450px')
+        : '';
+
+    if (omrInfo.isOmr && typeof window.ham_7a_22_omr_render_html === 'function') {
+        Swal.fire({
+            title: `👀 BÀI LÀM: ${(hs.ten || '').toUpperCase()}`,
+            html: `${thanhDieuKhienOmr}${window.ham_7a_22_omr_render_html(hs, omrInfo)}`,
+            showCancelButton: false,
+            confirmButtonText: '⬅️ Quay lại danh sách lớp',
+            confirmButtonColor: '#4a5568',
+            width: '480px'
+        }).then((result) => {
+            if (result.isConfirmed) ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+        });
+        return;
+    }
 
     let mangCauTraLoi = [];
     try {
@@ -3719,12 +4322,11 @@ window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
                 iconKq = "⚪";
             }
 
-            // 🌟 ĐÃ SỬA: Biến mỗi ô thành một nút bấm
             htmlMaTranGrid += `
-                <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')" 
+                <div onclick="ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem(${indexHocSinh}, '${cau.maCau}')"
                      title="Bấm để xem chi tiết câu này"
                      style="background: ${bgHop}; border: 1px solid ${borderHop}; border-radius: 6px; padding: 10px 5px; text-align: center; color: ${chuHop}; font-family: sans-serif; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);"
-                     onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';" 
+                     onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)';"
                      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 1px 2px rgba(0,0,0,0.05)';">
                     <div style="font-size: 11px; font-weight: bold; text-transform: uppercase; color:#718096;">Câu ${idx + 1}</div>
                     <div style="font-size: 16px; font-weight: 900; margin: 4px 0;">${iconKq}</div>
@@ -3740,6 +4342,7 @@ window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
     Swal.fire({
         title: `👀 BÀI LÀM: ${hs.ten.toUpperCase()}`,
         html: `
+            ${thanhDieuKhienTn}
             <div style="text-align: left; background: white;">
                 <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; font-size: 13px; color: #2b6cb0; margin-bottom: 15px; display:flex; justify-content:space-between; align-items: center; font-weight:bold;">
                     <div>
@@ -3752,7 +4355,7 @@ window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
                 </div>
 
                 <div style="font-size: 12px; color: #4a5568; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">🧩 Chi tiết từng câu hỏi (Bấm vào ô để xem):</div>
-                
+
                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px;">
                     ${htmlMaTranGrid}
                 </div>
@@ -3767,9 +4370,74 @@ window.ham_7a_22_sub_soi_bai_lam_trac_nghiem = function (indexHocSinh) {
     });
 };
 
-// =====================================================================
-// 🌟 HÀM CẦU NỐI: TẢI ĐỀ GỐC (Bản Clone hoàn chỉnh từ form Học Sinh)
-// =====================================================================
+
+window.ham_7a_22_xoa_bai_lam_hoc_sinh = async function (indexGoc) {
+    try {
+        const tk = window.DataThongKeHienTai || {};
+        const mangDaLam = Array.isArray(tk.mangDaLam) ? tk.mangDaLam : [];
+        const hsStat = mangDaLam[indexGoc] || null;
+
+        if (!hsStat) {
+            const msg = `Không tìm thấy dữ liệu học sinh tại index=${indexGoc}.`;
+            if (typeof Swal !== 'undefined') await Swal.fire({ icon: 'warning', title: 'Thiếu dữ liệu', text: msg });
+            else alert(msg);
+            return false;
+        }
+
+        const tenNv = String(tk.tenNhiemVu || '');
+        const maNv = String(tk.maNhiemVu || '');
+        const chiTiet = hsStat.chiTietCau;
+        const hasOmrMeta = Array.isArray(chiTiet)
+            ? chiTiet.some(x => x && (x._omr_meta || x.nguon === 'omr' || x.ma_omr))
+            : Boolean(chiTiet && (chiTiet._omr_meta || chiTiet.nguon === 'omr' || chiTiet.ma_omr));
+
+        const isNvOcr = /\[omr\]|\bomr\b|\bocr\b/i.test(tenNv) || /^NV_OMR_/i.test(maNv) || hasOmrMeta;
+        if (!isNvOcr) {
+            const msg = 'Nhiệm vụ trắc nghiệm thường không hỗ trợ xóa bài học sinh; chỉ cho phép xóa ở nhiệm vụ chấm OCR.';
+            if (typeof Swal !== 'undefined') await Swal.fire({ icon: 'info', title: 'Không thể xóa bài', text: msg });
+            else alert(msg);
+            return false;
+        }
+
+        if (typeof window.ham_26_12_xoa_bai_cham_hoc_sinh !== 'function') {
+            alert('❌ Thiếu hàm window.ham_26_12_xoa_bai_cham_hoc_sinh.');
+            return false;
+        }
+
+        const ok = await window.ham_26_12_xoa_bai_cham_hoc_sinh({
+            uidHs: hsStat.uid || '',
+            sbd: hsStat.sbd || '',
+            hoTen: hsStat.ten || 'học sinh',
+            maNvOmr: maNv,
+            maNvTn: maNv,
+            ketQuaId: hsStat.idKQ || ''
+        });
+        if (!ok) return false;
+
+        window.DataThongKeHienTai.mangDaLam = mangDaLam.filter((item, idx) => idx !== indexGoc);
+
+        if (typeof window.ham_7a_10_ve_bang_nhiem_vu_trac_nghiem === 'function') {
+            window.ham_7a_10_ve_bang_nhiem_vu_trac_nghiem();
+        }
+        if (typeof window.ham_7a_15_thong_ke_nhiem_vu_trac_nghiem === 'function' && maNv) {
+            await window.ham_7a_15_thong_ke_nhiem_vu_trac_nghiem(maNv, tenNv);
+        }
+        return true;
+    } catch (err) {
+        const msg = err?.message || JSON.stringify(err) || String(err);
+        console.error('[7a_22 XOA LOI]', err);
+        if (typeof Swal !== 'undefined') await Swal.fire({ icon: 'error', title: 'Lỗi xóa bài', text: msg });
+        else alert('❌ Lỗi xóa bài: ' + msg);
+        return false;
+    }
+};
+
+
+
+
+
+
+
 window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (indexHocSinh, maCauScroll) {
     Swal.fire({
         title: 'Đang tải dữ liệu bài làm...',
@@ -3778,19 +4446,54 @@ window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (
     });
 
     try {
-        const { maNhiemVu, mangDaLam } = window.DataThongKeHienTai;
-        const hs = mangDaLam[indexHocSinh];
+        const { maNhiemVu, mangDaLam } = window.DataThongKeHienTai || {};
+        const hs = (mangDaLam || [])[indexHocSinh];
+        if (!hs) throw new Error('Không tìm thấy dữ liệu học sinh.');
 
-        // 1. Kéo nhiệm vụ và mã học liệu
-        const { data: nvData, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
+        const { data: nvRows, error: errNV } = await _supabase
+            .from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).limit(1);
         if (errNV) throw errNV;
+        const nvData = nvRows?.[0];
+        if (!nvData) throw new Error('Không tìm thấy nhiệm vụ.');
 
-        const { data: hlData, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('*').eq('ma_hoc_lieu', nvData.ma_hoc_lieu).single();
+        let chiTiet = [];
+        try { chiTiet = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []); } catch (e) { chiTiet = []; }
+        const metaOmr = Array.isArray(chiTiet)
+            ? (chiTiet.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || null)
+            : null;
+
+        if (!nvData.ma_hoc_lieu || metaOmr) {
+            const infoOmr = typeof window.ham_26_12_lay_thong_tin_anh_omr === 'function'
+                ? await window.ham_26_12_lay_thong_tin_anh_omr({ maNhiemVu, uidHocSinh: hs.uid, idKetQua: hs.idKQ })
+                : { isOmr: true, anhGocUrl: metaOmr?.anh_goc_path || '', anhChamUrl: metaOmr?.anh_cham_path || '', sbd: metaOmr?.sbd || '', maDe: metaOmr?.ma_de || '', chiTietText: metaOmr?.chi_tiet_text || '' };
+
+            Swal.close();
+            ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(
+                { tong_diem: hs.diem, chi_tiet_lam_bai: [] },
+                [],
+                nvData,
+                '',
+                true,
+                false,
+                {
+                    laBaiOmr: true,
+                    anhGocUrl: infoOmr.anhGocUrl || metaOmr?.anh_goc_path || '',
+                    anhChamUrl: infoOmr.anhChamUrl || metaOmr?.anh_cham_path || '',
+                    chiTietText: infoOmr.chiTietText || metaOmr?.chi_tiet_text || '',
+                    maDe: infoOmr.maDe || metaOmr?.ma_de || '',
+                    sbd: infoOmr.sbd || metaOmr?.sbd || '',
+                    urlFileGiai: null
+                }
+            );
+            return;
+        }
+
+        const { data: hlRows, error: errHL } = await _supabase
+            .from('hoc_lieu_trac_nghiem').select('*').eq('ma_hoc_lieu', nvData.ma_hoc_lieu).limit(1);
         if (errHL) throw errHL;
+        const hlData = hlRows?.[0];
+        if (!hlData) throw new Error('Không tìm thấy học liệu.');
 
-        // ==============================================================
-        // 2. TẢI FILE ĐỀ THI TỪ GITHUB (Sao chép logic 1:1 từ Học Sinh)
-        // ==============================================================
         let urlFileGitHub = hlData.url_github;
         if (!urlFileGitHub) {
             let maDeGoc = nvData.ma_hoc_lieu;
@@ -3802,9 +4505,6 @@ window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (
         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
         const dataGitHub = await resDe.json();
 
-        // ==============================================================
-        // 3. TẢI FILE GIẢI BÓNG MA (Luôn tải đối với Quyền Giáo Viên)
-        // ==============================================================
         let dataGiaiGop = null;
         if (hlData.url_file_giai) {
             try {
@@ -3813,50 +4513,25 @@ window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (
             } catch (e) { console.error("Không tải được file bóng ma", e); }
         }
 
-        // ==============================================================
-        // 4. RÁP BẢN ĐỒ VÀ BƠM NỘI DUNG VÀO KHUNG XƯƠNG SUPABASE
-        // ==============================================================
         let dsKhungXuong = hlData.danh_sach_cau_hoi;
         if (typeof dsKhungXuong === 'string') dsKhungXuong = JSON.parse(dsKhungXuong);
 
         const deThiHoanChinh = (dsKhungXuong || []).map(mapItem => {
             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
-
             let htmlLoiGiaiChiTiet = null;
             if (dataGiaiGop) {
                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
                 if (matchGiai) htmlLoiGiaiChiTiet = matchGiai.loiGiaiHtml;
             }
-
-            return {
-                ...mapItem,
-                ...noiDung,
-                // Quyền Giáo viên: Không cần tẩy trắng dap_an
-                dap_an: mapItem.dap_an,
-                loiGiaiHtml: htmlLoiGiaiChiTiet
-            };
+            return { ...mapItem, ...noiDung, dap_an: mapItem.dap_an, loiGiaiHtml: htmlLoiGiaiChiTiet };
         });
 
         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
-
-        // ==============================================================
-        // 5. MÔ PHỎNG DỮ LIỆU BÀI LÀM VÀ MỞ FULL-SCREEN
-        // ==============================================================
-        let chiTiet = typeof hs.chiTietCau === 'string' ? JSON.parse(hs.chiTietCau) : (hs.chiTietCau || []);
-
-        let ketQuaMock = {
-            tong_diem: hs.diem,
-            chi_tiet_lam_bai: chiTiet
-        };
+        const chiTietSach = Array.isArray(chiTiet) ? chiTiet.filter(x => !(x && x._omr_meta === true)) : [];
 
         Swal.close();
+        ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem({ tong_diem: hs.diem, chi_tiet_lam_bai: chiTietSach }, deThiHoanChinh, nvData, baseUrlHinhAnh, true, true);
 
-        // Ép cờ choPhepXemDapAn = true và choPhepXemLoiGiai = true đối với GV
-        ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQuaMock, deThiHoanChinh, nvData, baseUrlHinhAnh, true, true);
-
-        // ==============================================================
-        // 6. TÍNH NĂNG AUTO-SCROLL THÔNG MINH
-        // ==============================================================
         if (maCauScroll) {
             setTimeout(() => {
                 const theCauHoi = document.getElementById('review-cau-' + maCauScroll);
@@ -3865,7 +4540,6 @@ window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (
                     theCauHoi.style.transition = "all 0.5s ease-in-out";
                     theCauHoi.style.boxShadow = "0 0 15px 3px rgba(220, 53, 69, 0.6)";
                     theCauHoi.style.transform = "scale(1.02)";
-
                     setTimeout(() => {
                         theCauHoi.style.boxShadow = "0 4px 8px rgba(0,0,0,0.05)";
                         theCauHoi.style.transform = "scale(1)";
@@ -3873,7 +4547,6 @@ window.ham_7a_23_gv_mo_giao_dien_xem_lai_chi_tiet_trac_nghiem = async function (
                 }
             }, 600);
         }
-
     } catch (error) {
         Swal.fire('Lỗi', 'Không thể mở bài thi: ' + error.message, 'error');
     }
@@ -4108,3 +4781,429 @@ window.ham_16_7_luu_tam_thu_cong = async function (btnElement) {
         btnElement.disabled = false;
     }
 };
+
+
+
+
+window.ham_7a_22_omr_nhan_dien_bai = function (hs, maNhiemVu) {
+    let rawChiTiet = [];
+    try {
+        rawChiTiet = typeof hs?.chiTietCau === 'string'
+            ? JSON.parse(hs.chiTietCau)
+            : (hs?.chiTietCau || []);
+    } catch (_) {
+        rawChiTiet = [];
+    }
+
+    const metaOmr = Array.isArray(rawChiTiet)
+        ? (rawChiTiet.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || null)
+        : null;
+
+    const cauThuong = Array.isArray(rawChiTiet)
+        ? rawChiTiet.filter(x => !(x && x._omr_meta === true))
+        : [];
+
+    const thoiGianStr = String(hs?.thoiGianLamBai || '');
+    const isOmr = Boolean(
+        metaOmr ||
+        String(maNhiemVu || '').startsWith('NV_OMR_') ||
+        thoiGianStr === 'Quét OMR' ||
+        thoiGianStr.includes('OMR')
+    );
+
+    return {
+        isOmr,
+        metaOmr,
+        cauThuong,
+        anhGoc: String(metaOmr?.anh_goc_path || '').trim(),
+        anhCham: String(metaOmr?.anh_cham_path || '').trim(),
+        chiTietText: metaOmr?.chi_tiet_text || thoiGianStr || '',
+        maDe: metaOmr?.ma_de || '',
+        sbd: metaOmr?.sbd || ''
+    };
+};
+
+// window.ham_7a_22_omr_mo_anh_trong_popup = function (loai) {
+//     const media = window._omrSoiBaiMedia || {};
+//     const rawUrl = loai === 'cham' ? media.cham : media.goc;
+//     const label = loai === 'cham' ? '🧾 Ảnh chấm chi tiết' : '🖼️ Ảnh gốc';
+
+//     const popup = document.querySelector('.swal2-popup');
+//     const khung = document.getElementById('khung_anh_omr_trong_popup');
+//     const tieuDe = document.getElementById('tieu_de_anh_omr_popup');
+//     const linkTabMoi = document.getElementById('link_anh_omr_tab_moi');
+//     const noiDung = document.getElementById('noi_dung_anh_omr_popup');
+//     const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+//     const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+//     if (!khung || !noiDung) return;
+
+//     if (popup) {
+//         popup.style.maxWidth = '96vw';
+//         popup.style.width = '1060px';
+//     }
+//     if (khungMaTran) khungMaTran.style.display = 'none';
+//     if (btnThuGon) btnThuGon.style.display = 'inline-block';
+
+//     khung.style.display = 'block';
+//     if (tieuDe) tieuDe.textContent = label;
+
+//     if (!rawUrl) {
+//         if (linkTabMoi) linkTabMoi.style.display = 'none';
+//         noiDung.innerHTML = `<div style="color:#fde047; padding:24px; font-size:13px;">Chưa có ${label.toLowerCase()} trên hệ thống.</div>`;
+//         return;
+//     }
+
+//     const viewUrl = typeof window.ham_26_12_chuan_hoa_url_anh_omr === 'function'
+//         ? window.ham_26_12_chuan_hoa_url_anh_omr(rawUrl)
+//         : rawUrl;
+
+//     if (linkTabMoi) {
+//         linkTabMoi.href = rawUrl;
+//         linkTabMoi.style.display = 'inline';
+//     }
+
+//     noiDung.innerHTML = `
+//         <img src="${viewUrl}" alt="${label}"
+//              style="max-width:100%; height:auto; display:block; margin:0 auto; border-radius:4px;"
+//              onerror="this.replaceWith(Object.assign(document.createElement('div'), { innerHTML: '⚠️ Không nhúng được trực tiếp ảnh này. Hãy bấm <b>Mở tab mới</b> ở góc trên.', style: 'color:#fde047;padding:24px;font-size:13px;' }))">
+//     `;
+// };
+
+
+
+// window.ham_7a_22_omr_mo_anh_trong_popup = function (loai) {
+//     const media = window._omrSoiBaiMedia || {};
+//     const rawUrl = loai === 'cham' ? media.cham : media.goc;
+//     const label = loai === 'cham' ? '🧾 Ảnh chấm chi tiết' : '🖼️ Ảnh gốc';
+
+//     const khung = document.getElementById('khung_anh_omr_trong_popup');
+//     const tieuDe = document.getElementById('tieu_de_anh_omr_popup');
+//     const linkTabMoi = document.getElementById('link_anh_omr_tab_moi');
+//     const noiDung = document.getElementById('noi_dung_anh_omr_popup');
+//     const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+//     const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+//     if (!khung || !noiDung) return;
+
+//     // ĐỒNG BỘ BƯỚC 3: Tự bung to popup qua hàm chung (đồng bộ luôn trạng thái nút ⛶ / 🗗)
+//     if (typeof window.ham_7a_22_ap_dung_kich_thuoc_popup === 'function') {
+//         window.ham_7a_22_ap_dung_kich_thuoc_popup(true);
+//     }
+
+//     if (khungMaTran) khungMaTran.style.display = 'none';
+//     if (btnThuGon) btnThuGon.style.display = 'inline-block';
+
+//     khung.style.display = 'block';
+//     if (tieuDe) tieuDe.textContent = label;
+
+//     if (!rawUrl) {
+//         if (linkTabMoi) linkTabMoi.style.display = 'none';
+//         noiDung.innerHTML = `<div style="color:#fde047; padding:24px; font-size:13px;">Chưa có ${label.toLowerCase()} trên hệ thống.</div>`;
+//         return;
+//     }
+
+//     const viewUrl = typeof window.ham_26_12_chuan_hoa_url_anh_omr === 'function'
+//         ? window.ham_26_12_chuan_hoa_url_anh_omr(rawUrl)
+//         : rawUrl;
+
+//     if (linkTabMoi) {
+//         linkTabMoi.href = rawUrl;
+//         linkTabMoi.style.display = 'inline';
+//     }
+
+//     noiDung.innerHTML = `
+//         <img src="${viewUrl}" alt="${label}"
+//              style="max-width:100%; height:auto; display:block; margin:0 auto; border-radius:4px;"
+//              onerror="this.replaceWith(Object.assign(document.createElement('div'), { innerHTML: '⚠️ Không nhúng được trực tiếp ảnh này. Hãy bấm <b>Mở tab mới</b> ở góc trên.', style: 'color:#fde047;padding:24px;font-size:13px;' }))">
+//     `;
+// };
+
+
+
+window.ham_7a_22_omr_mo_anh_trong_popup = function (loai) {
+    const media = window._omrSoiBaiMedia || {};
+    const rawUrl = loai === 'cham' ? media.cham : media.goc;
+    const label = loai === 'cham' ? '🧾 Ảnh chấm chi tiết' : '🖼️ Ảnh gốc';
+
+    const khung = document.getElementById('khung_anh_omr_trong_popup');
+    const tieuDe = document.getElementById('tieu_de_anh_omr_popup');
+    const linkTabMoi = document.getElementById('link_anh_omr_tab_moi');
+    const noiDung = document.getElementById('noi_dung_anh_omr_popup');
+    const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+    const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+    if (!khung || !noiDung) return;
+
+    if (typeof window.ham_7a_22_set_popup_mode === 'function') {
+        window.ham_7a_22_set_popup_mode('max', '480px');
+    }
+    if (khungMaTran) khungMaTran.style.display = 'none';
+    if (btnThuGon) btnThuGon.style.display = 'inline-block';
+
+    khung.style.display = 'block';
+    if (tieuDe) tieuDe.textContent = label;
+
+    if (!rawUrl) {
+        if (linkTabMoi) linkTabMoi.style.display = 'none';
+        noiDung.innerHTML = `<div style="color:#fde047; padding:24px; font-size:13px;">Chưa có ${label.toLowerCase()} trên hệ thống.</div>`;
+        return;
+    }
+
+    const viewUrl = typeof window.ham_26_12_chuan_hoa_url_anh_omr === 'function'
+        ? window.ham_26_12_chuan_hoa_url_anh_omr(rawUrl)
+        : rawUrl;
+
+    if (linkTabMoi) {
+        linkTabMoi.href = rawUrl;
+        linkTabMoi.style.display = 'inline';
+    }
+
+    noiDung.innerHTML = `
+        <img src="${viewUrl}" alt="${label}"
+             style="max-width:100%; height:auto; display:block; margin:0 auto; border-radius:4px;"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'), { innerHTML: '⚠️ Không nhúng được trực tiếp ảnh này. Hãy bấm <b>Mở tab mới</b> ở góc trên.', style: 'color:#fde047;padding:24px;font-size:13px;' }))">
+    `;
+};
+
+
+
+
+
+
+// window.ham_7a_22_omr_dong_anh_trong_popup = function () {
+//     const popup = document.querySelector('.swal2-popup');
+//     const khung = document.getElementById('khung_anh_omr_trong_popup');
+//     const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+//     const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+//     if (khung) khung.style.display = 'none';
+//     if (btnThuGon) btnThuGon.style.display = 'none';
+//     if (khungMaTran) khungMaTran.style.display = 'block';
+//     if (popup) {
+//         popup.style.maxWidth = '';
+//         popup.style.width = '480px';
+//     }
+// };
+
+
+// window.ham_7a_22_omr_dong_anh_trong_popup = function () {
+//     const khung = document.getElementById('khung_anh_omr_trong_popup');
+//     const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+//     const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+//     if (khung) khung.style.display = 'none';
+//     if (btnThuGon) btnThuGon.style.display = 'none';
+//     if (khungMaTran) khungMaTran.style.display = 'block';
+
+//     // ĐỒNG BỘ BƯỚC 3: Thu gọn popup về 480px và bật lại nút ⛶
+//     if (typeof window.ham_7a_22_ap_dung_kich_thuoc_popup === 'function') {
+//         window.ham_7a_22_ap_dung_kich_thuoc_popup(false, '480px');
+//     }
+// };
+
+
+
+window.ham_7a_22_omr_dong_anh_trong_popup = function () {
+    const khung = document.getElementById('khung_anh_omr_trong_popup');
+    const btnThuGon = document.getElementById('btn_thu_gon_anh_omr');
+    const khungMaTran = document.getElementById('khung_ma_tran_cau_omr');
+
+    if (khung) khung.style.display = 'none';
+    if (btnThuGon) btnThuGon.style.display = 'none';
+    if (khungMaTran) khungMaTran.style.display = 'block';
+
+    if (typeof window.ham_7a_22_set_popup_mode === 'function') {
+        window.ham_7a_22_set_popup_mode('normal', '480px');
+    }
+};
+
+
+
+
+window.ham_7a_22_omr_render_html = function (hs, omrInfo) {
+    window._omrSoiBaiMedia = {
+        goc: omrInfo.anhGoc,
+        cham: omrInfo.anhCham
+    };
+
+    const diemHienThi = (hs.diem !== undefined && hs.diem !== null && hs.diem !== '')
+        ? Number(hs.diem).toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+        : '-';
+
+    const thongTinPhu = [
+        omrInfo.sbd ? `SBD: ${omrInfo.sbd}` : '',
+        omrInfo.maDe ? `Mã đề: ${omrInfo.maDe}` : '',
+        omrInfo.chiTietText || ''
+    ].filter(Boolean).join(' | ');
+
+    const gocStyle = omrInfo.anhGoc ? 'cursor:pointer;' : 'opacity:0.5;cursor:not-allowed;';
+    const chamStyle = omrInfo.anhCham ? 'cursor:pointer;' : 'opacity:0.5;cursor:not-allowed;';
+
+    return `
+        <div style="text-align: left; background: white;">
+            <div style="background: #ebf8ff; border: 1px solid #bee3f8; padding: 10px 15px; border-radius: 8px; margin-bottom: 12px;">
+                <div style="font-size: 16px; color: #c0392b; font-weight: 900;">⭐ Điểm số: ${diemHienThi} điểm</div>
+                ${thongTinPhu ? `<div style="font-size: 11px; color: #334155; font-weight: 600; margin-top: 3px;">${thongTinPhu}</div>` : ''}
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <button type="button" ${omrInfo.anhGoc ? '' : 'disabled'}
+                    onclick="window.ham_7a_22_omr_mo_anh_trong_popup('goc')"
+                    style="flex:1; min-width:140px; padding:8px 10px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; ${gocStyle}">
+                    🖼️ Xem ảnh gốc
+                </button>
+                <button type="button" ${omrInfo.anhCham ? '' : 'disabled'}
+                    onclick="window.ham_7a_22_omr_mo_anh_trong_popup('cham')"
+                    style="flex:1; min-width:140px; padding:8px 10px; background:#16a34a; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; ${chamStyle}">
+                    🧾 Xem ảnh chấm chi tiết
+                </button>
+                <button id="btn_thu_gon_anh_omr" type="button" onclick="window.ham_7a_22_omr_dong_anh_trong_popup()"
+                    style="display:none; padding:8px 12px; background:#64748b; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer;">
+                    ↙️ Thu gọn
+                </button>
+            </div>
+
+            <div id="khung_anh_omr_trong_popup" style="display:none; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; background:#0f172a; padding:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; color:#e2e8f0; font-size:12px; font-weight:700; margin-bottom:6px;">
+                    <span id="tieu_de_anh_omr_popup">Ảnh phiếu</span>
+                    <a id="link_anh_omr_tab_moi" href="#" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none;">↗️ Mở tab mới</a>
+                </div>
+                <div id="noi_dung_anh_omr_popup" style="max-height:68vh; overflow:auto; text-align:center;"></div>
+            </div>
+
+            <div id="khung_ma_tran_cau_omr" style="font-size:12px; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px; padding:10px; text-align:center;">
+                Bấm <b>Xem ảnh gốc</b> hoặc <b>Xem ảnh chấm chi tiết</b> để mở rộng và xem phiếu ngay tại đây.
+            </div>
+        </div>
+    `;
+};
+
+
+
+
+
+window._omrPopupViewState = window._omrPopupViewState || {
+    mode: 'normal', // 'normal' | 'max' | 'fullscreen'
+    baseWidth: '480px'
+};
+
+window.ham_7a_22_set_popup_mode = async function (mode, baseWidth = null) {
+    const popup = document.querySelector('.swal2-popup');
+    const container = document.querySelector('.swal2-container');
+    if (!popup) return;
+
+    if (baseWidth) window._omrPopupViewState.baseWidth = baseWidth;
+    const wDefault = window._omrPopupViewState.baseWidth || '480px';
+
+    // Thoát Fullscreen API nếu đang bật mà chuyển sang normal/max
+    if (mode !== 'fullscreen' && document.fullscreenElement) {
+        try { await document.exitFullscreen(); } catch (_) { }
+    }
+
+    if (mode === 'fullscreen') {
+        window._omrPopupViewState.mode = 'fullscreen';
+        popup.style.width = '100vw';
+        popup.style.maxWidth = '100vw';
+        popup.style.height = '100vh';
+        popup.style.maxHeight = '100vh';
+        popup.style.borderRadius = '0';
+        if (popup.requestFullscreen) {
+            try { await popup.requestFullscreen(); } catch (_) { }
+        }
+    } else if (mode === 'max') {
+        window._omrPopupViewState.mode = 'max';
+        if (container) container.style.padding = '10px';
+        popup.style.width = '96vw';
+        popup.style.maxWidth = '96vw';
+        popup.style.height = '92vh';
+        popup.style.maxHeight = '92vh';
+        popup.style.borderRadius = '10px';
+    } else {
+        window._omrPopupViewState.mode = 'normal';
+        if (container) container.style.padding = '';
+        popup.style.width = wDefault;
+        popup.style.maxWidth = '92vw';
+        popup.style.height = 'auto';
+        popup.style.maxHeight = '90vh';
+        popup.style.borderRadius = '10px';
+    }
+
+    const htmlCont = popup.querySelector('.swal2-html-container');
+    if (htmlCont) {
+        htmlCont.style.maxHeight = (mode === 'normal') ? '68vh' : 'calc(100vh - 150px)';
+        htmlCont.style.overflow = 'auto';
+    }
+    const imgBox = document.getElementById('noi_dung_anh_omr_popup');
+    if (imgBox) {
+        imgBox.style.maxHeight = (mode === 'fullscreen') ? '82vh' : (mode === 'max' ? '74vh' : '62vh');
+    }
+};
+
+// window.ham_7a_22_thanh_dieu_khien_cua_so = function (baseWidth = '480px') {
+//     return `
+//         <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:8px;">
+//             <button type="button" onclick="window.ham_7a_22_set_popup_mode('normal','${baseWidth}')"
+//                 style="padding:4px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0f172a; font-size:12px; font-weight:700; cursor:pointer;">
+//                 🗕 Thu nhỏ
+//             </button>
+//             <button type="button" onclick="window.ham_7a_22_set_popup_mode('max','${baseWidth}')"
+//                 style="padding:4px 10px; border:1px solid #93c5fd; border-radius:6px; background:#eff6ff; color:#1d4ed8; font-size:12px; font-weight:700; cursor:pointer;">
+//                 🗖 Phóng to
+//             </button>
+//             <button type="button" onclick="window.ham_7a_22_set_popup_mode('fullscreen','${baseWidth}')"
+//                 style="padding:4px 10px; border:none; border-radius:6px; background:#0f172a; color:#fff; font-size:12px; font-weight:700; cursor:pointer;">
+//                 ⛶ Full màn hình
+//             </button>
+//         </div>
+//     `;
+// };
+
+
+
+window.ham_7a_22_thanh_dieu_khien_cua_so = function (baseWidth = '480px') {
+    return `
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:8px;">
+            <button type="button" onclick="window.ham_7a_22_set_popup_mode('normal','${baseWidth}')"
+                style="padding:4px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0f172a; font-size:12px; font-weight:700; cursor:pointer;">
+                🗕 Thu nhỏ
+            </button>
+            <button type="button" onclick="window.ham_7a_22_set_popup_mode('max','${baseWidth}')"
+                style="padding:4px 10px; border:1px solid #93c5fd; border-radius:6px; background:#eff6ff; color:#1d4ed8; font-size:12px; font-weight:700; cursor:pointer;">
+                🗖 Phóng to
+            </button>
+            <button type="button" onclick="window.ham_7a_22_set_popup_mode('fullscreen','${baseWidth}')"
+                style="padding:4px 10px; border:none; border-radius:6px; background:#0f172a; color:#fff; font-size:12px; font-weight:700; cursor:pointer;">
+                ⛶ Full màn hình
+            </button>
+            <button type="button" title="Đóng và quay lại danh sách"
+                onclick="window.ham_7a_22_dong_va_quay_lai_danh_sach()"
+                style="padding:4px 10px; border:1px solid #fca5a5; border-radius:6px; background:#fef2f2; color:#dc2626; font-size:12px; font-weight:800; cursor:pointer;">
+                ✕
+            </button>
+        </div>
+    `;
+};
+
+
+
+window.ham_7a_22_dong_va_quay_lai_danh_sach = async function () {
+    window._omrQuayLaiDanhSachFlag = true;
+    if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch (_) { }
+    }
+    if (typeof Swal !== 'undefined') {
+        Swal.close();
+    }
+    if (typeof window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem === 'function') {
+        window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+    }
+    setTimeout(() => { window._omrQuayLaiDanhSachFlag = false; }, 100);
+};
+
+
+
+
+
+
+

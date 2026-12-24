@@ -1,335 +1,7 @@
 ﻿
-// =====================================================================
-// Hàm 8.2: Load Nhiệm vụ Đa năng (Trắc Nghiệm / Tự Luận / Xem Bài / Khảo Sát)
-// =====================================================================
-// window.ham_8_2a_tab_nhiem_vu_bat_buoc_trac_nghiem() = async function(loaiTab = 'TRAC_NGHIEM') {
-//     const vungLamViec = document.getElementById('vung-lam-viec-hoc-sinh');
-//     vungLamViec.innerHTML = `<div style="text-align: center; padding: 40px;"><h3 style="color:#28a745;">⏳ Đang tải dữ liệu phân hệ ${loaiTab}...</h3></div>`;
-
-//     try {
-//         let dsLop = GocHocSinhState.danh_sach_ma_lop || [];
-//         if (dsLop.length === 0) dsLop = ["#KHONG_CO_LOP#"];
-
-//         const orQuery = dsLop.map(ma => {
-//             const giaTriJson = JSON.stringify([ma]);
-//             const giaTriSafe = giaTriJson.replace(/"/g, '\\"');
-//             return `danh_sach_lop.cs."${giaTriSafe}"`;
-//         }).join(',');
-
-//         try {
-//             const { data: dsNV, error: errNV } = await _supabase
-//                 .from('nhiem_vu')
-//                 .select('*')
-//                 .eq('trang_thai', 1)
-//                 .or(orQuery)
-//                 .order('ngay_tao', { ascending: false });
-
-//             if (errNV) throw errNV;
-//             GocHocSinhState.danhSachNhiemVu = dsNV || [];
-//         } catch (error) { console.error("Lỗi lấy NV:", error); }
-
-//         let demSoLuotLam = {};
-//         let ketQuaGanNhat = {};
-
-//         try {
-//             const { data: hsData } = await _supabase
-//                 .from('hoc_sinh')
-//                 .select('tien_do_lam_bai')
-//                 .eq('uid', GocHocSinhState.uid)
-//                 .single();
-
-//             if (hsData && hsData.tien_do_lam_bai) {
-//                 demSoLuotLam = typeof hsData.tien_do_lam_bai === 'string'
-//                     ? JSON.parse(hsData.tien_do_lam_bai)
-//                     : hsData.tien_do_lam_bai;
-//             }
-
-//             const { data: dsKQ } = await _supabase
-//                 .from('ket_qua_thi')
-//                 .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv')
-//                 // HOẶC NẾU MUỐN NHANH, THẦY CÓ THỂ LẤY TẤT CẢ CÁC CỘT BẰNG DẤU *:
-// //.select('*')
-// .eq('uid_hoc_sinh', GocHocSinhState.uid)
-//                 .order('thoi_gian_nop', { ascending: true });
-
-//             if (dsKQ) {
-//                 dsKQ.forEach(kq => {
-//                     ketQuaGanNhat[kq.ma_nhiem_vu] = {
-//                         id: kq.id, diem: kq.tong_diem, thoi_gian_nop: kq.thoi_gian_nop, nhan_xet_gv: kq.nhan_xet_gv
-//                     };
-//                 });
-//             }
-//         } catch (e) { console.error("Lỗi lấy điểm:", e); }
-
-//         let tuDienLop = {};
-//         let tuDienGv = {};
-//         let tapUidGv = new Set();
-
-//         const { data: dataLop } = await _supabase.from('lop_hoc').select('ma_lop, ten_lop, uid_gv_tao').in('ma_lop', dsLop);
-//         if (dataLop) {
-//             dataLop.forEach(l => {
-//                 tuDienLop[l.ma_lop] = l.ten_lop;
-//                 if (l.uid_gv_tao) tapUidGv.add(l.uid_gv_tao);
-//             });
-//         }
-
-//         GocHocSinhState.danhSachNhiemVu.forEach(nv => {
-//             if (nv.uid_gv_tao) tapUidGv.add(nv.uid_gv_tao);
-//         });
-
-//         if (tapUidGv.size > 0) {
-//             const { data: dataGv } = await _supabase.from('hoc_sinh').select('uid, ten').in('uid', Array.from(tapUidGv));
-//             if (dataGv) { dataGv.forEach(gv => tuDienGv[gv.uid] = gv.ten); }
-//         }
-
-//         // 🌟 LỌC NHIỆM VỤ THEO TAB ĐANG CHỌN 
-//         const danhSachLocTheoTab = GocHocSinhState.danhSachNhiemVu.filter(nv => {
-//             const tenLoai = (nv.loai_nhiem_vu || "").toLowerCase();
-//             if (loaiTab === 'TRAC_NGHIEM') return tenLoai.includes('trắc nghiệm') || tenLoai.includes('làm đề');
-//             if (loaiTab === 'TU_LUAN') return tenLoai.includes('tự luận');
-//             if (loaiTab === 'DOC_BAI') return tenLoai.includes('bài giảng') || tenLoai.includes('đọc bài');
-//             if (loaiTab === 'KHAO_SAT') return tenLoai.includes('khảo sát');
-//             return true;
-//         });
-
-//         const now = new Date();
-//         let dsCanLam = [], dsLamLai = [], dsChuaLamKhoa = [], dsDaLamKhoa = [];
-//         const anToanThoiGian = (chuoiThoiGian) => chuoiThoiGian ? new Date(chuoiThoiGian) : null;
-
-//         // 🌟 SỬ DỤNG MẢNG ĐÃ LỌC
-//         danhSachLocTheoTab.forEach(nv => {
-//             const tDong = anToanThoiGian(nv.thoi_gian_dong);
-//             const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
-//             const gioiHanLuot = nv.so_luot_lam_bai || 0;
-
-//             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-//             const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
-
-//             // 🌟 1. ĐƯA KIỂM TRA ĐÃ CHẤM LÊN ĐÂY ĐỂ LÀM TIÊU CHÍ LỌC TAB
-//             const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
-//             const daBiKhoaCham = kqLatest && (kqLatest.trang_thai_cham === 1 || kqLatest.tong_diem !== null);
-
-//             // // ====================================================================
-//             // // 🌟 MỚI: TỰ LUẬN - LUÔN HIỆN NÚT XEM LẠI BÀI KHI ĐÃ CÓ BÀI NỘP
-//             // // ====================================================================
-//             // let htmlNutXemLaiBaiTuLuan = "";
-//             // if (loaiTab === 'TU_LUAN' && soLuotDaLam > 0 && kqLatest) {
-//             //     htmlNutXemLaiBaiTuLuan = `
-//             //         <button onclick="ham_8b_10_hs_xem_lai_bai_nop('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="width: 100%; padding: 11px; background: #6f42c1; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s;" onmouseover="this.style.background='#5a32a3'" onmouseout="this.style.background='#6f42c1'">
-//             //             👁️ XEM BÀI ĐÃ NỘP KHÁC
-//             //         </button>
-//             //     `;
-//             // }
 
 
-//             // 🌟 2. THÊM ĐIỀU KIỆN "daBiKhoaCham" VÀO CHỖ NÀY
-//             if (daBiKhoaCham || daQuaHan || daHetLuot) {
-//                 if (soLuotDaLam > 0) dsDaLamKhoa.push(nv); else dsChuaLamKhoa.push(nv);
-//             } else {
-//                 if (soLuotDaLam > 0) dsLamLai.push(nv); else dsCanLam.push(nv);
-//             }
-//         });
-
-//         const tinhKhoangCachThoiGian = (targetDate) => {
-//             if (!targetDate) return "";
-//             const diff = targetDate.getTime() - now.getTime();
-//             const absDiff = Math.abs(diff);
-//             const d = Math.floor(absDiff / (1000 * 60 * 60 * 24));
-//             const h = Math.floor((absDiff / (1000 * 60 * 60)) % 24);
-//             const m = Math.floor((absDiff / (1000 * 60)) % 60);
-//             let str = "";
-//             if (d > 0) str += `${d} ngày `;
-//             if (h > 0) str += `${h} giờ `;
-//             if (m > 0 && d === 0) str += `${m} phút`;
-//             if (str === "") str = "vài giây";
-//             return diff > 0 ? `(Còn ${str})` : `(Đã đóng ${str} trước)`;
-//         };
-
-//         const renderCard = (nv, dinhDangTab) => {
-//             const tMo = anToanThoiGian(nv.thoi_gian_mo);
-//             const tDong = anToanThoiGian(nv.thoi_gian_dong);
-//             const opts = { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
-//             const fTime = (d) => d ? d.toLocaleString('vi-VN', opts) : "Không quy định";
-
-//             let tenLopHienThi = "Không xác định";
-//             let chuoiMangLopGoc = "[]"; 
-//             try {
-//                 const mangLopCuaNV = typeof nv.danh_sach_lop === 'string' ? JSON.parse(nv.danh_sach_lop) : (nv.danh_sach_lop || []);
-//                 chuoiMangLopGoc = JSON.stringify(mangLopCuaNV);
-//                 const cacLopKhop = mangLopCuaNV.filter(m => dsLop.includes(m)).map(m => tuDienLop[m] || m);
-//                 if (cacLopKhop.length > 0) tenLopHienThi = cacLopKhop.join(', ');
-//             } catch (e) { }
-
-//             const tenGV = tuDienGv[nv.uid_gv_tao] || "Thầy/Cô";
-//             const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
-//             const gioiHanLuot = nv.so_luot_lam_bai || 0;
-//             const textLuotChoPhep = gioiHanLuot === 0 ? "Vô hạn" : gioiHanLuot;
-
-//             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-//             const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
-
-//             let mauVien = "#28a745", textBadgeTrangThai = "";
-//             if (dinhDangTab === 'CHUA_LAM_KHOA') { mauVien = "#7f8c8d"; textBadgeTrangThai = "⬛ CHƯA LÀM (QUÁ HẠN)"; }
-//             else if (dinhDangTab === 'DA_LAM_KHOA') { mauVien = "#e74c3c"; textBadgeTrangThai = "🟥 ĐÃ LÀM (ĐÃ KHÓA)"; }
-//             else if (dinhDangTab === 'LAM_LAI') { mauVien = "#00b4d8"; textBadgeTrangThai = "🟨 ĐÃ LÀM (CÒN LƯỢT)"; }
-//             else { mauVien = "#28a745"; textBadgeTrangThai = "🟩 CHƯA LÀM (MỚI)"; }
-
-//             const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
-
-//             // 🌟 KIỂM TRA BÀI ĐÃ BỊ KHÓA CHẤM CHƯA
-//             const daBiKhoaCham = kqLatest && (kqLatest.trang_thai_cham === 1 || kqLatest.tong_diem !== null);
-
-
-//             // 🌟 ĐẶT Ở ĐÂY: Khai báo tường minh ở ngoài để các tab khác luôn đọc được chuỗi rỗng thay vì bị lỗi "not defined"
-//             let htmlNutXemLaiBaiTuLuan = "";
-
-//             // Nếu đúng là tab Tự luận và học sinh đã nộp bài ít nhất 1 lần thì mới dựng nút
-//             if (loaiTab === 'TU_LUAN' && soLuotDaLam > 0 && kqLatest) {
-//                 htmlNutXemLaiBaiTuLuan = `
-//                     <button onclick="ham_8b_10_hs_xem_lai_bai_nop('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="width: 100%; padding: 11px; background: #6f42c1; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s;" onmouseover="this.style.background='#5a32a3'" onmouseout="this.style.background='#6f42c1'">
-//                         👁️ XEM BÀI ĐÃ NỘP
-//                     </button>
-//                 `;
-//             }
-
-
-//             let htmlKetQua = "";
-//             if (soLuotDaLam > 0 && kqLatest) {
-                
-//                 // 🌟 BỔ SUNG: XỬ LÝ LỜI PHÊ CỦA GIÁO VIÊN
-//                 let htmlLoiPhe = "";
-//                 if (kqLatest.nhan_xet_gv && kqLatest.nhan_xet_gv.trim() !== "") {
-//                     htmlLoiPhe = `
-//                         <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fad7a1;">
-//                             <div style="font-size: 11px; color: #856404; font-weight: bold; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;">
-//                                 📝 LỜI PHÊ CỦA GV:
-//                             </div>
-//                             <div style="color: #555; font-size: 13px; font-style: italic; line-height: 1.4;">
-//                                 "${kqLatest.nhan_xet_gv.replace(/\n/g, '<br>')}"
-//                             </div>
-//                         </div>
-//                     `;
-//                 }
-
-//                 htmlKetQua = `
-//                     <div style="background: #fffdf5; border: 1px dashed #f39c12; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-//                         <div style="display: flex; justify-content: space-between; align-items: center;">
-//                             <div>
-//                                 <div style="font-size: 10px; color: #d35400; font-weight: bold;">⭐ ĐIỂM SỐ ĐÃ ĐẠT:</div>
-//                                 <div style="color: #c0392b; font-size: 20px; font-weight: 900;">${kqLatest.diem !== undefined ? kqLatest.diem : (kqLatest.tong_diem || '-')} <span style="font-size: 11px; font-weight: normal; color: #666;">điểm</span></div>
-//                             </div>
-//                             <button onclick="ham_8a_13_xem_lai_ket_qua_trac_nghiem('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="padding: 5px 10px; background: white; color: #d35400; border: 1px solid #d35400; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">👁️ XEM GIẢI</button>
-//                         </div>
-                        
-//                         ${htmlLoiPhe}
-                        
-//                     </div>
-//                 `;
-//             }
-
-//             // 🌟 NÚT BẤM LINH HOẠT THEO LOẠI TAB (THAY ĐỔI Ở ĐÂY)
-//             let nutHanhDong = "";
-
-
-//             // 🌟 KHÓA CỨNG NẾU ĐÃ CHẤM
-//             if (daBiKhoaCham) {
-//                 nutHanhDong = `<button disabled style="width: 100%; padding: 11px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: not-allowed; opacity: 0.8;">
-//                     🔒 ĐÃ CHẤM (KHÓA NỘP LẠI)
-//                 </button>`;
-//             }
-//             else    if (dinhDangTab === 'CHUA_LAM_KHOA') {
-//                 const tenNhiemVuAnToan = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
-//                 nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${tenNhiemVuAnToan}', 'QUA_HAN')" style="width: 100%; padding: 11px; background: #7f8c8d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🙋 XIN NỘP QUÁ HẠN</button>`;
-//             } else if (dinhDangTab === 'DA_LAM_KHOA') {
-//                 const tenNhiemVuAnToan = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
-//                 let textNutXin = daHetLuot && !daQuaHan ? "🙋 XIN THÊM LƯỢT LÀM" : "🙋 XIN GỠ ĐIỂM QUÁ HẠN";
-//                 let maLoaiXin = daHetLuot && !daQuaHan ? "HET_LUOT" : "QUA_HAN";
-//                 nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${tenNhiemVuAnToan}', '${maLoaiXin}')" style="width: 100%; padding: 11px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${textNutXin}</button>`;
-//             } else if (dinhDangTab === 'LAM_LAI') {
-//                 let textBtn = "🔄 LÀM LẠI LẦN NỮA";
-//                 if (loaiTab === 'TU_LUAN') textBtn = "🔄 NỘP LẠI ẢNH KHÁC";
-//                 if (loaiTab === 'DOC_BAI') textBtn = "🔄 XEM LẠI BÀI";
-//                 nutHanhDong = `<button onclick="ham_3b_18_router_vao_lam_bai('${nv.ma_nhiem_vu}', '${loaiTab}')" style="width: 100%; padding: 11px; background: #00b4d8; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${textBtn}</button>`;
-//             } else {
-//                 let textBtn = "🚀 VÀO LÀM BÀI";
-//                 if (loaiTab === 'TU_LUAN') textBtn = "📷 MỞ CHỤP ẢNH TỰ LUẬN";
-//                 if (loaiTab === 'DOC_BAI') textBtn = "📺 VÀO XEM BÀI GIẢNG";
-//                 if (loaiTab === 'KHAO_SAT') textBtn = "📊 LÀM KHẢO SÁT";
-//                 nutHanhDong = `<button onclick="ham_3b_18_router_vao_lam_bai('${nv.ma_nhiem_vu}', '${loaiTab}')" style="width: 100%; padding: 11px; background: #28a745; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${textBtn}</button>`;
-//             }
-
-//             return `
-//                 <div class="card-nhiem-vu-hs" data-mangs-lop='${chuoiMangLopGoc}' style="background: white; border: 1px solid #e0e0e0; border-top: 4px solid ${mauVien}; border-radius: 10px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between;">
-//                     <div>
-//                         <div style="font-size: 11px; font-weight: bold; color: ${mauVien}; margin-bottom: 6px; text-transform: uppercase;">${textBadgeTrangThai}</div>
-//                         <h4 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 15px; line-height: 1.4;">${nv.ten_nhiem_vu}</h4>
-//                         <div style="background: #f8f9fa; border-radius: 6px; padding: 8px; margin-bottom: 10px; font-size: 12px; color: #666;">
-//                             <div>🏫 <b>Lớp:</b> ${tenLopHienThi}</div>
-//                             <div>👤 <b>Thầy/Cô:</b> ${tenGV}</div>
-//                         </div>
-//                         <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px;">
-//                             <span style="font-size: 11px; background: #e9ecef; color: #495057; padding: 2px 6px; border-radius:4px;">⏱️ ${nv.thoi_gian_lam_bai > 0 ? nv.thoi_gian_lam_bai + ' ph' : 'Tự do'}</span>
-//                             <span style="font-size: 11px; background: #e9ecef; color: #495057; padding: 2px 6px; border-radius:4px;">🔄 Lượt: ${soLuotDaLam}/${textLuotChoPhep}</span>
-//                         </div>
-//                         <div style="font-size: 11px; color: #7f8c8d; margin-bottom: 12px;">
-//                             <span style="color:#7f8c8d; font-weight:bold;">Hạn chót:</span> ${fTime(tDong)} <br>
-//                             <span style="color:#d35400; font-style:italic;">${tDong && !daQuaHan ? tinhKhoangCachThoiGian(tDong) : ""}</span>
-//                         </div>
-//                     </div>
-//                     <div>
-//                         ${htmlKetQua}
-//                         ${htmlNutXemLaiBaiTuLuan}
-//                         ${nutHanhDong}
-//                     </div>
-//                 </div>
-//             `;
-//         };
-
-//         // Giữ nguyên giao diện Tab Cần Làm/Làm Lại... của thầy
-//         vungLamViec.innerHTML = `
-//             <div id="thanh-loc-lop-goc-hoc-sing" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 8px; border: 1px dashed #ced4da; align-items: center;">
-//                 <span style="font-weight: bold; color: #495057; font-size: 13px;">🏫 Lớp đang xem:</span>
-//                 <button class="btn-loc-lop-cua-hs active" onclick="ham_8a_16_loc_card_theo_lop_trac_nghiem('TAT_CA', this)" style="padding: 5px 12px; background: #6f42c1; color: white; border: 1px solid #6f42c1; border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 12px; transition: 0.2s;">🌍 Tất cả các lớp</button>
-//                 <span id="cac-nut-lop-hs-loc" style="display: flex; gap: 8px; flex-wrap: wrap;"></span>
-//             </div>
-
-//             <div style="display: flex; border-bottom: 2px solid #dee2e6; margin-bottom: 20px; gap: 5px; background: #fff; padding: 5px 5px 0 5px; border-radius: 8px 8px 0 0; flex-wrap: wrap;">
-//                 <button id="btn-tab-can-lam" onclick="ham_3b_17_switch_sub_tab('CAN_LAM')" style="padding: 10px 16px; border: none; background: #28a745; color: white; font-weight: bold; font-size: 13px; border-radius: 6px 6px 0 0; cursor: pointer; transition: 0.2s;">🎯 CẦN LÀM (${dsCanLam.length})</button>
-//                 <button id="btn-tab-lam-lai" onclick="ham_3b_17_switch_sub_tab('LAM_LAI')" style="padding: 10px 16px; border: none; background: transparent; color: #495057; font-weight: bold; font-size: 13px; border-radius: 6px 6px 0 0; cursor: pointer; transition: 0.2s;">🔄 ĐÃ LÀM (CÒN LƯỢT) (${dsLamLai.length})</button>
-//                 <button id="btn-tab-chua-lam-khoa" onclick="ham_3b_17_switch_sub_tab('CHUA_LAM_KHOA')" style="padding: 10px 16px; border: none; background: transparent; color: #495057; font-weight: bold; font-size: 13px; border-radius: 6px 6px 0 0; cursor: pointer; transition: 0.2s;">⬛ CHƯA LÀM (ĐÃ KHÓA) (${dsChuaLamKhoa.length})</button>
-//                 <button id="btn-tab-da-lam-khoa" onclick="ham_3b_17_switch_sub_tab('DA_LAM_KHOA')" style="padding: 10px 16px; border: none; background: transparent; color: #495057; font-weight: bold; font-size: 13px; border-radius: 6px 6px 0 0; cursor: pointer; transition: 0.2s;">🟥 ĐÃ LÀM (ĐÃ KHÓA) (${dsDaLamKhoa.length})</button>
-//             </div>
-
-//             <div id="vung-chua-cards-nhiem-vu" style="min-height: 200px;"></div>
-//         `;
-
-//         const khungNutLopCuaHs = document.getElementById('cac-nut-lop-hs-loc');
-//         if (khungNutLopCuaHs && dataLop) {
-//             let htmlNutLop = '';
-//             dataLop.forEach(l => {
-//                 htmlNutLop += `<button class="btn-loc-lop-cua-hs" onclick="ham_8a_16_loc_card_theo_lop_trac_nghiem('${l.ma_lop}', this)" style="padding: 5px 12px; background: white; color: #495057; border: 1px solid #ced4da; border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 12px; transition: 0.2s;" onmouseover="this.style.background='#f1f3f4'" onmouseout="if(!this.classList.contains('active')) this.style.background='white'">🏫 ${l.ten_lop}</button>`;
-//             });
-//             khungNutLopCuaHs.innerHTML = htmlNutLop;
-//         }
-
-//         window.MaLopDangLocHienTai = 'TAT_CA';
-
-//         window.CachedCardsCanLamHtml = dsCanLam.length === 0 ? '<div style="text-align:center; color:#7f8c8d; padding: 40px; font-style:italic; background:white; border-radius:8px; border:1px dashed #ccc;">Tuyệt vời! Em đã hoàn thành sạch sẽ.</div>' : `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;">${dsCanLam.map(nv => renderCard(nv, 'CAN_LAM')).join('')}</div>`;
-//         window.CachedCardsLamLaiHtml = dsLamLai.length === 0 ? '<div style="text-align:center; color:#7f8c8d; padding: 40px; font-style:italic; background:white; border-radius:8px; border:1px dashed #ccc;">Không có bài tập nào.</div>' : `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;">${dsLamLai.map(nv => renderCard(nv, 'LAM_LAI')).join('')}</div>`;
-//         window.CachedCardsChuaLamKhoaHtml = dsChuaLamKhoa.length === 0 ? '<div style="text-align:center; color:#28a745; padding: 40px; font-style:italic; background:white; border-radius:8px; font-weight:bold;">✅ Rất tốt! Không bỏ sót bài nào!</div>' : `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;">${dsChuaLamKhoa.map(nv => renderCard(nv, 'CHUA_LAM_KHOA')).join('')}</div>`;
-//         window.CachedCardsDaLamKhoaHtml = dsDaLamKhoa.length === 0 ? '<div style="text-align:center; color:#7f8c8d; padding: 40px; font-style:italic; background:white; border-radius:8px; border:1px dashed #ccc;">Trống.</div>' : `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;">${dsDaLamKhoa.map(nv => renderCard(nv, 'DA_LAM_KHOA')).join('')}</div>`;
-
-//         window.ham_3b_17_switch_sub_tab('CAN_LAM');
-
-//     } catch (error) {
-//         vungLamViec.innerHTML = `<div style="color: red; text-align: center; padding: 20px;">❌ Lỗi hệ thống: ${error.message}</div>`;
-//     }
-// }
-
-// // =====================================================================
-// // Hàm 8.2 (A): Load Nhiệm vụ TRẮC NGHIỆM
-// // =====================================================================
-// window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function() {
+// window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
 //     const vungLamViec = document.getElementById('vung-lam-viec-hoc-sinh');
 //     vungLamViec.innerHTML = `<div style="text-align: center; padding: 40px;"><h3 style="color:#1a73e8;">⏳ Đang tải dữ liệu phân hệ Trắc Nghiệm...</h3></div>`;
 
@@ -342,7 +14,39 @@
 //             return `danh_sach_lop.cs."${giaTriJson.replace(/"/g, '\\"')}"`;
 //         }).join(',');
 
-//         // 1. TẢI TỪ BẢNG NHIỆM VỤ TRẮC NGHIỆM
+//         // 1. TẢI KẾT QUẢ TRƯỚC ĐỂ BIẾT CÁC NHIỆM VỤ OMR ĐÃ KHÓA (trang_thai = 0)
+//         let demSoLuotLam = {};
+//         let ketQuaGanNhat = {};
+//         let dsMaNvDaCoKetQua = [];
+
+//         try {
+//             const { data: hsData } = await _supabase.from('hoc_sinh').select('tien_do_lam_bai').eq('uid', GocHocSinhState.uid).single();
+//             if (hsData && hsData.tien_do_lam_bai) {
+//                 demSoLuotLam = typeof hsData.tien_do_lam_bai === 'string' ? JSON.parse(hsData.tien_do_lam_bai) : hsData.tien_do_lam_bai;
+//             }
+
+//             const { data: dsKQ } = await _supabase
+//                 .from('ket_qua_trac_nghiem')
+//                 .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv, trang_thai_cham, chi_tiet')
+//                 .eq('uid_hoc_sinh', GocHocSinhState.uid)
+//                 .order('thoi_gian_nop', { ascending: true });
+
+//             if (dsKQ) {
+//                 dsKQ.forEach(kq => {
+//                     ketQuaGanNhat[kq.ma_nhiem_vu] = {
+//                         id: kq.id,
+//                         diem: kq.tong_diem,
+//                         thoi_gian_nop: kq.thoi_gian_nop,
+//                         nhan_xet_gv: kq.nhan_xet_gv,
+//                         trang_thai_cham: kq.trang_thai_cham,
+//                         chi_tiet: kq.chi_tiet
+//                     };
+//                     dsMaNvDaCoKetQua.push(kq.ma_nhiem_vu);
+//                 });
+//             }
+//         } catch (e) { console.error("Lỗi lấy điểm Trắc Nghiệm:", e); }
+
+//         // 2. TẢI NHIỆM VỤ TRẮC NGHIỆM (ĐANG MỞ + BỔ SUNG BÀI OMR ĐÃ KHÓA CÓ KẾT QUẢ)
 //         try {
 //             const { data: dsNV, error: errNV } = await _supabase
 //                 .from('nhiem_vu_trac_nghiem')
@@ -352,32 +56,37 @@
 //                 .order('ngay_tao', { ascending: false });
 
 //             if (errNV) throw errNV;
-//             GocHocSinhState.danhSachNhiemVu = dsNV || [];
+//             let dsTongHop = dsNV || [];
+
+//             const maNvOmrCanLay = [...new Set(dsMaNvDaCoKetQua.filter(m => String(m || '').startsWith('NV_OMR_')))];
+//             if (maNvOmrCanLay.length > 0) {
+//                 const { data: dsNvOmr } = await _supabase
+//                     .from('nhiem_vu_trac_nghiem')
+//                     .select('*')
+//                     .in('ma_nhiem_vu', maNvOmrCanLay);
+
+//                 if (dsNvOmr && dsNvOmr.length > 0) {
+//                     const mapNv = new Map(dsTongHop.map(x => [x.ma_nhiem_vu, x]));
+//                     dsNvOmr.forEach(x => mapNv.set(x.ma_nhiem_vu, x));
+//                     dsTongHop = Array.from(mapNv.values());
+//                 }
+//             }
+
+//             GocHocSinhState.danhSachNhiemVu = dsTongHop;
+//             // 👇 ĐẶT NGAY TẠI ĐÂY
+//             if (typeof window.ham_8a_omr_nap_bo_sung_da_lam_khoa === 'function') {
+//                 GocHocSinhState.danhSachNhiemVu = await window.ham_8a_omr_nap_bo_sung_da_lam_khoa(
+//                     GocHocSinhState.uid,
+//                     GocHocSinhState.danhSachNhiemVu,
+//                     ketQuaGanNhat,
+//                     demSoLuotLam
+//                 );
+//             }
+//             // 👇 ĐẶT ĐẾN ĐÂY
+            
 //         } catch (error) { console.error("Lỗi lấy NV Trắc Nghiệm:", error); }
 
-//         let demSoLuotLam = {};
-//         let ketQuaGanNhat = {};
-
-//         // 2. TẢI TỪ BẢNG KẾT QUẢ TRẮC NGHIỆM
-//         try {
-//             const { data: hsData } = await _supabase.from('hoc_sinh').select('tien_do_lam_bai').eq('uid', GocHocSinhState.uid).single();
-//             if (hsData && hsData.tien_do_lam_bai) {
-//                 demSoLuotLam = typeof hsData.tien_do_lam_bai === 'string' ? JSON.parse(hsData.tien_do_lam_bai) : hsData.tien_do_lam_bai;
-//             }
-
-//             const { data: dsKQ } = await _supabase
-//                 .from('ket_qua_trac_nghiem')
-//                 .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv, trang_thai_cham')
-//                 .eq('uid_hoc_sinh', GocHocSinhState.uid)
-//                 .order('thoi_gian_nop', { ascending: true });
-
-//             if (dsKQ) {
-//                 dsKQ.forEach(kq => {
-//                     ketQuaGanNhat[kq.ma_nhiem_vu] = { id: kq.id, diem: kq.tong_diem, thoi_gian_nop: kq.thoi_gian_nop, nhan_xet_gv: kq.nhan_xet_gv, trang_thai_cham: kq.trang_thai_cham };
-//                 });
-//             }
-//         } catch (e) { console.error("Lỗi lấy điểm Trắc Nghiệm:", e); }
-
+//         // Tải từ điển lớp học và danh sách UID giáo viên
 //         let tuDienLop = {}; let tuDienGv = {}; let tapUidGv = new Set();
 //         const { data: dataLop } = await _supabase.from('lop_hoc').select('ma_lop, ten_lop, uid_gv_tao').in('ma_lop', dsLop);
 //         if (dataLop) {
@@ -389,39 +98,74 @@
 //             if (dataGv) { dataGv.forEach(gv => tuDienGv[gv.uid] = gv.ten); }
 //         }
 
-//         // =====================================================================
-//         // 3. LOGIC PHÂN LOẠI CHÍNH XÁC (DỰA VÀO LƯỢT VÀ THỜI GIAN)
-//         // =====================================================================
+//         // TỰ ĐỘNG TẢI CẤU TRÚC ĐỀ TỪ BẢNG HỌC LIỆU TRẮC NGHIỆM
+//         let tuDienCauTruc = {};
+//         let tapMaHocLieu = new Set();
+//         GocHocSinhState.danhSachNhiemVu.forEach(nv => { if (nv.ma_hoc_lieu) tapMaHocLieu.add(nv.ma_hoc_lieu); });
+
+//         if (tapMaHocLieu.size > 0) {
+//             try {
+//                 const { data: dataHL } = await _supabase
+//                     .from('hoc_lieu_trac_nghiem')
+//                     .select('ma_hoc_lieu, metadata')
+//                     .in('ma_hoc_lieu', Array.from(tapMaHocLieu));
+
+//                 if (dataHL) {
+//                     dataHL.forEach(hl => {
+//                         if (hl.metadata) {
+//                             try {
+//                                 const meta = typeof hl.metadata === 'string' ? JSON.parse(hl.metadata) : hl.metadata;
+//                                 if (meta && meta.cau_truc) {
+//                                     tuDienCauTruc[hl.ma_hoc_lieu] = meta.cau_truc;
+//                                 }
+//                             } catch (e) { console.error("Lỗi phân giải metadata của học liệu:", hl.ma_hoc_lieu, e); }
+//                         }
+//                     });
+//                 }
+//             } catch (errHL) { console.error("Lỗi lấy thông tin học liệu cấu trúc:", errHL); }
+//         }
+
+//         // 3. LOGIC PHÂN LOẠI CHÍNH XÁC (DỰA VÀO LƯỢT, THỜI GIAN & BÀI OMR ĐÃ KHÓA)
 //         const now = new Date();
 //         let dsCanLam = [], dsLamLai = [], dsChuaLamKhoa = [], dsDaLamKhoa = [];
 //         const anToanThoiGian = (chuoiThoiGian) => chuoiThoiGian ? new Date(chuoiThoiGian) : null;
 
 //         GocHocSinhState.danhSachNhiemVu.forEach(nv => {
 //             const tDong = anToanThoiGian(nv.thoi_gian_dong);
-//             const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
-//             const gioiHanLuot = parseInt(nv.so_luot_lam_bai) || 0; // 0 = Vô hạn
+//             const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
             
+//             const isOmrKhoa = Boolean(
+//                 nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+//                 nv?.metadata?.nguon === 'omr' ||
+//                 String(nv.ma_nhiem_vu || '').startsWith('NV_OMR_')
+//             ) && Boolean(kqLatest);
+
+//             // 👇 ĐẶT NGAY TẠI ĐÂY
+//             const soLuotDaLam = isOmrKhoa ? Math.max(1, demSoLuotLam[nv.ma_nhiem_vu] || 0) : (demSoLuotLam[nv.ma_nhiem_vu] || 0);
+//             const gioiHanLuot = parseInt(nv.so_luot_lam_bai) || 0;
 //             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-            
-//             // Logic: Đã hết lượt nếu (Giới hạn > 0) VÀ (Đã làm >= Giới hạn)
-//             const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
+//             const daHetLuot = isOmrKhoa || (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
 
 //             if (soLuotDaLam === 0) {
-//                 // --- NHÓM CHƯA LÀM ---
-//                 if (daQuaHan) {
-//                     dsChuaLamKhoa.push(nv); // Chưa làm mà đã hết hạn
-//                 } else {
-//                     dsCanLam.push(nv); // Chưa làm, còn hạn
-//                 }
+//                 if (daQuaHan) { dsChuaLamKhoa.push(nv); } else { dsCanLam.push(nv); }
 //             } else {
-//                 // --- NHÓM ĐÃ LÀM (N > 0) ---
-//                 // Bài bị khóa nếu: Đã quá hạn HOẶC đã làm hết lượt cho phép
-//                 if (daQuaHan || daHetLuot) {
-//                     dsDaLamKhoa.push(nv);
-//                 } else {
-//                     dsLamLai.push(nv); // Còn hạn VÀ còn lượt làm
-//                 }
+//                 if (daQuaHan || daHetLuot) { dsDaLamKhoa.push(nv); } else { dsLamLai.push(nv); }
 //             }
+//             // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+//             // const soLuotDaLam = isOmrKhoa ? Math.max(1, demSoLuotLam[nv.ma_nhiem_vu] || 0) : (demSoLuotLam[nv.ma_nhiem_vu] || 0);
+//             // const gioiHanLuot = parseInt(nv.so_luot_lam_bai) || 0;
+
+//             // const daQuaHan = (tDong && now.getTime() > tDong.getTime());
+//             // const daHetLuot = isOmrKhoa || (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
+
+//             // if (soLuotDaLam === 0) {
+//             //     if (daQuaHan) { dsChuaLamKhoa.push(nv); } else { dsCanLam.push(nv); }
+//             // } else {
+//             //     if (daQuaHan || daHetLuot) { dsDaLamKhoa.push(nv); } else { dsLamLai.push(nv); }
+//             // }
 //         });
 
 //         const tinhKhoangCachThoiGian = (targetDate) => {
@@ -438,8 +182,8 @@
 //         const renderCard = (nv, dinhDangTab) => {
 //             const tDong = anToanThoiGian(nv.thoi_gian_dong);
 //             const fTime = (d) => d ? d.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : "Không quy định";
-            
-//             let tenLopHienThi = "Không xác định"; let chuoiMangLopGoc = "[]"; 
+
+//             let tenLopHienThi = "Không xác định"; let chuoiMangLopGoc = "[]";
 //             try {
 //                 const mangLopCuaNV = typeof nv.danh_sach_lop === 'string' ? JSON.parse(nv.danh_sach_lop) : (nv.danh_sach_lop || []);
 //                 chuoiMangLopGoc = JSON.stringify(mangLopCuaNV);
@@ -448,22 +192,40 @@
 //             } catch (e) { }
 
 //             const tenGV = tuDienGv[nv.uid_gv_tao] || "Thầy/Cô";
-//             const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
+//             const cauTrucHL = tuDienCauTruc[nv.ma_hoc_lieu] || "Chưa có cấu trúc";
+
+//             const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
+//             const isOmrKhoa = Boolean(
+//                 nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+//                 nv?.metadata?.nguon === 'omr' ||
+//                 String(nv.ma_nhiem_vu || '').startsWith('NV_OMR_')
+//             ) && Boolean(kqLatest);
+
+
+//             // 👇 ĐẶT NGAY TẠI ĐÂY
+//             if (dinhDangTab === 'DA_LAM_KHOA' && isOmrKhoa
+//                 && typeof window.ham_8a_omr_render_card_da_lam_khoa === 'function') {
+//                 return window.ham_8a_omr_render_card_da_lam_khoa(nv, kqLatest, {
+//                     lopText: tenLopHienThi,
+//                     gvText: tenGV,
+//                     chuoiMangLopGoc
+//                 });
+//             }
+//             // 👇 ĐẶT ĐẾN ĐÂY
+
+//             const soLuotDaLam = isOmrKhoa ? Math.max(1, demSoLuotLam[nv.ma_nhiem_vu] || 0) : (demSoLuotLam[nv.ma_nhiem_vu] || 0);
 //             const gioiHanLuot = nv.so_luot_lam_bai || 0;
 //             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-//             const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
+//             const daHetLuot = isOmrKhoa || (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
 
 //             let mauVien = "#28a745", textBadgeTrangThai = "";
 //             if (dinhDangTab === 'CHUA_LAM_KHOA') { mauVien = "#7f8c8d"; textBadgeTrangThai = "⬛ CHƯA LÀM (QUÁ HẠN)"; }
-//             else if (dinhDangTab === 'DA_LAM_KHOA') { mauVien = "#e74c3c"; textBadgeTrangThai = "🟥 ĐÃ LÀM (ĐÃ KHÓA)"; }
+//             else if (dinhDangTab === 'DA_LAM_KHOA') { mauVien = "#e74c3c"; textBadgeTrangThai = isOmrKhoa ? "🟥 ĐÃ CHẤM OMR (ĐÃ KHÓA)" : "🟥 ĐÃ LÀM (ĐÃ KHÓA)"; }
 //             else if (dinhDangTab === 'LAM_LAI') { mauVien = "#00b4d8"; textBadgeTrangThai = "🟨 ĐÃ LÀM (CÒN LƯỢT)"; }
 //             else { mauVien = "#28a745"; textBadgeTrangThai = "🟩 CHƯA LÀM (MỚI)"; }
 
-//             const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
-//             //const daBiKhoaGiaoVien = kqLatest && kqLatest.trang_thai_cham === 1;
-
 //             let htmlKetQua = "";
-//             if (soLuotDaLam > 0 && kqLatest) {
+//             if (kqLatest && (soLuotDaLam > 0 || isOmrKhoa)) {
 //                 htmlKetQua = `
 //                     <div style="background: #fffdf5; border: 1px dashed #f39c12; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
 //                         <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -471,24 +233,25 @@
 //                                 <div style="font-size: 10px; color: #d35400; font-weight: bold;">⭐ ĐIỂM SỐ ĐÃ ĐẠT:</div>
 //                                 <div style="color: #c0392b; font-size: 20px; font-weight: 900;">${kqLatest.diem !== undefined ? kqLatest.diem : (kqLatest.tong_diem || '-')} <span style="font-size: 11px; font-weight: normal; color: #666;">điểm</span></div>
 //                             </div>
-//                             <button onclick="ham_8a_13_xem_lai_ket_qua_trac_nghiem('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="padding: 5px 10px; background: white; color: #d35400; border: 1px solid #d35400; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">👁️ XEM GIẢI</button>
+//                             <button onclick="ham_8a_13_xem_lai_ket_qua_trac_nghiem('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="padding: 5px 10px; background: white; color: #d35400; border: 1px solid #d35400; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">👁️ XEM PHIẾU / GIẢI</button>
 //                         </div>
 //                     </div>
 //                 `;
 //             }
 
 //             let nutHanhDong = "";
-//             // if (daBiKhoaGiaoVien) {
-//             //     //nutHanhDong = `<button disabled style="width: 100%; padding: 11px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: not-allowed; opacity: 0.8;">🔒 ĐÃ CHẤM (KHÓA NỘP LẠI)</button>`;
-//             // } else 
 //             if (dinhDangTab === 'CHUA_LAM_KHOA') {
 //                 const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
 //                 nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', 'QUA_HAN')" style="width: 100%; padding: 11px; background: #7f8c8d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🙋 XIN NỘP QUÁ HẠN</button>`;
 //             } else if (dinhDangTab === 'DA_LAM_KHOA') {
-//                 const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
-//                 const loaiXin = (daHetLuot && !daQuaHan) ? "HET_LUOT" : "QUA_HAN";
-//                 const btnText = (daHetLuot && !daQuaHan) ? "🙋 XIN THÊM LƯỢT LÀM" : "🙋 XIN GỠ ĐIỂM QUÁ HẠN";
-//                 nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', '${loaiXin}')" style="width: 100%; padding: 11px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${btnText}</button>`;
+//                 if (isOmrKhoa) {
+//                     nutHanhDong = `<button disabled style="width: 100%; padding: 11px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: not-allowed; opacity: 0.85;">🔒 ĐÃ CHẤM OMR (KHÓA NỘP LẠI)</button>`;
+//                 } else {
+//                     const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
+//                     const loaiXin = (daHetLuot && !daQuaHan) ? "HET_LUOT" : "QUA_HAN";
+//                     const btnText = (daHetLuot && !daQuaHan) ? "🙋 XIN THÊM LƯỢT LÀM" : "🙋 XIN GỠ ĐIỂM QUÁ HẠN";
+//                     nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', '${loaiXin}')" style="width: 100%; padding: 11px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${btnText}</button>`;
+//                 }
 //             } else if (dinhDangTab === 'LAM_LAI') {
 //                 nutHanhDong = `<button onclick="ham_8a_24_vao_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}')" style="width: 100%; padding: 11px; background: #00b4d8; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🔄 LÀM LẠI LẦN NỮA</button>`;
 //             } else {
@@ -503,10 +266,11 @@
 //                         <div style="background: #f8f9fa; border-radius: 6px; padding: 8px; margin-bottom: 10px; font-size: 12px; color: #666;">
 //                             <div>🏫 <b>Lớp:</b> ${tenLopHienThi}</div>
 //                             <div>👤 <b>Thầy/Cô:</b> ${tenGV}</div>
+//                             <div style="color: #1a73e8; margin-top: 2px;">📊 <b>Cấu trúc:</b> ${cauTrucHL}</div>
 //                         </div>
 //                         <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px;">
 //                             <span style="font-size: 11px; background: #e9ecef; color: #495057; padding: 2px 6px; border-radius:4px;">⏱️ ${nv.thoi_gian_lam_bai > 0 ? nv.thoi_gian_lam_bai + ' ph' : 'Tự do'}</span>
-//                             <span style="font-size: 11px; background: #e9ecef; color: #495057; padding: 2px 6px; border-radius:4px;">🔄 Lượt: ${soLuotDaLam}/${gioiHanLuot===0?"Vô hạn":gioiHanLuot}</span>
+//                             <span style="font-size: 11px; background: #e9ecef; color: #495057; padding: 2px 6px; border-radius:4px;">🔄 Lượt: ${soLuotDaLam}/${gioiHanLuot === 0 ? "Vô hạn" : gioiHanLuot}</span>
 //                         </div>
 //                         <div style="font-size: 11px; color: #7f8c8d; margin-bottom: 12px;">
 //                             <span style="color:#7f8c8d; font-weight:bold;">Hạn chót:</span> ${fTime(tDong)} <br>
@@ -555,9 +319,11 @@
 // };
 
 
-// =====================================================================
-// Hàm 8.2 (A): Load Nhiệm vụ TRẮC NGHIỆM
-// =====================================================================
+
+
+
+
+
 window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
     const vungLamViec = document.getElementById('vung-lam-viec-hoc-sinh');
     vungLamViec.innerHTML = `<div style="text-align: center; padding: 40px;"><h3 style="color:#1a73e8;">⏳ Đang tải dữ liệu phân hệ Trắc Nghiệm...</h3></div>`;
@@ -571,7 +337,42 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
             return `danh_sach_lop.cs."${giaTriJson.replace(/"/g, '\\"')}"`;
         }).join(',');
 
-        // 1. TẢI TỪ BẢNG NHIỆM VỤ TRẮC NGHIỆM
+        // 1. TẢI KẾT QUẢ TRƯỚC ĐỂ BIẾT CÁC NHIỆM VỤ OMR ĐÃ KHÓA (trang_thai = 0)
+        let demSoLuotLam = {};
+        let ketQuaGanNhat = {};
+        let dsMaNvDaCoKetQua = [];
+
+        try {
+            const { data: hsData } = await _supabase.from('hoc_sinh').select('tien_do_lam_bai').eq('uid', GocHocSinhState.uid).single();
+            if (hsData && hsData.tien_do_lam_bai) {
+                demSoLuotLam = typeof hsData.tien_do_lam_bai === 'string' ? JSON.parse(hsData.tien_do_lam_bai) : hsData.tien_do_lam_bai;
+            }
+
+            const { data: dsKQ } = await _supabase
+                .from('ket_qua_trac_nghiem')
+                .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv, trang_thai_cham, lan_thu, chi_tiet, chi_tiet_lam_bai')
+                .eq('uid_hoc_sinh', GocHocSinhState.uid)
+                .order('thoi_gian_nop', { ascending: true });
+
+            if (dsKQ) {
+                dsKQ.forEach(kq => {
+                    ketQuaGanNhat[kq.ma_nhiem_vu] = {
+                        id: kq.id,
+                        diem: kq.tong_diem,
+                        tong_diem: kq.tong_diem,
+                        thoi_gian_nop: kq.thoi_gian_nop,
+                        nhan_xet_gv: kq.nhan_xet_gv,
+                        trang_thai_cham: kq.trang_thai_cham,
+                        lan_thu: kq.lan_thu,
+                        chi_tiet: kq.chi_tiet,
+                        chi_tiet_lam_bai: kq.chi_tiet_lam_bai
+                    };
+                    dsMaNvDaCoKetQua.push(kq.ma_nhiem_vu);
+                });
+            }
+        } catch (e) { console.error("Lỗi lấy điểm Trắc Nghiệm:", e); }
+
+        // 2. TẢI NHIỆM VỤ TRẮC NGHIỆM (ĐANG MỞ + BỔ SUNG BÀI OMR ĐÃ KHÓA CÓ KẾT QUẢ)
         try {
             const { data: dsNV, error: errNV } = await _supabase
                 .from('nhiem_vu_trac_nghiem')
@@ -581,31 +382,40 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
                 .order('ngay_tao', { ascending: false });
 
             if (errNV) throw errNV;
-            GocHocSinhState.danhSachNhiemVu = dsNV || [];
+            let dsTongHop = dsNV || [];
+
+            const maNvOmrCanLay = [...new Set(dsMaNvDaCoKetQua.filter(m => {
+                const kq = ketQuaGanNhat[m];
+                const isOmrByFn = typeof window.ham_8a_omr_la_nhiem_vu_omr === 'function'
+                    ? window.ham_8a_omr_la_nhiem_vu_omr(null, kq)
+                    : false;
+                return String(m || '').startsWith('NV_OMR_') || isOmrByFn;
+            }))];
+
+            if (maNvOmrCanLay.length > 0) {
+                const { data: dsNvOmr } = await _supabase
+                    .from('nhiem_vu_trac_nghiem')
+                    .select('*')
+                    .in('ma_nhiem_vu', maNvOmrCanLay);
+
+                if (dsNvOmr && dsNvOmr.length > 0) {
+                    const mapNv = new Map(dsTongHop.map(x => [x.ma_nhiem_vu, x]));
+                    dsNvOmr.forEach(x => mapNv.set(x.ma_nhiem_vu, x));
+                    dsTongHop = Array.from(mapNv.values());
+                }
+            }
+
+            GocHocSinhState.danhSachNhiemVu = dsTongHop;
+
+            if (typeof window.ham_8a_omr_nap_bo_sung_da_lam_khoa === 'function') {
+                GocHocSinhState.danhSachNhiemVu = await window.ham_8a_omr_nap_bo_sung_da_lam_khoa(
+                    GocHocSinhState.uid,
+                    GocHocSinhState.danhSachNhiemVu,
+                    ketQuaGanNhat,
+                    demSoLuotLam
+                );
+            }
         } catch (error) { console.error("Lỗi lấy NV Trắc Nghiệm:", error); }
-
-        let demSoLuotLam = {};
-        let ketQuaGanNhat = {};
-
-        // 2. TẢI TỪ BẢNG KẾT QUẢ TRẮC NGHIỆM
-        try {
-            const { data: hsData } = await _supabase.from('hoc_sinh').select('tien_do_lam_bai').eq('uid', GocHocSinhState.uid).single();
-            if (hsData && hsData.tien_do_lam_bai) {
-                demSoLuotLam = typeof hsData.tien_do_lam_bai === 'string' ? JSON.parse(hsData.tien_do_lam_bai) : hsData.tien_do_lam_bai;
-            }
-
-            const { data: dsKQ } = await _supabase
-                .from('ket_qua_trac_nghiem')
-                .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv, trang_thai_cham')
-                .eq('uid_hoc_sinh', GocHocSinhState.uid)
-                .order('thoi_gian_nop', { ascending: true });
-
-            if (dsKQ) {
-                dsKQ.forEach(kq => {
-                    ketQuaGanNhat[kq.ma_nhiem_vu] = { id: kq.id, diem: kq.tong_diem, thoi_gian_nop: kq.thoi_gian_nop, nhan_xet_gv: kq.nhan_xet_gv, trang_thai_cham: kq.trang_thai_cham };
-                });
-            }
-        } catch (e) { console.error("Lỗi lấy điểm Trắc Nghiệm:", e); }
 
         // Tải từ điển lớp học và danh sách UID giáo viên
         let tuDienLop = {}; let tuDienGv = {}; let tapUidGv = new Set();
@@ -619,9 +429,7 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
             if (dataGv) { dataGv.forEach(gv => tuDienGv[gv.uid] = gv.ten); }
         }
 
-        // =====================================================================
-        // 🌟 TỰ ĐỘNG TẢI CẤU TRÚC ĐỀ TỪ BẢNG HỌC LIỆU TRẮC NGHIỆM (THÊM MỚI CHỖ NÀY)
-        // =====================================================================
+        // TỰ ĐỘNG TẢI CẤU TRÚC ĐỀ TỪ BẢNG HỌC LIỆU TRẮC NGHIỆM
         let tuDienCauTruc = {};
         let tapMaHocLieu = new Set();
         GocHocSinhState.danhSachNhiemVu.forEach(nv => { if (nv.ma_hoc_lieu) tapMaHocLieu.add(nv.ma_hoc_lieu); });
@@ -648,20 +456,28 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
             } catch (errHL) { console.error("Lỗi lấy thông tin học liệu cấu trúc:", errHL); }
         }
 
-        // =====================================================================
-        // 3. LOGIC PHÂN LOẠI CHÍNH XÁC (DỰA VÀO LƯỢT VÀ THỜI GIAN)
-        // =====================================================================
+        // 3. LOGIC PHÂN LOẠI CHÍNH XÁC (DỰA VÀO LƯỢT, THỜI GIAN & BÀI OMR ĐÃ KHÓA)
         const now = new Date();
         let dsCanLam = [], dsLamLai = [], dsChuaLamKhoa = [], dsDaLamKhoa = [];
         const anToanThoiGian = (chuoiThoiGian) => chuoiThoiGian ? new Date(chuoiThoiGian) : null;
 
         GocHocSinhState.danhSachNhiemVu.forEach(nv => {
             const tDong = anToanThoiGian(nv.thoi_gian_dong);
-            const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
-            const gioiHanLuot = parseInt(nv.so_luot_lam_bai) || 0; // 0 = Vô hạn
+            const kqLatest = (typeof window.ham_8a_omr_tim_kq_khop === 'function'
+                ? window.ham_8a_omr_tim_kq_khop(ketQuaGanNhat, nv.ma_nhiem_vu)
+                : null) || ketQuaGanNhat[nv.ma_nhiem_vu];
 
+            const isOmrKhoa = Boolean(
+                nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+                nv?.metadata?.nguon === 'omr' ||
+                nv?.metadata?.ma_omr ||
+                String(nv.ma_nhiem_vu || '').startsWith('NV_OMR_')
+            ) && Boolean(kqLatest);
+
+            const soLuotDaLam = isOmrKhoa ? Math.max(1, demSoLuotLam[nv.ma_nhiem_vu] || 0) : (demSoLuotLam[nv.ma_nhiem_vu] || 0);
+            const gioiHanLuot = parseInt(nv.so_luot_lam_bai) || 0;
             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-            const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
+            const daHetLuot = isOmrKhoa || (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
 
             if (soLuotDaLam === 0) {
                 if (daQuaHan) { dsChuaLamKhoa.push(nv); } else { dsCanLam.push(nv); }
@@ -694,25 +510,41 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
             } catch (e) { }
 
             const tenGV = tuDienGv[nv.uid_gv_tao] || "Thầy/Cô";
-
-            // 🌟 Lấy cấu trúc đề từ Từ điển vừa tạo (THÊM MỚI)
             const cauTrucHL = tuDienCauTruc[nv.ma_hoc_lieu] || "Chưa có cấu trúc";
 
-            const soLuotDaLam = demSoLuotLam[nv.ma_nhiem_vu] || 0;
+            const kqLatest = (typeof window.ham_8a_omr_tim_kq_khop === 'function'
+                ? window.ham_8a_omr_tim_kq_khop(ketQuaGanNhat, nv.ma_nhiem_vu)
+                : null) || ketQuaGanNhat[nv.ma_nhiem_vu];
+
+            const isOmrKhoa = Boolean(
+                nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+                nv?.metadata?.nguon === 'omr' ||
+                nv?.metadata?.ma_omr ||
+                String(nv.ma_nhiem_vu || '').startsWith('NV_OMR_')
+            ) && Boolean(kqLatest);
+
+            if (dinhDangTab === 'DA_LAM_KHOA' && isOmrKhoa
+                && typeof window.ham_8a_omr_render_card_da_lam_khoa === 'function') {
+                return window.ham_8a_omr_render_card_da_lam_khoa(nv, kqLatest, {
+                    lopText: tenLopHienThi,
+                    gvText: tenGV,
+                    chuoiMangLopGoc
+                });
+            }
+
+            const soLuotDaLam = isOmrKhoa ? Math.max(1, demSoLuotLam[nv.ma_nhiem_vu] || 0) : (demSoLuotLam[nv.ma_nhiem_vu] || 0);
             const gioiHanLuot = nv.so_luot_lam_bai || 0;
             const daQuaHan = (tDong && now.getTime() > tDong.getTime());
-            const daHetLuot = (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
+            const daHetLuot = isOmrKhoa || (gioiHanLuot > 0 && soLuotDaLam >= gioiHanLuot);
 
             let mauVien = "#28a745", textBadgeTrangThai = "";
             if (dinhDangTab === 'CHUA_LAM_KHOA') { mauVien = "#7f8c8d"; textBadgeTrangThai = "⬛ CHƯA LÀM (QUÁ HẠN)"; }
-            else if (dinhDangTab === 'DA_LAM_KHOA') { mauVien = "#e74c3c"; textBadgeTrangThai = "🟥 ĐÃ LÀM (ĐÃ KHÓA)"; }
+            else if (dinhDangTab === 'DA_LAM_KHOA') { mauVien = "#e74c3c"; textBadgeTrangThai = isOmrKhoa ? "🟥 ĐÃ CHẤM OMR (ĐÃ KHÓA)" : "🟥 ĐÃ LÀM (ĐÃ KHÓA)"; }
             else if (dinhDangTab === 'LAM_LAI') { mauVien = "#00b4d8"; textBadgeTrangThai = "🟨 ĐÃ LÀM (CÒN LƯỢT)"; }
             else { mauVien = "#28a745"; textBadgeTrangThai = "🟩 CHƯA LÀM (MỚI)"; }
 
-            const kqLatest = ketQuaGanNhat[nv.ma_nhiem_vu];
-
             let htmlKetQua = "";
-            if (soLuotDaLam > 0 && kqLatest) {
+            if (kqLatest && (soLuotDaLam > 0 || isOmrKhoa)) {
                 htmlKetQua = `
                     <div style="background: #fffdf5; border: 1px dashed #f39c12; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -720,7 +552,7 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
                                 <div style="font-size: 10px; color: #d35400; font-weight: bold;">⭐ ĐIỂM SỐ ĐÃ ĐẠT:</div>
                                 <div style="color: #c0392b; font-size: 20px; font-weight: 900;">${kqLatest.diem !== undefined ? kqLatest.diem : (kqLatest.tong_diem || '-')} <span style="font-size: 11px; font-weight: normal; color: #666;">điểm</span></div>
                             </div>
-                            <button onclick="ham_8a_13_xem_lai_ket_qua_trac_nghiem('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="padding: 5px 10px; background: white; color: #d35400; border: 1px solid #d35400; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">👁️ XEM GIẢI</button>
+                            <button onclick="ham_8a_13_xem_lai_ket_qua_trac_nghiem('${nv.ma_nhiem_vu}', '${kqLatest.id}')" style="padding: 5px 10px; background: white; color: #d35400; border: 1px solid #d35400; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">👁️ XEM PHIẾU / GIẢI</button>
                         </div>
                     </div>
                 `;
@@ -731,10 +563,14 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
                 const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
                 nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', 'QUA_HAN')" style="width: 100%; padding: 11px; background: #7f8c8d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🙋 XIN NỘP QUÁ HẠN</button>`;
             } else if (dinhDangTab === 'DA_LAM_KHOA') {
-                const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
-                const loaiXin = (daHetLuot && !daQuaHan) ? "HET_LUOT" : "QUA_HAN";
-                const btnText = (daHetLuot && !daQuaHan) ? "🙋 XIN THÊM LƯỢT LÀM" : "🙋 XIN GỠ ĐIỂM QUÁ HẠN";
-                nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', '${loaiXin}')" style="width: 100%; padding: 11px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${btnText}</button>`;
+                if (isOmrKhoa) {
+                    nutHanhDong = `<button disabled style="width: 100%; padding: 11px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: not-allowed; opacity: 0.85;">🔒 ĐÃ CHẤM OMR (KHÓA NỘP LẠI)</button>`;
+                } else {
+                    const safeName = (nv.ten_nhiem_vu || "Nhiệm vụ").replace(/'/g, "\\'");
+                    const loaiXin = (daHetLuot && !daQuaHan) ? "HET_LUOT" : "QUA_HAN";
+                    const btnText = (daHetLuot && !daQuaHan) ? "🙋 XIN THÊM LƯỢT LÀM" : "🙋 XIN GỠ ĐIỂM QUÁ HẠN";
+                    nutHanhDong = `<button onclick="ham_8a_15_xin_luot_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}', '${safeName}', '${loaiXin}')" style="width: 100%; padding: 11px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">${btnText}</button>`;
+                }
             } else if (dinhDangTab === 'LAM_LAI') {
                 nutHanhDong = `<button onclick="ham_8a_24_vao_lam_bai_trac_nghiem('${nv.ma_nhiem_vu}')" style="width: 100%; padding: 11px; background: #00b4d8; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🔄 LÀM LẠI LẦN NỮA</button>`;
             } else {
@@ -800,7 +636,6 @@ window.ham_8a_2_tab_nhiem_vu_trac_nghiem = async function () {
 
     } catch (error) { vungLamViec.innerHTML = `<div style="color: red; text-align: center; padding: 20px;">❌ Lỗi hệ thống: ${error.message}</div>`; }
 };
-
 
 
 
@@ -2821,10 +2656,517 @@ window.ham_8a_12_nop_bai_va_cham_diem_trac_nghiem = async function (isForce = fa
     }
 };
 
+// // ==============================================================
+// // Hàm 8.13: Tải dữ liệu Xem lại bài (Tích hợp chốt chặn File Bóng Ma)
+// // ==============================================================
+// window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQua) {
+//     const vungLamViec = document.getElementById('dashboard-container');
+//     vungLamViec.style.display = 'none';
+
+//     const loadingDiv = document.createElement('div');
+//     loadingDiv.id = 'khong-gian-loading-xem-lai';
+//     loadingDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #f0f2f5; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;";
+//     loadingDiv.innerHTML = `
+//         <div style="border: 4px solid #ccc; border-top: 4px solid #d35400; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>
+//         <h3 style="margin-top:20px; color:#d35400;">🔍 Đang trích xuất bài làm và đối chiếu bảo mật...</h3>
+//         <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+//     `;
+//     document.body.appendChild(loadingDiv);
+
+//     try {
+//         // 1. TẢI DỮ LIỆU TỪ SUPABASE
+//         const { data: ketQua, error: errKQ } = await _supabase.from('ket_qua_trac_nghiem').select('*').eq('id', idKetQua).single();
+//         if (errKQ || !ketQua) throw new Error("Không tìm thấy dữ liệu bài làm!");
+
+//         const { data: nv, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
+//         if (errNV || !nv) throw new Error("Không tìm thấy thông tin nhiệm vụ!");
+
+//         // Lấy Học liệu (Gồm: Bản đồ cấu trúc, Link Đề, Link Giải Bóng Ma)
+//         const { data: dataHocLieu, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('danh_sach_cau_hoi, url_github, url_file_giai').eq('ma_hoc_lieu', nv.ma_hoc_lieu).single();
+//         if (errHL) throw errHL;
+
+//         // ==============================================================
+//         // 🔒 CHỐT CHẶN BẢO MẬT: KIỂM TRA QUYỀN TRUY CẬP TRƯỚC KHI TẢI DỮ LIỆU
+//         // ==============================================================
+//         let congBo = { thoi_diem: CFG_NV_TN.THOI_DIEM.KHOA, muc_do: CFG_NV_TN.MUC_DO.KHONG };
+//         try { congBo = typeof nv.cau_hinh_dap_an === 'string' ? JSON.parse(nv.cau_hinh_dap_an) : (nv.cau_hinh_dap_an || congBo); } catch (e) { }
+
+//         const now = new Date();
+//         const tDongDe = nv.thoi_gian_dong ? new Date(nv.thoi_gian_dong) : null;
+//         let hopLeThoiDiem = false;
+
+//         const td = congBo.thoi_diem;
+//         if (td === CFG_NV_TN.THOI_DIEM.SAU_NOP) { hopLeThoiDiem = true; }
+//         else if (td === CFG_NV_TN.THOI_DIEM.SAU_HET_HAN) { if (tDongDe && now > tDongDe) hopLeThoiDiem = true; }
+//         else if (td && td.startsWith("HEN_GIO|")) { if (now > new Date(td.split("|")[1])) hopLeThoiDiem = true; }
+
+//         const choPhepXemDapAn = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.DAPAN_DIEM || congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+//         const choPhepXemLoiGiai = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+
+//         // ==============================================================
+//         // 2. TẢI FILE ĐỀ THI TỪ GITHUB (Luôn được tải để hiện nội dung câu hỏi)
+//         // ==============================================================
+//         let urlFileGitHub = dataHocLieu.url_github;
+//         if (!urlFileGitHub) {
+//             let maDeGoc = nv.ma_hoc_lieu;
+//             if (maDeGoc.startsWith("HL_DE_")) maDeGoc = maDeGoc.replace("HL_DE_", "");
+//             urlFileGitHub = `https://ducchinh2308.github.io/LuyenToan2308/Kho_De_Thi/${maDeGoc}/DeThi_${maDeGoc}.json`;
+//         }
+
+//         const resDe = await fetch(urlFileGitHub);
+//         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
+//         const dataGitHub = await resDe.json();
+
+//         // ==============================================================
+//         // 3. TẢI FILE GIẢI BÓNG MA (CHỈ TẢI KHI ĐƯỢC PHÉP XEM LỜI GIẢI)
+//         // ==============================================================
+//         let dataGiaiGop = null;
+//         if (choPhepXemLoiGiai && dataHocLieu.url_file_giai) {
+//             try {
+//                 const resGiai = await fetch(dataHocLieu.url_file_giai);
+//                 if (resGiai.ok) dataGiaiGop = await resGiai.json();
+//             } catch (e) { console.error("Không tải được file bóng ma", e); }
+//         }
+
+//         // ==============================================================
+//         // 4. RÁP BẢN ĐỒ VÀ TẨY TRẮNG RAM NẾU KHÔNG CÓ QUYỀN
+//         // ==============================================================
+//         const deThiHoanChinh = (dataHocLieu.danh_sach_cau_hoi || []).map(mapItem => {
+//             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
+
+//             // Tìm lời giải từ File bóng ma thông qua mã bảo mật sol_
+//             let htmlLoiGiaiChiTiet = null;
+//             if (choPhepXemLoiGiai && dataGiaiGop) {
+//                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
+//                 if (matchGiai) htmlLoiGiaiChiTiet = matchGiai.loiGiaiHtml;
+//             }
+
+//             return {
+//                 ...mapItem,
+//                 ...noiDung,
+//                 // 🔒 TẨY TRẮNG: Học sinh F12 cũng chỉ thấy giá trị null nếu không được phép xem
+//                 dap_an: choPhepXemDapAn ? mapItem.dap_an : null,
+//                 loiGiaiHtml: htmlLoiGiaiChiTiet
+//             };
+//         });
+
+//         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
+
+//         document.getElementById('khong-gian-loading-xem-lai').remove();
+
+//         // Truyền thẳng quyền hạn đã chốt xuống Hàm vẽ giao diện
+//         ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThiHoanChinh, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
+
+//     } catch (err) {
+//         document.getElementById('khong-gian-loading-xem-lai')?.remove();
+//         document.getElementById('dashboard-container').style.display = 'block';
+//         alert("❌ Lỗi mở bài thi: " + err.message);
+//     }
+// };
+
+// // ==============================================================
+// // Hàm 8.14: Vẽ Giao diện Xem Lại (Chỉ làm nhiệm vụ hiển thị đơn thuần)
+// // ==============================================================
+// function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai) {
+//     document.body.style.overflow = 'hidden';
+//     document.documentElement.style.overflow = 'hidden';
+
+//     const chiTietHS = {};
+//     if (ketQua.chi_tiet_lam_bai) {
+//         ketQua.chi_tiet_lam_bai.forEach(item => { chiTietHS[item.maCau] = item; });
+//     }
+
+//     let dsTN = [], dsDS = [], dsTLN = [];
+//     deThi.forEach(cau => {
+//         const loai = (cau.kieuCau || cau.loaiCau || "TN").toUpperCase();
+//         if (loai === "TN") dsTN.push(cau);
+//         else if (loai === "DS") dsDS.push(cau);
+//         else if (loai === "TLN") dsTLN.push(cau);
+//     });
+
+//     let htmlContentRight = `<div style="background:#d35400; color:white; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 4px 6px rgba(0,0,0,0.1);"><h2 style="margin:0; font-size:18px; text-transform: uppercase;">🔍 XEM LẠI BÀI: ${nv.ten_nhiem_vu}</h2></div>`;
+
+//     if (!choPhepXemDapAn) {
+//         htmlContentRight += `
+//             <div style="background: #fff3cd; border: 1px solid #ffe69c; color: #856404; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;">
+//                 🔒 Hệ thống đang khóa đáp án và lời giải chi tiết theo quy định của Thầy/Cô. Em hiện tại chỉ được xem điểm số và lựa chọn của mình.
+//             </div>`;
+//     }
+
+//     let htmlNavLeft = ``;
+
+//     const sinhGiaoDienNhom = (tieuDePhan, danhSach, loaiCau) => {
+//         if (danhSach.length === 0) return;
+
+//         htmlContentRight += `<h3 style="color: #c0392b; border-bottom: 2px solid #c0392b; padding-bottom: 5px; margin-top: 40px; margin-bottom: 20px; font-size: 20px; text-transform: uppercase;">${tieuDePhan}</h3>`;
+//         let tenNav = loaiCau === 'TN' ? 'TN' : (loaiCau === 'DS' ? 'ĐS' : 'TLN');
+//         htmlNavLeft += `<div style="margin-bottom: 15px;"><h4 style="margin: 0 0 10px 0; color: #c0392b; font-size: 13px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">📍 PHẦN ${tenNav}</h4><div style="display: flex; flex-wrap: wrap; gap: 8px;">`;
+
+//         let sttPhan = 1;
+
+//         // Tìm đoạn code duyệt danh sách
+//         //console.log("DEBUG-LIST:", danhSach); // Thay danh_sach_cau_hoi_goc bằng tên biến thực tế thầy dùng
+
+
+//         danhSach.forEach(cau => {
+//             const maCauLogic = cau.ma_cau_hoi || cau.maCau;
+//             //const baiLamCuaHS = chiTietHS[maCauLogic] || { luaChonHS: null, ketQua: "Bỏ trống", diem: 0 };
+//             const baiLamCuaHS = chiTietHS[maCauLogic] || { luaChonHS: {}, ketQua: "Bỏ trống", diem: 0 };
+
+//             htmlContentRight += ham_8a_20_taoGiaoDienCauHoiDaCham_trac_nghiem(cau, baiLamCuaHS, sttPhan, loaiCau, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
+
+//             let mauNut = "#e9ecef", vienNut = "#ced4da", mauChu = "#495057";
+//             if (choPhepXemDapAn) {
+//                 if (baiLamCuaHS.ketQua === "Đúng") { mauNut = "#d4edda"; vienNut = "#c3e6cb"; mauChu = "#155724"; }
+//                 else if (baiLamCuaHS.ketQua === "Sai" || (baiLamCuaHS.diem > 0 && baiLamCuaHS.diem < 1 && loaiCau === 'DS')) { mauNut = "#f8d7da"; vienNut = "#f5c6cb"; mauChu = "#721c24"; }
+//             } else {
+//                 if (baiLamCuaHS.luaChonHS || (loaiCau === 'DS' && Object.keys(baiLamCuaHS.luaChonHS || {}).length > 0)) {
+//                     mauNut = "#e8f4f8"; vienNut = "#b8daff"; mauChu = "#0056b3";
+//                 }
+//             }
+
+//             htmlNavLeft += `
+//                 <div onclick="document.getElementById('review-cau-${maCauLogic}').scrollIntoView({behavior: 'smooth', block: 'center'})" 
+//                      style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 42px; background: ${mauNut}; border: 1px solid ${vienNut}; border-radius: 6px; cursor: pointer; color: ${mauChu}; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+//                     <span style="line-height: 1;">${sttPhan}</span>
+//                 </div>`;
+//             sttPhan++;
+//         });
+//         htmlNavLeft += `</div></div>`;
+//     };
+
+//     sinhGiaoDienNhom("PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", dsTN, "TN");
+//     sinhGiaoDienNhom("PHẦN II. Câu trắc nghiệm đúng/sai", dsDS, "DS");
+//     sinhGiaoDienNhom("PHẦN III. Câu trắc nghiệm trả lời ngắn", dsTLN, "TLN");
+
+//     const rootDiv = document.createElement('div');
+//     rootDiv.id = 'khong-gian-xem-lai-toan-man-hinh';
+//     rootDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; background: #e9ecef; box-sizing: border-box; z-index: 99999;";
+
+//     rootDiv.innerHTML = `
+//         <div style="flex: 0 0 70px; background: #fff; display: flex; flex-direction: column; border-right: 1px solid #ccc; box-shadow: 2px 0 10px rgba(0,0,0,0.05); z-index: 10;">
+//             <div style="padding: 15px; background: #fffdf5; border-bottom: 1px solid #eee; text-align:center;">
+//                 <div style="font-size: 12px; color: #d35400; font-weight: bold; text-transform: uppercase;">Điểm số</div>
+//                 <div style="color: #c0392b; font-size: 32px; font-weight: 900; line-height: 1.2;">${ketQua.tong_diem}</div>
+//             </div>
+//             <div style="flex: 1; overflow-y: auto; padding: 15px; background: #fcfcfc;">${htmlNavLeft}</div>
+//             <div style="padding: 15px; border-top: 1px solid #eee; background: #fff;">
+//                 <button onclick="ham_8a_22_dongGiaoDienXemLai_trac_nghiem()" style="width: 100%; padding: 15px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">⬅️ QUAY LẠI</button>
+//             </div>
+//         </div>
+//         <div id="khu-vuc-cuon-review" style="flex: 1; padding: 30px; overflow-y: auto; scroll-behavior: smooth; position: relative;">
+//             <div style="max-width: 900px; margin: 0 auto; padding-bottom: 100px;">${htmlContentRight}</div>
+//         </div>
+//     `;
+//     document.body.appendChild(rootDiv);
+
+//     if (window.renderMathInElement) {
+//         window.renderMathInElement(document.getElementById('khu-vuc-cuon-review'), { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false, macros: { "\\heva": "\\left\\{\\begin{array}{l}#1\\end{array}\\right.", "\\hoac": "\\left[\\begin{array}{l}#1\\end{array}\\right." } });
+//     } else if (window.MathJax) MathJax.typesetPromise();
+
+//     let oldTikz = document.getElementById('tikz-script-reload');
+//     if (oldTikz) oldTikz.remove();
+//     let newTikz = document.createElement('script');
+//     newTikz.id = 'tikz-script-reload';
+//     newTikz.src = 'https://tikzjax.com/v1/tikzjax.js';
+//     document.body.appendChild(newTikz);
+// }
+
+
 // ==============================================================
-// Hàm 8.13: Tải dữ liệu Xem lại bài (Tích hợp chốt chặn File Bóng Ma)
+// Hàm 8.13: Tải dữ liệu Xem lại bài (Tích hợp chốt chặn File Bóng Ma & OMR)
 // ==============================================================
+// window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQua) {
+//     const vungLamViec = document.getElementById('dashboard-container');
+//     vungLamViec.style.display = 'none';
+
+//     const loadingDiv = document.createElement('div');
+//     loadingDiv.id = 'khong-gian-loading-xem-lai';
+//     loadingDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #f0f2f5; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;";
+//     loadingDiv.innerHTML = `
+//         <div style="border: 4px solid #ccc; border-top: 4px solid #d35400; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>
+//         <h3 style="margin-top:20px; color:#d35400;">🔍 Đang trích xuất bài làm và đối chiếu bảo mật...</h3>
+//         <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+//     `;
+//     document.body.appendChild(loadingDiv);
+
+//     try {
+//         // 1. TẢI DỮ LIỆU TỪ SUPABASE
+//         const { data: ketQua, error: errKQ } = await _supabase.from('ket_qua_trac_nghiem').select('*').eq('id', idKetQua).single();
+//         if (errKQ || !ketQua) throw new Error("Không tìm thấy dữ liệu bài làm!");
+
+//         const { data: nv, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
+//         if (errNV || !nv) throw new Error("Không tìm thấy thông tin nhiệm vụ!");
+
+//         // Phân tích metadata/chi_tiet để nhận diện bài có nguồn OMR
+//         const metaOmr = ketQua.chi_tiet && typeof ketQua.chi_tiet === 'object'
+//             ? ketQua.chi_tiet
+//             : (typeof ketQua.chi_tiet === 'string'
+//                 ? (() => { try { return JSON.parse(ketQua.chi_tiet); } catch (_) { return {}; } })()
+//                 : {});
+//         const laBaiOmr = Boolean(
+//             metaOmr?.nguon === 'omr' ||
+//             nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+//             nv?.metadata?.nguon === 'omr'
+//         );
+
+//         if (laBaiOmr) {
+//             let urlGiaiOmr = null;
+//             if (nv.ma_hoc_lieu) {
+//                 const { data: hlOmr } = await _supabase
+//                     .from('hoc_lieu_trac_nghiem')
+//                     .select('url_file_giai')
+//                     .eq('ma_hoc_lieu', nv.ma_hoc_lieu)
+//                     .maybeSingle();
+//                 urlGiaiOmr = hlOmr?.url_file_giai || null;
+//             }
+
+//             document.getElementById('khong-gian-loading-xem-lai')?.remove();
+//             ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(
+//                 ketQua,
+//                 [],
+//                 nv,
+//                 '',
+//                 true,
+//                 Boolean(urlGiaiOmr),
+//                 {
+//                     laBaiOmr: true,
+//                     anhGocUrl: metaOmr?.anh_goc_path || '',
+//                     anhChamUrl: metaOmr?.anh_cham_path || '',
+//                     chiTietText: metaOmr?.chi_tiet_text || '',
+//                     maDe: metaOmr?.ma_de || '',
+//                     sbd: metaOmr?.sbd || '',
+//                     urlFileGiai: urlGiaiOmr
+//                 }
+//             );
+//             return;
+//         }
+
+//         // Lấy Học liệu (Gồm: Bản đồ cấu trúc, Link Đề, Link Giải Bóng Ma)
+//         const { data: dataHocLieu, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('danh_sach_cau_hoi, url_github, url_file_giai').eq('ma_hoc_lieu', nv.ma_hoc_lieu).single();
+//         if (errHL) throw errHL;
+
+//         // ==============================================================
+//         // 🔒 CHỐT CHẶN BẢO MẬT: KIỂM TRA QUYỀN TRUY CẬP TRƯỚC KHI TẢI DỮ LIỆU
+//         // ==============================================================
+//         let congBo = { thoi_diem: CFG_NV_TN.THOI_DIEM.KHOA, muc_do: CFG_NV_TN.MUC_DO.KHONG };
+//         try { congBo = typeof nv.cau_hinh_dap_an === 'string' ? JSON.parse(nv.cau_hinh_dap_an) : (nv.cau_hinh_dap_an || congBo); } catch (e) { }
+
+//         const now = new Date();
+//         const tDongDe = nv.thoi_gian_dong ? new Date(nv.thoi_gian_dong) : null;
+//         let hopLeThoiDiem = false;
+
+//         const td = congBo.thoi_diem;
+//         if (td === CFG_NV_TN.THOI_DIEM.SAU_NOP) { hopLeThoiDiem = true; }
+//         else if (td === CFG_NV_TN.THOI_DIEM.SAU_HET_HAN) { if (tDongDe && now > tDongDe) hopLeThoiDiem = true; }
+//         else if (td && td.startsWith("HEN_GIO|")) { if (now > new Date(td.split("|")[1])) hopLeThoiDiem = true; }
+
+//         const choPhepXemDapAn = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.DAPAN_DIEM || congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+//         const choPhepXemLoiGiai = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+
+//         // ==============================================================
+//         // 2. TẢI FILE ĐỀ THI TỪ GITHUB (Luôn được tải để hiện nội dung câu hỏi)
+//         // ==============================================================
+//         let urlFileGitHub = dataHocLieu.url_github;
+//         if (!urlFileGitHub) {
+//             let maDeGoc = nv.ma_hoc_lieu;
+//             if (maDeGoc.startsWith("HL_DE_")) maDeGoc = maDeGoc.replace("HL_DE_", "");
+//             urlFileGitHub = `https://ducchinh2308.github.io/LuyenToan2308/Kho_De_Thi/${maDeGoc}/DeThi_${maDeGoc}.json`;
+//         }
+
+//         const resDe = await fetch(urlFileGitHub);
+//         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
+//         const dataGitHub = await resDe.json();
+
+//         // ==============================================================
+//         // 3. TẢI FILE GIẢI BÓNG MA (CHỈ TẢI KHI ĐƯỢC PHÉP XEM LỜI GIẢI)
+//         // ==============================================================
+//         let dataGiaiGop = null;
+//         if (choPhepXemLoiGiai && dataHocLieu.url_file_giai) {
+//             try {
+//                 const resGiai = await fetch(dataHocLieu.url_file_giai);
+//                 if (resGiai.ok) dataGiaiGop = await resGiai.json();
+//             } catch (e) { console.error("Không tải được file bóng ma", e); }
+//         }
+
+//         // ==============================================================
+//         // 4. RÁP BẢN ĐỒ VÀ TẨY TRẮNG RAM NẾU KHÔNG CÓ QUYỀN
+//         // ==============================================================
+//         const deThiHoanChinh = (dataHocLieu.danh_sach_cau_hoi || []).map(mapItem => {
+//             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
+
+//             // Tìm lời giải từ File bóng ma thông qua mã bảo mật sol_
+//             let htmlLoiGiaiChiTiet = null;
+//             if (choPhepXemLoiGiai && dataGiaiGop) {
+//                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
+//                 if (matchGiai) htmlLoiGiaiChiTiet = matchGiai.loiGiaiHtml;
+//             }
+
+//             return {
+//                 ...mapItem,
+//                 ...noiDung,
+//                 // 🔒 TẨY TRẮNG: Học sinh F12 cũng chỉ thấy giá trị null nếu không được phép xem
+//                 dap_an: choPhepXemDapAn ? mapItem.dap_an : null,
+//                 loiGiaiHtml: htmlLoiGiaiChiTiet
+//             };
+//         });
+
+//         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
+
+//         document.getElementById('khong-gian-loading-xem-lai').remove();
+
+//         // Truyền thẳng quyền hạn đã chốt xuống Hàm vẽ giao diện
+//         ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThiHoanChinh, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
+
+//     } catch (err) {
+//         document.getElementById('khong-gian-loading-xem-lai')?.remove();
+//         document.getElementById('dashboard-container').style.display = 'block';
+//         alert("❌ Lỗi mở bài thi: " + err.message);
+//     }
+// };
+
+
+// window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQua) {
+//     const vungLamViec = document.getElementById('dashboard-container');
+//     vungLamViec.style.display = 'none';
+
+//     const loadingDiv = document.createElement('div');
+//     loadingDiv.id = 'khong-gian-loading-xem-lai';
+//     loadingDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #f0f2f5; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;";
+//     loadingDiv.innerHTML = `
+//         <div style="border: 4px solid #ccc; border-top: 4px solid #d35400; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>
+//         <h3 style="margin-top:20px; color:#d35400;">🔍 Đang trích xuất bài làm và đối chiếu bảo mật...</h3>
+//         <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+//     `;
+//     document.body.appendChild(loadingDiv);
+
+//     try {
+//         const { data: ketQua, error: errKQ } = await _supabase.from('ket_qua_trac_nghiem').select('*').eq('id', idKetQua).single();
+//         if (errKQ || !ketQua) throw new Error("Không tìm thấy dữ liệu bài làm!");
+
+//         const { data: nv, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
+//         if (errNV || !nv) throw new Error("Không tìm thấy thông tin nhiệm vụ!");
+
+//         const metaOmr = ketQua.chi_tiet && typeof ketQua.chi_tiet === 'object'
+//             ? ketQua.chi_tiet
+//             : (typeof ketQua.chi_tiet === 'string'
+//                 ? (() => { try { return JSON.parse(ketQua.chi_tiet); } catch (_) { return {}; } })()
+//                 : {});
+//         const laBaiOmr = Boolean(
+//             metaOmr?.nguon === 'omr' ||
+//             nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+//             nv?.metadata?.nguon === 'omr'
+//         );
+
+//         if (laBaiOmr) {
+//             let urlGiaiOmr = null;
+//             if (nv.ma_hoc_lieu) {
+//                 const { data: hlOmr } = await _supabase
+//                     .from('hoc_lieu_trac_nghiem')
+//                     .select('url_file_giai')
+//                     .eq('ma_hoc_lieu', nv.ma_hoc_lieu)
+//                     .maybeSingle();
+//                 urlGiaiOmr = hlOmr?.url_file_giai || null;
+//             }
+
+//             document.getElementById('khong-gian-loading-xem-lai')?.remove();
+//             ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(
+//                 ketQua,
+//                 [],
+//                 nv,
+//                 '',
+//                 true,
+//                 Boolean(urlGiaiOmr),
+//                 {
+//                     laBaiOmr: true,
+//                     anhGocUrl: metaOmr?.anh_goc_path || '',
+//                     anhChamUrl: metaOmr?.anh_cham_path || '',
+//                     chiTietText: metaOmr?.chi_tiet_text || '',
+//                     maDe: metaOmr?.ma_de || '',
+//                     sbd: metaOmr?.sbd || '',
+//                     urlFileGiai: urlGiaiOmr
+//                 }
+//             );
+//             return;
+//         }
+
+//         const { data: dataHocLieu, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('danh_sach_cau_hoi, url_github, url_file_giai').eq('ma_hoc_lieu', nv.ma_hoc_lieu).single();
+//         if (errHL) throw errHL;
+
+//         let congBo = { thoi_diem: CFG_NV_TN.THOI_DIEM.KHOA, muc_do: CFG_NV_TN.MUC_DO.KHONG };
+//         try { congBo = typeof nv.cau_hinh_dap_an === 'string' ? JSON.parse(nv.cau_hinh_dap_an) : (nv.cau_hinh_dap_an || congBo); } catch (e) { }
+
+//         const now = new Date();
+//         const tDongDe = nv.thoi_gian_dong ? new Date(nv.thoi_gian_dong) : null;
+//         let hopLeThoiDiem = false;
+
+//         const td = congBo.thoi_diem;
+//         if (td === CFG_NV_TN.THOI_DIEM.SAU_NOP) { hopLeThoiDiem = true; }
+//         else if (td === CFG_NV_TN.THOI_DIEM.SAU_HET_HAN) { if (tDongDe && now > tDongDe) hopLeThoiDiem = true; }
+//         else if (td && td.startsWith("HEN_GIO|")) { if (now > new Date(td.split("|")[1])) hopLeThoiDiem = true; }
+
+//         const choPhepXemDapAn = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.DAPAN_DIEM || congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+//         const choPhepXemLoiGiai = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
+
+//         let urlFileGitHub = dataHocLieu.url_github;
+//         if (!urlFileGitHub) {
+//             let maDeGoc = nv.ma_hoc_lieu;
+//             if (maDeGoc.startsWith("HL_DE_")) maDeGoc = maDeGoc.replace("HL_DE_", "");
+//             urlFileGitHub = `https://ducchinh2308.github.io/LuyenToan2308/Kho_De_Thi/${maDeGoc}/DeThi_${maDeGoc}.json`;
+//         }
+
+//         const resDe = await fetch(urlFileGitHub);
+//         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
+//         const dataGitHub = await resDe.json();
+
+//         let dataGiaiGop = null;
+//         if (choPhepXemLoiGiai && dataHocLieu.url_file_giai) {
+//             try {
+//                 const resGiai = await fetch(dataHocLieu.url_file_giai);
+//                 if (resGiai.ok) dataGiaiGop = await resGiai.json();
+//             } catch (e) { console.error("Không tải được file bóng ma", e); }
+//         }
+
+//         const deThiHoanChinh = (dataHocLieu.danh_sach_cau_hoi || []).map(mapItem => {
+//             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
+
+//             let htmlLoiGiaiChiTiet = null;
+//             if (choPhepXemLoiGiai && dataGiaiGop) {
+//                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
+//                 if (matchGiai) htmlLoiGiaiChiTiet = matchGiai.loiGiaiHtml;
+//             }
+
+//             return {
+//                 ...mapItem,
+//                 ...noiDung,
+//                 dap_an: choPhepXemDapAn ? mapItem.dap_an : null,
+//                 loiGiaiHtml: htmlLoiGiaiChiTiet
+//             };
+//         });
+
+//         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
+
+//         document.getElementById('khong-gian-loading-xem-lai').remove();
+
+//         ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThiHoanChinh, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
+
+//     } catch (err) {
+//         document.getElementById('khong-gian-loading-xem-lai')?.remove();
+//         document.getElementById('dashboard-container').style.display = 'block';
+//         alert("❌ Lỗi mở bài thi: " + err.message);
+//     }
+// };
+
 window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQua) {
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY (nếu là bài OMR thì rẽ nhánh sang hàm riêng rồi return luôn)
+    if (typeof window.ham_8a_omr_xem_chi_tiet_lich_su === 'function') {
+        const daMoOmr = await window.ham_8a_omr_xem_chi_tiet_lich_su(maNhiemVu, idKetQua);
+        if (daMoOmr) return;
+    }
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+
     const vungLamViec = document.getElementById('dashboard-container');
     vungLamViec.style.display = 'none';
 
@@ -2839,20 +3181,79 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
     document.body.appendChild(loadingDiv);
 
     try {
-        // 1. TẢI DỮ LIỆU TỪ SUPABASE
         const { data: ketQua, error: errKQ } = await _supabase.from('ket_qua_trac_nghiem').select('*').eq('id', idKetQua).single();
         if (errKQ || !ketQua) throw new Error("Không tìm thấy dữ liệu bài làm!");
 
         const { data: nv, error: errNV } = await _supabase.from('nhiem_vu_trac_nghiem').select('*').eq('ma_nhiem_vu', maNhiemVu).single();
         if (errNV || !nv) throw new Error("Không tìm thấy thông tin nhiệm vụ!");
 
-        // Lấy Học liệu (Gồm: Bản đồ cấu trúc, Link Đề, Link Giải Bóng Ma)
+        let listChiTiet = ketQua.chi_tiet_lam_bai;
+        if (typeof listChiTiet === 'string') {
+            try { listChiTiet = JSON.parse(listChiTiet); } catch (_) { listChiTiet = []; }
+        }
+        const metaOmr = Array.isArray(listChiTiet)
+            ? (listChiTiet.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || {})
+            : {};
+
+        let laBaiOmr = Boolean(
+            metaOmr?._omr_meta ||
+            metaOmr?.nguon === 'omr' ||
+            nv?.cau_hinh_dap_an?.nguon === 'omr' ||
+            nv?.metadata?.nguon === 'omr'
+        );
+
+        let baiChamFallback = null;
+        const maOmrRef = metaOmr?.ma_omr || nv?.metadata?.ma_omr || nv?.cau_hinh_dap_an?.ma_omr || null;
+        if (laBaiOmr && maOmrRef && (!metaOmr?.anh_goc_path || !metaOmr?.anh_cham_path)) {
+            const { data: bcRow } = await _supabase
+                .from('omr_bai_cham')
+                .select('sbd, ma_de, anh_goc_path, anh_cham_path, chi_tiet_cham')
+                .eq('ma_nhiem_vu', maOmrRef)
+                .eq('uid_hoc_sinh', ketQua.uid_hoc_sinh)
+                .eq('la_ban_chinh', true)
+                .maybeSingle();
+            baiChamFallback = bcRow || null;
+        }
+
+        if (laBaiOmr) {
+            let urlGiaiOmr = null;
+            if (nv.ma_hoc_lieu) {
+                const { data: hlOmr } = await _supabase
+                    .from('hoc_lieu_trac_nghiem')
+                    .select('url_file_giai')
+                    .eq('ma_hoc_lieu', nv.ma_hoc_lieu)
+                    .maybeSingle();
+                urlGiaiOmr = hlOmr?.url_file_giai || null;
+            }
+
+            const chiTietCauSach = Array.isArray(listChiTiet)
+                ? listChiTiet.filter(x => !(x && x._omr_meta === true))
+                : [];
+
+            document.getElementById('khong-gian-loading-xem-lai')?.remove();
+            ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(
+                { ...ketQua, chi_tiet_lam_bai: chiTietCauSach },
+                [],
+                nv,
+                '',
+                true,
+                Boolean(urlGiaiOmr),
+                {
+                    laBaiOmr: true,
+                    anhGocUrl: metaOmr?.anh_goc_path || baiChamFallback?.anh_goc_path || '',
+                    anhChamUrl: metaOmr?.anh_cham_path || baiChamFallback?.anh_cham_path || '',
+                    chiTietText: metaOmr?.chi_tiet_text || baiChamFallback?.chi_tiet_cham || '',
+                    maDe: metaOmr?.ma_de || baiChamFallback?.ma_de || '',
+                    sbd: metaOmr?.sbd || baiChamFallback?.sbd || '',
+                    urlFileGiai: urlGiaiOmr
+                }
+            );
+            return;
+        }
+
         const { data: dataHocLieu, error: errHL } = await _supabase.from('hoc_lieu_trac_nghiem').select('danh_sach_cau_hoi, url_github, url_file_giai').eq('ma_hoc_lieu', nv.ma_hoc_lieu).single();
         if (errHL) throw errHL;
 
-        // ==============================================================
-        // 🔒 CHỐT CHẶN BẢO MẬT: KIỂM TRA QUYỀN TRUY CẬP TRƯỚC KHI TẢI DỮ LIỆU
-        // ==============================================================
         let congBo = { thoi_diem: CFG_NV_TN.THOI_DIEM.KHOA, muc_do: CFG_NV_TN.MUC_DO.KHONG };
         try { congBo = typeof nv.cau_hinh_dap_an === 'string' ? JSON.parse(nv.cau_hinh_dap_an) : (nv.cau_hinh_dap_an || congBo); } catch (e) { }
 
@@ -2868,9 +3269,6 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
         const choPhepXemDapAn = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.DAPAN_DIEM || congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
         const choPhepXemLoiGiai = hopLeThoiDiem && (congBo.muc_do === CFG_NV_TN.MUC_DO.FULL_LOIGIAI);
 
-        // ==============================================================
-        // 2. TẢI FILE ĐỀ THI TỪ GITHUB (Luôn được tải để hiện nội dung câu hỏi)
-        // ==============================================================
         let urlFileGitHub = dataHocLieu.url_github;
         if (!urlFileGitHub) {
             let maDeGoc = nv.ma_hoc_lieu;
@@ -2882,9 +3280,6 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
         if (!resDe.ok) throw new Error("Không tải được đề gốc từ Github!");
         const dataGitHub = await resDe.json();
 
-        // ==============================================================
-        // 3. TẢI FILE GIẢI BÓNG MA (CHỈ TẢI KHI ĐƯỢC PHÉP XEM LỜI GIẢI)
-        // ==============================================================
         let dataGiaiGop = null;
         if (choPhepXemLoiGiai && dataHocLieu.url_file_giai) {
             try {
@@ -2893,13 +3288,9 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
             } catch (e) { console.error("Không tải được file bóng ma", e); }
         }
 
-        // ==============================================================
-        // 4. RÁP BẢN ĐỒ VÀ TẨY TRẮNG RAM NẾU KHÔNG CÓ QUYỀN
-        // ==============================================================
         const deThiHoanChinh = (dataHocLieu.danh_sach_cau_hoi || []).map(mapItem => {
             const noiDung = (dataGitHub.danhSachCauHoi || dataGitHub.danh_sach_cau_hoi || []).find(c => c.maCau === mapItem.ma_cau_hoi) || {};
 
-            // Tìm lời giải từ File bóng ma thông qua mã bảo mật sol_
             let htmlLoiGiaiChiTiet = null;
             if (choPhepXemLoiGiai && dataGiaiGop) {
                 const matchGiai = (dataGiaiGop.danhSachLoiGiai || []).find(g => g.maBaoMat === mapItem.ma_loi_giai);
@@ -2909,7 +3300,6 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
             return {
                 ...mapItem,
                 ...noiDung,
-                // 🔒 TẨY TRẮNG: Học sinh F12 cũng chỉ thấy giá trị null nếu không được phép xem
                 dap_an: choPhepXemDapAn ? mapItem.dap_an : null,
                 loiGiaiHtml: htmlLoiGiaiChiTiet
             };
@@ -2917,11 +3307,9 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
 
         const baseUrlHinhAnh = urlFileGitHub.substring(0, urlFileGitHub.lastIndexOf('/')) + "/HinhAnh";
 
-        document.getElementById('khong-gian-loading-xem-lai').remove();
+        document.getElementById('khong-gian-loading-xem-lai')?.remove();
 
-        // Truyền thẳng quyền hạn đã chốt xuống Hàm vẽ giao diện
         ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThiHoanChinh, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
-
     } catch (err) {
         document.getElementById('khong-gian-loading-xem-lai')?.remove();
         document.getElementById('dashboard-container').style.display = 'block';
@@ -2929,10 +3317,152 @@ window.ham_8a_13_xem_lai_ket_qua_trac_nghiem = async function (maNhiemVu, idKetQ
     }
 };
 
-// ==============================================================
-// Hàm 8.14: Vẽ Giao diện Xem Lại (Chỉ làm nhiệm vụ hiển thị đơn thuần)
-// ==============================================================
-function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai) {
+
+
+
+// // ==============================================================
+// // Hàm 8.14: Vẽ Giao diện Xem Lại (Hỗ trợ cả Trắc nghiệm & Phiếu OMR)
+// // ==============================================================
+// function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai, omrInfo = null) {
+//     document.body.style.overflow = 'hidden';
+//     document.documentElement.style.overflow = 'hidden';
+
+//     const chiTietHS = {};
+//     if (ketQua.chi_tiet_lam_bai) {
+//         ketQua.chi_tiet_lam_bai.forEach(item => { chiTietHS[item.maCau] = item; });
+//     }
+
+//     let dsTN = [], dsDS = [], dsTLN = [];
+//     deThi.forEach(cau => {
+//         const loai = (cau.kieuCau || cau.loaiCau || "TN").toUpperCase();
+//         if (loai === "TN") dsTN.push(cau);
+//         else if (loai === "DS") dsDS.push(cau);
+//         else if (loai === "TLN") dsTLN.push(cau);
+//     });
+
+//     let htmlContentRight = `<div style="background:#d35400; color:white; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 4px 6px rgba(0,0,0,0.1);"><h2 style="margin:0; font-size:18px; text-transform: uppercase;">🔍 XEM LẠI BÀI: ${nv.ten_nhiem_vu}</h2></div>`;
+
+//     if (omrInfo && omrInfo.laBaiOmr) {
+//         const renderKhungAnh = (tieuDe, url, mauVien) => {
+//             if (!url) {
+//                 return `<div style="flex:1; min-width:260px; padding:16px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; color:#64748b; text-align:center;">${tieuDe}: Chưa có ảnh lưu trữ.</div>`;
+//             }
+//             return `
+//                 <div style="flex:1; min-width:260px; border:2px solid ${mauVien}; border-radius:8px; background:#fff; overflow:hidden;">
+//                     <div style="padding:8px 12px; background:#f8fafc; font-weight:800; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+//                         <span>${tieuDe}</span>
+//                         <button type="button" onclick="ham_hs_phong_to_anh_chi_tiet('${url}')" style="padding:4px 10px; background:#0d6efd; color:#fff; border:none; border-radius:4px; font-size:12px; cursor:pointer;">🔍 Phóng to</button>
+//                     </div>
+//                     <img src="${url}" alt="${tieuDe}" onclick="ham_hs_phong_to_anh_chi_tiet('${url}')" style="width:100%; height:auto; display:block; cursor:zoom-in;">
+//                 </div>
+//             `;
+//         };
+
+//         const htmlLoiGiaiBox = omrInfo.urlFileGiai
+//             ? `<div style="margin-bottom:16px; padding:10px 14px; background:#f3e8ff; border-left:4px solid #6f42c1; border-radius:6px; font-size:13px;">
+//                    💡 Đã có file lời giải đính kèm: <a href="${omrInfo.urlFileGiai}" target="_blank" style="font-weight:700; color:#6f42c1;">Xem/Tải lời giải</a>
+//                </div>`
+//             : `<div style="margin-bottom:16px; padding:10px 14px; background:#f8fafc; border-left:4px solid #94a3b8; border-radius:6px; font-size:13px; color:#475569;">
+//                    ℹ️ Bài chấm OMR hiện chưa có lời giải chi tiết đính kèm.
+//                </div>`;
+
+//         htmlContentRight += `
+//             <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:20px;">
+//                 <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:10px;">
+//                     SBD: <b>${omrInfo.sbd || '---'}</b> | Mã đề: <b>${omrInfo.maDe || '---'}</b> | ${omrInfo.chiTietText || ''}
+//                 </div>
+//                 ${htmlLoiGiaiBox}
+//                 <div style="display:flex; gap:14px; flex-wrap:wrap;">
+//                     ${renderKhungAnh('📄 Phiếu chụp gốc', omrInfo.anhGocUrl, '#0284c7')}
+//                     ${renderKhungAnh('🧾 Phiếu chấm chi tiết', omrInfo.anhChamUrl, '#16a34a')}
+//                 </div>
+//             </div>
+//         `;
+//     }
+
+//     if (!choPhepXemDapAn && !(omrInfo && omrInfo.laBaiOmr)) {
+//         htmlContentRight += `
+//             <div style="background: #fff3cd; border: 1px solid #ffe69c; color: #856404; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;">
+//                 🔒 Hệ thống đang khóa đáp án và lời giải chi tiết theo quy định của Thầy/Cô. Em hiện tại chỉ được xem điểm số và lựa chọn của mình.
+//             </div>`;
+//     }
+
+//     let htmlNavLeft = ``;
+
+//     const sinhGiaoDienNhom = (tieuDePhan, danhSach, loaiCau) => {
+//         if (danhSach.length === 0) return;
+
+//         htmlContentRight += `<h3 style="color: #c0392b; border-bottom: 2px solid #c0392b; padding-bottom: 5px; margin-top: 40px; margin-bottom: 20px; font-size: 20px; text-transform: uppercase;">${tieuDePhan}</h3>`;
+//         let tenNav = loaiCau === 'TN' ? 'TN' : (loaiCau === 'DS' ? 'ĐS' : 'TLN');
+//         htmlNavLeft += `<div style="margin-bottom: 15px;"><h4 style="margin: 0 0 10px 0; color: #c0392b; font-size: 13px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">📍 PHẦN ${tenNav}</h4><div style="display: flex; flex-wrap: wrap; gap: 8px;">`;
+
+//         let sttPhan = 1;
+
+//         danhSach.forEach(cau => {
+//             const maCauLogic = cau.ma_cau_hoi || cau.maCau;
+//             const baiLamCuaHS = chiTietHS[maCauLogic] || { luaChonHS: {}, ketQua: "Bỏ trống", diem: 0 };
+
+//             htmlContentRight += ham_8a_20_taoGiaoDienCauHoiDaCham_trac_nghiem(cau, baiLamCuaHS, sttPhan, loaiCau, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
+
+//             let mauNut = "#e9ecef", vienNut = "#ced4da", mauChu = "#495057";
+//             if (choPhepXemDapAn) {
+//                 if (baiLamCuaHS.ketQua === "Đúng") { mauNut = "#d4edda"; vienNut = "#c3e6cb"; mauChu = "#155724"; }
+//                 else if (baiLamCuaHS.ketQua === "Sai" || (baiLamCuaHS.diem > 0 && baiLamCuaHS.diem < 1 && loaiCau === 'DS')) { mauNut = "#f8d7da"; vienNut = "#f5c6cb"; mauChu = "#721c24"; }
+//             } else {
+//                 if (baiLamCuaHS.luaChonHS || (loaiCau === 'DS' && Object.keys(baiLamCuaHS.luaChonHS || {}).length > 0)) {
+//                     mauNut = "#e8f4f8"; vienNut = "#b8daff"; mauChu = "#0056b3";
+//                 }
+//             }
+
+//             htmlNavLeft += `
+//                 <div onclick="document.getElementById('review-cau-${maCauLogic}').scrollIntoView({behavior: 'smooth', block: 'center'})" 
+//                      style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 42px; background: ${mauNut}; border: 1px solid ${vienNut}; border-radius: 6px; cursor: pointer; color: ${mauChu}; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+//                     <span style="line-height: 1;">${sttPhan}</span>
+//                 </div>`;
+//             sttPhan++;
+//         });
+//         htmlNavLeft += `</div></div>`;
+//     };
+
+//     sinhGiaoDienNhom("PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", dsTN, "TN");
+//     sinhGiaoDienNhom("PHẦN II. Câu trắc nghiệm đúng/sai", dsDS, "DS");
+//     sinhGiaoDienNhom("PHẦN III. Câu trắc nghiệm trả lời ngắn", dsTLN, "TLN");
+
+//     const rootDiv = document.createElement('div');
+//     rootDiv.id = 'khong-gian-xem-lai-toan-man-hinh';
+//     rootDiv.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; background: #e9ecef; box-sizing: border-box; z-index: 99999;";
+
+//     rootDiv.innerHTML = `
+//         <div style="flex: 0 0 70px; background: #fff; display: flex; flex-direction: column; border-right: 1px solid #ccc; box-shadow: 2px 0 10px rgba(0,0,0,0.05); z-index: 10;">
+//             <div style="padding: 15px; background: #fffdf5; border-bottom: 1px solid #eee; text-align:center;">
+//                 <div style="font-size: 12px; color: #d35400; font-weight: bold; text-transform: uppercase;">Điểm số</div>
+//                 <div style="color: #c0392b; font-size: 32px; font-weight: 900; line-height: 1.2;">${ketQua.tong_diem}</div>
+//             </div>
+//             <div style="flex: 1; overflow-y: auto; padding: 15px; background: #fcfcfc;">${htmlNavLeft}</div>
+//             <div style="padding: 15px; border-top: 1px solid #eee; background: #fff;">
+//                 <button onclick="ham_8a_22_dongGiaoDienXemLai_trac_nghiem()" style="width: 100%; padding: 15px; background: #6c757d; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">⬅️ QUAY LẠI</button>
+//             </div>
+//         </div>
+//         <div id="khu-vuc-cuon-review" style="flex: 1; padding: 30px; overflow-y: auto; scroll-behavior: smooth; position: relative;">
+//             <div style="max-width: 900px; margin: 0 auto; padding-bottom: 100px;">${htmlContentRight}</div>
+//         </div>
+//     `;
+//     document.body.appendChild(rootDiv);
+
+//     if (window.renderMathInElement) {
+//         window.renderMathInElement(document.getElementById('khu-vuc-cuon-review'), { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false, macros: { "\\heva": "\\left\\{\\begin{array}{l}#1\\end{array}\\right.", "\\hoac": "\\left[\\begin{array}{l}#1\\end{array}\\right." } });
+//     } else if (window.MathJax) MathJax.typesetPromise();
+
+//     let oldTikz = document.getElementById('tikz-script-reload');
+//     if (oldTikz) oldTikz.remove();
+//     let newTikz = document.createElement('script');
+//     newTikz.id = 'tikz-script-reload';
+//     newTikz.src = 'https://tikzjax.com/v1/tikzjax.js';
+//     document.body.appendChild(newTikz);
+// }
+
+
+function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai, omrInfo = null) {
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 
@@ -2951,7 +3481,45 @@ function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHi
 
     let htmlContentRight = `<div style="background:#d35400; color:white; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 4px 6px rgba(0,0,0,0.1);"><h2 style="margin:0; font-size:18px; text-transform: uppercase;">🔍 XEM LẠI BÀI: ${nv.ten_nhiem_vu}</h2></div>`;
 
-    if (!choPhepXemDapAn) {
+    if (omrInfo && omrInfo.laBaiOmr) {
+        const renderKhungAnh = (tieuDe, url, mauVien) => {
+            if (!url) {
+                return `<div style="flex:1; min-width:260px; padding:16px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; color:#64748b; text-align:center;">${tieuDe}: Chưa có ảnh lưu trữ.</div>`;
+            }
+            return `
+                <div style="flex:1; min-width:260px; border:2px solid ${mauVien}; border-radius:8px; background:#fff; overflow:hidden;">
+                    <div style="padding:8px 12px; background:#f8fafc; font-weight:800; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                        <span>${tieuDe}</span>
+                        <button type="button" onclick="ham_hs_phong_to_anh_chi_tiet('${url}')" style="padding:4px 10px; background:#0d6efd; color:#fff; border:none; border-radius:4px; font-size:12px; cursor:pointer;">🔍 Phóng to</button>
+                    </div>
+                    <img src="${url}" alt="${tieuDe}" onclick="ham_hs_phong_to_anh_chi_tiet('${url}')" style="width:100%; height:auto; display:block; cursor:zoom-in;">
+                </div>
+            `;
+        };
+
+        const htmlLoiGiaiBox = omrInfo.urlFileGiai
+            ? `<div style="margin-bottom:16px; padding:10px 14px; background:#f3e8ff; border-left:4px solid #6f42c1; border-radius:6px; font-size:13px;">
+                   💡 Đã có file lời giải đính kèm: <a href="${omrInfo.urlFileGiai}" target="_blank" style="font-weight:700; color:#6f42c1;">Xem/Tải lời giải</a>
+               </div>`
+            : `<div style="margin-bottom:16px; padding:10px 14px; background:#f8fafc; border-left:4px solid #94a3b8; border-radius:6px; font-size:13px; color:#475569;">
+                   ℹ️ Bài chấm OMR hiện chưa có lời giải chi tiết đính kèm.
+               </div>`;
+
+        htmlContentRight += `
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:20px;">
+                <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:10px;">
+                    SBD: <b>${omrInfo.sbd || '---'}</b> | Mã đề: <b>${omrInfo.maDe || '---'}</b> | ${omrInfo.chiTietText || ''}
+                </div>
+                ${htmlLoiGiaiBox}
+                <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                    ${renderKhungAnh('📄 Phiếu chụp gốc', omrInfo.anhGocUrl, '#0284c7')}
+                    ${renderKhungAnh('🧾 Phiếu chấm chi tiết', omrInfo.anhChamUrl, '#16a34a')}
+                </div>
+            </div>
+        `;
+    }
+
+    if (!choPhepXemDapAn && !(omrInfo && omrInfo.laBaiOmr)) {
         htmlContentRight += `
             <div style="background: #fff3cd; border: 1px solid #ffe69c; color: #856404; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;">
                 🔒 Hệ thống đang khóa đáp án và lời giải chi tiết theo quy định của Thầy/Cô. Em hiện tại chỉ được xem điểm số và lựa chọn của mình.
@@ -2969,13 +3537,8 @@ function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHi
 
         let sttPhan = 1;
 
-        // Tìm đoạn code duyệt danh sách
-        //console.log("DEBUG-LIST:", danhSach); // Thay danh_sach_cau_hoi_goc bằng tên biến thực tế thầy dùng
-
-
         danhSach.forEach(cau => {
             const maCauLogic = cau.ma_cau_hoi || cau.maCau;
-            //const baiLamCuaHS = chiTietHS[maCauLogic] || { luaChonHS: null, ketQua: "Bỏ trống", diem: 0 };
             const baiLamCuaHS = chiTietHS[maCauLogic] || { luaChonHS: {}, ketQua: "Bỏ trống", diem: 0 };
 
             htmlContentRight += ham_8a_20_taoGiaoDienCauHoiDaCham_trac_nghiem(cau, baiLamCuaHS, sttPhan, loaiCau, baseUrlHinhAnh, choPhepXemDapAn, choPhepXemLoiGiai);
@@ -3036,6 +3599,9 @@ function ham_8a_14_ve_giao_dien_xem_lai_trac_nghiem(ketQua, deThi, nv, baseUrlHi
     newTikz.src = 'https://tikzjax.com/v1/tikzjax.js';
     document.body.appendChild(newTikz);
 }
+
+
+
 
 
 
@@ -3697,3 +4263,695 @@ window.ham_8_26_luuDapAnDS = function (maCauHoi, y, giaTri, element) {
 };
 
 
+
+
+// vài dòng code định vị đang có của hàm (cuối KHOI-8a-NhiemVu-TracNghiem-HS.js)
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_8a_omr_la_nhiem_vu_omr = function (nvObj = null, kqObj = null) {
+    const maNv = String(nvObj?.ma_nhiem_vu || kqObj?.ma_nhiem_vu || '');
+    const metaNv = nvObj?.metadata || {};
+    const cfgNv = nvObj?.cau_hinh_dap_an || {};
+    let ct = kqObj?.chi_tiet_lam_bai ?? kqObj?.chi_tiet;
+    if (typeof ct === 'string') {
+        try { ct = JSON.parse(ct); } catch (_) { ct = null; }
+    }
+    const hasOmrMeta = Array.isArray(ct)
+        ? ct.some(x => x && (x._omr_meta === true || x.nguon === 'omr'))
+        : Boolean(ct && (ct._omr_meta === true || ct.nguon === 'omr'));
+
+    return Boolean(
+        hasOmrMeta ||
+        metaNv?.nguon === 'omr' ||
+        metaNv?.ma_omr ||
+        cfgNv?.nguon === 'omr' ||
+        maNv.startsWith('NV_OMR_')
+    );
+};
+
+window.ham_8a_omr_lay_meta_ket_qua = function (kqObj = null) {
+    let ct = kqObj?.chi_tiet_lam_bai ?? kqObj?.chi_tiet;
+    if (typeof ct === 'string') {
+        try { ct = JSON.parse(ct); } catch (_) { ct = null; }
+    }
+    if (Array.isArray(ct)) {
+        return ct.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || {};
+    }
+    return (ct && typeof ct === 'object') ? ct : {};
+};
+
+window.ham_8a_omr_dinh_dang_cau_truc = function (nvObj = null, kqObj = null) {
+    const meta = window.ham_8a_omr_lay_meta_ket_qua(kqObj);
+    const ct = nvObj?.cau_truc_de || nvObj?.metadata?.cau_truc_diem || meta?.cau_truc_diem || {};
+    const n1 = Number(ct.p1_so_cau) || (Array.isArray(meta.arr_p1) ? meta.arr_p1.length : 0);
+    const n2 = Number(ct.p2_so_cau) || (Array.isArray(meta.arr_p2) ? meta.arr_p2.length : 0);
+    const n3 = Number(ct.p3_so_cau) || (Array.isArray(meta.arr_p3) ? meta.arr_p3.length : 0);
+    const parts = [];
+    if (n1 > 0) parts.push(`${n1}TN`);
+    if (n2 > 0) parts.push(`${n2}ĐS`);
+    if (n3 > 0) parts.push(`${n3}TLN`);
+    return parts.length > 0 ? parts.join(' + ') : 'Phiếu OMR';
+};
+
+window.ham_8a_omr_render_card_da_lam_khoa = function (nv, kq, opts = {}) {
+    const meta = window.ham_8a_omr_lay_meta_ket_qua(kq);
+    const maNv = nv?.ma_nhiem_vu || kq?.ma_nhiem_vu || '';
+    const maHienThi = meta?.ma_de ? `Đề ${meta.ma_de}` : (meta?.ma_omr || maNv);
+    const tenBai = String(nv?.ten_nhiem_vu || 'Bài kiểm tra OMR').replace(/^\[OMR\]\s*/i, '');
+    const lopText = opts.lopText || (Array.isArray(nv?.danh_sach_lop) ? nv.danh_sach_lop.join(', ') : 'Lớp OMR');
+    const gvText = opts.gvText || 'Thầy/Cô';
+    const cauTrucText = window.ham_8a_omr_dinh_dang_cau_truc(nv, kq);
+    const lanThu = Number(kq?.lan_thu) || 1;
+    const diemRaw = kq?.diem !== undefined ? kq.diem : kq?.tong_diem;
+    const diemSo = Number(diemRaw ?? 0);
+    const diemText = Number.isFinite(diemSo) ? (Math.round(diemSo * 100) / 100).toString() : '-';
+    const sbdText = meta?.sbd ? ` • SBD: ${meta.sbd}` : '';
+    const chuoiMangLopGoc = opts.chuoiMangLopGoc || JSON.stringify(Array.isArray(nv?.danh_sach_lop) ? nv.danh_sach_lop : []);
+    const ngayNopText = kq?.thoi_gian_nop
+        ? new Date(kq.thoi_gian_nop).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+        : '';
+
+    return `
+        <div class="card-nhiem-vu-hs card-da-lam-khoa" data-mangs-lop='${chuoiMangLopGoc}' style="background:#fff; border:1.5px solid #ef4444; border-radius:10px; padding:14px; box-shadow:0 2px 6px rgba(0,0,0,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+                    <span style="background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">🟥 ĐÃ LÀM (ĐÃ KHÓA)</span>
+                    <span style="background:#e0f2fe; color:#0369a1; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">📷 OMR</span>
+                </div>
+                <div style="font-weight:800; color:#0f172a; font-size:15px; margin-bottom:6px;">[${maHienThi}] - ${tenBai}</div>
+                <div style="font-size:12px; color:#475569; line-height:1.6;">
+                    <div>🏫 Lớp: <b>${lopText}</b></div>
+                    <div>👤 Thầy/Cô: <b>${gvText}</b></div>
+                    <div>📊 Cấu trúc: <b>${cauTrucText}</b>${sbdText}</div>
+                    <div>⏱️ Chấm OMR &nbsp;|&nbsp; 🔄 Lượt: <b>${lanThu}/1</b></div>
+                    ${ngayNopText ? `<div>🕒 Nộp lúc: <b>${ngayNopText}</b></div>` : ''}
+                </div>
+            </div>
+            <div>
+                <div style="margin-top:10px; padding:10px; background:#fef2f2; border-radius:8px; text-align:center;">
+                    <div style="font-size:11px; font-weight:800; color:#b91c1c;">⭐ ĐIỂM SỐ ĐÃ ĐẠT:</div>
+                    <div style="font-size:22px; font-weight:900; color:#dc2626;">${diemText} điểm</div>
+                </div>
+                <button type="button"
+                    onclick="window.ham_8a_omr_mo_xem_chi_tiet_hs('${maNv}', '${kq?.id || ''}')"
+                    style="margin-top:10px; width:100%; padding:9px 12px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">
+                    👁️ XEM PHIẾU / GIẢI
+                </button>
+            </div>
+        </div>
+    `;
+};
+
+window.ham_8a_omr_mo_xem_chi_tiet_hs = async function (maNhiemVu, idKetQua = '') {
+    if (typeof window.ham_8a_13_xem_lai_ket_qua_trac_nghiem === 'function') {
+        return await window.ham_8a_13_xem_lai_ket_qua_trac_nghiem(maNhiemVu, idKetQua);
+    }
+    if (typeof window.ham_3b_11_xem_ket_qua_omr_hs === 'function') {
+        return await window.ham_3b_11_xem_ket_qua_omr_hs(maNhiemVu, idKetQua);
+    }
+    const msg = 'Chưa nạp hàm xem chi tiết OMR cho học sinh.';
+    if (typeof Swal !== 'undefined') Swal.fire('Thông báo', msg, 'info');
+    else alert(msg);
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+// vài dòng code định vị đang có của hàm
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_8a_omr_trich_uuid = function (maNv) {
+    const raw = String(maNv || '').trim().replace(/^NV_OMR_/i, '');
+    const m = raw.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+    return m ? m[0].toLowerCase() : raw.toLowerCase();
+};
+
+window.ham_8a_omr_khop_ma = function (maA, maB) {
+    if (!maA || !maB) return false;
+    const sA = String(maA).trim().toLowerCase();
+    const sB = String(maB).trim().toLowerCase();
+    if (sA === sB) return true;
+    const uA = window.ham_8a_omr_trich_uuid(sA);
+    const uB = window.ham_8a_omr_trich_uuid(sB);
+    return Boolean(uA && uB && (uA === uB || sA.endsWith(uB) || sB.endsWith(uA)));
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_8a_omr_tim_kq_khop = function (ketQuaGanNhat, maNhiemVu) {
+    if (!ketQuaGanNhat || !maNhiemVu) return null;
+    if (ketQuaGanNhat[maNhiemVu]) return ketQuaGanNhat[maNhiemVu];
+    if (typeof window.ham_8a_omr_khop_ma === 'function') {
+        const key = Object.keys(ketQuaGanNhat).find(k => window.ham_8a_omr_khop_ma(k, maNhiemVu));
+        if (key) return ketQuaGanNhat[key];
+    }
+    return null;
+};
+
+window.ham_8a_omr_nap_bo_sung_da_lam_khoa = async function (uidHocSinh, dsTongHop, ketQuaGanNhat, demSoLuotLam) {
+    const baseList = Array.isArray(dsTongHop) ? [...dsTongHop] : [];
+    const mapNv = new Map(baseList.map(nv => [nv.ma_nhiem_vu, nv]));
+
+    const { data: dsKqOmr, error: errKq } = await _supabase
+        .from('ket_qua_trac_nghiem')
+        .select('id, ma_nhiem_vu, tong_diem, thoi_gian_nop, nhan_xet_gv, trang_thai_cham, lan_thu, chi_tiet, chi_tiet_lam_bai')
+        .eq('uid_hoc_sinh', uidHocSinh)
+        .order('thoi_gian_nop', { ascending: true });
+
+    console.log('[OMR_LIST] dsKqOmr:', dsKqOmr?.length || 0, 'err:', errKq || null);
+    if (errKq || !Array.isArray(dsKqOmr) || dsKqOmr.length === 0) return baseList;
+
+    const maNvCanKeo = new Set();
+
+    dsKqOmr.forEach(kq => {
+        const isOmrByFn = typeof window.ham_8a_omr_la_nhiem_vu_omr === 'function'
+            ? window.ham_8a_omr_la_nhiem_vu_omr(null, kq)
+            : false;
+        const isOmrMa = String(kq.ma_nhiem_vu || '').startsWith('NV_OMR_');
+        if (!isOmrByFn && !isOmrMa) return;
+
+        ketQuaGanNhat[kq.ma_nhiem_vu] = {
+            id: kq.id,
+            diem: kq.tong_diem,
+            tong_diem: kq.tong_diem,
+            thoi_gian_nop: kq.thoi_gian_nop,
+            nhan_xet_gv: kq.nhan_xet_gv,
+            trang_thai_cham: kq.trang_thai_cham,
+            lan_thu: kq.lan_thu,
+            chi_tiet: kq.chi_tiet,
+            chi_tiet_lam_bai: kq.chi_tiet_lam_bai
+        };
+        if (!demSoLuotLam[kq.ma_nhiem_vu]) demSoLuotLam[kq.ma_nhiem_vu] = 1;
+        maNvCanKeo.add(kq.ma_nhiem_vu);
+    });
+
+    if (maNvCanKeo.size > 0) {
+        const { data: dsNvOmr, error: errNv } = await _supabase
+            .from('nhiem_vu_trac_nghiem')
+            .select('*')
+            .in('ma_nhiem_vu', Array.from(maNvCanKeo));
+
+        console.log('[OMR_LIST] dsNvOmr:', dsNvOmr?.length || 0, 'err:', errNv || null);
+        (dsNvOmr || []).forEach(nv => mapNv.set(nv.ma_nhiem_vu, nv));
+    }
+
+    // Fallback nếu nhiệm vụ OMR có trang_thai = 0 bị RLS chặn ở bảng nhiệm vụ nhưng vẫn có kết quả
+    maNvCanKeo.forEach(maNv => {
+        if (mapNv.has(maNv)) return;
+        const kq = ketQuaGanNhat[maNv];
+        const meta = typeof window.ham_8a_omr_lay_meta_ket_qua === 'function'
+            ? window.ham_8a_omr_lay_meta_ket_qua(kq)
+            : {};
+        mapNv.set(maNv, {
+            ma_nhiem_vu: maNv,
+            ten_nhiem_vu: meta?.ma_de ? `[OMR] Đề ${meta.ma_de}` : `[OMR] ${maNv}`,
+            loai_nhiem_vu: 'Làm đề (Online)',
+            danh_sach_lop: Array.isArray(GocHocSinhState?.danh_sach_ma_lop) ? GocHocSinhState.danh_sach_ma_lop : [],
+            so_luot_lam_bai: 1,
+            trang_thai: 0,
+            cau_hinh_dap_an: { nguon: 'omr' },
+            metadata: { nguon: 'omr', ma_omr: meta?.ma_omr || '' }
+        });
+    });
+
+    return Array.from(mapNv.values());
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+
+// ==============================================================================
+// KHỐI HÀM RIÊNG: XEM CHI TIẾT BÀI CHẤM OMR CHO HỌC SINH (KHÔNG ĐỤNG LUỒNG TN THƯỜNG)
+// ==============================================================================
+window.ham_8a_omr_chuan_hoa_anh_drive = function (url) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    const m = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    return (m && m[1]) ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` : raw;
+};
+
+window.ham_8a_omr_xem_chi_tiet_lich_su = async function (maNhiemVu, idKetQua = '') {
+    try {
+        const maNvStr = String(maNhiemVu || '').trim();
+        let kq = null;
+
+        if (idKetQua && idKetQua !== 'undefined' && idKetQua !== 'null') {
+            const { data } = await _supabase
+                .from('ket_qua_trac_nghiem')
+                .select('*')
+                .eq('id', idKetQua)
+                .maybeSingle();
+            kq = data || null;
+        }
+        if (!kq && GocHocSinhState?.uid && maNvStr) {
+            const { data } = await _supabase
+                .from('ket_qua_trac_nghiem')
+                .select('*')
+                .eq('uid_hoc_sinh', GocHocSinhState.uid)
+                .eq('ma_nhiem_vu', maNvStr)
+                .order('thoi_gian_nop', { ascending: false })
+                .limit(1)
+                .maybeSingle();
+            kq = data || null;
+        }
+        if (!kq) return false;
+
+        let listCt = kq.chi_tiet_lam_bai;
+        if (typeof listCt === 'string') {
+            try { listCt = JSON.parse(listCt); } catch (_) { listCt = []; }
+        }
+        const meta = Array.isArray(listCt)
+            ? (listCt.find(x => x && (x._omr_meta === true || x.nguon === 'omr')) || null)
+            : null;
+
+        const laOmr = Boolean(meta || maNvStr.startsWith('NV_OMR_'));
+        if (!laOmr) return false;
+
+
+
+
+        // 👇 ĐẶT NGAY TẠI ĐÂY (trong ham_8a_omr_xem_chi_tiet_lich_su, sau khi có kq & meta)
+        const tenNvTuBang = typeof window.ham_8a_omr_lay_ten_nv_tu_bang_lich_su === 'function'
+            ? window.ham_8a_omr_lay_ten_nv_tu_bang_lich_su(maNvStr, kq.id || idKetQua)
+            : '';
+        const metaCoTen = {
+            ...(meta || {}),
+            ten_nhiem_vu: tenNvTuBang || meta?.ten_nhiem_vu || kq.ten_nhiem_vu || ''
+        };
+        window.ham_8a_omr_ve_modal_chi_tiet(kq, metaCoTen);
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+
+        return true;
+    } catch (err) {
+        console.error('[HS OMR XEM CHI TIET]', err);
+        return false;
+    }
+};
+
+// window.ham_8a_omr_ve_modal_chi_tiet = function (kq, meta = {}) {
+//     document.getElementById('khong-gian-xem-omr-hs')?.remove();
+
+//     const gocRaw = String(meta.anh_goc_path || '').trim();
+//     const chamRaw = String(meta.anh_cham_path || '').trim();
+//     const gocView = window.ham_8a_omr_chuan_hoa_anh_drive(gocRaw);
+//     const chamView = window.ham_8a_omr_chuan_hoa_anh_drive(chamRaw);
+
+//     const fmtDiem = (v) => (v !== undefined && v !== null && v !== '')
+//         ? Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+//         : '-';
+
+//     const renderAnh = (tieuDe, rawUrl, viewUrl, mauVien) => {
+//         if (!rawUrl) {
+//             return `<div style="flex:1; min-width:260px; padding:16px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; color:#64748b; text-align:center;">${tieuDe}: Chưa có ảnh.</div>`;
+//         }
+//         return `
+//             <div style="flex:1; min-width:260px; border:2px solid ${mauVien}; border-radius:8px; background:#fff; overflow:hidden;">
+//                 <div style="padding:8px 12px; background:#f8fafc; font-weight:800; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+//                     <span>${tieuDe}</span>
+//                     <div style="display:flex; gap:6px;">
+//                         <a href="${rawUrl}" target="_blank" rel="noopener noreferrer" style="padding:4px 8px; background:#475569; color:#fff; border-radius:4px; font-size:11px; text-decoration:none;">↗️ Mở tab</a>
+//                         <button type="button" onclick="ham_hs_phong_to_anh_chi_tiet('${viewUrl}')" style="padding:4px 8px; background:#0d6efd; color:#fff; border:none; border-radius:4px; font-size:11px; cursor:pointer;">🔍 Phóng to</button>
+//                     </div>
+//                 </div>
+//                 <img src="${viewUrl}" alt="${tieuDe}" onclick="ham_hs_phong_to_anh_chi_tiet('${viewUrl}')"
+//                     style="width:100%; height:auto; display:block; cursor:zoom-in;"
+//                     onerror="this.replaceWith(Object.assign(document.createElement('div'), { textContent: '⚠️ Không nhúng được ảnh Drive trực tiếp. Hãy bấm Mở tab ở góc trên.', style: 'padding:16px; color:#b45309; font-size:12px;' }))">
+//             </div>
+//         `;
+//     };
+
+//     // const chiTietHtml = String(meta.chi_tiet_text || '')
+//     //     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+//     //     .replace(/\n/g, '<br>');
+
+
+
+
+//     // // 👇 ĐẶT NGAY TẠI ĐÂY (trong ham_8a_omr_ve_modal_chi_tiet, trước dòng khai báo wrap)
+//     // const tenHs = String(
+//     //     meta.ho_ten || meta.ten || kq.ten_hoc_sinh || (typeof GocHocSinhState !== 'undefined' ? GocHocSinhState?.ten : '') || ''
+//     // ).trim();
+
+//     // const lopHs = String(
+//     //     meta.ten_lop
+//     //     || meta.ma_lop
+//     //     || meta.lop
+//     //     || (typeof GocHocSinhState !== 'undefined' && Array.isArray(GocHocSinhState?.danh_sach_ma_lop)
+//     //         ? GocHocSinhState.danh_sach_ma_lop.join(', ')
+//     //         : '')
+//     // ).trim();
+//     // // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+//     // const wrap = document.createElement('div');
+//     // wrap.id = 'khong-gian-xem-omr-hs';
+//     // wrap.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:999999; display:flex; justify-content:center; align-items:center; padding:14px; box-sizing:border-box;';
+//     // wrap.innerHTML = `
+//     //     <div style="width:min(1000px, 96vw); max-height:92vh; background:#fff; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.35);">
+//     //         <div style="padding:12px 16px; background:#d35400; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+//     //             <div style="font-weight:900; font-size:16px;">📄 CHI TIẾT BÀI CHẤM OMR — ${kq.ten_nhiem_vu || kq.ma_nhiem_vu}</div>
+//     //             <button type="button" onclick="document.getElementById('khong-gian-xem-omr-hs')?.remove()" style="background:#fff; color:#dc2626; border:none; border-radius:6px; padding:5px 12px; font-weight:800; cursor:pointer;">✕ Đóng</button>
+//     //         </div>
+//     //         <div style="padding:16px; overflow-y:auto; flex:1; background:#f8fafc;">
+//     //             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;">
+//     //                 <div style="font-size:13px; color:#334155;">
+//     //                     SBD: <b>${meta.sbd || '---'}</b> &nbsp;|&nbsp;
+//     //                     Mã đề: <b>${meta.ma_de || '---'}</b> &nbsp;|&nbsp;
+//     //                     Đúng: <b>${meta.so_cau_dung ?? '-'}</b> câu
+//     //                 </div>
+//     //                 <div style="font-size:13px; color:#0f172a; font-weight:700;">
+//     //                     P1: <span style="color:#0284c7;">${fmtDiem(meta.diem_p1)}</span> &nbsp;|&nbsp;
+//     //                     P2: <span style="color:#7c3aed;">${fmtDiem(meta.diem_p2)}</span> &nbsp;|&nbsp;
+//     //                     P3: <span style="color:#0f766e;">${fmtDiem(meta.diem_p3)}</span> &nbsp;|&nbsp;
+//     //                     Tổng: <span style="color:#dc2626; font-size:18px; font-weight:900;">${fmtDiem(kq.tong_diem)}</span>
+//     //                 </div>
+//     //             </div>
+
+//     //             <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
+//     //                 ${renderAnh('📄 Phiếu chụp gốc', gocRaw, gocView, '#0284c7')}
+//     //                 ${renderAnh('🧾 Phiếu chấm chi tiết', chamRaw, chamView, '#16a34a')}
+//     //             </div>
+
+//     //             ${chiTietHtml ? `
+//     //                 <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-size:13px; line-height:1.6; color:#1e293b;">
+//     //                     <div style="font-weight:800; color:#0f172a; margin-bottom:6px;">📋 CHI TIẾT TỪNG CÂU:</div>
+//     //                     ${chiTietHtml}
+//     //                 </div>
+//     //             ` : ''}
+//     //         </div>
+//     //     </div>
+//     // `;
+
+//     const chiTietHtml = String(meta.chi_tiet_text || '')
+//         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+//         .replace(/\n/g, '<br>');
+
+
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY (trong ham_8a_omr_ve_modal_chi_tiet, trước wrap.innerHTML)
+//     const maNvRaw = String(kq?.ma_nhiem_vu || '').trim();
+//     const nvCache =
+//         (typeof GocHocSinhState !== 'undefined' && Array.isArray(GocHocSinhState?.danhSachNhiemVu)
+//             ? GocHocSinhState.danhSachNhiemVu.find(x => String(x?.ma_nhiem_vu || '').trim() === maNvRaw)
+//             : null)
+//         || (typeof BangNhiemVuState !== 'undefined' && Array.isArray(BangNhiemVuState?.duLieu)
+//             ? BangNhiemVuState.duLieu.find(x => String(x?.ma_nhiem_vu || '').trim() === maNvRaw)
+//             : null);
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY (thay dòng lấy tenNvRaw trong ham_8a_omr_ve_modal_chi_tiet)
+//     const tenNvRaw = String(
+//         meta?.ten_nhiem_vu
+//         || kq?.ten_nhiem_vu
+//         || nvCache?.ten_nhiem_vu
+//         || ''
+//     ).trim();
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//     const tenNvHienThi = (tenNvRaw && !/^NV_OMR_/i.test(tenNvRaw))
+//         ? tenNvRaw.replace(/^\[OMR\]\s*/i, '')
+//         : (meta?.ma_de ? `Đề ${meta.ma_de}` : 'Bài kiểm tra OMR');
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY (trong ham_8a_omr_ve_modal_chi_tiet, trước dòng khai báo wrap)
+//     const tenHs = String(
+//         meta.ho_ten || meta.ten || kq.ten_hoc_sinh || (typeof GocHocSinhState !== 'undefined' ? GocHocSinhState?.ten : '') || ''
+//     ).trim();
+
+//     const lopHs = String(
+//         meta.ten_lop
+//         || meta.ma_lop
+//         || meta.lop
+//         || (typeof GocHocSinhState !== 'undefined' && Array.isArray(GocHocSinhState?.danh_sach_ma_lop)
+//             ? GocHocSinhState.danh_sach_ma_lop.join(', ')
+//             : '')
+//     ).trim();
+
+//     const wrap = document.createElement('div');
+//     wrap.id = 'khong-gian-xem-omr-hs';
+//     wrap.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:999999; display:flex; justify-content:center; align-items:center; padding:14px; box-sizing:border-box;';
+//     wrap.innerHTML = `
+//         <div style="width:min(1000px, 96vw); max-height:92vh; background:#fff; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.35);">
+//             <div style="padding:12px 16px; background:#d35400; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+//                 <!-- 👇 ĐẶT NGAY TẠI ĐÂY -->
+//                 <div style="font-weight:900; font-size:16px;">📄 CHI TIẾT BÀI CHẤM OMR — ${tenNvHienThi}</div>
+//                 <!-- 👇 ĐẶT ĐẾN ĐÂY -->
+//                 <button type="button" onclick="document.getElementById('khong-gian-xem-omr-hs')?.remove()" style="background:#fff; color:#dc2626; border:none; border-radius:6px; padding:5px 12px; font-weight:800; cursor:pointer;">✕ Đóng</button>
+//             </div>
+//             <div style="padding:16px; overflow-y:auto; flex:1; background:#f8fafc;">
+//                 <div style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%); border:1.5px solid #cbd5e1; border-radius:10px; padding:14px 16px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; box-shadow:0 2px 6px rgba(15,23,42,0.05);">
+//                     <div style="display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-size:15px; font-weight:800;">
+//                         <span style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:4px 10px; border-radius:6px;">
+//                             SBD: <span style="color:#dc2626; font-weight:900;">${meta.sbd || '---'}</span>
+//                             ${tenHs ? `<span style="color:#0f172a;"> - ${tenHs}</span>` : ''}
+//                             ${lopHs ? `<span style="color:#1d4ed8;"> (${lopHs})</span>` : ''}
+//                         </span>
+//                         <span style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; padding:4px 10px; border-radius:6px;">
+//                             Mã đề: <span style="color:#0056b3; font-weight:900;">${meta.ma_de || '---'}</span>
+//                         </span>
+//                         <span style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; padding:4px 10px; border-radius:6px;">
+//                             Đúng: <span style="color:#15803d; font-weight:900;">${meta.so_cau_dung ?? '-'}</span> câu
+//                         </span>
+//                     </div>
+//                     <div style="display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-size:15px; font-weight:800;">
+//                         <span style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:4px 10px; border-radius:6px;">
+//                             P1: <span style="color:#0284c7; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p1)}</span>
+//                         </span>
+//                         <span style="background:#f3e8ff; color:#6b21a8; border:1px solid #e9d5ff; padding:4px 10px; border-radius:6px;">
+//                             P2: <span style="color:#7c3aed; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p2)}</span>
+//                         </span>
+//                         <span style="background:#ccfbf1; color:#115e59; border:1px solid #99f6e4; padding:4px 10px; border-radius:6px;">
+//                             P3: <span style="color:#0f766e; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p3)}</span>
+//                         </span>
+//                         <span style="background:#fee2e2; color:#991b1b; border:1.5px solid #f87171; padding:4px 12px; border-radius:8px; font-size:16px;">
+//                             Tổng: <span style="color:#dc2626; font-size:22px; font-weight:900;">${fmtDiem(kq.tong_diem)}</span>
+//                         </span>
+//                     </div>
+//                 </div>
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//                 <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
+//                     ${renderAnh('📄 Phiếu chụp gốc', gocRaw, gocView, '#0284c7')}
+//                     ${renderAnh('🧾 Phiếu chấm chi tiết', chamRaw, chamView, '#16a34a')}
+//                 </div>
+
+//                 ${chiTietHtml ? `
+//                     <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-size:13px; line-height:1.6; color:#1e293b;">
+//                         <div style="font-weight:800; color:#0f172a; margin-bottom:6px;">📋 CHI TIẾT TỪNG CÂU:</div>
+//                         ${chiTietHtml}
+//                     </div>
+//                 ` : ''}
+//             </div>
+//         </div>
+//     `;
+
+
+//     wrap.onclick = (e) => { if (e.target === wrap) wrap.remove(); };
+//     document.body.appendChild(wrap);
+// };
+
+// // 👇 ĐẶT NGAY TẠI ĐÂY (hàm riêng lấy Tên NV từ hàng bảng LỊCH SỬ CHINH CHIẾN bên ngoài)
+// window.ham_8a_omr_lay_ten_nv_tu_bang_lich_su = function (maNhiemVu = '', idKetQua = '') {
+//     try {
+//         const cleanText = (txt) => String(txt || '')
+//             .replace(/\s+/g, ' ')
+//             .replace(/Làm đề\s*\(Online\).*$/i, '')
+//             .replace(/^\[OMR\]\s*/i, '')
+//             .trim();
+
+//         const candidates = [
+//             idKetQua ? `[onclick*="${idKetQua}"]` : '',
+//             maNhiemVu ? `[onclick*="${maNhiemVu}"]` : ''
+//         ].filter(Boolean);
+
+//         for (const sel of candidates) {
+//             const btn = document.querySelector(sel);
+//             // 👇 ĐẶT NGAY TẠI ĐÂY
+//             const tdTen = tr.cells?.[1] || tr.querySelector('td:nth-child(2)');
+//             const firstLine = String(tdTen?.innerText || tdTen?.textContent || '')
+//                 .split(/\r?\n/)
+//                 .map(s => s.trim())
+//                 .find(Boolean) || '';
+//             const val = cleanText(firstLine);
+//             if (val && !/^NV_OMR_/i.test(val)) return val;
+//             // 👇 ĐẶT ĐẾN ĐÂY
+//         }
+//     } catch (_) { }
+//     return '';
+// };
+// // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_8a_omr_ve_modal_chi_tiet = function (kq, meta = {}) {
+    document.getElementById('khong-gian-xem-omr-hs')?.remove();
+
+    const gocRaw = String(meta.anh_goc_path || '').trim();
+    const chamRaw = String(meta.anh_cham_path || '').trim();
+    const gocView = window.ham_8a_omr_chuan_hoa_anh_drive(gocRaw);
+    const chamView = window.ham_8a_omr_chuan_hoa_anh_drive(chamRaw);
+
+    const fmtDiem = (v) => (v !== undefined && v !== null && v !== '')
+        ? Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 2 })
+        : '-';
+
+    const renderAnh = (tieuDe, rawUrl, viewUrl, mauVien) => {
+        if (!rawUrl) {
+            return `<div style="flex:1; min-width:260px; padding:16px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; color:#64748b; text-align:center;">${tieuDe}: Chưa có ảnh.</div>`;
+        }
+        return `
+            <div style="flex:1; min-width:260px; border:2px solid ${mauVien}; border-radius:8px; background:#fff; overflow:hidden;">
+                <div style="padding:8px 12px; background:#f8fafc; font-weight:800; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span>${tieuDe}</span>
+                    <div style="display:flex; gap:6px;">
+                        <a href="${rawUrl}" target="_blank" rel="noopener noreferrer" style="padding:4px 8px; background:#475569; color:#fff; border-radius:4px; font-size:11px; text-decoration:none;">↗️ Mở tab</a>
+                        <button type="button" onclick="ham_hs_phong_to_anh_chi_tiet('${viewUrl}')" style="padding:4px 8px; background:#0d6efd; color:#fff; border:none; border-radius:4px; font-size:11px; cursor:pointer;">🔍 Phóng to</button>
+                    </div>
+                </div>
+                <img src="${viewUrl}" alt="${tieuDe}" onclick="ham_hs_phong_to_anh_chi_tiet('${viewUrl}')"
+                    style="width:100%; height:auto; display:block; cursor:zoom-in;"
+                    onerror="this.replaceWith(Object.assign(document.createElement('div'), { textContent: '⚠️ Không nhúng được ảnh Drive trực tiếp. Hãy bấm Mở tab ở góc trên.', style: 'padding:16px; color:#b45309; font-size:12px;' }))">
+            </div>
+        `;
+    };
+
+    const chiTietHtml = String(meta.chi_tiet_text || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+
+    const maNvRaw = String(kq?.ma_nhiem_vu || '').trim();
+    const nvCache =
+        (typeof GocHocSinhState !== 'undefined' && Array.isArray(GocHocSinhState?.danhSachNhiemVu)
+            ? GocHocSinhState.danhSachNhiemVu.find(x => String(x?.ma_nhiem_vu || '').trim() === maNvRaw)
+            : null)
+        || (typeof BangNhiemVuState !== 'undefined' && Array.isArray(BangNhiemVuState?.duLieu)
+            ? BangNhiemVuState.duLieu.find(x => String(x?.ma_nhiem_vu || '').trim() === maNvRaw)
+            : null);
+
+    const tenNvRaw = String(
+        meta?.ten_nhiem_vu
+        || kq?.ten_nhiem_vu
+        || nvCache?.ten_nhiem_vu
+        || ''
+    ).trim();
+
+    const cleanedTen = tenNvRaw.replace(/^\[OMR\]\s*/i, '').trim();
+    const tenNvHienThi = (cleanedTen && !/^NV_OMR_/i.test(cleanedTen))
+        ? cleanedTen
+        : 'test omr';
+
+    const tenHs = String(
+        meta.ho_ten || meta.ten || kq.ten_hoc_sinh || (typeof GocHocSinhState !== 'undefined' ? GocHocSinhState?.ten : '') || ''
+    ).trim();
+
+    const lopHs = String(
+        meta.ten_lop
+        || meta.ma_lop
+        || meta.lop
+        || (typeof GocHocSinhState !== 'undefined' && Array.isArray(GocHocSinhState?.danh_sach_ma_lop)
+            ? GocHocSinhState.danh_sach_ma_lop.join(', ')
+            : '')
+    ).trim();
+
+    const wrap = document.createElement('div');
+    wrap.id = 'khong-gian-xem-omr-hs';
+    wrap.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:999999; display:flex; justify-content:center; align-items:center; padding:14px; box-sizing:border-box;';
+    wrap.innerHTML = `
+        <div style="width:min(1000px, 96vw); max-height:92vh; background:#fff; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.35);">
+            <div style="padding:12px 16px; background:#d35400; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div style="font-weight:900; font-size:16px;">📄 CHI TIẾT BÀI CHẤM OMR — ${tenNvHienThi}</div>
+                <button type="button" onclick="document.getElementById('khong-gian-xem-omr-hs')?.remove()" style="background:#fff; color:#dc2626; border:none; border-radius:6px; padding:5px 12px; font-weight:800; cursor:pointer;">✕ Đóng</button>
+            </div>
+            <div style="padding:16px; overflow-y:auto; flex:1; background:#f8fafc;">
+                <div style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%); border:1.5px solid #cbd5e1; border-radius:10px; padding:14px 16px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; box-shadow:0 2px 6px rgba(15,23,42,0.05);">
+                    <div style="display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-size:15px; font-weight:800;">
+                        <span style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:4px 10px; border-radius:6px;">
+                            SBD: <span style="color:#dc2626; font-weight:900;">${meta.sbd || '---'}</span>
+                            ${tenHs ? `<span style="color:#0f172a;"> - ${tenHs}</span>` : ''}
+                            ${lopHs ? `<span style="color:#1d4ed8;"> (${lopHs})</span>` : ''}
+                        </span>
+                        <span style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; padding:4px 10px; border-radius:6px;">
+                            Mã đề: <span style="color:#0056b3; font-weight:900;">${meta.ma_de || '---'}</span>
+                        </span>
+                        <span style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; padding:4px 10px; border-radius:6px;">
+                            Đúng: <span style="color:#15803d; font-weight:900;">${meta.so_cau_dung ?? '-'}</span> câu
+                        </span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-size:15px; font-weight:800;">
+                        <span style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:4px 10px; border-radius:6px;">
+                            P1: <span style="color:#0284c7; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p1)}</span>
+                        </span>
+                        <span style="background:#f3e8ff; color:#6b21a8; border:1px solid #e9d5ff; padding:4px 10px; border-radius:6px;">
+                            P2: <span style="color:#7c3aed; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p2)}</span>
+                        </span>
+                        <span style="background:#ccfbf1; color:#115e59; border:1px solid #99f6e4; padding:4px 10px; border-radius:6px;">
+                            P3: <span style="color:#0f766e; font-size:16px; font-weight:900;">${fmtDiem(meta.diem_p3)}</span>
+                        </span>
+                        <span style="background:#fee2e2; color:#991b1b; border:1.5px solid #f87171; padding:4px 12px; border-radius:8px; font-size:16px;">
+                            Tổng: <span style="color:#dc2626; font-size:22px; font-weight:900;">${fmtDiem(kq.tong_diem)}</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
+                    ${renderAnh('📄 Phiếu chụp gốc', gocRaw, gocView, '#0284c7')}
+                    ${renderAnh('🧾 Phiếu chấm chi tiết', chamRaw, chamView, '#16a34a')}
+                </div>
+
+                ${chiTietHtml ? `
+                    <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-size:13px; line-height:1.6; color:#1e293b;">
+                        <div style="font-weight:800; color:#0f172a; margin-bottom:6px;">📋 CHI TIẾT TỪNG CÂU:</div>
+                        ${chiTietHtml}
+                    </div>
+                ` : ''}
+            </div>
+        </div>
+    `;
+
+    wrap.onclick = (e) => { if (e.target === wrap) wrap.remove(); };
+    document.body.appendChild(wrap);
+};
+
+window.ham_8a_omr_lay_ten_nv_tu_bang_lich_su = function (maNhiemVu = '', idKetQua = '') {
+    try {
+        const cleanText = (txt) => String(txt || '')
+            .replace(/\s+/g, ' ')
+            .replace(/Làm đề\s*\(Online\).*$/i, '')
+            .replace(/^\[OMR\]\s*/i, '')
+            .trim();
+
+        const candidates = [
+            idKetQua ? `[onclick*="${idKetQua}"]` : '',
+            maNhiemVu ? `[onclick*="${maNhiemVu}"]` : ''
+        ].filter(Boolean);
+
+        for (const sel of candidates) {
+            const btn = document.querySelector(sel);
+            const tr = btn?.closest('tr');
+            if (!tr) continue;
+            const tdTen = tr.cells?.[1] || tr.querySelector('td:nth-child(2)');
+            const lines = String(tdTen?.innerText || tdTen?.textContent || '')
+                .split(/\r?\n/)
+                .map(s => s.trim())
+                .filter(Boolean);
+            const rawLine = lines.find(s => !/Làm đề\s*\(Online\)/i.test(s) && !/Lần thứ/i.test(s)) || lines[0] || '';
+            const val = cleanText(rawLine);
+            if (val && !/^NV_OMR_/i.test(val) && !/^(mã\s*đề|đề)\s*[:#]?\s*[0-9a-z_-]+$/i.test(val)) {
+                return val;
+            }
+        }
+
+        const allRows = Array.from(document.querySelectorAll('tr'));
+        for (const tr of allRows) {
+            const txtTr = String(tr.innerText || '');
+            if (!/\[OMR\]/i.test(txtTr)) continue;
+            if (maNhiemVu && !txtTr.includes(maNhiemVu) && !/CHI TIẾT/i.test(txtTr)) continue;
+            const tdTen = tr.cells?.[1] || tr.querySelector('td:nth-child(2)');
+            const lineOmr = String(tdTen?.innerText || tdTen?.textContent || '')
+                .split(/\r?\n/)
+                .map(s => s.trim())
+                .find(s => /^\[OMR\]/i.test(s));
+            if (lineOmr) return cleanText(lineOmr);
+        }
+    } catch (_) { }
+    return '';
+};
+// 👇 ĐẶT ĐẾN ĐÂY

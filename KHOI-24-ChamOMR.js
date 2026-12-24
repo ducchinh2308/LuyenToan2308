@@ -539,10 +539,95 @@ window.ham_24_1i_hien_form_tao_moi = function () {
 // ==============================================================================
 // HÀM XÓA BÀI THI KHỎI DATABASE
 // ==============================================================================
+// window.ham_xoa_bai_thi = async function (idBaiThi) {
+//     if (!idBaiThi) {
+//         Swal.fire('Lỗi', 'Không tìm thấy mã nhiệm vụ để xóa!', 'error');
+//         return;
+//     }
+
+//     let xacNhan = await Swal.fire({
+//         title: 'Thầy có chắc chắn muốn xóa?',
+//         text: "Bài thi này và toàn bộ đáp án của nó sẽ bị xóa vĩnh viễn khỏi hệ thống!",
+//         icon: 'warning',
+//         showCancelButton: true,
+//         confirmButtonColor: '#dc3545',
+//         cancelButtonColor: '#6c757d',
+//         confirmButtonText: '🗑️ Có, xóa ngay!',
+//         cancelButtonText: 'Hủy bỏ'
+//     });
+
+//     if (xacNhan.isConfirmed) {
+//         try {
+//             Swal.fire({
+//                 title: 'Đang xóa dữ liệu...',
+//                 allowOutsideClick: false,
+//                 didOpen: () => { Swal.showLoading(); }
+//             });
+
+//             // Lệnh xóa từ bảng omr_nhiem_vu (Supabase Cascade sẽ tự động xóa đáp án liên quan nếu CSDL cấu hình đúng)
+//             const { error } = await _supabase
+//                 .from('omr_nhiem_vu')
+//                 .delete()
+//                 .eq('ma_nhiem_vu', idBaiThi);
+
+//             if (error) throw error;
+
+//             Swal.fire({
+//                 toast: true,
+//                 position: 'top-end',
+//                 icon: 'success',
+//                 title: 'Đã xóa bài thi thành công!',
+//                 showConfirmButton: false,
+//                 timer: 2000
+//             });
+
+//             // Tải lại giao diện tạo bài thi để cập nhật danh sách Dropdown
+//             setTimeout(() => {
+//                 window.ham_24_1_mo_giao_dien_tao_nhiem_vu_omr();
+//             }, 1000);
+
+//         } catch (err) {
+//             Swal.fire('Lỗi xóa bài thi', err.message, 'error');
+//             console.error("Lỗi Supabase khi xóa:", err);
+//         }
+//     }
+// };
+
+
 window.ham_xoa_bai_thi = async function (idBaiThi) {
     if (!idBaiThi) {
         Swal.fire('Lỗi', 'Không tìm thấy mã nhiệm vụ để xóa!', 'error');
         return;
+    }
+
+    if (typeof window.ham_26_12_xoa_lien_ket_nhiem_vu === 'function') {
+        try {
+            Swal.fire({
+                title: 'Đang kiểm tra liên kết...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+            const daXoa = await window.ham_26_12_xoa_lien_ket_nhiem_vu({ maOmr: idBaiThi });
+            Swal.close();
+            if (!daXoa) return;
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Đã xóa bài thi OMR & nhiệm vụ TN liên kết!',
+                showConfirmButton: false,
+                timer: 2000
+            });
+            setTimeout(() => {
+                window.ham_24_1_mo_giao_dien_tao_nhiem_vu_omr();
+            }, 1000);
+            return;
+        } catch (err) {
+            Swal.fire('Lỗi xóa bài thi', err.message, 'error');
+            console.error("Lỗi xóa liên kết OMR/TN:", err);
+            return;
+        }
     }
 
     let xacNhan = await Swal.fire({
@@ -564,7 +649,6 @@ window.ham_xoa_bai_thi = async function (idBaiThi) {
                 didOpen: () => { Swal.showLoading(); }
             });
 
-            // Lệnh xóa từ bảng omr_nhiem_vu (Supabase Cascade sẽ tự động xóa đáp án liên quan nếu CSDL cấu hình đúng)
             const { error } = await _supabase
                 .from('omr_nhiem_vu')
                 .delete()
@@ -581,17 +665,18 @@ window.ham_xoa_bai_thi = async function (idBaiThi) {
                 timer: 2000
             });
 
-            // Tải lại giao diện tạo bài thi để cập nhật danh sách Dropdown
             setTimeout(() => {
                 window.ham_24_1_mo_giao_dien_tao_nhiem_vu_omr();
             }, 1000);
-
         } catch (err) {
             Swal.fire('Lỗi xóa bài thi', err.message, 'error');
             console.error("Lỗi Supabase khi xóa:", err);
         }
     }
 };
+
+
+
 
 // ==============================================================================
 // KHỐI 24.2: XỬ LÝ LƯU NHIỆM VỤ VÀ TẠO MÃ ĐỀ TRỐNG
@@ -784,6 +869,7 @@ window.ham_24_3_mo_giao_dien_nhap_dap_an = async function (idNhiemVu) {
                             <input type="file" accept=".xlsx, .xls" style="display:none;" onchange="window.ham_24_3e_doc_excel_dap_an(this)">
                         </label>
                         <button onclick="window.ham_24_5b_luu_tat_ca_dap_an()" style="padding: 8px 15px; background: #dc3545; color: white; border: none; border-radius: 4px; font-size:12px; font-weight:bold;">💾 LƯU TẤT CẢ</button>
+                        <button type="button" onclick="window.ham_26_12_cap_nhat_phieu_cham_theo_key_moi(window.OMR_CurrentTask?.ma_nhiem_vu, this)" style="padding: 8px 15px; background: #0d6efd; color: white; border: none; border-radius: 4px; font-size:12px; font-weight:bold; cursor:pointer;">🔄 Cập nhật phiếu chấm</button>
                     </div>
                 </div>
 
