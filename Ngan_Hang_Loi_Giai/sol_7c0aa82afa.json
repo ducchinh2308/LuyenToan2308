@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7c0aa82afa",
+  "dapAn": "B",
+  "loiGiai": "Mẫu có chín giá trị nên trung vị là $7$.\\\\\r\n\t\t\tBỏ giá trị trung vị khi chia hai nửa: nửa dưới gồm $1$; $2$; $4$; $5$ và nửa trên gồm $9$; $10$; $12$; $20$.\\\\\r\n\t\t\tSuy ra $\\displaystyle Q_1 = \\frac{2 + 4}{2} = 3$ và $\\displaystyle Q_3 = \\frac{10 + 12}{2} = 11$.\\\\"
+}

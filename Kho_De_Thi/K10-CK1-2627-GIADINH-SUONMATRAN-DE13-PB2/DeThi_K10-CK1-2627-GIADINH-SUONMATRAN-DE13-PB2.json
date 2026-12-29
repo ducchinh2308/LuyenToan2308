@@ -1,0 +1,225 @@
+{
+  "maDe": "K10-CK1-2627-GIADINH-SUONMATRAN-DE13-PB2",
+  "tenDe": "K10-CK1-2627-GIADINH-suonmatran-de13-pb2",
+  "thoiGian": 75,
+  "danhSachCauHoi": [
+    {
+      "id_Cau": "[0D2N1-2]",
+      "maCau": "q_4bd601bee6",
+      "ma_goc": "2612-1195",
+      "kieuCau": "TN",
+      "cauDan": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình $x - 2y < 3$?",
+      "paA": "$(0; -2)$",
+      "paB": "$(1; -1)$",
+      "paC": "$(2; 0)$",
+      "paD": "$(4; 0)$"
+    },
+    {
+      "id_Cau": "[0D2N2-2]",
+      "maCau": "q_d26207f09a",
+      "ma_goc": "2612-1196",
+      "kieuCau": "TN",
+      "cauDan": "Miền nghiệm của hệ $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 6 \\\\ 2x + y \\le 6 \\end{cases}$ là tứ giác (kể cả biên) có các đỉnh nào sau đây?",
+      "paA": "$(0; 0)$, $(3; 0)$, $(2; 2)$, $(0; 3)$",
+      "paB": "$(0; 0)$, $(6; 0)$, $(2; 2)$, $(0; 6)$",
+      "paC": "$(0; 0)$, $(3; 0)$, $(3; 3)$, $(0; 3)$",
+      "paD": "$(0; 0)$, $(6; 0)$, $(4; 4)$, $(0; 6)$"
+    },
+    {
+      "id_Cau": "[0D6N3-3]",
+      "maCau": "q_e49613fe06",
+      "ma_goc": "2612-1197",
+      "kieuCau": "TN",
+      "cauDan": "Sáu lần đo thời gian xử lí một tác vụ (giây) cho kết quả $4$; $5$; $5$; $6$; $7$; $9$. Trung vị của mẫu số liệu là",
+      "paA": "$5$",
+      "paB": "$6$",
+      "paC": "$7$",
+      "paD": "$5,5$"
+    },
+    {
+      "id_Cau": "[0D6N3-4]",
+      "maCau": "q_18a3c14b4c",
+      "ma_goc": "2612-1198",
+      "kieuCau": "TN",
+      "cauDan": "Cho mẫu số liệu đã sắp xếp $1$; $2$; $4$; $5$; $7$; $9$; $10$; $12$; $20$. Cặp tứ phân vị $(Q_1; Q_3)$ là",
+      "paA": "$(4; 10)$",
+      "paB": "$(3; 11)$",
+      "paC": "$(4; 12)$",
+      "paD": "$(3; 12)$"
+    },
+    {
+      "id_Cau": "[0D6H4-4]",
+      "maCau": "q_ba987a3f98",
+      "ma_goc": "2612-1199",
+      "kieuCau": "TN",
+      "cauDan": "Một mẫu số liệu $x_1, \\ldots, x_n$ có phương sai bằng $4$. Đổi mỗi giá trị theo công thức $y_i = 2x_i + 3$. Phương sai của mẫu mới bằng",
+      "paA": "$7$",
+      "paB": "$8$",
+      "paC": "$16$",
+      "paD": "$19$"
+    },
+    {
+      "id_Cau": "[0D6N3-3]",
+      "maCau": "q_9f0c10390f",
+      "ma_goc": "2612-1200",
+      "kieuCau": "TN",
+      "cauDan": "Trong mẫu $1$; $2$; $3$; $4$; $100$, thay giá trị $100$ bằng $1000$ và giữ nguyên các giá trị khác. Đại lượng nào sau đây không thay đổi?",
+      "paA": "Số trung bình",
+      "paB": "Trung vị",
+      "paC": "Khoảng biến thiên",
+      "paD": "Phương sai"
+    },
+    {
+      "id_Cau": "[0H5N1-3]",
+      "maCau": "q_55a82da451",
+      "ma_goc": "2612-1201",
+      "kieuCau": "TN",
+      "cauDan": "Cho hình bình hành $ABCD$ (các đỉnh ghi theo thứ tự). Đẳng thức nào sau đây đúng?",
+      "paA": "$\\vec{AB} = \\vec{CD}$",
+      "paB": "$\\vec{AC} = \\vec{BD}$",
+      "paC": "$\\vec{AD} = \\vec{CB}$",
+      "paD": "$\\vec{AB} = \\vec{DC}$"
+    },
+    {
+      "id_Cau": "[0H5N3-2]",
+      "maCau": "q_a693fd472d",
+      "ma_goc": "2612-1202",
+      "kieuCau": "TN",
+      "cauDan": "Trong tam giác $ABC$, gọi $M$ là trung điểm của $BC$ và $G$ là trọng tâm. Đẳng thức đúng là",
+      "paA": "$\\vec{AG} = \\displaystyle \\frac{2}{3}\\vec{AM}$",
+      "paB": "$\\vec{AG} = \\displaystyle \\frac{3}{2}\\vec{AM}$",
+      "paC": "$\\vec{AG} = 2\\vec{MG}$",
+      "paD": "$\\vec{GA} = 2\\vec{GM}$"
+    },
+    {
+      "id_Cau": "[0H9N1-3]",
+      "maCau": "q_a3466dcffa",
+      "ma_goc": "2612-1203",
+      "kieuCau": "TN",
+      "cauDan": "Trong mặt phẳng $Oxy$, cho $A(-2; 3)$ và $B(1; -1)$. Tọa độ của $\\vec{AB}$ là",
+      "paA": "$(-3; 4)$",
+      "paB": "$(-1; 2)$",
+      "paC": "$(3; -4)$",
+      "paD": "$(3; 4)$"
+    },
+    {
+      "id_Cau": "[0H9N1-4]",
+      "maCau": "q_4372c889ef",
+      "ma_goc": "2612-1204",
+      "kieuCau": "TN",
+      "cauDan": "Cho hai vectơ $\\vec{u} = (m; 2)$ và $\\vec{v} = (3; m - 1)$. Tập hợp tất cả giá trị của $m$ để hai vectơ cùng phương là",
+      "paA": "$\\{3\\}$",
+      "paB": "$\\{-2; 3\\}$",
+      "paC": "$\\{-3; 2\\}$",
+      "paD": "$\\{-2\\}$"
+    },
+    {
+      "id_Cau": "[0H5N4-1]",
+      "maCau": "q_af2d6b0687",
+      "ma_goc": "2612-1205",
+      "kieuCau": "TN",
+      "cauDan": "Cho tam giác $ABC$ có $AB = 4$, $AC = 3$ và $\\widehat{BAC} = 60^\\circ$. Giá trị của $\\vec{BA} \\cdot \\vec{AC}$ bằng",
+      "paA": "$6$",
+      "paB": "$12$",
+      "paC": "$-12$",
+      "paD": "$-6$"
+    },
+    {
+      "id_Cau": "[0H5H3-2]",
+      "maCau": "q_32e8570cac",
+      "ma_goc": "2612-1206",
+      "kieuCau": "TN",
+      "cauDan": "Cho tam giác $ABC$, $M$ là trung điểm của $AB$ và $N$ thuộc đoạn $AC$ sao cho $AN = 2NC$. Khi đó",
+      "paA": "$\\vec{MN} = -\\displaystyle \\frac{1}{2}\\vec{AB} + \\frac{2}{3}\\vec{AC}$",
+      "paB": "$\\vec{MN} = \\displaystyle \\frac{1}{2}\\vec{AB} + \\frac{2}{3}\\vec{AC}$",
+      "paC": "$\\vec{MN} = -\\displaystyle \\frac{1}{2}\\vec{AB} + 2\\vec{AC}$",
+      "paD": "$\\vec{MN} = \\displaystyle \\frac{1}{2}\\vec{AB} - \\frac{2}{3}\\vec{AC}$"
+    },
+    {
+      "id_Cau": "[0D2H2-3]",
+      "maCau": "q_db933f622b",
+      "ma_goc": "2612-1207",
+      "kieuCau": "DS",
+      "cauDan": "Một xưởng pha hai loại dung dịch. Gọi $x, y$ lần lượt là số lít hai loại trong một ca. Miền phương án khả thi được cho sẵn là tứ giác tô màu $OABC$, kể cả biên, với $O(0; 0)$, $A(6; 0)$, $B(4; 4)$, $C(0; 6)$. Lợi nhuận mỗi lít hai loại lần lượt là $3$ và $2$ chục nghìn đồng. Các lượng dung dịch có thể nhận giá trị thực không âm.\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/q_db933f622b_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}",
+      "paA": "Phương án sản xuất $6$ lít loại thứ nhất và $0$ lít loại thứ hai là khả thi",
+      "paB": "Mọi phương án khả thi đều thỏa mãn $x + y \\le 6$",
+      "paC": "Lợi nhuận lớn nhất trong một ca là $200$ nghìn đồng",
+      "paD": "Nếu lợi nhuận mỗi lít loại thứ nhất đổi thành $p > 0$ chục nghìn đồng, còn loại thứ hai giữ nguyên, thì phương án $(4; 4)$ là phương án tối ưu duy nhất khi và chỉ khi $1 \\le p \\le 4$"
+    },
+    {
+      "id_Cau": "[0D6H4-4]",
+      "maCau": "q_2a73af4f52",
+      "ma_goc": "2612-1208",
+      "kieuCau": "DS",
+      "cauDan": "Tám lần cân một mẫu kiểm tra cho các số đo (gam), theo thứ tự tăng dần:\r\n\t\t$$48;\\quad 49;\\quad 49;\\quad 50;\\quad 50;\\quad 51;\\quad 51;\\quad 52.$$",
+      "paA": "Trung vị của mẫu số liệu bằng $50$ gam",
+      "paB": "Khoảng tứ phân vị của mẫu số liệu bằng $2$ gam",
+      "paC": "Nếu bổ sung hai lần cân đều được $50$ gam thì phương sai của mẫu $10$ số đo giảm $20\\%$ so với phương sai của mẫu ban đầu",
+      "paD": "Hiệu chuẩn tám số đo ban đầu bằng $y = ax + b$, với $a > 0$. Nếu mẫu sau hiệu chuẩn có số trung bình $52$ và phương sai $6$ thì $b = -46$"
+    },
+    {
+      "id_Cau": "[0H9H1-5]",
+      "maCau": "q_f8032fba1b",
+      "ma_goc": "2612-1209",
+      "kieuCau": "DS",
+      "cauDan": "Trong mặt phẳng $Oxy$, cho tam giác $ABC$ với $A(-1; 1)$, $B(5; 1)$, $C(1; 5)$.",
+      "paA": "Trọng tâm của tam giác là $G\\left(\\displaystyle \\frac{5}{3}; \\frac{7}{3}\\right)$",
+      "paB": "Chu vi tam giác bằng $6 + 2\\sqrt{5} + 2\\sqrt{2}$",
+      "paC": "Điểm $M$ thỏa mãn $2\\vec{MA} - \\vec{MB} + \\vec{MC} = \\vec{0}$ có tọa độ $(-3; 3)$",
+      "paD": "Có đúng hai điểm $P$ trên trục hoành sao cho $\\vec{PA} \\cdot \\vec{PB} = 0$; tổng hoành độ của hai điểm này bằng $4$"
+    },
+    {
+      "id_Cau": "[0H5H4-3]",
+      "maCau": "q_4babfe23c9",
+      "ma_goc": "2612-1210",
+      "kieuCau": "DS",
+      "cauDan": "Cho tam giác đều $ABC$ cạnh $6$. Gọi $M$ là trung điểm của $BC$, $N$ thuộc đoạn $AB$ sao cho $AN = 2$ và $P$ là trung điểm của $MN$. Đặt $\\vec{u} = \\vec{AB}$, $\\vec{v} = \\vec{AC}$.\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/q_4babfe23c9_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}",
+      "paA": "$\\vec{AM} = \\displaystyle \\frac{1}{2}(\\vec{u} + \\vec{v})$",
+      "paB": "$\\vec{u} \\cdot \\vec{v} = 18$",
+      "paC": "$4\\vec{PA} + 5\\vec{PB} + 3\\vec{PC} = \\vec{0}$",
+      "paD": "$|3\\vec{MN} + \\vec{BC}| = 3\\sqrt{7}$"
+    },
+    {
+      "id_Cau": "[0D2V2-3]",
+      "maCau": "q_e1f89c30cd",
+      "ma_goc": "2612-1211",
+      "kieuCau": "TLN",
+      "cauDan": "Một cơ sở thu gom $x$ tấn giấy và $y$ tấn nhựa mỗi ngày. Miền khả thi ban đầu là ngũ giác tô màu $OABCD$, kể cả biên, có các đỉnh $O(0; 0)$, $A(8; 0)$, $B(6; 4)$, $C(2; 6)$, $D(0; 6)$. Khối lượng có thể nhận giá trị thực. Do điều kiện vận chuyển, cơ sở bổ sung yêu cầu lượng giấy không ít hơn lượng nhựa. Mỗi tấn giấy mang lại $2$ triệu đồng lợi nhuận, mỗi tấn nhựa mang lại $5$ triệu đồng. Lợi nhuận lớn nhất mỗi ngày là bao nhiêu triệu đồng (làm tròn đến hàng phần mười)?\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/q_e1f89c30cd_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}"
+    },
+    {
+      "id_Cau": "[0D6H4-4]",
+      "maCau": "q_be66290d38",
+      "ma_goc": "2612-1212",
+      "kieuCau": "TLN",
+      "cauDan": "Một cảm biến cho năm chỉ số $10$; $12$; $14$; $16$; $a$, có số trung bình bằng $14$. Nhà sản xuất quy đổi mỗi chỉ số $x$ sang nhiệt độ thực theo công thức $T = 0,5x + 3$ ($^\\circ\\text{C}$). Tính độ lệch chuẩn của năm nhiệt độ sau quy đổi, theo đơn vị $^\\circ\\text{C}$ (làm tròn đến hàng phần trăm)."
+    },
+    {
+      "id_Cau": "[0D6V4-2]",
+      "maCau": "q_0c7c760a22",
+      "ma_goc": "2612-1213",
+      "kieuCau": "TLN",
+      "cauDan": "Thời gian hoạt động (phút) của $12$ pin thử nghiệm, đã sắp xếp tăng dần, là\r\n\t\t$$10;\\quad 12;\\quad 14;\\quad 16;\\quad 18;\\quad 20;\\quad 22;\\quad 24;\\quad 26;\\quad a;\\quad 32;\\quad 36,$$\r\n\t\tvới $26 < a < 32$. Trung bình thời gian hoạt động của nhóm $25\\%$ số pin có thời gian cao nhất bằng $32$ phút. Tính khoảng tứ phân vị của toàn bộ mẫu (đơn vị: phút)."
+    },
+    {
+      "id_Cau": "[0H5V2-6]",
+      "maCau": "q_e8315f4ad5",
+      "ma_goc": "2612-1214",
+      "kieuCau": "TLN",
+      "cauDan": "Một robot kho hàng đi liên tiếp ba chặng trên mặt phẳng: $200\\text{ m}$ về hướng đông; $300\\text{ m}$ theo hướng tạo với hướng đông góc $120^\\circ$ về phía bắc; rồi $100\\text{ m}$ về hướng nam. Tính khoảng cách từ vị trí cuối cùng đến vị trí xuất phát, theo mét (làm tròn đến hàng đơn vị).\r\n\t\t\\begin{center}\r\n\t\t\t<img src='HinhAnh/q_e8315f4ad5_cd_tikz_1.png' style='max-width: 400px; height: auto; display: block; margin: 10px auto;' />\r\n\t\t\\end{center}"
+    },
+    {
+      "id_Cau": "[0H9V2-7]",
+      "maCau": "q_f627bf49ea",
+      "ma_goc": "2612-1215",
+      "kieuCau": "TLN",
+      "cauDan": "Trong mặt phẳng tọa độ với đơn vị mét, một lực không đổi $\\vec{F} = (a; b)$ ($\\text{N}$) tác dụng lên robot. Công của lực khi robot dịch chuyển từ $X$ đến $Y$ được tính bằng $W = \\vec{F} \\cdot \\vec{XY}$ ($\\text{J}$). Biết công khi dịch chuyển từ $O$ đến $A(3; 1)$ là $11\\text{ J}$, từ $O$ đến $B(1; -2)$ là $6\\text{ J}$. Tính công của lực khi robot dịch chuyển từ $C(4; -1)$ đến $D(-1; 2)$ theo đơn vị $\\text{J}$."
+    },
+    {
+      "id_Cau": "[0H9V2-5]",
+      "maCau": "q_6465b2effe",
+      "ma_goc": "2612-1216",
+      "kieuCau": "TLN",
+      "cauDan": "Trên bản đồ phẳng, ba cảm biến ở $A(0; 0)$, $B(6; 0)$, $C(0; 6)$. Một trạm truyền dữ liệu $P$ phải nằm trên đường thẳng $d \\colon x + 2y = 10$. Mô hình chi phí truyền dữ liệu là $K = 2PA^2 + PB^2 + PC^2$; hệ số $2$ phản ánh lượng dữ liệu tại $A$ gấp đôi tại mỗi điểm còn lại. Tìm hoành độ của $P$ để $K$ nhỏ nhất."
+    }
+  ]
+}

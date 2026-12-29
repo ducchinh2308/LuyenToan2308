@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_2f11183c8a",
+  "dapAn": "1,41",
+  "loiGiai": "Điều kiện số trung bình bằng $14$ cho $10 + 12 + 14 + 16 + a = 5 \\cdot 14 \\Leftrightarrow a = 18$.\\\\\r\n\t\t\tPhương sai của năm chỉ số ban đầu là $\\displaystyle s_x^2 = \\frac{(-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2}{5} = 8$.\\\\\r\n\t\t\tQuy đổi theo $T = 0,5x + 3$ cho $s_T^2 = 0,5^2 \\cdot 8 = 2$, do đó $s_T = \\sqrt{2} \\approx 1,41\\text{ (}^\\circ\\text{C)}$.\\\\"
+}

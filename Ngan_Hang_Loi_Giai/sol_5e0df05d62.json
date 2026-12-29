@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_5e0df05d62",
+  "dapAn": "C",
+  "loiGiai": "Cộng một hằng số không làm đổi độ phân tán; nhân mọi giá trị với $2$ làm các độ lệch so với số trung bình tăng gấp $2$ lần.\\\\\r\n\t\t\tVì vậy phương sai tăng gấp $2^2 = 4$ lần: $s_y^2 = 2^2 s_x^2 = 4 \\cdot 4 = 16$.\\\\"
+}

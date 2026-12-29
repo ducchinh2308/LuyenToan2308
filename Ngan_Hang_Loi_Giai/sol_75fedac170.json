@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_75fedac170",
+  "dapAn": "TTTF",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\t\\itemch Hai giá trị đứng giữa đều là $50$, nên trung vị bằng $50$ gam. Tổng tám số đo là $400$, nên số trung bình cũng bằng $50$ gam.\r\n\t\t\t\t\\itemch Trung vị của bốn số đầu là $49$; trung vị của bốn số cuối là $51$. Vì vậy $Q_1 = 49$, $Q_3 = 51$ và $\\Delta_Q = 51 - 49 = 2$ gam.\r\n\t\t\t\t\\itemch Tổng bình phương độ lệch so với $50$ là $4 + 1 + 1 + 0 + 0 + 1 + 1 + 4 = 12$. Phương sai ban đầu $\\displaystyle s^2 = \\frac{12}{8} = 1,5$. Thêm hai giá trị bằng số trung bình không làm đổi tổng bình phương độ lệch, nhưng tăng số phần tử lên $10$, nên phương sai mới là $\\displaystyle \\frac{12}{10} = 1,2$. Tỉ lệ giảm là $\\displaystyle \\frac{1,5 - 1,2}{1,5} = 20\\%$.\r\n\t\t\t\t\\itemch Phương sai sau hiệu chuẩn thỏa mãn $a^2 \\cdot 1,5 = 6$. Do $a > 0$ suy ra $a = 2$. Điều kiện về số trung bình cho $2 \\cdot 50 + b = 52$ nên $b = -48$, không phải $-46$.\r\n\t\t\t\\end{itemchoice}"
+}

@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9b32f656a1",
+  "dapAn": "32,7",
+  "loiGiai": "Điều kiện bổ sung là $x \\ge y$. Trên cạnh $BC$, phương trình đường thẳng đi qua $B(6; 4)$ và $C(2; 6)$ là $x + 2y = 14$.\\\\\r\n\t\t\tGiao điểm của đường thẳng $BC$ với đường thẳng $x = y$ là $E\\left(\\displaystyle \\frac{14}{3}; \\frac{14}{3}\\right)$.\\\\\r\n\t\t\tMiền khả thi mới là tứ giác $OABE$. Lợi nhuận (triệu đồng) là $L = 2x + 5y$.\\\\\r\n\t\t\tGiá trị của $L$ tại các đỉnh $O, A, B, E$ lần lượt bằng $0$; $16$; $32$; $\\displaystyle \\frac{98}{3}$.\\\\\r\n\t\t\tVì $\\displaystyle \\frac{98}{3} > 32$ nên lợi nhuận lớn nhất là $\\displaystyle \\frac{98}{3} \\approx 32,7$ (triệu đồng).\\\\"
+}

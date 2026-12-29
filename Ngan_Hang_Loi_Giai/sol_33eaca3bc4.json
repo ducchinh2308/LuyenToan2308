@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_33eaca3bc4",
+  "dapAn": "TFTT",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\t\\itemch Tọa độ trọng tâm là trung bình cộng tọa độ ba đỉnh: $\\displaystyle G\\left(\\frac{-1 + 5 + 1}{3}; \\frac{1 + 1 + 5}{3}\\right) = \\left(\\frac{5}{3}; \\frac{7}{3}\\right)$.\r\n\t\t\t\t\\itemch Ta có $AB = 6$, $AC = \\sqrt{2^2 + 4^2} = 2\\sqrt{5}$, $BC = \\sqrt{(-4)^2 + 4^2} = 4\\sqrt{2}$. Chu vi đúng của tam giác là $6 + 2\\sqrt{5} + 4\\sqrt{2}$.\r\n\t\t\t\t\\itemch Chuyển về vectơ vị trí gốc $O$: $2\\vec{OM} = 2\\vec{OA} - \\vec{OB} + \\vec{OC} = (-6; 6)$, suy ra $M(-3; 3)$.\r\n\t\t\t\t\\itemch Đặt $P(t; 0)$. Điều kiện $\\vec{PA} \\cdot \\vec{PB} = 0$ tương đương $(-1 - t)(5 - t) + 1 \\cdot 1 = 0 \\Leftrightarrow t^2 - 4t - 4 = 0$. Phương trình có hai nghiệm phân biệt $t = 2 \\pm 2\\sqrt{2}$ và tổng hai nghiệm bằng $4$.\r\n\t\t\t\\end{itemchoice}"
+}

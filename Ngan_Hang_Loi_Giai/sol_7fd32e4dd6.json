@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_7fd32e4dd6",
+  "dapAn": "12",
+  "loiGiai": "Nhóm $25\\%$ số pin cao nhất gồm đúng $12 \\cdot 25\\% = 3$ pin, có thời gian hoạt động là $a$; $32$; $36$.\\\\\r\n\t\t\tTheo giả thiết, $\\displaystyle \\frac{a + 32 + 36}{3} = 32 \\Leftrightarrow a = 28$ (thỏa mãn $26 < a < 32$).\\\\\r\n\t\t\tNửa dưới gồm sáu giá trị đầu, nửa trên gồm sáu giá trị cuối. Do đó $\\displaystyle Q_1 = \\frac{14 + 16}{2} = 15$ và $\\displaystyle Q_3 = \\frac{26 + 28}{2} = 27$.\\\\\r\n\t\t\tKhoảng tứ phân vị bằng $\\Delta_Q = Q_3 - Q_1 = 27 - 15 = 12$ (phút).\\\\"
+}
