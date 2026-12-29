@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_9687830b19",
+  "dapAn": "167",
+  "loiGiai": "Chọn hệ trục tọa độ với gốc $A(0; 0)$, trục $Ox$ hướng đông, trục $Oy$ hướng bắc.\\\\\r\n\t\t\tBa vectơ độ dời lần lượt có tọa độ là $(200; 0)$, $(300\\cos 120^\\circ; 300\\sin 120^\\circ) = (-150; 150\\sqrt{3})$ và $(0; -100)$.\\\\\r\n\t\t\tVectơ độ dời tổng cộng là $\\vec{AD} = (200 - 150 + 0; 0 + 150\\sqrt{3} - 100) = (50; 150\\sqrt{3} - 100)$.\\\\\r\n\t\t\tKhoảng cách từ vị trí cuối cùng đến vị trí xuất phát là:\\\\\r\n\t\t\t$AD = \\sqrt{50^2 + (150\\sqrt{3} - 100)^2} = \\sqrt{80000 - 30000\\sqrt{3}} \\approx 167,4\\text{ (m)}$.\\\\"
+}

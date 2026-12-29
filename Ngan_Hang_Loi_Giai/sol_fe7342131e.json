@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_fe7342131e",
+  "dapAn": "TFTF",
+  "loiGiai": "\\begin{itemchoice}\r\n\t\t\t\t\\itemch Điểm $A(6; 0)$ là đỉnh thuộc miền khả thi, vì miền phương án có lấy biên.\r\n\t\t\t\t\\itemch Đỉnh $B(4; 4)$ thuộc miền khả thi nhưng $4 + 4 = 8 > 6$. Thực tế miền khả thi là giao của các nửa mặt phẳng $x \\ge 0$, $y \\ge 0$, $2x + y \\le 12$, $x + 2y \\le 12$.\r\n\t\t\t\t\\itemch Lợi nhuận (chục nghìn đồng) là $L = 3x + 2y$. Tại các đỉnh $O, A, B, C$, giá trị của $L$ lần lượt là $0$; $18$; $20$; $12$. Giá trị lớn nhất là $20$ chục nghìn đồng, tức $200$ nghìn đồng, đạt tại $B(4; 4)$.\r\n\t\t\t\t\\itemch Với $L_p = px + 2y$, giá trị tại $A, B, C$ lần lượt là $6p$, $4p + 8$, $12$. Để $B(4; 4)$ là đỉnh tối ưu duy nhất cần và đủ $4p + 8 > 6p$ và $4p + 8 > 12 \\Leftrightarrow 1 < p < 4$. Khi $p = 1$, mọi điểm trên cạnh $BC$ đều tối ưu; khi $p = 4$, mọi điểm trên cạnh $AB$ đều tối ưu, nên hai đầu mút không được lấy.\r\n\t\t\t\\end{itemchoice}"
+}

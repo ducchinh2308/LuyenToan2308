@@ -6475,7 +6475,186 @@ window.ham_26_5_ghep_ghi_chi_tiet_phieu = function (dGoc, cauTruc, kqP1, kqP2, k
 
 
 
+window.ham_26_5_ghep_ghi_thong_so_quet = function (debugCtx = null, template = null, inLog = null) {
+    const logBox = document.getElementById('omr_scan_logs');
+    const logS = (msg, color = "#0284c7") => {
+        if (typeof window.ham_26_0_log === 'function') {
+            window.ham_26_0_log('GHEP_THONG_SO', msg, color, inLog);
+        } else if (typeof inLog === 'function') {
+            inLog(`[GHEP_THONG_SO] ${msg}`, color);
+        } else if (logBox) {
+            logBox.insertAdjacentHTML('beforeend', `<div style="color:${color}">${msg}</div>`);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    };
 
+    try {
+        const canvas = debugCtx?.canvas || document.getElementById('omr_canvas_debug');
+        const ctx = debugCtx || (canvas ? canvas.getContext('2d') : null);
+        if (!ctx || !canvas || !canvas.width || !canvas.height) return null;
+
+        const tpl = template
+            || window.OMR_TEMPLATES?.[window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025']
+            || window.OMR_TEMPLATES?.bgd2025;
+        const refW = tpl?.refWidth || 1552;
+        const refH = tpl?.refHeight || 2254;
+
+        const meta = window.OMR_RectifiedMeta || {};
+        const marginCfg = window.OMR_MarginConfig || { topCm: 1.5, botCm: 1.5, sheetHeightCm: 26.5 };
+        const padTopRef = typeof meta.padTopRef === 'number'
+            ? meta.padTopRef
+            : Math.round((Number(marginCfg.topCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+        const padBotRef = typeof meta.padBotRef === 'number'
+            ? meta.padBotRef
+            : Math.round((Number(marginCfg.botCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+        const totalRefH = Math.max(1, refH + padTopRef + padBotRef);
+
+        const pxPerRefX = Number(meta.pxPerRefX) > 0 ? Number(meta.pxPerRefX) : (canvas.width / refW);
+        const pxPerRefY = Number(meta.pxPerRefY) > 0 ? Number(meta.pxPerRefY) : (canvas.height / totalRefH);
+
+        // Đồng bộ hệ quy chiếu TD giống hàm 26.5ghep_ghi_chi_tiet_phieu
+        const tdRefX0 = 93.2, tdRefX1 = 1457.3;
+        const tdRefY0 = 132.2, tdRefY1 = 780.3;
+        const tdPts = window.OMR_StitchedPartAnchors?.td;
+        const hasTdAnchors = Array.isArray(tdPts) && tdPts.length === 4
+            && tdPts.every(p => p && typeof p.x === 'number' && typeof p.y === 'number');
+
+        const mapPointGhep = (hasTdAnchors && typeof window.ham_26_5c_tao_ham_anh_xa_homography === 'function')
+            ? window.ham_26_5c_tao_ham_anh_xa_homography(
+                [
+                    [tdRefX0, tdRefY0],
+                    [tdRefX1, tdRefY0],
+                    [tdRefX1, tdRefY1],
+                    [tdRefX0, tdRefY1]
+                ],
+                [
+                    [tdPts[0].x, tdPts[0].y],
+                    [tdPts[1].x, tdPts[1].y],
+                    [tdPts[3].x, tdPts[3].y],
+                    [tdPts[2].x, tdPts[2].y]
+                ]
+            )
+            : (rx, ry) => ({ x: rx * pxPerRefX, y: (ry + padTopRef) * pxPerRefY });
+
+        // // 4 góc đo trên hệ 1552x2254: [TL, BL, BR, TR]
+        // const pTL = mapPointGhep(107.1, 493.0);
+        // const pBL = mapPointGhep(110.0, 587.3);
+        // const pBR = mapPointGhep(419.3, 576.8);
+        // const pTR = mapPointGhep(417.4, 491.2);
+
+        // const penCfg = window.OMR_PenConfig || { darknessThresh: 0.13, areaRatioThresh: 0.31 };
+        // const blendCfg = window.OMR_AdaptiveBlendConfig || { alpha: 0.80 };
+
+        // const darkVal = Number(penCfg.darknessThresh ?? 0.13).toFixed(2);
+        // const areaVal = Number(penCfg.areaRatioThresh ?? 0.31).toFixed(2);
+        // const alphaVal = Number(blendCfg.alpha ?? 0.80).toFixed(2);
+
+        // const lines = [
+        //     { text: 'Thông số quét:', bold: true, color: '#0f172a' },
+        //     { text: `Ngưỡng đậm: ${darkVal}`, bold: false, color: '#0369a1' },
+        //     { text: `Diện tích đậm: ${areaVal}`, bold: false, color: '#15803d' },
+        //     { text: `Cá nhân hóa: ${alphaVal}`, bold: false, color: '#b45309' }
+        // ];
+
+        // ctx.save();
+        // ctx.beginPath();
+        // ctx.moveTo(pTL.x, pTL.y);
+        // ctx.lineTo(pTR.x, pTR.y);
+        // ctx.lineTo(pBR.x, pBR.y);
+        // ctx.lineTo(pBL.x, pBL.y);
+        // ctx.closePath();
+        // ctx.fillStyle = 'rgba(248, 250, 252, 0.94)';
+        // ctx.fill();
+        // ctx.lineWidth = 2;
+        // ctx.strokeStyle = '#0284c7';
+        // ctx.stroke();
+
+        // // Tính khung chữ nhật nội tiếp an toàn theo tứ giác đã ánh xạ
+        // const boxX = Math.max(pTL.x, pBL.x) + 8;
+        // const boxY = Math.max(pTL.y, pTR.y) + 6;
+        // const boxW = Math.max(40, Math.min(pTR.x, pBR.x) - boxX - 8);
+        // const boxH = Math.max(32, Math.min(pBL.y, pBR.y) - boxY - 6);
+
+        // const lineStep = boxH / lines.length;
+        // const fontSize = Math.max(11, Math.min(20, Math.floor(lineStep * 0.72)));
+
+        // ctx.textAlign = 'left';
+        // ctx.textBaseline = 'middle';
+        // lines.forEach((ln, idx) => {
+        //     const yCenter = boxY + lineStep * (idx + 0.5);
+        //     ctx.font = `${ln.bold ? '800' : '700'} ${fontSize}px "Segoe UI", Arial, sans-serif`;
+        //     ctx.fillStyle = ln.color;
+        //     ctx.fillText(ln.text, boxX, yCenter, boxW);
+        // });
+        // ctx.restore();
+        // 👇 ĐẶT NGAY TẠI ĐÂY (rộng 50%, cao tăng 50% so với hiện tại = 75% chiều cao gốc)
+        const x0 = 107.1;
+        const y0 = 491.2;
+        const wRef = (419.3 - 107.1) * 0.5;
+        const hRef = ((587.3 - 491.2) * 0.5) * 1.5;
+        const rectRef = [x0, y0, x0 + wRef, y0 + hRef];
+
+        const pTL = mapPointGhep(rectRef[0], rectRef[1]);
+        const pTR = mapPointGhep(rectRef[2], rectRef[1]);
+        const pBR = mapPointGhep(rectRef[2], rectRef[3]);
+        const pBL = mapPointGhep(rectRef[0], rectRef[3]);
+
+        const penCfg = window.OMR_PenConfig || { darknessThresh: 0.13, areaRatioThresh: 0.31 };
+        const blendCfg = window.OMR_AdaptiveBlendConfig || { alpha: 0.80 };
+
+        const darkVal = Number(penCfg.darknessThresh ?? 0.13).toFixed(2);
+        const areaVal = Number(penCfg.areaRatioThresh ?? 0.31).toFixed(2);
+        const alphaVal = Number(blendCfg.alpha ?? 0.80).toFixed(2);
+
+        const lines = [
+            { text: 'Thông số quét:', bold: true, color: '#0f172a' },
+            { text: `Ngưỡng đậm: ${darkVal}`, bold: false, color: '#0369a1' },
+            { text: `Diện tích đậm: ${areaVal}`, bold: false, color: '#15803d' },
+            { text: `Cá nhân hóa: ${alphaVal}`, bold: false, color: '#b45309' }
+        ];
+
+        const boxX = Math.min(pTL.x, pBL.x);
+        const boxY = Math.min(pTL.y, pTR.y);
+        const boxW = Math.max(24, Math.max(pTR.x, pBR.x) - boxX);
+        const boxH = Math.max(24, Math.max(pBL.y, pBR.y) - boxY);
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.94)';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+        const padX = Math.max(5, Math.round(boxW * 0.04));
+        const padY = Math.max(3, Math.round(boxH * 0.06));
+        const innerX = boxX + padX;
+        const innerY = boxY + padY;
+        const innerW = Math.max(16, boxW - padX * 2);
+        const innerH = Math.max(18, boxH - padY * 2);
+
+        const lineStep = innerH / lines.length;
+        const fontSize = Math.max(12, Math.min(22, Math.floor(lineStep * 0.78)));
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        lines.forEach((ln, idx) => {
+            const yCenter = innerY + lineStep * (idx + 0.5);
+            ctx.font = `${ln.bold ? '800' : '700'} ${fontSize}px "Segoe UI", Arial, sans-serif`;
+            ctx.fillStyle = ln.color;
+            ctx.fillText(ln.text, innerX, yCenter, innerW);
+        });
+        ctx.restore();
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        const info = { darknessThresh: darkVal, areaRatioThresh: areaVal, alpha: alphaVal };
+        window.OMR_LastScanParamsOverlay = info;
+        logS(`✅ Đã ghi 4 dòng thông số quét (${darkVal} / ${areaVal} / ${alphaVal}).`, '#00ff00');
+        return info;
+    } catch (err) {
+        logS(`❌ Lỗi ghi thông số quét: ${err.message}`, '#ff4444');
+        return null;
+    }
+};
 
 
 window.ham_26_5_ghep_ghi_diem_tong_phieu = function (kqP1, kqP2, kqP3, tongCham, fmtDiem, debugCtx = null, template = null, inLog = null) {
@@ -6698,6 +6877,28 @@ window.ham_26_5_chinh_xu_ly_phieu_ghep = function (imgElement) {
             window.ham_26_hien_thi_hs_theo_sbd(sbdDocDuoc, inLog);
         }
 
+        // 👇 ĐẶT NGAY TẠI ĐÂY: cắt vùng tên HS (670.5, 489.4) -> (1036.0, 574.7) từ phiếu ghép đang xử lý
+        if (typeof window.ham_26_5m_cat_anh_ten_hoc_sinh === 'function') {
+            const tdPts = b2?.partAnchors?.td || window.OMR_StitchedPartAnchors?.td;
+            const rectAdapter = {
+                canvas: workCanvas,
+                width: w,
+                height: h,
+                mapPoint: (Array.isArray(tdPts) && tdPts.length === 4 && typeof window.ham_26_5c_tao_ham_anh_xa_homography === 'function')
+                    ? window.ham_26_5c_tao_ham_anh_xa_homography(
+                        [[93.2, 132.2], [1457.3, 132.2], [1457.3, 780.3], [93.2, 780.3]],
+                        [[tdPts[0].x, tdPts[0].y], [tdPts[1].x, tdPts[1].y], [tdPts[3].x, tdPts[3].y], [tdPts[2].x, tdPts[2].y]]
+                    )
+                    : (rx, ry) => ({
+                        x: rx * (w / (template.refWidth || 1552)),
+                        y: ry * (h / (template.refHeight || 2254))
+                    })
+            };
+            window.ham_26_5m_cat_anh_ten_hoc_sinh(rectAdapter, sbdDocDuoc);
+        }
+// 👇 ĐẶT ĐẾN ĐÂY
+
+
         // Bước 3: Vẽ khung Mã đề trên phiếu ghép
         if (typeof window.ham_26_5_ghep_ve_khung_made === 'function') {
             window.ham_26_5_ghep_ve_khung_made(
@@ -6869,6 +7070,12 @@ window.ham_26_5_chinh_xu_ly_phieu_ghep = function (imgElement) {
                 );
             }
 
+            // 👇 ĐẶT NGAY TẠI ĐÂY (Bước 16b)
+            if (typeof window.ham_26_5_ghep_ghi_thong_so_quet === 'function') {
+                window.ham_26_5_ghep_ghi_thong_so_quet(debugCtx, template, inLog);
+            }
+            // 👇 ĐẶT ĐẾN ĐÂY
+
             // Bước 16: Ghi điểm tổng lên phiếu ghép
             if (typeof window.ham_26_5_ghep_ghi_diem_tong_phieu === 'function') {
                 window.ham_26_5_ghep_ghi_diem_tong_phieu(
@@ -6924,10 +7131,49 @@ window.ham_26_11_1_tao_ten_phieu_drive = function ({ sbd, hoTen, stt = 1, matche
     return `${sbdClean}-${tenClean}-${tag}${ver}.jpg`;
 };
 
+// window.ham_26_11_2_dam_bao_thu_muc_ocr = async function (maNhiemVu, tenNhiemVu = '') {
+//     const key = String(maNhiemVu || '').trim();
+//     if (window.OMR_SaveState.folderCache.has(key)) {
+//         return window.OMR_SaveState.folderCache.get(key);
+//     }
+
+//     const cfg = window.CFG_HE_THONG || {};
+//     if (!cfg.URL_APPS_SCRIPT_API_TONG_HOP) {
+//         throw new Error('Thiếu URL_APPS_SCRIPT_API_TONG_HOP trong CFG_HE_THONG.');
+//     }
+
+//     const res = await fetch(cfg.URL_APPS_SCRIPT_API_TONG_HOP, {
+//         method: 'POST',
+//         body: JSON.stringify({
+//             action: 'omr_ensure_folder',
+//             rootFolderId: cfg.OMR_DRIVE_ROOT_FOLDER_ID || '1Xys30ytrbOXXsWGKNVJ8uapYyXzWeMrP',
+//             maNhiemVu: key,
+//             tenNhiemVu: String(tenNhiemVu || '').trim()
+//         })
+//     });
+//     const json = await res.json();
+//     if (json.status !== 'success' || !json.folderId) {
+//         throw new Error(json.message || 'Không tạo được thư mục nhiệm vụ trong KHO_OCR_CHAM.');
+//     }
+
+//     window.OMR_SaveState.folderCache.set(key, json.folderId);
+//     return json.folderId;
+// };
+
+
+// Định vị: thay toàn bộ hàm window.ham_26_11_2_dam_bao_thu_muc_ocr hiện có[cite: 1]
 window.ham_26_11_2_dam_bao_thu_muc_ocr = async function (maNhiemVu, tenNhiemVu = '') {
     const key = String(maNhiemVu || '').trim();
-    if (window.OMR_SaveState.folderCache.has(key)) {
-        return window.OMR_SaveState.folderCache.get(key);
+    if (!key) throw new Error('Thiếu mã nhiệm vụ OMR để đảm bảo thư mục Drive.');
+
+    window.OMR_SaveState = window.OMR_SaveState || { sttChuaKhop: 0, folderCache: new Map(), folderTreeCache: new Map() };
+    window.OMR_SaveState.folderTreeCache = window.OMR_SaveState.folderTreeCache || new Map();
+
+    // Nếu đã có đủ cây thư mục con (goc, cham, hs) thì dùng lại ngay
+    const cachedTree = window.OMR_SaveState.folderTreeCache.get(key);
+    if (cachedTree && cachedTree.root && cachedTree.goc && cachedTree.cham && cachedTree.hs) {
+        window.OMR_SaveState.folderCache.set(key, cachedTree.root);
+        return cachedTree.root;
     }
 
     const cfg = window.CFG_HE_THONG || {};
@@ -6937,6 +7183,7 @@ window.ham_26_11_2_dam_bao_thu_muc_ocr = async function (maNhiemVu, tenNhiemVu =
 
     const res = await fetch(cfg.URL_APPS_SCRIPT_API_TONG_HOP, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
             action: 'omr_ensure_folder',
             rootFolderId: cfg.OMR_DRIVE_ROOT_FOLDER_ID || '1Xys30ytrbOXXsWGKNVJ8uapYyXzWeMrP',
@@ -6944,15 +7191,37 @@ window.ham_26_11_2_dam_bao_thu_muc_ocr = async function (maNhiemVu, tenNhiemVu =
             tenNhiemVu: String(tenNhiemVu || '').trim()
         })
     });
+
     const json = await res.json();
     if (json.status !== 'success' || !json.folderId) {
         throw new Error(json.message || 'Không tạo được thư mục nhiệm vụ trong KHO_OCR_CHAM.');
     }
 
-    window.OMR_SaveState.folderCache.set(key, json.folderId);
-    return json.folderId;
+    const folders = (json.folders && typeof json.folders === 'object')
+        ? {
+            root: json.folders.root || json.folderId,
+            goc: json.folders.goc || json.folderId,
+            cham: json.folders.cham || json.folderId,
+            hs: json.folders.hs || json.folderId
+        }
+        : {
+            root: json.folderId,
+            goc: json.folderId,
+            cham: json.folderId,
+            hs: json.folderId
+        };
+
+    window.OMR_SaveState.folderTreeCache.set(key, folders);
+    window.OMR_SaveState.folderCache.set(key, folders.root);
+    return folders.root;
 };
 
+window.ham_26_11_2b_lay_thu_muc_con_omr = async function (maNhiemVu, tenNhiemVu = '', subKey = 'root') {
+    const key = String(maNhiemVu || '').trim();
+    const rootId = await window.ham_26_11_2_dam_bao_thu_muc_ocr(key, tenNhiemVu);
+    const tree = window.OMR_SaveState?.folderTreeCache?.get(key);
+    return (tree && tree[subKey]) || rootId;
+};
 
 
 window.ham_26_11_3_upload_anh_phieu_drive = async function (
@@ -6971,12 +7240,21 @@ window.ham_26_11_3_upload_anh_phieu_drive = async function (
         ? String(base64DataUrl).split(',')[1]
         : String(base64DataUrl || '');
 
-    // Khóa chống gọi trùng cùng 1 file trong lúc đang tải (tránh bị tải 2 lần)
+    // // Khóa chống gọi trùng cùng 1 file trong lúc đang tải (tránh bị tải 2 lần)
+    // window._omrUploadInFlight = window._omrUploadInFlight || new Map();
+    // const lockKey = `${folderId || ''}::${fileName}`;
+    // if (window._omrUploadInFlight.has(lockKey)) {
+    //     return await window._omrUploadInFlight.get(lockKey);
+    // }
+    // 👇 SỬA lockKey: gắn thêm role/nhãn đích (nếu có) để phân biệt thư mục OMR vs thư mục HS
     window._omrUploadInFlight = window._omrUploadInFlight || new Map();
-    const lockKey = `${folderId || ''}::${fileName}`;
+    const uploadScope = String(progressCtx?.uploadScope || progressCtx?.fileLabel || 'default').trim();
+    const lockKey = `${folderId || ''}::${uploadScope}::${fileName}`;
     if (window._omrUploadInFlight.has(lockKey)) {
         return await window._omrUploadInFlight.get(lockKey);
     }
+
+
 
     const btn = progressCtx?.btn || document.getElementById('btn_luu_ket_qua');
     const fileLabel = progressCtx?.fileLabel || fileName;
@@ -7024,60 +7302,167 @@ window.ham_26_11_3_upload_anh_phieu_drive = async function (
         }, 220);
         // 👇 ĐẶT ĐẾN ĐÂY
 
-        
+
         if (btn) btn._omrProgTimer = simTimer;
 
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 90000) : null;
+        // const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        // const timeoutId = controller ? setTimeout(() => controller.abort(), 90000) : null;
+
+        // try {
+        //     const res = await fetch(gasUrl, {
+        //         method: 'POST',
+        //         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        //         body: JSON.stringify({
+        //             action: 'omr_upload_phieu',
+        //             folderId,
+        //             fileName,
+        //             mimeType,
+        //             base64Data: rawBase64,
+        //             overwrite: true
+        //         }),
+        //         signal: controller?.signal
+        //     });
+
+        //     const text = await res.text();
+        //     capNhatProg(approxBytes);
+
+        //     if (!res.ok) {
+        //         throw new Error(`HTTP ${res.status} khi upload ${fileName}: ${text.slice(0, 140)}`);
+        //     }
+
+        //     let result;
+        //     try {
+        //         result = JSON.parse(text);
+        //     } catch (_) {
+        //         throw new Error(`Phản hồi Drive không phải JSON: ${text.slice(0, 140)}`);
+        //     }
+
+        //     if (result.status !== 'success') {
+        //         throw new Error(result.message || `Upload thất bại: ${fileName}`);
+        //     }
+
+        //     return {
+        //         url: result.url || '',
+        //         fileName,
+        //         version: 1
+        //     };
+        // } catch (err) {
+        //     if (err?.name === 'AbortError') {
+        //         throw new Error(`Timeout 90s khi upload ${fileName}`);
+        //     }
+        //     throw err;
+        // } finally {
+        //     if (timeoutId) clearTimeout(timeoutId);
+        //     clearInterval(simTimer);
+        //     if (btn) btn._omrProgTimer = null;
+        // }
+        const maxAttempts = 3;
+        let lastErr = null;
+        let result = null;
+        let text = '';
 
         try {
-            const res = await fetch(gasUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    action: 'omr_upload_phieu',
-                    folderId,
-                    fileName,
-                    mimeType,
-                    base64Data: rawBase64,
-                    overwrite: true
-                }),
-                signal: controller?.signal
-            });
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 90000) : null;
 
-            const text = await res.text();
+                try {
+                    // const res = await fetch(gasUrl, {
+                    //     method: 'POST',
+                    //     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    //     body: JSON.stringify({
+                    //         action: 'omr_upload_phieu',
+                    //         folderId,
+                    //         fileName,
+                    //         mimeType,
+                    //         base64Data: rawBase64,
+                    //         overwrite: true
+                    //     }),
+                    //     signal: controller?.signal
+                    // });
+
+                    const res = await fetch(gasUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'omr_upload_phieu',
+                            folderId,
+                            fileName,
+                            mimeType,
+                            base64Data: rawBase64,
+                            overwrite: true
+                        }),
+                        signal: controller?.signal
+                    });
+
+
+
+                    text = await res.text();
+
+                    if (!res.ok) {
+                        const httpErr = new Error(`HTTP ${res.status} khi upload ${fileName}: ${text.slice(0, 140)}`);
+                        httpErr.retryable = res.status === 429 || res.status >= 500;
+                        throw httpErr;
+                    }
+
+                    let parsed;
+                    try {
+                        parsed = JSON.parse(text);
+                    } catch (_) {
+                        const parseErr = new Error(`Phản hồi Drive không phải JSON: ${text.slice(0, 140)}`);
+                        parseErr.retryable = true;
+                        throw parseErr;
+                    }
+
+                    if (parsed.status !== 'success') {
+                        const bizErr = new Error(parsed.message || `Upload thất bại: ${fileName}`);
+                        bizErr.retryable = /timeout|quota|lock|busy|internal|service/i.test(String(parsed.message || ''));
+                        throw bizErr;
+                    }
+
+                    result = parsed;
+                    lastErr = null;
+                    break;
+                } catch (err) {
+                    const isAbort = err?.name === 'AbortError';
+                    const normErr = isAbort
+                        ? Object.assign(new Error(`Timeout 90s khi upload ${fileName}`), { retryable: true })
+                        : err;
+                    if (normErr.retryable === undefined) {
+                        // Lỗi mạng/CORS/Failed to fetch thường không có status HTTP
+                        normErr.retryable = /fetch|network|failed to fetch|load failed/i.test(String(normErr?.message || ''));
+                    }
+
+                    lastErr = normErr;
+                    if (attempt < maxAttempts && normErr.retryable) {
+                        if (typeof window.ham_26_12_ghi_log_luu_csdl === 'function') {
+                            window.ham_26_12_ghi_log_luu_csdl(
+                                `↻ Thử lại upload ${fileName} (lần ${attempt + 1}/${maxAttempts}): ${normErr.message}`,
+                                '#facc15'
+                            );
+                        }
+                        await new Promise(r => setTimeout(r, 700 * attempt));
+                        continue;
+                    }
+                    throw normErr;
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            }
+
+            if (lastErr) throw lastErr;
+
             capNhatProg(approxBytes);
-
-            if (!res.ok) {
-                throw new Error(`HTTP ${res.status} khi upload ${fileName}: ${text.slice(0, 140)}`);
-            }
-
-            let result;
-            try {
-                result = JSON.parse(text);
-            } catch (_) {
-                throw new Error(`Phản hồi Drive không phải JSON: ${text.slice(0, 140)}`);
-            }
-
-            if (result.status !== 'success') {
-                throw new Error(result.message || `Upload thất bại: ${fileName}`);
-            }
-
             return {
-                url: result.url || '',
+                url: result?.url || '',
                 fileName,
                 version: 1
             };
-        } catch (err) {
-            if (err?.name === 'AbortError') {
-                throw new Error(`Timeout 90s khi upload ${fileName}`);
-            }
-            throw err;
         } finally {
-            if (timeoutId) clearTimeout(timeoutId);
             clearInterval(simTimer);
             if (btn) btn._omrProgTimer = null;
         }
+
     })();
 
     window._omrUploadInFlight.set(lockKey, runPromise);
@@ -7093,6 +7478,526 @@ window.ham_26_11_3_upload_anh_phieu_drive = async function (
 
 
 
+// window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
+//     const task = window.OMR_CurrentTask || {};
+//     const maNvUuid = record.ma_nhiem_vu || task.ma_nhiem_vu || task.id;
+//     if (!window.ham_26_11_0_uuid_hop_le(maNvUuid)) {
+//         throw new Error('ma_nhiem_vu phải là UUID hợp lệ khớp bảng omr_nhiem_vu.');
+//     }
+
+//     const sbdClean = String(record.sbd ?? '').trim();
+//     const lookup = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+//         ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbdClean)
+//         : { uid: '', hoTen: '', lop: '', matched: false };
+
+//     const hoTen = String(
+//         lookup.hoTen ||
+//         record.ho_ten ||
+//         document.getElementById('kq_ten_hs_sbd')?.innerText ||
+//         ''
+//     ).trim();
+//     const lop = String(lookup.lop || record.lop || '').trim();
+//     const hasUuid = Boolean(lookup.uid && window.ham_26_11_0_uuid_hop_le(lookup.uid));
+//     const uidHs = hasUuid ? lookup.uid : null;
+//     const hasInfo = Boolean(
+//         sbdClean &&
+//         !/[?!]/.test(sbdClean) &&
+//         hoTen &&
+//         !/^Chưa có trong DS/i.test(hoTen) &&
+//         hoTen !== '---'
+//     );
+//     const matched = hasUuid;
+
+//     // 1. Kiểm tra & đảm bảo đúng nhiệm vụ TN tương ứng với nhiệm vụ OMR này
+//     const maNvLienKet = await window.ham_26_12_kiem_tra_va_lay_nv_tn_tuong_ung(
+//         { ...task, ma_nhiem_vu: maNvUuid },
+//         window.OMR_CurrentKeys || []
+//     );
+//     task.ma_nhiem_vu_tn = maNvLienKet;
+
+//     // 2. Upload ảnh gốc & ảnh chấm lên Drive
+//     const sttQuet = record.stt_quet || (++window.OMR_SaveState.sttChuaKhop);
+//     const folderId = record.drive_folder_id || await window.ham_26_11_2_dam_bao_thu_muc_ocr(maNvUuid, task.ten_nhiem_vu || '');
+
+//     const tenGoc = window.ham_26_11_1_tao_ten_phieu_drive({
+//         sbd: sbdClean, hoTen, stt: sttQuet, matched: hasInfo, suffix: 'Goc'
+//     });
+//     const tenCham = window.ham_26_11_1_tao_ten_phieu_drive({
+//         sbd: sbdClean, hoTen, stt: sttQuet, matched: hasInfo, suffix: 'Cham'
+//     });
+
+//     const progBtn = record._progressBtn || document.getElementById('btn_luu_ket_qua');
+//     const progPrefix = record._progressPrefix || '';
+//     const hsMatch = progPrefix.match(/^(\d+)\s*\/\s*(\d+)$/);
+
+
+
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY
+//     const _batchLen = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems.length : 0;
+//     const hsTotal = record._hsTotal ?? (hsMatch ? Number(hsMatch[2]) : Math.max(1, _batchLen || 1));
+//     const hsIndex = record._hsIndex ?? (hsMatch ? Number(hsMatch[1]) : Math.min(hsTotal, Math.max(1, Number(record.stt_quet) || 1)));
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+//     const hasGoc = Boolean(record.anh_goc_base64);
+//     const hasCham = Boolean(record.anh_cham_base64);
+//     const fileTotal = (hasGoc ? 1 : 0) + (hasCham ? 1 : 0);
+//     let curFileIdx = 0;
+
+//     let upGoc = { url: record.anh_goc_path || '', fileName: tenGoc, version: 1 };
+//     let upCham = { url: record.anh_cham_path || '', fileName: tenCham, version: 1 };
+
+//     if (hasGoc) {
+//         curFileIdx++;
+//         upGoc = await window.ham_26_11_3_upload_anh_phieu_drive(
+//             folderId, tenGoc, record.anh_goc_base64, 'image/jpeg',
+//             { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'gốc' }
+//         );
+//     }
+//     if (hasCham) {
+//         curFileIdx++;
+//         upCham = await window.ham_26_11_3_upload_anh_phieu_drive(
+//             folderId, tenCham, record.anh_cham_base64, 'image/jpeg',
+//             { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'chấm' }
+//         );
+//     }
+
+//     // 3. Lưu bản ghi vào omr_bai_cham
+//     const version = Math.max(upGoc.version || 1, upCham.version || 1);
+//     const payload = {
+//         ma_nhiem_vu: maNvUuid,
+//         uid_hoc_sinh: uidHs,
+//         sbd: sbdClean || null,
+//         ma_de: record.ma_de || null,
+//         lop: lop || null,
+//         stt_quet: sttQuet,
+//         tong_diem: Number(record.tong_diem ?? 0),
+//         diem_p1: Number(record.diem_p1 ?? 0),
+//         diem_p2: Number(record.diem_p2 ?? 0),
+//         diem_p3: Number(record.diem_p3 ?? 0),
+//         so_dung_p1: Number(record.so_dung_p1 ?? 0),
+//         so_dung_p3: Number(record.so_dung_p3 ?? 0),
+//         arr_p1: record.arr_p1 || [],
+//         arr_p2: record.arr_p2 || [],
+//         arr_p3: record.arr_p3 || [],
+//         chi_tiet_cham: record.chi_tiet_cham || null,
+//         trang_thai_khop: hasInfo ? 'da_khop' : 'chua_khop',
+//         nguon_cham: record.nguon_cham || 'quet_omr',
+//         version,
+//         la_ban_chinh: true,
+//         drive_folder_id: folderId,
+//         anh_goc_path: upGoc.url,
+//         anh_cham_path: upCham.url,
+//         ten_file_goc: upGoc.fileName,
+//         ten_file_cham: upCham.fileName,
+//         file_goc_ten: record.file_goc_ten || upGoc.fileName,
+//         nguoi_cham_uid: window.ham_26_11_0_uuid_hop_le(AppState?.user?.uid) ? AppState.user.uid : null
+//     };
+
+
+//     // vài dòng code định vị đang có của hàm
+//     if (matched) {
+//         // 👇 ĐẶT NGAY TẠI ĐÂY
+//         const { error: errDemote } = await _supabase
+//             .from('omr_bai_cham')
+//             .update({ la_ban_chinh: false })
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('la_ban_chinh', true);
+//         if (errDemote) throw errDemote;
+//     }
+
+//     let { data: savedRows, error: errSave } = await _supabase
+//         .from('omr_bai_cham')
+//         .insert([payload])
+//         .select('*');
+
+//     let saved = Array.isArray(savedRows) ? (savedRows[0] || null) : savedRows;
+
+//     if (errSave && (errSave.code === '23505' || /uq_omr_bai_cham_ban_chinh/i.test(errSave.message || ''))) {
+//         const nextVersion = Math.max(2, (Number(payload.version) || 1) + 1);
+//         const { data: updatedRows, error: errUp } = await _supabase
+//             .from('omr_bai_cham')
+//             .update({ ...payload, version: nextVersion, la_ban_chinh: true })
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('la_ban_chinh', true)
+//             .select('*');
+
+//         if (!errUp && Array.isArray(updatedRows) && updatedRows.length > 0) {
+//             saved = updatedRows[0];
+//             errSave = null;
+//         }
+//     }
+//     if (errSave) throw errSave;
+//     if (!saved) {
+//         const { data: fallbackRows } = await _supabase
+//             .from('omr_bai_cham')
+//             .select('*')
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .order('created_at', { ascending: false })
+//             .limit(1);
+//         saved = fallbackRows?.[0] || { ...payload };
+//     }
+
+//     // 👇 ĐẶT ĐẾN ĐÂY
+//     // đồng bộ sang ket_qua_trac_nghiem...
+
+
+
+//     // 4. Nạp thông tin chấm vào bảng kết quả nhiệm vụ TN tương ứng
+//     if (matched && maNvLienKet) {
+//         const { data: existingKq, error: errFindKq } = await _supabase
+//             .from('ket_qua_trac_nghiem')
+//             .select('id')
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('ma_nhiem_vu', maNvLienKet)
+//             .maybeSingle();
+//         if (errFindKq) throw errFindKq;
+
+//         const soCauDungOmr = (payload.so_dung_p1 || 0) + (payload.so_dung_p3 || 0);
+//         const kqPayload = {
+//             uid_hoc_sinh: uidHs,
+//             ma_nhiem_vu: maNvLienKet,
+//             tong_diem: payload.tong_diem,
+//             trang_thai_lam_bai: 'da_nop',
+//             trang_thai_cham: 1,
+//             thoi_gian_lam_bai: 'Quét OMR',
+//             thoi_gian_nop: new Date().toISOString(),
+//             chi_tiet_lam_bai: [
+//                 {
+//                     _omr_meta: true,
+//                     nguon: 'omr',
+//                     ma_omr: maNvUuid,
+//                     ma_de: payload.ma_de || '',
+//                     sbd: payload.sbd || '',
+//                     so_cau_dung: soCauDungOmr,
+//                     diem_p1: payload.diem_p1,
+//                     diem_p2: payload.diem_p2,
+//                     diem_p3: payload.diem_p3,
+//                     arr_p1: payload.arr_p1,
+//                     arr_p2: payload.arr_p2,
+//                     arr_p3: payload.arr_p3,
+//                     anh_goc_path: payload.anh_goc_path || '',
+//                     anh_cham_path: payload.anh_cham_path || '',
+//                     chi_tiet_text: payload.chi_tiet_cham || ''
+//                 }
+//             ]
+//         };
+
+//         // 👇 THAY KHỐI .maybeSingle() + if/else CŨ BẰNG ĐOẠN NÀY
+//         const { data: oldRows, error: errFindKq } = await _supabase
+//             .from('ket_qua_trac_nghiem')
+//             .select('id')
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('ma_nhiem_vu', maNvLienKet)
+//             .order('thoi_gian_nop', { ascending: false });
+//         if (errFindKq) throw errFindKq;
+
+//         if (Array.isArray(oldRows) && oldRows.length > 0) {
+//             const targetId = oldRows[0].id;
+//             const { error: errUpKq } = await _supabase
+//                 .from('ket_qua_trac_nghiem')
+//                 .update(kqPayload)
+//                 .eq('id', targetId);
+//             if (errUpKq) throw errUpKq;
+
+//             // Dọn bản ghi trùng dư thừa (nếu có >= 2 dòng) để lần sau không bị kẹt nữa
+//             const extraIds = oldRows.slice(1).map(r => r.id).filter(Boolean);
+//             if (extraIds.length > 0) {
+//                 const { error: errDelDup } = await _supabase
+//                     .from('ket_qua_trac_nghiem')
+//                     .delete()
+//                     .in('id', extraIds);
+//                 if (errDelDup) throw errDelDup;
+//             }
+//         } else {
+//             const { error: errInsKq } = await _supabase
+//                 .from('ket_qua_trac_nghiem')
+//                 .insert([kqPayload]);
+//             if (errInsKq) throw errInsKq;
+//         }
+//         // 👇 ĐẾN ĐÂY
+
+//         // Cập nhật số lượt nộp / mốc đồng bộ OMR trên nhiệm vụ TN
+//         const { count: soBaiDaNop } = await _supabase
+//             .from('ket_qua_trac_nghiem')
+//             .select('id', { count: 'exact', head: true })
+//             .eq('ma_nhiem_vu', maNvLienKet);
+
+//         await _supabase
+//             .from('nhiem_vu_trac_nghiem')
+//             .update({
+//                 so_luot_lam_bai: Number(soBaiDaNop) || 1,
+//                 metadata: {
+//                     ...(task.metadata || {}),
+//                     ma_omr: maNvUuid,
+//                     omr_synced_at: new Date().toISOString()
+//                 }
+//             })
+//             .eq('ma_nhiem_vu', maNvLienKet);
+//     }
+
+//     if (typeof window.ham_26_12_cap_nhat_nhan_nut_luu_csdl === 'function') {
+//         window.ham_26_12_cap_nhat_nhan_nut_luu_csdl(task);
+//     }
+
+//     return saved;
+// };
+
+
+
+// window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
+//     const task = window.OMR_CurrentTask || {};
+//     const maNvUuid = record.ma_nhiem_vu || task.ma_nhiem_vu || task.id;
+//     if (!window.ham_26_11_0_uuid_hop_le(maNvUuid)) {
+//         throw new Error('ma_nhiem_vu phải là UUID hợp lệ khớp bảng omr_nhiem_vu.');
+//     }
+
+//     const sbdClean = String(record.sbd ?? '').trim();
+//     const lookup = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+//         ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbdClean)
+//         : { uid: '', hoTen: '', lop: '', matched: false };
+
+//     const hoTen = String(
+//         lookup.hoTen ||
+//         record.ho_ten ||
+//         document.getElementById('kq_ten_hs_sbd')?.innerText ||
+//         ''
+//     ).trim();
+//     const lop = String(lookup.lop || record.lop || '').trim();
+//     const hasUuid = Boolean(lookup.uid && window.ham_26_11_0_uuid_hop_le(lookup.uid));
+//     const uidHs = hasUuid ? lookup.uid : null;
+//     const hasInfo = Boolean(
+//         sbdClean &&
+//         !/[?!]/.test(sbdClean) &&
+//         hoTen &&
+//         !/^Chưa có trong DS/i.test(hoTen) &&
+//         hoTen !== '---'
+//     );
+//     const matched = hasUuid;
+
+//     // 1. Kiểm tra & đảm bảo đúng nhiệm vụ TN tương ứng với nhiệm vụ OMR này
+//     const maNvLienKet = await window.ham_26_12_kiem_tra_va_lay_nv_tn_tuong_ung(
+//         { ...task, ma_nhiem_vu: maNvUuid },
+//         window.OMR_CurrentKeys || []
+//     );
+//     task.ma_nhiem_vu_tn = maNvLienKet;
+
+//     // 2. Upload ảnh gốc & ảnh chấm lên Drive
+//     const sttQuet = record.stt_quet || (++window.OMR_SaveState.sttChuaKhop);
+//     const folderId = record.drive_folder_id || await window.ham_26_11_2_dam_bao_thu_muc_ocr(maNvUuid, task.ten_nhiem_vu || '');
+
+//     const tenGoc = window.ham_26_11_1_tao_ten_phieu_drive({
+//         sbd: sbdClean, hoTen, stt: sttQuet, matched: hasInfo, suffix: 'Goc'
+//     });
+//     const tenCham = window.ham_26_11_1_tao_ten_phieu_drive({
+//         sbd: sbdClean, hoTen, stt: sttQuet, matched: hasInfo, suffix: 'Cham'
+//     });
+
+//     const progBtn = record._progressBtn || document.getElementById('btn_luu_ket_qua');
+//     const progPrefix = record._progressPrefix || '';
+//     const hsMatch = progPrefix.match(/^(\d+)\s*\/\s*(\d+)$/);
+
+//     const _batchLen = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems.length : 0;
+//     const hsTotal = record._hsTotal ?? (hsMatch ? Number(hsMatch[2]) : Math.max(1, _batchLen || 1));
+//     const hsIndex = record._hsIndex ?? (hsMatch ? Number(hsMatch[1]) : Math.min(hsTotal, Math.max(1, Number(record.stt_quet) || 1)));
+
+//     const hasGoc = Boolean(record.anh_goc_base64);
+//     const hasCham = Boolean(record.anh_cham_base64);
+//     const fileTotal = (hasGoc ? 1 : 0) + (hasCham ? 1 : 0);
+//     let curFileIdx = 0;
+
+//     let upGoc = { url: record.anh_goc_path || '', fileName: tenGoc, version: 1 };
+//     let upCham = { url: record.anh_cham_path || '', fileName: tenCham, version: 1 };
+
+//     if (hasGoc) {
+//         curFileIdx++;
+//         upGoc = await window.ham_26_11_3_upload_anh_phieu_drive(
+//             folderId, tenGoc, record.anh_goc_base64, 'image/jpeg',
+//             { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'gốc' }
+//         );
+//     }
+//     if (hasCham) {
+//         curFileIdx++;
+//         upCham = await window.ham_26_11_3_upload_anh_phieu_drive(
+//             folderId, tenCham, record.anh_cham_base64, 'image/jpeg',
+//             { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'chấm' }
+//         );
+//     }
+
+//     // 3. Lưu bản ghi vào omr_bai_cham
+//     const version = Math.max(upGoc.version || 1, upCham.version || 1);
+//     const payload = {
+//         ma_nhiem_vu: maNvUuid,
+//         uid_hoc_sinh: uidHs,
+//         sbd: sbdClean || null,
+//         ma_de: record.ma_de || null,
+//         lop: lop || null,
+//         stt_quet: sttQuet,
+//         tong_diem: Number(record.tong_diem ?? 0),
+//         diem_p1: Number(record.diem_p1 ?? 0),
+//         diem_p2: Number(record.diem_p2 ?? 0),
+//         diem_p3: Number(record.diem_p3 ?? 0),
+//         so_dung_p1: Number(record.so_dung_p1 ?? 0),
+//         so_dung_p3: Number(record.so_dung_p3 ?? 0),
+//         arr_p1: record.arr_p1 || [],
+//         arr_p2: record.arr_p2 || [],
+//         arr_p3: record.arr_p3 || [],
+//         chi_tiet_cham: record.chi_tiet_cham || null,
+//         trang_thai_khop: hasInfo ? 'da_khop' : 'chua_khop',
+//         nguon_cham: record.nguon_cham || 'quet_omr',
+//         version,
+//         la_ban_chinh: true,
+//         drive_folder_id: folderId,
+//         anh_goc_path: upGoc.url,
+//         anh_cham_path: upCham.url,
+//         ten_file_goc: upGoc.fileName,
+//         ten_file_cham: upCham.fileName,
+//         file_goc_ten: record.file_goc_ten || upGoc.fileName,
+//         nguoi_cham_uid: window.ham_26_11_0_uuid_hop_le(AppState?.user?.uid) ? AppState.user.uid : null
+//     };
+
+//     if (matched) {
+//         const { error: errDemote } = await _supabase
+//             .from('omr_bai_cham')
+//             .update({ la_ban_chinh: false })
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('la_ban_chinh', true);
+//         if (errDemote) throw errDemote;
+//     }
+
+//     let { data: savedRows, error: errSave } = await _supabase
+//         .from('omr_bai_cham')
+//         .insert([payload])
+//         .select('*');
+
+//     let saved = Array.isArray(savedRows) ? (savedRows[0] || null) : savedRows;
+
+//     if (errSave && (errSave.code === '23505' || /uq_omr_bai_cham_ban_chinh/i.test(errSave.message || ''))) {
+//         const nextVersion = Math.max(2, (Number(payload.version) || 1) + 1);
+//         const { data: updatedRows, error: errUp } = await _supabase
+//             .from('omr_bai_cham')
+//             .update({ ...payload, version: nextVersion, la_ban_chinh: true })
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('la_ban_chinh', true)
+//             .select('*');
+
+//         if (!errUp && Array.isArray(updatedRows) && updatedRows.length > 0) {
+//             saved = updatedRows[0];
+//             errSave = null;
+//         }
+//     }
+//     if (errSave) throw errSave;
+//     if (!saved) {
+//         const { data: fallbackRows } = await _supabase
+//             .from('omr_bai_cham')
+//             .select('*')
+//             .eq('ma_nhiem_vu', maNvUuid)
+//             .eq('uid_hoc_sinh', uidHs)
+//             .order('created_at', { ascending: false })
+//             .limit(1);
+//         saved = fallbackRows?.[0] || { ...payload };
+//     }
+
+//     // 4. Nạp thông tin chấm vào bảng kết quả nhiệm vụ TN tương ứng (ghi đè lên bản ghi đã có)
+//     if (matched && maNvLienKet) {
+//         const soCauDungOmr = (payload.so_dung_p1 || 0) + (payload.so_dung_p3 || 0);
+//         const kqPayload = {
+//             uid_hoc_sinh: uidHs,
+//             ma_nhiem_vu: maNvLienKet,
+//             tong_diem: payload.tong_diem,
+//             trang_thai_lam_bai: 'da_nop',
+//             trang_thai_cham: 1,
+//             thoi_gian_lam_bai: 'Quét OMR',
+//             thoi_gian_nop: new Date().toISOString(),
+//             chi_tiet_lam_bai: [
+//                 {
+//                     _omr_meta: true,
+//                     nguon: 'omr',
+//                     ma_omr: maNvUuid,
+//                     ma_de: payload.ma_de || '',
+//                     sbd: payload.sbd || '',
+//                     so_cau_dung: soCauDungOmr,
+//                     diem_p1: payload.diem_p1,
+//                     diem_p2: payload.diem_p2,
+//                     diem_p3: payload.diem_p3,
+//                     arr_p1: payload.arr_p1,
+//                     arr_p2: payload.arr_p2,
+//                     arr_p3: payload.arr_p3,
+//                     anh_goc_path: payload.anh_goc_path || '',
+//                     anh_cham_path: payload.anh_cham_path || '',
+//                     chi_tiet_text: payload.chi_tiet_cham || ''
+//                 }
+//             ]
+//         };
+
+//         const { data: oldRows, error: errFindKq } = await _supabase
+//             .from('ket_qua_trac_nghiem')
+//             .select('id')
+//             .eq('uid_hoc_sinh', uidHs)
+//             .eq('ma_nhiem_vu', maNvLienKet)
+//             .order('thoi_gian_nop', { ascending: false });
+//         if (errFindKq) throw errFindKq;
+
+//         if (Array.isArray(oldRows) && oldRows.length > 0) {
+//             const targetId = oldRows[0].id;
+//             const { error: errUpKq } = await _supabase
+//                 .from('ket_qua_trac_nghiem')
+//                 .update(kqPayload)
+//                 .eq('id', targetId);
+//             if (errUpKq) throw errUpKq;
+
+//             // Dọn bản ghi trùng dư thừa (nếu có >= 2 dòng) để lần sau không bị kẹt nữa
+//             const extraIds = oldRows.slice(1).map(r => r.id).filter(Boolean);
+//             if (extraIds.length > 0) {
+//                 const { error: errDelDup } = await _supabase
+//                     .from('ket_qua_trac_nghiem')
+//                     .delete()
+//                     .in('id', extraIds);
+//                 if (errDelDup) throw errDelDup;
+//             }
+//         } else {
+//             const { error: errInsKq } = await _supabase
+//                 .from('ket_qua_trac_nghiem')
+//                 .insert([kqPayload]);
+//             if (errInsKq) throw errInsKq;
+//         }
+
+//         // Cập nhật số lượt nộp / mốc đồng bộ OMR trên nhiệm vụ TN
+//         const { count: soBaiDaNop } = await _supabase
+//             .from('ket_qua_trac_nghiem')
+//             .select('id', { count: 'exact', head: true })
+//             .eq('ma_nhiem_vu', maNvLienKet);
+
+//         await _supabase
+//             .from('nhiem_vu_trac_nghiem')
+//             .update({
+//                 so_luot_lam_bai: Number(soBaiDaNop) || 1,
+//                 metadata: {
+//                     ...(task.metadata || {}),
+//                     ma_omr: maNvUuid,
+//                     omr_synced_at: new Date().toISOString()
+//                 }
+//             })
+//             .eq('ma_nhiem_vu', maNvLienKet);
+//     }
+
+//     if (typeof window.ham_26_12_cap_nhat_nhan_nut_luu_csdl === 'function') {
+//         window.ham_26_12_cap_nhat_nhan_nut_luu_csdl(task);
+//     }
+
+//     return saved;
+// };
+
+
+
+// Định vị: thay toàn bộ hàm window.ham_26_11_4_luu_bai_cham_omr trong KHOI-26b-QuetOMR.js
 window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
     const task = window.OMR_CurrentTask || {};
     const maNvUuid = record.ma_nhiem_vu || task.ma_nhiem_vu || task.id;
@@ -7130,9 +8035,14 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
     );
     task.ma_nhiem_vu_tn = maNvLienKet;
 
-    // 2. Upload ảnh gốc & ảnh chấm lên Drive
+    // 2. Đảm bảo cây 3 thư mục con & upload ảnh gốc / ảnh chấm lên Drive
     const sttQuet = record.stt_quet || (++window.OMR_SaveState.sttChuaKhop);
-    const folderId = record.drive_folder_id || await window.ham_26_11_2_dam_bao_thu_muc_ocr(maNvUuid, task.ten_nhiem_vu || '');
+    const rootFolderId = record.drive_folder_id
+        || await window.ham_26_11_2_dam_bao_thu_muc_ocr(maNvUuid, task.ten_nhiem_vu || '');
+    const tree = window.OMR_SaveState?.folderTreeCache?.get(String(maNvUuid).trim()) || {};
+    const folderGocId = tree.goc || rootFolderId;
+    const folderChamId = tree.cham || rootFolderId;
+    const folderHsId = tree.hs || rootFolderId;
 
     const tenGoc = window.ham_26_11_1_tao_ten_phieu_drive({
         sbd: sbdClean, hoTen, stt: sttQuet, matched: hasInfo, suffix: 'Goc'
@@ -7145,16 +8055,9 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
     const progPrefix = record._progressPrefix || '';
     const hsMatch = progPrefix.match(/^(\d+)\s*\/\s*(\d+)$/);
 
-
-
-
-    // 👇 ĐẶT NGAY TẠI ĐÂY
     const _batchLen = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems.length : 0;
     const hsTotal = record._hsTotal ?? (hsMatch ? Number(hsMatch[2]) : Math.max(1, _batchLen || 1));
     const hsIndex = record._hsIndex ?? (hsMatch ? Number(hsMatch[1]) : Math.min(hsTotal, Math.max(1, Number(record.stt_quet) || 1)));
-    // 👇 ĐẶT ĐẾN ĐÂY
-
-
 
     const hasGoc = Boolean(record.anh_goc_base64);
     const hasCham = Boolean(record.anh_cham_base64);
@@ -7167,19 +8070,57 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
     if (hasGoc) {
         curFileIdx++;
         upGoc = await window.ham_26_11_3_upload_anh_phieu_drive(
-            folderId, tenGoc, record.anh_goc_base64, 'image/jpeg',
-            { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'gốc' }
+            folderGocId, tenGoc, record.anh_goc_base64, 'image/jpeg',
+            {
+                btn: progBtn, prefix: progPrefix, hsIndex, hsTotal,
+                fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal),
+                fileLabel: 'gốc', uploadScope: 'omr-goc'
+            }
         );
     }
     if (hasCham) {
         curFileIdx++;
         upCham = await window.ham_26_11_3_upload_anh_phieu_drive(
-            folderId, tenCham, record.anh_cham_base64, 'image/jpeg',
-            { btn: progBtn, prefix: progPrefix, hsIndex, hsTotal, fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal), fileLabel: 'chấm' }
+            folderChamId, tenCham, record.anh_cham_base64, 'image/jpeg',
+            {
+                btn: progBtn, prefix: progPrefix, hsIndex, hsTotal,
+                fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal),
+                fileLabel: 'chấm', uploadScope: 'omr-cham'
+            }
         );
     }
 
-    // 3. Lưu bản ghi vào omr_bai_cham
+    // Kho xem của HS (phẳng trong LƯU CSDL-HỌC SINH): chỉ ghi đè khi GV cho phép xem
+    const choPhepHsXemNgay = Boolean(record.cho_phep_hs_xem);
+    let upGocHsUrl = record.anh_goc_hs_path || '';
+    let upChamHsUrl = record.anh_cham_hs_path || '';
+
+    if (matched && choPhepHsXemNgay) {
+        if (hasGoc) {
+            const upHsGoc = await window.ham_26_11_3_upload_anh_phieu_drive(
+                folderHsId, tenGoc, record.anh_goc_base64, 'image/jpeg',
+                {
+                    btn: progBtn, prefix: progPrefix, hsIndex, hsTotal,
+                    fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal),
+                    fileLabel: 'HS-gốc', uploadScope: 'hs-goc'
+                }
+            );
+            upGocHsUrl = upHsGoc?.url || upGocHsUrl;
+        }
+        if (hasCham) {
+            const upHsCham = await window.ham_26_11_3_upload_anh_phieu_drive(
+                folderHsId, tenCham, record.anh_cham_base64, 'image/jpeg',
+                {
+                    btn: progBtn, prefix: progPrefix, hsIndex, hsTotal,
+                    fileIndex: curFileIdx, fileTotal: Math.max(1, fileTotal),
+                    fileLabel: 'HS-chấm', uploadScope: 'hs-cham'
+                }
+            );
+            upChamHsUrl = upHsCham?.url || upChamHsUrl;
+        }
+    }
+
+    // 3. Lưu bản ghi vào omr_bai_cham (lưu link nội bộ của GV)
     const version = Math.max(upGoc.version || 1, upCham.version || 1);
     const payload = {
         ma_nhiem_vu: maNvUuid,
@@ -7202,7 +8143,7 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
         nguon_cham: record.nguon_cham || 'quet_omr',
         version,
         la_ban_chinh: true,
-        drive_folder_id: folderId,
+        drive_folder_id: rootFolderId,
         anh_goc_path: upGoc.url,
         anh_cham_path: upCham.url,
         ten_file_goc: upGoc.fileName,
@@ -7211,26 +8152,7 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
         nguoi_cham_uid: window.ham_26_11_0_uuid_hop_le(AppState?.user?.uid) ? AppState.user.uid : null
     };
 
-    // if (matched) {
-    //     const { error: errDemote } = await _supabase
-    //         .from('omr_bai_cham')
-    //         .update({ la_ban_chinh: false })
-    //         .eq('ma_nhiem_vu', maNvUuid)
-    //         .eq('uid_hoc_sinh', uidHs)
-    //         .eq('la_ban_chinh', true);
-    //     if (errDemote) throw errDemote;
-    // }
-
-    // const { data: saved, error: errSave } = await _supabase
-    //     .from('omr_bai_cham')
-    //     .insert([payload])
-    //     .select('*')
-    //     .single();
-    // if (errSave) throw errSave;
-
-    // vài dòng code định vị đang có của hàm
     if (matched) {
-        // 👇 ĐẶT NGAY TẠI ĐÂY
         const { error: errDemote } = await _supabase
             .from('omr_bai_cham')
             .update({ la_ban_chinh: false })
@@ -7240,47 +8162,57 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
         if (errDemote) throw errDemote;
     }
 
-    let { data: saved, error: errSave } = await _supabase
+    let { data: savedRows, error: errSave } = await _supabase
         .from('omr_bai_cham')
         .insert([payload])
-        .select('*')
-        .single();
+        .select('*');
+
+    let saved = Array.isArray(savedRows) ? (savedRows[0] || null) : savedRows;
 
     if (errSave && (errSave.code === '23505' || /uq_omr_bai_cham_ban_chinh/i.test(errSave.message || ''))) {
-
-        // 👇 ĐẶT NGAY TẠI ĐÂY
         const nextVersion = Math.max(2, (Number(payload.version) || 1) + 1);
-        const { data: updated, error: errUp } = await _supabase
+        const { data: updatedRows, error: errUp } = await _supabase
             .from('omr_bai_cham')
             .update({ ...payload, version: nextVersion, la_ban_chinh: true })
-            // 👇 ĐẶT ĐẾN ĐÂY
             .eq('ma_nhiem_vu', maNvUuid)
             .eq('uid_hoc_sinh', uidHs)
             .eq('la_ban_chinh', true)
-            .select('*')
-            .single();
+            .select('*');
 
-
-        if (!errUp && updated) {
-            saved = updated;
+        if (!errUp && Array.isArray(updatedRows) && updatedRows.length > 0) {
+            saved = updatedRows[0];
             errSave = null;
         }
     }
     if (errSave) throw errSave;
-    // 👇 ĐẶT ĐẾN ĐÂY
-    // đồng bộ sang ket_qua_trac_nghiem...
+    if (!saved) {
+        const { data: fallbackRows } = await _supabase
+            .from('omr_bai_cham')
+            .select('*')
+            .eq('ma_nhiem_vu', maNvUuid)
+            .eq('uid_hoc_sinh', uidHs)
+            .order('created_at', { ascending: false })
+            .limit(1);
+        saved = fallbackRows?.[0] || { ...payload };
+    }
 
-
-
-    // 4. Nạp thông tin chấm vào bảng kết quả nhiệm vụ TN tương ứng
+    // 4. Đồng bộ ket_qua_trac_nghiem (ghi đè bản cũ, tách biệt link ảnh HS)
     if (matched && maNvLienKet) {
-        const { data: existingKq, error: errFindKq } = await _supabase
+        const { data: oldRows, error: errFindKq } = await _supabase
             .from('ket_qua_trac_nghiem')
-            .select('id')
+            .select('id, chi_tiet_lam_bai')
             .eq('uid_hoc_sinh', uidHs)
             .eq('ma_nhiem_vu', maNvLienKet)
-            .maybeSingle();
+            .order('thoi_gian_nop', { ascending: false });
         if (errFindKq) throw errFindKq;
+
+        const prevMeta = (Array.isArray(oldRows) && oldRows[0]?.chi_tiet_lam_bai?.[0]) || {};
+        const anhGocHsFinal = choPhepHsXemNgay
+            ? (upGocHsUrl || prevMeta.anh_goc_hs_path || prevMeta.anh_goc_path || '')
+            : (prevMeta.anh_goc_hs_path || prevMeta.anh_goc_path || '');
+        const anhChamHsFinal = choPhepHsXemNgay
+            ? (upChamHsUrl || prevMeta.anh_cham_hs_path || prevMeta.anh_cham_path || '')
+            : (prevMeta.anh_cham_hs_path || prevMeta.anh_cham_path || '');
 
         const soCauDungOmr = (payload.so_dung_p1 || 0) + (payload.so_dung_p3 || 0);
         const kqPayload = {
@@ -7305,19 +8237,32 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
                     arr_p1: payload.arr_p1,
                     arr_p2: payload.arr_p2,
                     arr_p3: payload.arr_p3,
-                    anh_goc_path: payload.anh_goc_path || '',
-                    anh_cham_path: payload.anh_cham_path || '',
+                    anh_goc_path: anhGocHsFinal,
+                    anh_cham_path: anhChamHsFinal,
+                    anh_goc_hs_path: anhGocHsFinal,
+                    anh_cham_hs_path: anhChamHsFinal,
+                    da_duyet_anh_hs: Boolean(anhGocHsFinal || anhChamHsFinal),
                     chi_tiet_text: payload.chi_tiet_cham || ''
                 }
             ]
         };
 
-        if (existingKq?.id) {
+        if (Array.isArray(oldRows) && oldRows.length > 0) {
+            const targetId = oldRows[0].id;
             const { error: errUpKq } = await _supabase
                 .from('ket_qua_trac_nghiem')
                 .update(kqPayload)
-                .eq('id', existingKq.id);
+                .eq('id', targetId);
             if (errUpKq) throw errUpKq;
+
+            const extraIds = oldRows.slice(1).map(r => r.id).filter(Boolean);
+            if (extraIds.length > 0) {
+                const { error: errDelDup } = await _supabase
+                    .from('ket_qua_trac_nghiem')
+                    .delete()
+                    .in('id', extraIds);
+                if (errDelDup) throw errDelDup;
+            }
         } else {
             const { error: errInsKq } = await _supabase
                 .from('ket_qua_trac_nghiem')
@@ -7350,8 +8295,6 @@ window.ham_26_11_4_luu_bai_cham_omr = async function (record) {
 
     return saved;
 };
-
-
 
 
 
@@ -7457,6 +8400,347 @@ window.ham_26_12_gan_log_click_luu_csdl = function () {
 
 
 
+// window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuOverride = null) {
+//     const log = (m, c = '#38bdf8') => {
+//         if (typeof window.ham_26_12_ghi_log_luu_csdl === 'function') {
+//             window.ham_26_12_ghi_log_luu_csdl(m, c);
+//         }
+//     };
+
+//     const btn = btnEl || document.getElementById('btn_luu_ket_qua');
+//     if (window._omrSavingCsdl || btn?.dataset.savingLock === '1') {
+//         return null;
+//     }
+//     window._omrSavingCsdl = true;
+//     if (btn) btn.dataset.savingLock = '1';
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY
+//     window._omrBgSaveKeepAlive = true;
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//     const status = document.getElementById('omr_camera_status');
+//     const batchItems = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems : [];
+//     const savedBatchIdx = window.OMR_BatchIndex;
+
+//     window.OMR_SaveState = window.OMR_SaveState || { sttChuaKhop: 0, folderCache: new Map() };
+//     if (btn && typeof window.ham_26_12_luu_trang_thai_nut_goc === 'function') {
+//         window.ham_26_12_luu_trang_thai_nut_goc(btn);
+//     }
+
+//     const daCoNvTnTruoc = typeof window.ham_26_12_da_co_nv_tn === 'function'
+//         ? window.ham_26_12_da_co_nv_tn(window.OMR_CurrentTask)
+//         : Boolean(window.OMR_CurrentTask?.ma_nhiem_vu_tn || window.OMR_CurrentTask?.metadata?.ma_nhiem_vu_tn);
+
+//     const oldHtml = btn ? btn.innerHTML : '';
+//     const setTienTrinh = (msg) => {
+//         if (btn) {
+//             btn.disabled = true;
+//             btn.style.opacity = '0.85';
+//             btn.innerHTML = msg;
+//         }
+//         if (status) status.innerText = msg;
+//         log(msg, '#93c5fd');
+//     };
+
+//     const choPhieuChamXong = async (item, maxWaitMs = 1500) => {
+//         const start = Date.now();
+//         while (Date.now() - start < maxWaitMs) {
+//             const sbdDom = (document.getElementById('kq_sbd')?.value || '').trim();
+//             const maDeDom = (document.getElementById('kq_made')?.value || '').trim();
+//             if (item?.graded || (sbdDom && maDeDom)) break;
+//             await new Promise(r => setTimeout(r, 80));
+//         }
+//         if (typeof window.ham_26_6_cham_diem === 'function') {
+//             window.ham_26_6_cham_diem({ silentNoKey: true });
+//             await new Promise(r => setTimeout(r, 80));
+//         }
+//     };
+
+//     const buildRecordFromCurrentOrItem = (item, idx, fallbackPhieu = null) => {
+//         const isCurrent = item ? (idx === window.OMR_BatchIndex) : true;
+//         const sbdVal = String(
+//             (isCurrent ? document.getElementById('kq_sbd')?.value : null)
+//             ?? document.getElementById('omr_input_sbd')?.value
+//             ?? item?.sbd
+//             ?? fallbackPhieu?.sbd
+//             ?? ''
+//         ).trim();
+//         const maDeVal = String(
+//             (isCurrent ? document.getElementById('kq_made')?.value : null)
+//             ?? document.getElementById('omr_input_ma_de')?.value
+//             ?? item?.maDe
+//             ?? fallbackPhieu?.ma_de
+//             ?? ''
+//         ).trim();
+
+//         const lookup = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+//             ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbdVal)
+//             : { uid: '', hoTen: '', lop: '', matched: false };
+
+//         if (item && !item._sttQuetFixed) {
+//             item._sttQuetFixed = lookup.matched
+//                 ? 0
+//                 : (item.stt_quet || (++window.OMR_SaveState.sttChuaKhop));
+//         }
+
+//         const anhGocItem = item && typeof window.ham_26_10_16_lay_anh_goc_dataurl === 'function'
+//             ? window.ham_26_10_16_lay_anh_goc_dataurl(item)
+//             : (item?.srcDataUrl || '');
+//         const anhChamItem = isCurrent && typeof window.ham_26_10_3_xuat_anh_da_cham_dataurl === 'function'
+//             ? window.ham_26_10_3_xuat_anh_da_cham_dataurl()
+//             : (item?.gradedImageDataUrl || '');
+//         const chiTietDom = isCurrent ? (document.getElementById('kq_chi_tiet_cham')?.innerText || '').trim() : '';
+
+//         return {
+//             _itemRef: item || null,
+//             _progressBtn: btn,
+//             _progressPrefix: idx >= 0 ? `${idx + 1}/${Math.max(1, batchItems.length)}` : '1/1',
+//             ma_nhiem_vu: fallbackPhieu?.ma_nhiem_vu || window.OMR_CurrentTask?.ma_nhiem_vu || window.OMR_CurrentTask?.id,
+//             sbd: sbdVal,
+//             ma_de: maDeVal,
+//             lop: lookup.lop || item?.lop || fallbackPhieu?.lop || '',
+//             ho_ten: lookup.hoTen || item?.hoTen || fallbackPhieu?.ho_ten || '',
+//             stt_quet: item?._sttQuetFixed || item?.stt_quet || fallbackPhieu?.stt_quet || null,
+//             tong_diem: Number(item?.tongDiem ?? fallbackPhieu?.tong_diem ?? fallbackPhieu?.diem ?? 0),
+//             diem_p1: Number(item?.diemP1 ?? fallbackPhieu?.diem_p1 ?? 0),
+//             diem_p2: Number(item?.diemP2 ?? fallbackPhieu?.diem_p2 ?? 0),
+//             diem_p3: Number(item?.diemP3 ?? fallbackPhieu?.diem_p3 ?? 0),
+//             so_dung_p1: Number(item?.soDungP1 ?? fallbackPhieu?.so_dung_p1 ?? 0),
+//             so_dung_p3: Number(item?.soDungP3 ?? fallbackPhieu?.so_dung_p3 ?? 0),
+//             arr_p1: item?.arr_p1 || fallbackPhieu?.arr_p1 || [],
+//             arr_p2: item?.arr_p2 || fallbackPhieu?.arr_p2 || [],
+//             arr_p3: item?.arr_p3 || fallbackPhieu?.arr_p3 || [],
+//             chi_tiet_cham: chiTietDom || item?.chiTietText || fallbackPhieu?.chi_tiet_cham || null,
+//             nguon_cham: window.OMR_SavedManualEdits ? 'sua_o_to' : (fallbackPhieu?.nguon_cham || 'quet_omr'),
+//             file_goc_ten: item?.fileName || fallbackPhieu?.file_goc_ten || fallbackPhieu?.fileName || window.OMR_CurrentImageName || '',
+//             anh_goc_base64: anhGocItem || fallbackPhieu?.anh_goc_base64 || fallbackPhieu?.anhGocBase64 || '',
+//             anh_cham_base64: anhChamItem || fallbackPhieu?.anh_cham_base64 || fallbackPhieu?.anhChamBase64 || '',
+//             anh_goc_path: item?.anh_goc_path || fallbackPhieu?.anh_goc_path || '',
+//             anh_cham_path: item?.anh_cham_path || fallbackPhieu?.anh_cham_path || '',
+//             drive_folder_id: item?.drive_folder_id || fallbackPhieu?.drive_folder_id || ''
+//         };
+//     };
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY: xác nhận chấm lại hay dùng kết quả vừa chấm trước khi lưu CSDL
+//     let cheDoChamCsdl = 'reuse';
+//     if (batchItems.length > 0) {
+//         cheDoChamCsdl = await window.ham_26_12_hoi_che_do_cham_truoc_tac_vu('Lưu');
+//         if (cheDoChamCsdl === 'cancel') {
+//             if (btn) delete btn.dataset.savingLock;
+//             window._omrSavingCsdl = false;
+//             window._omrBgSaveKeepAlive = false;
+//             return null;
+//         }
+//         if (cheDoChamCsdl === 'rescan' && typeof window.ham_26_10_9_cham_tat_ca_phieu === 'function') {
+//             setTienTrinh('⏳ Đang chấm lại 1 lượt trước khi lưu CSDL...');
+//             await window.ham_26_10_9_cham_tat_ca_phieu(null, true);
+//         }
+//     }
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY: helper định dạng chi tiết phiếu lỗi (SBD / Tên / Lý do)
+//     const escapeHtml = (str) => String(str ?? '')
+//         .replace(/&/g, '&amp;')
+//         .replace(/</g, '&lt;')
+//         .replace(/>/g, '&gt;')
+//         .replace(/"/g, '&quot;');
+
+//     const layLyDoLoiSbd = (rec, lookup) => {
+//         const sbd = String(rec?.sbd || '').trim();
+//         if (!sbd) return 'Thiếu SBD';
+//         if (/\?/.test(sbd)) return 'SBD có dấu ? (chưa rõ nét)';
+//         if (!lookup?.matched) return 'SBD không có trong danh sách HS';
+//         return 'Lỗi SBD';
+//     };
+
+//     const formatDanhSachLoiText = (errList) => errList.map((e) => {
+//         const tenPart = e.hoTen ? ` - ${e.hoTen}` : '';
+//         const filePart = e.fileName ? ` [${e.fileName}]` : '';
+//         return `SBD: ${e.sbd || '(trống)'}${tenPart}${filePart} (${e.message})`;
+//     }).join('; ');
+
+//     const formatDanhSachLoiHtml = (errList) => errList.map((e) => {
+//         const tenPart = e.hoTen ? ` - <b>${escapeHtml(e.hoTen)}</b>` : ' - <i>Chưa rõ tên</i>';
+//         const filePart = e.fileName ? ` <span style="color:#64748b;">[${escapeHtml(e.fileName)}]</span>` : '';
+//         return `<li style="margin:3px 0;"><code>${escapeHtml(e.sbd || '(trống)')}</code>${tenPart}${filePart}: <span style="color:#b91c1c; font-weight:700;">${escapeHtml(e.message)}</span></li>`;
+//     }).join('');
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+//     try {
+//         if (batchItems.length > 0) {
+//             const total = batchItems.length;
+//             const savedList = [];
+//             const errors = [];
+
+//             for (let i = 0; i < total; i++) {
+//                 const it = batchItems[i];
+//                 setTienTrinh(`⏳ Đang lưu CSDL ${i + 1}/${total}...`);
+
+//                 // 👇 ĐẶT NGAY TẠI ĐÂY: nếu chọn dùng kết quả vừa chấm thì chỉ chuyển phiếu khi chưa graded
+//                 const canReuseItem = (cheDoChamCsdl === 'reuse') && Boolean(it?.graded);
+//                 if (!canReuseItem && window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+//                     await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
+//                 }
+//                 if (!canReuseItem) {
+//                     await choPhieuChamXong(it);
+//                 }
+//                 // 👇 ĐẶT ĐẾN ĐÂY
+
+//                 // if (window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+//                 //     await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
+//                 // }
+//                 // await choPhieuChamXong(it);
+
+//                 const rec = buildRecordFromCurrentOrItem(it, i, phieuOverride);
+//                 // 👇 ĐẶT NGAY TẠI ĐÂY: kiểm tra lỗi SBD trước khi lưu & ghi nhận đủ SBD/Tên/Lý do
+//                 const lookupCheck = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+//                     ? window.ham_26_10_1_tra_cuu_hoc_sinh(rec.sbd)
+//                     : { hoTen: '', matched: false };
+//                 const sbdHopLe = Boolean(rec.sbd && !/\?/.test(rec.sbd) && lookupCheck.matched);
+//                 if (!sbdHopLe) {
+//                     const reason = layLyDoLoiSbd(rec, lookupCheck);
+//                     const tenErr = rec.hoTen || lookupCheck.hoTen || '';
+//                     errors.push({
+//                         index: i,
+//                         sbd: rec.sbd || `#${i + 1}`,
+//                         hoTen: tenErr,
+//                         fileName: rec.fileName || it?.fileName || '',
+//                         message: reason
+//                     });
+//                     log(`⚠️ [${i + 1}/${total}] Bỏ qua SBD=${rec.sbd || '(trống)'}${tenErr ? ` - ${tenErr}` : ''} | Lý do: ${reason}`, '#facc15');
+//                     continue;
+//                 }
+//                 // 👇 ĐẶT ĐẾN ĐÂY
+
+//                 log(`💾 [${i + 1}/${total}] Lưu SBD=${rec.sbd || '(trống)'} | Mã đề=${rec.ma_de || '(trống)'} | Điểm=${rec.tong_diem}`);
+//                 try {
+//                     const saved = await window.ham_26_11_4_luu_bai_cham_omr(rec);
+//                     it.anh_goc_path = saved.anh_goc_path;
+//                     it.anh_cham_path = saved.anh_cham_path;
+//                     it.drive_folder_id = saved.drive_folder_id;
+//                     it.omr_bai_cham_id = saved.id;
+//                     savedList.push(saved);
+//                     log(`✅ [${i + 1}/${total}] Xong SBD=${rec.sbd || '(trống)'}`, '#4ade80');
+//                 } catch (err) {
+//                     const errMsg = err?.message || String(err);
+//                     errors.push({ index: i, sbd: rec.sbd || `#${i + 1}`, message: errMsg });
+//                     log(`❌ [${i + 1}/${total}] Lỗi SBD=${rec.sbd || `#${i + 1}`}: ${errMsg}`, '#f87171');
+//                 }
+//             }
+
+//             if (savedBatchIdx >= 0 && savedBatchIdx !== window.OMR_BatchIndex && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+//                 await window.ham_26_10_7_hien_thi_va_cham_phieu(savedBatchIdx);
+//             }
+
+//         //     const msg = errors.length === 0
+//         //         ? `Đã lưu ${savedList.length}/${total} phiếu vào CSDL.`
+//         //         : `Đã lưu ${savedList.length}/${total} phiếu (${errors.length} phiếu lỗi).`;
+
+//         //     if (status) {
+//         //         status.innerText = errors.length === 0 ? `✅ ${msg}` : `⚠️ ${msg}`;
+//         //         status.style.background = errors.length === 0 ? '#198754' : '#d97706';
+//         //     }
+//         //     log(`🏁 Kết thúc lô: ${msg}`, errors.length === 0 ? '#4ade80' : '#facc15');
+
+//         //     if (typeof Swal !== 'undefined') {
+//         //         Swal.fire({
+//         //             icon: errors.length === 0 ? 'success' : 'warning',
+//         //             title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+//         //             text: msg,
+//         //             timer: errors.length === 0 ? 2200 : 5000,
+//         //             showConfirmButton: errors.length > 0
+//         //         });
+//         //     }
+//         //     return savedList;
+//         // }
+
+//             // 👇 THAY TỪ ĐÂY (khối msg + status + log + Swal.fire cũ)
+//             const msg = errors.length === 0
+//                 ? `Đã lưu ${savedList.length}/${total} phiếu vào CSDL.`
+//                 : `Đã lưu ${savedList.length}/${total} phiếu (${errors.length} phiếu lỗi).`;
+
+//             if (status) {
+//                 status.innerText = errors.length === 0 ? `✅ ${msg}` : `⚠️ ${msg}`;
+//                 status.style.background = errors.length === 0 ? '#198754' : '#d97706';
+//             }
+//             log(`🏁 Kết thúc lô: ${msg}`, errors.length === 0 ? '#4ade80' : '#facc15');
+
+//             if (typeof Swal !== 'undefined') {
+//                 Swal.fire({
+//                     icon: errors.length === 0 ? 'success' : 'warning',
+//                     title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+//                     text: msg,
+//                     timer: errors.length === 0 ? 2200 : 5000,
+//                     showConfirmButton: errors.length > 0
+//                 });
+//             }
+//             return savedList;
+//         }
+//             // 👇 ĐẾN ĐÂY (ngay trước nhánh xử lý 1 phiếu lẻ `const phien = ...`)
+
+
+
+//         const phien = phieuOverride || window.OMR_CurrentSheet || window.OMR_CurrentResult || null;
+//         const rec = buildRecordFromCurrentOrItem(null, -1, phien);
+//         if (!phien && !rec.sbd && !rec.anh_goc_base64 && !rec.anh_cham_base64) {
+//             const msg = 'Chưa có dữ liệu phiếu đã quét/chấm để lưu.';
+//             log(`⚠️ ${msg}`, '#fbbf24');
+//             if (typeof Swal !== 'undefined') Swal.fire('Thiếu dữ liệu', msg, 'warning');
+//             else alert(msg);
+//             return null;
+//         }
+
+//         setTienTrinh(daCoNvTnTruoc ? '⏳ Đang cập nhật CSDL 1/1...' : '⏳ Đang lưu CSDL 1/1...');
+//         log(`💾 [1/1] Lưu SBD=${rec.sbd || '(trống)'} | Mã đề=${rec.ma_de || '(trống)'} | Điểm=${rec.tong_diem}`);
+//         const saved = await window.ham_26_11_4_luu_bai_cham_omr(rec);
+
+//         if (phien) {
+//             phien.anh_goc_path = saved.anh_goc_path;
+//             phien.anh_cham_path = saved.anh_cham_path;
+//             phien.drive_folder_id = saved.drive_folder_id;
+//             phien.omr_bai_cham_id = saved.id;
+//         }
+
+//         log(`✅ [1/1] Xong SBD=${saved.sbd || 'KoSBD-KoHoTen'}`, '#4ade80');
+//         if (typeof Swal !== 'undefined') {
+//             Swal.fire({
+//                 icon: 'success',
+//                 title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+//                 text: `Phiếu ${saved.trang_thai_khop === 'da_khop' ? (saved.sbd || '') : 'KoSBD-KoHoTen'} — ${Number(saved.tong_diem).toFixed(2)} điểm`,
+//                 timer: 1800,
+//                 showConfirmButton: false
+//             });
+//         }
+//         return saved;
+//     } catch (err) {
+//         const errMsg = err?.message || String(err);
+//         log(`❌ Lỗi lưu bài chấm OMR: ${errMsg}`, '#f87171');
+//         if (typeof Swal !== 'undefined') Swal.fire('Lỗi lưu CSDL', errMsg, 'error');
+//         else alert('❌ Lỗi lưu CSDL: ' + errMsg);
+//         return null;
+//     } finally {
+//         if (btn) {
+//             if (typeof window.ham_26_12_reset_nut_progress_bar === 'function') {
+//                 window.ham_26_12_reset_nut_progress_bar(btn, true);
+//             }
+//             btn.disabled = false;
+//             btn.style.opacity = '1';
+//             if (typeof window.ham_26_12_cap_nhat_nhan_nut_luu_csdl === 'function') {
+//                 window.ham_26_12_cap_nhat_nhan_nut_luu_csdl(window.OMR_CurrentTask);
+//             } else {
+//                 btn.innerHTML = oldHtml || '💾 Lưu vào CSDL';
+//             }
+//             delete btn.dataset.savingLock;
+//         }
+//         window._omrSavingCsdl = false;
+//         // 👇 ĐẶT NGAY TẠI ĐÂY
+//         window._omrBgSaveKeepAlive = false;
+//         // 👇 ĐẶT ĐẾN ĐÂY
+//     }
+// };
+
+
+
 window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuOverride = null) {
     const log = (m, c = '#38bdf8') => {
         if (typeof window.ham_26_12_ghi_log_luu_csdl === 'function') {
@@ -7471,9 +8755,7 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
     window._omrSavingCsdl = true;
     if (btn) btn.dataset.savingLock = '1';
 
-    // 👇 ĐẶT NGAY TẠI ĐÂY
     window._omrBgSaveKeepAlive = true;
-    // 👇 ĐẶT ĐẾN ĐÂY
 
     const status = document.getElementById('omr_camera_status');
     const batchItems = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems : [];
@@ -7522,6 +8804,12 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
             ?? fallbackPhieu?.sbd
             ?? ''
         ).trim();
+
+        // 👇 ĐẶT NGAY TẠI ĐÂY: chỉ giữ SBD sạch từ DOM/item, không đọc từ tên file
+        const sbdCleanDom = /[?!]/.test(sbdVal) ? '' : sbdVal;
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+
         const maDeVal = String(
             (isCurrent ? document.getElementById('kq_made')?.value : null)
             ?? document.getElementById('omr_input_ma_de')?.value
@@ -7578,6 +8866,72 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
         };
     };
 
+    // Xác nhận chấm lại hay dùng kết quả vừa chấm trước khi lưu CSDL
+    let cheDoChamCsdl = 'reuse';
+    if (batchItems.length > 0) {
+        cheDoChamCsdl = await window.ham_26_12_hoi_che_do_cham_truoc_tac_vu('Lưu');
+        if (cheDoChamCsdl === 'cancel') {
+            if (btn) delete btn.dataset.savingLock;
+            window._omrSavingCsdl = false;
+            window._omrBgSaveKeepAlive = false;
+            return null;
+        }
+        if (cheDoChamCsdl === 'rescan' && typeof window.ham_26_10_9_cham_tat_ca_phieu === 'function') {
+            setTienTrinh('⏳ Đang chấm lại 1 lượt trước khi lưu CSDL...');
+            await window.ham_26_10_9_cham_tat_ca_phieu(null, true);
+        }
+    }
+
+    // Helper định dạng chi tiết phiếu lỗi (SBD / Tên / File / Lý do)
+    const escapeHtml = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const layLyDoLoiSbd = (rec, lookup) => {
+        const sbd = String(rec?.sbd || '').trim();
+        if (!sbd) return 'Thiếu SBD';
+        if (/\?/.test(sbd)) return 'SBD có dấu ? (chưa rõ nét)';
+        if (!lookup?.matched) return 'SBD không có trong danh sách HS';
+        return 'Lỗi SBD';
+    };
+
+    const formatDanhSachLoiText = (errList) => errList.map((e) => {
+        const tenPart = e.hoTen ? ` - ${e.hoTen}` : '';
+        const filePart = e.fileName ? ` [${e.fileName}]` : '';
+        return `SBD: ${e.sbd || '(trống)'}${tenPart}${filePart} (${e.message})`;
+    }).join('; ');
+
+    const formatDanhSachLoiHtml = (errList) => errList.map((e) => {
+        const tenPart = e.hoTen ? ` - <b>${escapeHtml(e.hoTen)}</b>` : ' - <i>Chưa rõ tên</i>';
+        const filePart = e.fileName ? ` <span style="color:#64748b;">[${escapeHtml(e.fileName)}]</span>` : '';
+        return `<li style="margin:3px 0;"><code>${escapeHtml(e.sbd || '(trống)')}</code>${tenPart}${filePart}: <span style="color:#b91c1c; font-weight:700;">${escapeHtml(e.message)}</span></li>`;
+    }).join('');
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: thông báo thống nhất cho cả lưu lô lẫn lưu 1 phiếu lẻ
+    const thongBaoHoanTatCsdl = async ({ ok, title, text, html = '', autoCloseMs = 0 }) => {
+        if (status) {
+            status.innerText = `${ok ? '✅' : '⚠️'} ${text}`;
+            status.style.background = ok ? '#198754' : '#d97706';
+        }
+        log(`🏁 ${title}: ${text}`, ok ? '#4ade80' : '#facc15');
+
+        if (typeof Swal !== 'undefined') {
+            await Swal.fire({
+                icon: ok ? 'success' : 'warning',
+                title,
+                ...(html ? { html } : { text }),
+                confirmButtonText: 'OK',
+                showConfirmButton: true,
+                ...(autoCloseMs > 0 ? { timer: autoCloseMs, timerProgressBar: true } : {})
+            });
+        } else {
+            alert(`${title}\n${text}`);
+        }
+    };
+    // 👇 ĐẶT ĐẾN ĐÂY
+
     try {
         if (batchItems.length > 0) {
             const total = batchItems.length;
@@ -7588,12 +8942,57 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
                 const it = batchItems[i];
                 setTienTrinh(`⏳ Đang lưu CSDL ${i + 1}/${total}...`);
 
-                if (window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+                // const canReuseItem = (cheDoChamCsdl === 'reuse') && Boolean(it?.graded);
+                // if (!canReuseItem && window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+                //     await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
+                // }
+                // if (!canReuseItem) {
+                //     await choPhieuChamXong(it);
+                // }
+
+                // const rec = buildRecordFromCurrentOrItem(it, i, phieuOverride);
+
+
+                // 👇 THAY DÒNG `const canReuseItem = ...` CŨ BẰNG ĐOẠN NÀY
+                const canReuseItem = (cheDoChamCsdl === 'reuse')
+                    && Boolean(it?.graded)
+                    && Boolean(it?.sbd && !/[?!]/.test(String(it.sbd).trim()));
+                if (!canReuseItem && window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
                     await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
                 }
-                await choPhieuChamXong(it);
+                if (!canReuseItem) {
+                    await choPhieuChamXong(it);
+                }
 
                 const rec = buildRecordFromCurrentOrItem(it, i, phieuOverride);
+                if (rec.sbd && !/[?!]/.test(String(rec.sbd).trim())) {
+                    it.sbd = String(rec.sbd).trim();
+                }
+                // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+
+
+                const lookupCheck = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+                    ? window.ham_26_10_1_tra_cuu_hoc_sinh(rec.sbd)
+                    : { hoTen: '', matched: false };
+                const sbdHopLe = Boolean(rec.sbd && !/\?/.test(rec.sbd) && lookupCheck.matched);
+
+                if (!sbdHopLe) {
+                    const reason = layLyDoLoiSbd(rec, lookupCheck);
+                    const tenErr = rec.hoTen || lookupCheck.hoTen || '';
+                    errors.push({
+                        index: i,
+                        sbd: rec.sbd || `#${i + 1}`,
+                        hoTen: tenErr,
+                        fileName: rec.fileName || it?.fileName || '',
+                        message: reason
+                    });
+                    log(`⚠️ [${i + 1}/${total}] Bỏ qua SBD=${rec.sbd || '(trống)'}${tenErr ? ` - ${tenErr}` : ''} | Lý do: ${reason}`, '#facc15');
+                    continue;
+                }
+
                 log(`💾 [${i + 1}/${total}] Lưu SBD=${rec.sbd || '(trống)'} | Mã đề=${rec.ma_de || '(trống)'} | Điểm=${rec.tong_diem}`);
                 try {
                     const saved = await window.ham_26_11_4_luu_bai_cham_omr(rec);
@@ -7605,8 +9004,15 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
                     log(`✅ [${i + 1}/${total}] Xong SBD=${rec.sbd || '(trống)'}`, '#4ade80');
                 } catch (err) {
                     const errMsg = err?.message || String(err);
-                    errors.push({ index: i, sbd: rec.sbd || `#${i + 1}`, message: errMsg });
-                    log(`❌ [${i + 1}/${total}] Lỗi SBD=${rec.sbd || `#${i + 1}`}: ${errMsg}`, '#f87171');
+                    const tenErr = rec.hoTen || lookupCheck.hoTen || '';
+                    errors.push({
+                        index: i,
+                        sbd: rec.sbd || `#${i + 1}`,
+                        hoTen: tenErr,
+                        fileName: rec.fileName || it?.fileName || '',
+                        message: errMsg
+                    });
+                    log(`❌ [${i + 1}/${total}] Lỗi SBD=${rec.sbd || `#${i + 1}`}${tenErr ? ` - ${tenErr}` : ''}: ${errMsg}`, '#f87171');
                 }
             }
 
@@ -7614,26 +9020,56 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
                 await window.ham_26_10_7_hien_thi_va_cham_phieu(savedBatchIdx);
             }
 
+            const loiChiTietText = errors.length > 0 ? formatDanhSachLoiText(errors) : '';
             const msg = errors.length === 0
                 ? `Đã lưu ${savedList.length}/${total} phiếu vào CSDL.`
-                : `Đã lưu ${savedList.length}/${total} phiếu (${errors.length} phiếu lỗi).`;
+                : `Đã lưu ${savedList.length}/${total} phiếu | Bỏ qua ${errors.length} phiếu: ${loiChiTietText}`;
 
-            if (status) {
-                status.innerText = errors.length === 0 ? `✅ ${msg}` : `⚠️ ${msg}`;
-                status.style.background = errors.length === 0 ? '#198754' : '#d97706';
-            }
-            log(`🏁 Kết thúc lô: ${msg}`, errors.length === 0 ? '#4ade80' : '#facc15');
+            // if (status) {
+            //     status.innerText = errors.length === 0 ? `✅ ${msg}` : `⚠️ ${msg}`;
+            //     status.style.background = errors.length === 0 ? '#198754' : '#d97706';
+            // }
+            // log(`🏁 Kết thúc lô: ${msg}`, errors.length === 0 ? '#4ade80' : '#facc15');
 
-            if (typeof Swal !== 'undefined') {
-                Swal.fire({
-                    icon: errors.length === 0 ? 'success' : 'warning',
-                    title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
-                    text: msg,
-                    timer: errors.length === 0 ? 2200 : 5000,
-                    showConfirmButton: errors.length > 0
-                });
-            }
+            // if (typeof Swal !== 'undefined') {
+            //     Swal.fire({
+            //         icon: errors.length === 0 ? 'success' : 'warning',
+            //         title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+            //         html: errors.length === 0
+            //             ? `<div>Đã lưu <b>${savedList.length}/${total}</b> phiếu vào CSDL.</div>`
+            //             : `
+            //                 <div style="text-align:left; font-size:13px; line-height:1.5;">
+            //                     <div>✅ Đã lưu CSDL <b>${savedList.length}/${total}</b> HS | ⚠️ Bỏ qua <b>${errors.length}</b> phiếu:</div>
+            //                     <ul style="margin:6px 0 0 18px; padding:0;">${formatDanhSachLoiHtml(errors)}</ul>
+            //                 </div>
+            //             `,
+            //         timer: errors.length === 0 ? 2200 : undefined,
+            //         showConfirmButton: errors.length > 0
+            //     });
+            // }
+            // return savedList;
+            // 👇 ĐẶT NGAY TẠI ĐÂY
+
+            // 👇 ĐẶT NGAY TẠI ĐÂY
+            const titleLo = daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL';
+            // 👇 ĐẶT ĐẾN ĐÂY
+            
+            await thongBaoHoanTatCsdl({
+                ok: errors.length === 0,
+                title: titleLo,
+                text: msg,
+                html: errors.length === 0
+                    ? `<div>Đã lưu hoàn tất <b>${savedList.length}/${total}</b> phiếu vào CSDL.</div>`
+                    : `
+                        <div style="text-align:left; font-size:13px; line-height:1.5;">
+                            <div>✅ Đã lưu CSDL <b>${savedList.length}/${total}</b> HS | ⚠️ Bỏ qua <b>${errors.length}</b> phiếu:</div>
+                            <ul style="margin:6px 0 0 18px; padding:0;">${formatDanhSachLoiHtml(errors)}</ul>
+                        </div>
+                    `,
+                autoCloseMs: errors.length === 0 ? 3500 : 0
+            });
             return savedList;
+            // 👇 ĐẶT ĐẾN ĐÂY
         }
 
         const phien = phieuOverride || window.OMR_CurrentSheet || window.OMR_CurrentResult || null;
@@ -7658,16 +9094,30 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
         }
 
         log(`✅ [1/1] Xong SBD=${saved.sbd || 'KoSBD-KoHoTen'}`, '#4ade80');
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                icon: 'success',
-                title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
-                text: `Phiếu ${saved.trang_thai_khop === 'da_khop' ? (saved.sbd || '') : 'KoSBD-KoHoTen'} — ${Number(saved.tong_diem).toFixed(2)} điểm`,
-                timer: 1800,
-                showConfirmButton: false
-            });
-        }
+        // if (typeof Swal !== 'undefined') {
+        //     Swal.fire({
+        //         icon: 'success',
+        //         title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+        //         text: `Phiếu ${saved.trang_thai_khop === 'da_khop' ? (saved.sbd || '') : 'KoSBD-KoHoTen'} — ${Number(saved.tong_diem).toFixed(2)} điểm`,
+        //         timer: 1800,
+        //         showConfirmButton: false
+        //     });
+        // }
+        // return saved;
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        const labelHs = saved.trang_thai_khop === 'da_khop' ? (saved.sbd || '') : 'KoSBD-KoHoTen';
+        const diemFmt = Number(saved.tong_diem || 0).toFixed(2).replace('.', ',');
+        const msgLe = `Phiếu ${labelHs} — ${diemFmt} điểm`;
+
+        await thongBaoHoanTatCsdl({
+            ok: true,
+            title: daCoNvTnTruoc ? 'Đã cập nhật CSDL' : 'Đã lưu vào CSDL',
+            text: msgLe,
+            autoCloseMs: 2500
+        });
         return saved;
+        // 👇 ĐẶT ĐẾN ĐÂY
+
     } catch (err) {
         const errMsg = err?.message || String(err);
         log(`❌ Lỗi lưu bài chấm OMR: ${errMsg}`, '#f87171');
@@ -7689,11 +9139,11 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
             delete btn.dataset.savingLock;
         }
         window._omrSavingCsdl = false;
-        // 👇 ĐẶT NGAY TẠI ĐÂY
         window._omrBgSaveKeepAlive = false;
-        // 👇 ĐẶT ĐẾN ĐÂY
     }
 };
+
+
 
 // Gọi ngay sau khi mở giao diện chấm camera để bảo đảm bắt được mọi cú click
 //window.ham_26_12_gan_log_click_luu_csdl();
@@ -7701,3 +9151,36 @@ window.ham_26_11_5_luu_phieu_omr_vao_csdl = async function (btnEl = null, phieuO
 
 
 
+// 👇 ĐẶT NGAY TẠI ĐÂY: helper hỏi xác nhận "Chấm lại" vs "Dùng kết quả vừa chấm"
+window.ham_26_12_hoi_che_do_cham_truoc_tac_vu = async function (actionLabel = 'Lưu') {
+    const items = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems : [];
+    if (items.length <= 1) return 'reuse';
+
+    const gradedCount = items.filter(it => it && it.graded).length;
+    if (gradedCount === 0) return 'rescan';
+
+    if (typeof Swal !== 'undefined') {
+        const res = await Swal.fire({
+            title: `⚡ Xác nhận trước khi ${actionLabel}`,
+            html: `Đã có <b>${gradedCount}/${items.length}</b> phiếu có kết quả chấm.<br>Thầy muốn <b>Chấm lại 1 lượt</b> hay <b>Dùng kết quả vừa chấm</b>?`,
+            icon: 'question',
+            showCancelButton: true,
+            showDenyButton: true,
+            confirmButtonText: `🔄 Chấm lại rồi ${actionLabel}`,
+            denyButtonText: `✅ Dùng kết quả vừa chấm`,
+            cancelButtonText: 'Hủy',
+            confirmButtonColor: '#fd7e14',
+            denyButtonColor: '#198754'
+        });
+        if (res.isDismissed) return 'cancel';
+        return res.isConfirmed ? 'rescan' : 'reuse';
+    }
+
+    const okRescan = confirm(
+        `Đã có ${gradedCount}/${items.length} phiếu có kết quả chấm.\n` +
+        `OK = Chấm lại rồi ${actionLabel}\n` +
+        `Cancel = Dùng kết quả vừa chấm`
+    );
+    return okRescan ? 'rescan' : 'reuse';
+};
+// 👇 ĐẶT ĐẾN ĐÂY

@@ -171,19 +171,17 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                             <button type="button" onclick="window.ham_26_2_khoi_dong_camera()" style="flex: 1; min-width: 105px; padding: 7px 8px; background: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎥 Mở Camera</button>
                             <button type="button" onclick="window.ham_26_2_doi_camera()" title="Đổi camera" style="padding: 7px 10px; background: #6c757d; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;"><i class="fas fa-sync"></i></button>
 
-                            <label style="flex: 1; min-width: 90px; padding: 7px 8px; background: #17a2b8; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; text-align: center; margin: 0; cursor: pointer;">
-                                🖼️ Tải Ảnh
-                                <input type="file" accept="image/*" style="display:none;" onchange="window.ham_26_3_xu_ly_anh_upload(this)">
-                            </label>
+                            
 
                             <label style="flex: 1; min-width: 110px; padding: 7px 8px; background: #0d6efd; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; text-align: center; margin: 0; cursor: pointer;">
-                                🗂️ Chọn nhiều ảnh
+                                🗂️ Chọn ảnh
                                 <input type="file" accept="image/*" multiple style="display:none;" onchange="window.ham_26_10_6_nap_nhieu_anh(this)">
                             </label>
 
                             <button id="btn_crop_phieu" type="button" onclick="window.ham_26_8_7_bat_tat_crop_phieu()" title="Kéo 4 cạnh Trên / Dưới / Trái / Phải để cắt bỏ phần thừa" style="padding: 7px 10px; background: #14b8a6; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✂️ Crop phiếu</button>
                             <button id="btn_do_4_goc" type="button" onclick="window.ham_26_7_bat_dau_do_4_goc()" style="padding: 7px 10px; background: #ff9800; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🎯 Tọa độ 4 góc</button>
                             <button id="btn_che_do_to_o" type="button" onclick="window.ham_26_9_3_bat_tat_che_do_to()" style="padding: 7px 10px; background: #6f42c1; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">✏️ Tô / Xóa tô</button>
+                            <button id="btn_ve_moc_paint" type="button" onclick="window.ham_26_9_20_bat_tat_ve_paint()" title="Rê chuột vẽ bù ô vuông mốc định vị như Paint" style="padding: 7px 10px; background: #0f766e; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer;">🖌️ Vẽ</button>
                         </div>
 
                         <!-- THANH XÁC NHẬN LƯU CẬP NHẬT TÔ MỚI -->
@@ -228,14 +226,59 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
     style="padding: 11px; background: ${daCoNvTn ? '#38bdf8' : '#28a745'}; color: #0f172a; border: none; border-radius: 8px; font-weight: 900; font-size: 15px; cursor: pointer; opacity: 1;">
     ${daCoNvTn ? '🔄 CẬP NHẬT CSDL' : '💾 LƯU VÀO CSDL'}
 </button>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                        <button type="button" onclick="window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai()" style="flex: 1; min-width: 120px; padding: 8px 10px; background: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
-                            🖼️ Lưu 1 ảnh chấm
-                        </button>
-                        <button type="button" onclick="window.ham_26_10_11_tai_tat_ca_anh_da_cham()" style="flex: 1; min-width: 120px; padding: 8px 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
-                            🗂️ Tải tất cả ảnh chấm
-                        </button>
-                        <button type="button" onclick="window.ham_26_10_13_xuat_excel_zipgrade()" style="width: 100%; padding: 9px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                    <div style="display: flex; flex-direction: column; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px;">
+                        <!-- NHÓM 1: LƯU XUỐNG MÁY -->
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <div style="font-size: 11px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px;">
+                                💻 Lưu xuống máy
+                            </div>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button type="button" onclick="window.ham_26_10_10a_luu_1_anh_goc_co_ten()" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #0369a1; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    📥 Lưu 1 ảnh gốc có tên
+                                </button>
+                                <button type="button" onclick="window.ham_26_10_11a_tai_tat_ca_anh_goc_co_ten(this)" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    📚 Lưu các ảnh gốc có tên
+                                </button>
+                                <button type="button" onclick="window.ham_26_10_10b_luu_1_phieu_cham()" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #0d6efd; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    🖼️ Lưu 1 ảnh chấm
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- NHÓM 2: LƯU BÀI CHẤM LÊN DRIVE -->
+                        <div style="display: flex; flex-direction: column; gap: 5px; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+                            <div style="font-size: 11px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px;">
+                                ☁️ Lưu bài chấm lên Drive
+                            </div>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button type="button" onclick="window.ham_26_11_drive_luu_1_anh_goc_co_ten(this)" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    ☁️ Lưu 1 ảnh gốc có tên
+                                </button>
+                                <button type="button" onclick="window.ham_26_11_drive_luu_cac_anh_goc_co_ten(this)" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #4338ca; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    ☁️ Lưu các ảnh gốc có tên
+                                </button>
+                                <button type="button" onclick="window.ham_26_11_drive_luu_1_anh_cham(this)" style="flex: 1; min-width: 120px; padding: 7px 8px; background: #0e7490; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;">
+                                    ☁️ Lưu 1 ảnh chấm
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- NHÓM 3: LƯU BÀI CHẤM VÀO CSDL CỦA HỌC SINH -->
+                        <div style="display: flex; flex-direction: column; gap: 5px; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+                            <div style="font-size: 11px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px;">
+                                💾 Lưu bài chấm vào CSDL của học sinh
+                            </div>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button id="btn_luu_csdl_1_hs" type="button" onclick="window.ham_26_11_luu_1_hs_vao_csdl(this)" style="flex: 1; min-width: 140px; padding: 9px 10px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                                    👤 Lưu 1 HS
+                                </button>
+                                <button id="btn_luu_ket_qua" type="button" onclick="window.ham_26_11_5_luu_phieu_omr_vao_csdl(this, window.OMR_CurrentSheet || null)" style="flex: 1; min-width: 140px; padding: 9px 10px; background: ${daCoNvTn ? '#38bdf8' : '#15803d'}; color: ${daCoNvTn ? '#0f172a' : '#ffffff'}; border: none; border-radius: 6px; font-weight: 900; font-size: 13px; cursor: pointer;">
+                                    ${daCoNvTn ? '🔄 Lưu tất cả HS (Cập nhật)' : '👥 Lưu tất cả HS'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="window.ham_26_10_13_xuat_excel_zipgrade()" style="width: 100%; padding: 8px 12px; background: #166534; color: white; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 2px;">
                             📊 XUẤT EXCEL (2 SHEET)
                         </button>
                     </div>
@@ -249,6 +292,14 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                         📊 Kết quả chấm 1 lượt
                     </div>
                     <div style="display: flex; gap: 6px;">
+
+                        <!-- 👇 ĐẶT NGAY TẠI ĐÂY -->
+                        <button id="btn_xuat_phieu_loi" type="button" onclick="window.ham_26_10_20_xuat_phieu_loi(this)" style="padding: 4px 10px; background: #f59e0b; color: #0f172a; border: none; border-radius: 4px; font-size: 12px; font-weight: 800; cursor: pointer;">
+                            ⚠️ Xuất phiếu lỗi
+                        </button>
+                        <!-- 👇 ĐẶT ĐẾN ĐÂY -->
+
+
                         <button type="button" onclick="window.ham_26_10_9_cham_tat_ca_phieu(null, true)" style="padding: 4px 10px; background: #f8fafc; color: #0f172a; border: none; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer;">
                             🔄 Quét lại
                         </button>
@@ -257,6 +308,9 @@ window.ham_26_1_mo_giao_dien_cham_camera = function () {
                         </button>
                     </div>
                 </div>
+                <!-- 👇 ĐẶT NGAY TẠI ĐÂY -->
+                <div id="omr_sbd_made_class_filter_bar" style="display:none; padding:6px 12px; background:#f0fdfa; border-bottom:1px solid #99f6e4; gap:6px; flex-wrap:wrap; align-items:center;"></div>
+                <!-- 👇 ĐẶT ĐẾN ĐÂY -->
                 <div id="omr_sbd_made_check_body" style="max-height: 280px; overflow: auto;"></div>
             </div>
             
@@ -1241,10 +1295,155 @@ window.ham_26_5h_doc_ma_de = function (maDeCfg, scoreBubble, inLog) {
 
 
 
+// window.ham_26_5m_cat_anh_ten_hoc_sinh = function (rectified, sbd = '') {
+//     // 👇 ĐẶT NGAY TẠI ĐÂY: fallback cắt từ ảnh/canvas phiếu ghép theo hệ 1552x2254
+//     if (!rectified || !rectified.canvas || typeof rectified.mapPoint !== 'function') {
+//         const imgEl = document.getElementById('omr_static_image');
+//         const srcCanvas = (rectified && rectified.canvas && rectified.canvas.width)
+//             ? rectified.canvas
+//             : ((imgEl && imgEl.naturalWidth) ? imgEl : null);
+//         if (!srcCanvas) return '';
+
+//         const natW = srcCanvas.naturalWidth || srcCanvas.width;
+//         const natH = srcCanvas.naturalHeight || srcCanvas.height;
+//         const tpl = window.OMR_TEMPLATES?.[window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025'] || window.OMR_TEMPLATES?.bgd2025;
+//         const refW = tpl?.refWidth || 1552;
+//         const refH = tpl?.refHeight || 2254;
+//         const meta = window.OMR_RectifiedMeta || {};
+//         const padTopRef = typeof meta.padTopRef === 'number' ? meta.padTopRef : 0;
+//         const padBotRef = typeof meta.padBotRef === 'number' ? meta.padBotRef : 0;
+//         const totalRefH = Math.max(1, refH + padTopRef + padBotRef);
+
+//         const sx = Math.max(0, Math.floor((670.5 / refW) * natW));
+//         const sy = Math.max(0, Math.floor(((489.4 + padTopRef) / totalRefH) * natH));
+//         const sw = Math.max(1, Math.ceil(((1036.0 - 670.5) / refW) * natW));
+//         const sh = Math.max(1, Math.ceil(((574.7 - 489.4) / totalRefH) * natH));
+
+//         const c = document.createElement('canvas');
+//         c.width = sw;
+//         c.height = sh;
+//         c.getContext('2d').drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+//         const cropUrl = c.toDataURL('image/jpeg', 0.94);
+//         window.OMR_LastCroppedNameImage = cropUrl;
+
+//         if (imgNameEl) {
+//             imgNameEl.src = cropUrl;
+//             imgNameEl.style.display = 'block';
+//         }
+//         if (emptyEl) emptyEl.style.display = 'none';
+//         return cropUrl;
+//     }
+//     // 👇 ĐẶT ĐẾN ĐÂY
+    
+    
+//     const imgNameEl = document.getElementById('kq_anh_ten_hs');
+//     const emptyEl = document.getElementById('kq_anh_ten_hs_empty');
+//     const nameTxtEl = document.getElementById('kq_ten_hs_sbd');
+
+//     const cleanSbd = String(sbd || document.getElementById('kq_sbd')?.value || '').trim();
+//     let hoTen = '';
+//     if (cleanSbd && typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function') {
+//         const info = window.ham_26_10_1_tra_cuu_hoc_sinh(cleanSbd);
+//         hoTen = String(info?.hoTen || '').trim();
+//     }
+
+//     if (nameTxtEl) {
+//         if (hoTen) {
+//             nameTxtEl.innerText = hoTen;
+//             nameTxtEl.style.color = '#15803d';
+//         } else if (cleanSbd) {
+//             nameTxtEl.innerText = `Chưa có trong DS (SBD: ${cleanSbd})`;
+//             nameTxtEl.style.color = '#d97706';
+//         } else {
+//             nameTxtEl.innerText = '---';
+//             nameTxtEl.style.color = '#64748b';
+//         }
+//     }
+
+//     if (!rectified || !rectified.canvas || typeof rectified.mapPoint !== 'function') {
+//         return '';
+//     }
+
+//     // // Khung đã đo trên hệ mẫu 1552x2254: X: 666.0 -> 1044.8, Y: 452.6 -> 529.4
+//     // const pTL = rectified.mapPoint(666.0, 452.6);
+//     // const pBR = rectified.mapPoint(1044.8, 529.4);
+
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY: khung tên HS vừa đo (X: 670.5 -> 1036.0, Y: 489.4 -> 574.7)
+//     const pTL = rectified.mapPoint(670.5, 489.4);
+//     const pBR = rectified.mapPoint(1036.0, 574.7);
+//     // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+//     const sx = Math.max(0, Math.floor(Math.min(pTL.x, pBR.x)));
+//     const sy = Math.max(0, Math.floor(Math.min(pTL.y, pBR.y)));
+//     const ex = Math.min(rectified.width, Math.ceil(Math.max(pTL.x, pBR.x)));
+//     const ey = Math.min(rectified.height, Math.ceil(Math.max(pTL.y, pBR.y)));
+//     const sw = Math.max(1, ex - sx);
+//     const sh = Math.max(1, ey - sy);
+
+//     const cropCanvas = document.createElement('canvas');
+//     cropCanvas.width = sw;
+//     cropCanvas.height = sh;
+//     const cropCtx = cropCanvas.getContext('2d');
+
+
+//     if (
+//         !rectified ||
+//         !rectified.canvas ||
+//         !rectified.canvas.width ||
+//         !rectified.canvas.height ||
+//         typeof rectified.mapPoint !== 'function'
+//     ) {
+//         return '';
+//     }
+
+
+
+//     cropCtx.drawImage(rectified.canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+//     const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.94);
+//     window.OMR_LastCroppedNameImage = cropUrl;
+
+//     if (imgNameEl) {
+//         imgNameEl.src = cropUrl;
+//         imgNameEl.style.display = 'block';
+//     }
+//     if (emptyEl) {
+//         emptyEl.style.display = 'none';
+//     }
+
+//     return cropUrl;
+// };
+
+
+// vài dòng code định vị bên trên (trong KHOI-26-QuetOMR.js)
+// 👇 ĐẶT NGAY TẠI ĐÂY
 window.ham_26_5m_cat_anh_ten_hoc_sinh = function (rectified, sbd = '') {
     const imgNameEl = document.getElementById('kq_anh_ten_hs');
     const emptyEl = document.getElementById('kq_anh_ten_hs_empty');
     const nameTxtEl = document.getElementById('kq_ten_hs_sbd');
+    const logBox = document.getElementById('omr_scan_logs');
+
+    const logName = (msg, color = '#38bdf8') => {
+        if (logBox) {
+            logBox.insertAdjacentHTML('beforeend', `<div style="color:${color};">${msg}</div>`);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    };
+
+    const ganAnhVaoKhung = (cropUrl, infoLog) => {
+        if (!cropUrl) return '';
+        window.OMR_LastCroppedNameImage = cropUrl;
+        if (imgNameEl) {
+            imgNameEl.src = cropUrl;
+            imgNameEl.style.display = 'block';
+        }
+        if (emptyEl) emptyEl.style.display = 'none';
+        logName(`🪪 [ẢNH TÊN] ${infoLog}`, '#4ade80');
+        return cropUrl;
+    };
 
     const cleanSbd = String(sbd || document.getElementById('kq_sbd')?.value || '').trim();
     let hoTen = '';
@@ -1266,55 +1465,77 @@ window.ham_26_5m_cat_anh_ten_hoc_sinh = function (rectified, sbd = '') {
         }
     }
 
-    if (!rectified || !rectified.canvas || typeof rectified.mapPoint !== 'function') {
+    // Nhánh 1: có rectified + mapPoint (chuẩn homography)
+    if (rectified && rectified.canvas && rectified.canvas.width && rectified.canvas.height && typeof rectified.mapPoint === 'function') {
+        const pTL = rectified.mapPoint(670.5, 489.4);
+        const pBR = rectified.mapPoint(1036.0, 574.7);
+
+        const maxW = rectified.width || rectified.canvas.width;
+        const maxH = rectified.height || rectified.canvas.height;
+        const sx = Math.max(0, Math.floor(Math.min(pTL.x, pBR.x)));
+        const sy = Math.max(0, Math.floor(Math.min(pTL.y, pBR.y)));
+        const ex = Math.min(maxW, Math.ceil(Math.max(pTL.x, pBR.x)));
+        const ey = Math.min(maxH, Math.ceil(Math.max(pTL.y, pBR.y)));
+        const sw = ex - sx;
+        const sh = ey - sy;
+
+        if (sw > 4 && sh > 4) {
+            const cropCanvas = document.createElement('canvas');
+            cropCanvas.width = sw;
+            cropCanvas.height = sh;
+            cropCanvas.getContext('2d').drawImage(rectified.canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            const url = cropCanvas.toDataURL('image/jpeg', 0.94);
+            cropCanvas.width = 0;
+            cropCanvas.height = 0;
+            return ganAnhVaoKhung(url, `mapPoint => (${sx},${sy}) ${sw}x${sh}`);
+        }
+        logName(`⚠️ [ẢNH TÊN] Vùng cắt rỗng (${sw}x${sh}), thử fallback ảnh tĩnh`, '#facc15');
+    }
+
+    // Nhánh 2: fallback cho phiếu ghép / thiếu mapPoint
+    const imgEl = document.getElementById('omr_static_image');
+    const srcCanvas = (rectified && rectified.canvas && rectified.canvas.width && rectified.canvas.height)
+        ? rectified.canvas
+        : ((imgEl && imgEl.naturalWidth && imgEl.naturalHeight) ? imgEl : null);
+
+    if (!srcCanvas) {
+        logName('❌ [ẢNH TÊN] Không có nguồn ảnh để cắt tên', '#f87171');
         return '';
     }
 
-    // Khung đã đo trên hệ mẫu 1552x2254: X: 666.0 -> 1044.8, Y: 452.6 -> 529.4
-    const pTL = rectified.mapPoint(666.0, 452.6);
-    const pBR = rectified.mapPoint(1044.8, 529.4);
+    const natW = srcCanvas.naturalWidth || srcCanvas.width;
+    const natH = srcCanvas.naturalHeight || srcCanvas.height;
+    const tpl = window.OMR_TEMPLATES?.[window.OMR_CurrentTask?.ma_mau_phieu || 'bgd2025'] || window.OMR_TEMPLATES?.bgd2025;
+    const refW = tpl?.refWidth || 1552;
+    const refH = tpl?.refHeight || 2254;
+    const meta = window.OMR_RectifiedMeta || {};
+    const marginCfg = window.OMR_MarginConfig || { topCm: 1.5, botCm: 1.5, sheetHeightCm: 26.5 };
+    const padTopRef = typeof meta.padTopRef === 'number'
+        ? meta.padTopRef
+        : Math.round((Number(marginCfg.topCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+    const padBotRef = typeof meta.padBotRef === 'number'
+        ? meta.padBotRef
+        : Math.round((Number(marginCfg.botCm) || 0) * (refH / (Number(marginCfg.sheetHeightCm) || 26.5)));
+    const totalRefH = Math.max(1, refH + padTopRef + padBotRef);
 
-    const sx = Math.max(0, Math.floor(Math.min(pTL.x, pBR.x)));
-    const sy = Math.max(0, Math.floor(Math.min(pTL.y, pBR.y)));
-    const ex = Math.min(rectified.width, Math.ceil(Math.max(pTL.x, pBR.x)));
-    const ey = Math.min(rectified.height, Math.ceil(Math.max(pTL.y, pBR.y)));
-    const sw = Math.max(1, ex - sx);
-    const sh = Math.max(1, ey - sy);
+    const isStitched = imgEl?.dataset?.omrStitchAllParts === '1' || Boolean(window.OMR_RectifiedMeta);
+    const sx = Math.max(0, Math.floor((670.5 / refW) * natW));
+    const sy = Math.max(0, Math.floor(((489.4 + (isStitched ? padTopRef : 0)) / (isStitched ? totalRefH : refH)) * natH));
+    const sw = Math.max(1, Math.ceil(((1036.0 - 670.5) / refW) * natW));
+    const sh = Math.max(1, Math.ceil(((574.7 - 489.4) / (isStitched ? totalRefH : refH)) * natH));
 
-    const cropCanvas = document.createElement('canvas');
-    cropCanvas.width = sw;
-    cropCanvas.height = sh;
-    const cropCtx = cropCanvas.getContext('2d');
+    const c = document.createElement('canvas');
+    c.width = sw;
+    c.height = sh;
+    c.getContext('2d').drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+    const url = c.toDataURL('image/jpeg', 0.94);
+    c.width = 0;
+    c.height = 0;
 
-
-    if (
-        !rectified ||
-        !rectified.canvas ||
-        !rectified.canvas.width ||
-        !rectified.canvas.height ||
-        typeof rectified.mapPoint !== 'function'
-    ) {
-        return '';
-    }
-
-
-
-    cropCtx.drawImage(rectified.canvas, sx, sy, sw, sh, 0, 0, sw, sh);
-
-    const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.94);
-    window.OMR_LastCroppedNameImage = cropUrl;
-
-    if (imgNameEl) {
-        imgNameEl.src = cropUrl;
-        imgNameEl.style.display = 'block';
-    }
-    if (emptyEl) {
-        emptyEl.style.display = 'none';
-    }
-
-    return cropUrl;
+    return ganAnhVaoKhung(url, `fallback(${isStitched ? 'ghép' : 'gốc'}) => (${sx},${sy}) ${sw}x${sh}`);
 };
-
+// 👇 ĐẶT ĐẾN ĐÂY
+// vài dòng code định vị bên dưới
 
 
 
@@ -2559,6 +2780,17 @@ window.ham_26_9_3_bat_tat_che_do_to = function () {
         window.ham_26_7_bat_dau_do_4_goc();
     }
 
+    // 👇 ĐẶT NGAY TẠI ĐÂY: tắt hẳn chế độ Vẽ Paint & crop trước khi bật sửa ô tô
+    if (window.OMR_PaintState?.active && typeof window.ham_26_9_20_bat_tat_ve_paint === 'function') {
+        window.ham_26_9_20_bat_tat_ve_paint(false);
+    }
+    if (window.OMR_IsCropping && typeof window.ham_26_8_7_bat_tat_crop_phieu === 'function') {
+        window.ham_26_8_7_bat_tat_crop_phieu(false);
+    }
+    const debugCanvas = document.getElementById('omr_canvas_debug');
+    if (debugCanvas) debugCanvas.style.pointerEvents = 'none';
+// 👇 ĐẶT ĐẾN ĐÂY
+
     window.OMR_EditAction = 'toggle';
 
     if (window.OMR_IsEditingBubbles) {
@@ -3155,16 +3387,23 @@ window.ham_26_9_8a_ve_hoac_xoa_tron_tren_anh_ghep = function (hit, mode, radiusP
     const ctx = c.getContext('2d');
     ctx.drawImage(imgEl, 0, 0, w, h);
 
+    // // 👇 ĐẶT NGAY TẠI ĐÂY
+    // for (const s of (st.strokes || [])) {
+    //     window.ham_26_9_22b_ve_net_vuong(ctx, s);
+    // }
+    // // 👇 ĐẶT ĐẾN ĐÂY
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: vẽ đúng ô tròn theo mode (không dùng biến st ngoài phạm vi)
     ctx.save();
     ctx.beginPath();
     ctx.arc(px, py, r, 0, Math.PI * 2);
-    if (mode === 'gv_paint') {
-        ctx.fillStyle = '#3a3a3a'; // Tô: vẽ ô tròn xám đen
-    } else {
-        ctx.fillStyle = '#e5e7eb'; // Xóa: vẽ ô tròn xám trắng
-    }
+    ctx.fillStyle = mode === 'gv_paint' ? '#3a3a3a' : '#e5e7eb';
     ctx.fill();
     ctx.restore();
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
 
     const nextUrl = c.toDataURL('image/jpeg', 0.96);
     c.width = 0;
@@ -3438,6 +3677,10 @@ window.ham_26_9_11_thiet_lap_to_truc_tiep = function () {
     container.dataset.directPaintBound = '1';
 
     container.addEventListener('click', function (e) {
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        if (window.OMR_PaintState?.active) return;
+        // 👇 ĐẶT ĐẾN ĐÂY
+
         if (!window.OMR_IsEditingBubbles || window.OMR_IsPicking || window.OMR_JustDragged) return;
 
         const canvas = document.getElementById('omr_canvas_debug');
@@ -3790,7 +4033,514 @@ window.ham_26_9_16_chon_lai_file_de_ghi_de = async function (dataUrl, curItem = 
 };
 
 
+// 👇 ĐẶT NGAY TẠI ĐÂY (Vẽ rê chuột như Paint để bù mốc định vị trên phiếu gốc)
+window.OMR_PaintState = window.OMR_PaintState || {
+    active: false,
+    drawing: false,
+    color: '#000000', // '#000000' (mốc đen) | '#ffffff' (tẩy trắng)
+    sizeRef: 16,       // cỡ nét trên hệ quy chiếu (quy đổi theo ảnh thật)
+    strokes: [],       // lịch sử nét vẽ để Undo
+    curStroke: null,
+    baseImgUrl: ''
+};
 
+window.ham_26_9_21_doi_toa_do_client_sang_anh = function (clientX, clientY, imgEl) {
+    const container = document.getElementById('omr_camera_container');
+    if (!container || !imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return null;
+
+    const cRect = container.getBoundingClientRect();
+    const natW = imgEl.naturalWidth;
+    const natH = imgEl.naturalHeight;
+    const baseScale = Math.min(cRect.width / natW, cRect.height / natH);
+    const drawW = natW * baseScale;
+    const drawH = natH * baseScale;
+    const drawX = (cRect.width - drawW) / 2;
+    const drawY = 0; // khớp object-position: top center
+
+    const st = window.OMR_ZoomState || { scale: 1, tx: 0, ty: 0 };
+    const sc = Number(st.scale) || 1;
+    const tx = Number(st.tx) || 0;
+    const ty = Number(st.ty) || 0;
+
+    const imgX = (clientX - cRect.left - tx) / sc - drawX;
+    const imgY = (clientY - cRect.top - ty) / sc - drawY;
+
+    return {
+        x: (imgX / Math.max(1, drawW)) * natW,
+        y: (imgY / Math.max(1, drawH)) * natH
+    };
+};
+
+
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_26_9_22b_ve_net_vuong = function (targetCtx, stroke) {
+    if (!targetCtx || !stroke || !Array.isArray(stroke.pts) || stroke.pts.length === 0) return;
+    const size = Math.max(2, Number(stroke.widthPx) || 6);
+    const half = size / 2;
+
+    targetCtx.save();
+    targetCtx.strokeStyle = stroke.color || '#000000';
+    targetCtx.fillStyle = stroke.color || '#000000';
+    targetCtx.lineWidth = size;
+    targetCtx.lineCap = 'square';
+    targetCtx.lineJoin = 'miter';
+    targetCtx.miterLimit = 2;
+
+    if (stroke.pts.length === 1) {
+        targetCtx.fillRect(stroke.pts[0].x - half, stroke.pts[0].y - half, size, size);
+    } else {
+        targetCtx.beginPath();
+        targetCtx.moveTo(stroke.pts[0].x, stroke.pts[0].y);
+        for (let i = 1; i < stroke.pts.length; i++) {
+            targetCtx.lineTo(stroke.pts[i].x, stroke.pts[i].y);
+        }
+        targetCtx.stroke();
+        for (const pt of stroke.pts) {
+            targetCtx.fillRect(pt.x - half, pt.y - half, size, size);
+        }
+    }
+    targetCtx.restore();
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+window.ham_26_9_22_ve_preview_paint = function () {
+    const imgEl = document.getElementById('omr_static_image');
+    const canvas = document.getElementById('omr_canvas_debug');
+    const st = window.OMR_PaintState;
+    if (!imgEl || !imgEl.naturalWidth || !canvas || !st?.active) return;
+
+    const w = imgEl.naturalWidth;
+    const h = imgEl.naturalHeight;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+
+    // Nền mờ nhẹ giúp nhìn rõ nét đen/trắng đang vẽ đè lên mốc mờ
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.fillRect(0, 0, w, h);
+
+    const allStrokes = st.curStroke ? [...st.strokes, st.curStroke] : st.strokes;
+    // 👇 ĐẶT NGAY TẠI ĐÂY
+    const drawSquareStroke = (targetCtx, s) => {
+        if (!s || !Array.isArray(s.pts) || s.pts.length === 0) return;
+        const w = Math.max(2, Number(s.widthPx) || 6);
+        targetCtx.strokeStyle = s.color;
+        targetCtx.fillStyle = s.color;
+        targetCtx.lineWidth = w;
+        targetCtx.lineCap = 'square';
+        targetCtx.lineJoin = 'miter';
+        targetCtx.miterLimit = 2;
+
+        if (s.pts.length === 1) {
+            targetCtx.fillRect(s.pts[0].x - w / 2, s.pts[0].y - w / 2, w, w);
+        } else {
+            targetCtx.beginPath();
+            targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
+            for (let i = 1; i < s.pts.length; i++) targetCtx.lineTo(s.pts[i].x, s.pts[i].y);
+            targetCtx.stroke();
+            for (const pt of s.pts) {
+                targetCtx.fillRect(pt.x - w / 2, pt.y - w / 2, w, w);
+            }
+        }
+    };
+
+    for (const s of allStrokes){ window.ham_26_9_22b_ve_net_vuong(ctx, s);
+    }
+    // 👇 ĐẶT ĐẾN ĐÂY
+    ctx.restore();
+};
+
+window.ham_26_9_23_hien_thanh_paint = function (show) {
+    let bar = document.getElementById('omr_confirm_paint_bar');
+    const anchor = document.getElementById('omr_confirm_edit_bar');
+    if (!bar && anchor?.parentNode) {
+        bar = document.createElement('div');
+        bar.id = 'omr_confirm_paint_bar';
+        bar.style.cssText = 'display:none; background:#f0fdfa; color:#0f766e; padding:8px 12px; border-top:1px solid #99f6e4; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px;';
+        bar.innerHTML = `
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-weight:700;">
+                <span>🖌️ Vẽ mốc:</span>
+                <button type="button" onclick="window.OMR_PaintState.color='#000000'" style="padding:3px 8px; background:#0f172a; color:#fff; border:none; border-radius:4px; cursor:pointer;">⬛ Đen</button>
+                <button type="button" onclick="window.OMR_PaintState.color='#ffffff'" style="padding:3px 8px; background:#fff; color:#0f172a; border:1px solid #94a3b8; border-radius:4px; cursor:pointer;">⬜ Trắng</button>
+                <label style="display:inline-flex; align-items:center; gap:4px;">
+                    Nét:
+                    <input type="range" min="4" max="36" step="1" value="12" oninput="window.OMR_PaintState.sizeRef=Number(this.value)||12" style="width:76px; cursor:pointer;">
+                </label>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" onclick="window.ham_26_9_24_hoan_tac_paint()" style="padding:5px 9px; background:#e2e8f0; color:#0f172a; border:none; border-radius:4px; font-weight:700; cursor:pointer;">↩️ Hoàn tác</button>
+                <button type="button" onclick="window.ham_26_9_24_luu_va_quet_lai_paint()" style="padding:5px 10px; background:#198754; color:#fff; border:none; border-radius:4px; font-weight:800; cursor:pointer;">💾 Áp & quét lại</button>
+                <button type="button" onclick="window.ham_26_9_25_luu_phieu_goc_paint()" style="padding:5px 10px; background:#0284c7; color:#fff; border:none; border-radius:4px; font-weight:800; cursor:pointer;">💾 Lưu phiếu gốc</button>
+                <button type="button" onclick="window.ham_26_9_20_bat_tat_ve_paint(false)" style="padding:5px 9px; background:#dc3545; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer;">✖ Hủy</button>
+            </div>
+        `;
+        anchor.insertAdjacentElement('afterend', bar);
+    }
+    if (bar) bar.style.display = show ? 'flex' : 'none';
+};
+
+window.ham_26_9_24_hoan_tac_paint = function () {
+    const st = window.OMR_PaintState;
+    if (!st || !st.strokes.length) return;
+    st.strokes.pop();
+    window.ham_26_9_22_ve_preview_paint();
+};
+
+// window.ham_26_9_24_luu_va_quet_lai_paint = function () {
+//     const imgEl = document.getElementById('omr_static_image');
+//     const st = window.OMR_PaintState;
+//     if (!imgEl || !imgEl.naturalWidth || !st) return;
+
+//     const w = imgEl.naturalWidth;
+//     const h = imgEl.naturalHeight;
+//     const c = document.createElement('canvas');
+//     c.width = w;
+//     c.height = h;
+//     const ctx = c.getContext('2d');
+//     ctx.drawImage(imgEl, 0, 0, w, h);
+
+//     ctx.lineCap = 'round';
+//     ctx.lineJoin = 'round';
+//     for (const s of st.strokes) {
+//         if (!s || !Array.isArray(s.pts) || s.pts.length === 0) continue;
+//         ctx.strokeStyle = s.color;
+//         ctx.fillStyle = s.color;
+//         ctx.lineWidth = s.widthPx;
+//         if (s.pts.length === 1) {
+//             ctx.beginPath();
+//             ctx.arc(s.pts[0].x, s.pts[0].y, s.widthPx / 2, 0, Math.PI * 2);
+//             ctx.fill();
+//         } else {
+//             ctx.beginPath();
+//             ctx.moveTo(s.pts[0].x, s.pts[0].y);
+//             for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+//             ctx.stroke();
+//         }
+//     }
+
+//     const nextUrl = c.toDataURL('image/jpeg', 0.96);
+//     c.width = 0;
+//     c.height = 0;
+
+//     if (Array.isArray(window.OMR_BatchItems) && window.OMR_BatchIndex >= 0 && window.OMR_BatchItems[window.OMR_BatchIndex]) {
+//         const cur = window.OMR_BatchItems[window.OMR_BatchIndex];
+//         cur.srcDataUrl = nextUrl;
+//         cur.graded = false;
+//         cur.gradedImageDataUrl = '';
+//     }
+
+//     window.OMR_RectifiedMeta = null;
+//     window.OMR_StitchedPartAnchors = null;
+//     window.OMR_StitchedCleanCanvas = null;
+//     window.OMR_StitchedCleanSourceUrl = '';
+
+//     // 👇 ĐẶT NGAY TẠI ĐÂY (giữ thanh lệnh & nét vẽ sau khi áp + quét lại)
+//     st.drawing = false;
+//     st.curStroke = null;
+//     st.active = true;
+//     window.ham_26_9_23_hien_thanh_paint(true);
+
+//     imgEl.onload = () => {
+//         imgEl.onload = null;
+//         // 👇 ĐẶT NGAY TẠI ĐÂY: nét đã gộp vào nextUrl (imgEl) nên xóa strokes chờ để không vẽ đè lần 2
+//         st.strokes = [];
+//         st.curStroke = null;
+//         // 👇 ĐẶT ĐẾN ĐÂY
+//         if (typeof window.ham_26_5_loi_nhan_dien_homography === 'function') {
+//             window.ham_26_5_loi_nhan_dien_homography(imgEl);
+//         }
+//         setTimeout(() => {
+//             if (window.OMR_PaintState?.active) {
+//                 window.ham_26_9_23_hien_thanh_paint(true);
+//                 window.ham_26_9_22_ve_preview_paint();
+//             }
+//         }, 250);
+//     };
+//     imgEl.dataset.omrStitchAllParts = '0';
+//     imgEl.src = nextUrl;
+// };
+
+
+window.ham_26_9_24_luu_va_quet_lai_paint = function () {
+    const imgEl = document.getElementById('omr_static_image');
+    const st = window.OMR_PaintState;
+    if (!imgEl || !imgEl.naturalWidth || !st) return;
+
+    const w = imgEl.naturalWidth;
+    const h = imgEl.naturalHeight;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(imgEl, 0, 0, w, h);
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: chỉ vẽ nét vuông (đồng bộ với preview, bỏ nét tròn gây chồng 2 lần)
+    for (const s of (st.strokes || [])) {
+        if (!s || !Array.isArray(s.pts) || s.pts.length === 0) continue;
+        if (typeof window.ham_26_9_22b_ve_net_vuong === 'function') {
+            window.ham_26_9_22b_ve_net_vuong(ctx, s);
+        } else {
+            const size = Math.max(2, Number(s.widthPx) || 6);
+            const half = size / 2;
+            ctx.save();
+            ctx.strokeStyle = s.color || '#000000';
+            ctx.fillStyle = s.color || '#000000';
+            ctx.lineWidth = size;
+            ctx.lineCap = 'square';
+            ctx.lineJoin = 'miter';
+            ctx.miterLimit = 2;
+            if (s.pts.length === 1) {
+                ctx.fillRect(s.pts[0].x - half, s.pts[0].y - half, size, size);
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(s.pts[0].x, s.pts[0].y);
+                for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+                ctx.stroke();
+                for (const pt of s.pts) ctx.fillRect(pt.x - half, pt.y - half, size, size);
+            }
+            ctx.restore();
+        }
+    }
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+    const nextUrl = c.toDataURL('image/jpeg', 0.96);
+    c.width = 0;
+    c.height = 0;
+
+    const cur = (Array.isArray(window.OMR_BatchItems) && window.OMR_BatchIndex >= 0)
+        ? window.OMR_BatchItems[window.OMR_BatchIndex]
+        : null;
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: lưu riêng ảnh gốc đã bù nét cho nút "Lưu phiếu gốc"
+    st.paintedRawUrl = nextUrl;
+    if (cur) {
+        if (!cur.rawBeforePaintUrl) cur.rawBeforePaintUrl = cur.srcDataUrl || '';
+        cur.paintedRawUrl = nextUrl;
+        cur.srcDataUrl = nextUrl;
+        cur.graded = false;
+        cur.gradedImageDataUrl = '';
+    }
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+    window.OMR_RectifiedMeta = null;
+    window.OMR_StitchedPartAnchors = null;
+    window.OMR_StitchedCleanCanvas = null;
+    window.OMR_StitchedCleanSourceUrl = '';
+
+    // giữ thanh lệnh sau khi áp + quét lại
+    st.drawing = false;
+    st.curStroke = null;
+    st.active = true;
+    window.ham_26_9_23_hien_thanh_paint(true);
+
+    imgEl.onload = () => {
+        imgEl.onload = null;
+        // nét đã gộp vào nextUrl (imgEl) nên xóa strokes chờ để không vẽ đè lần 2
+        st.strokes = [];
+        st.curStroke = null;
+
+        if (typeof window.ham_26_5_loi_nhan_dien_homography === 'function') {
+            window.ham_26_5_loi_nhan_dien_homography(imgEl);
+        }
+
+        // 👇 ĐẶT NGAY TẠI ĐÂY: giữ nguyên phiếu đã ghép/quét được, không trả về phiếu gốc
+        setTimeout(() => {
+            if (imgEl.dataset.omrStitchAllParts === '1' && cur) {
+                cur.scannedDataUrl = imgEl.src;
+                cur.srcDataUrl = imgEl.src;
+            }
+            if (window.OMR_PaintState?.active) {
+                window.ham_26_9_23_hien_thanh_paint(true);
+                window.ham_26_9_22_ve_preview_paint();
+            }
+        }, 350);
+        // 👇 ĐẶT ĐẾN ĐÂY
+    };
+    imgEl.dataset.omrStitchAllParts = '0';
+    imgEl.src = nextUrl;
+};
+
+window.ham_26_9_25_luu_phieu_goc_paint = async function () {
+    const imgEl = document.getElementById('omr_static_image');
+    const st = window.OMR_PaintState;
+    if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) {
+        alert('Chưa có ảnh phiếu gốc để lưu!');
+        return;
+    }
+
+    const curItem = (Array.isArray(window.OMR_BatchItems) && window.OMR_BatchIndex >= 0)
+        ? window.OMR_BatchItems[window.OMR_BatchIndex]
+        : null;
+
+    // Gộp cả phần đã áp vào ảnh lẫn các nét đang chờ trên preview (nếu có)
+    const c = document.createElement('canvas');
+    c.width = imgEl.naturalWidth;
+    c.height = imgEl.naturalHeight;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+
+    const pendingStrokes = st?.strokes || [];
+    if (pendingStrokes.length > 0) {
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        for (const s of pendingStrokes) {
+            window.ham_26_9_22b_ve_net_vuong(ctx, s);
+        }
+        // 👇 ĐẶT ĐẾN ĐÂY
+    }
+
+    const dataUrl = c.toDataURL('image/jpeg', 0.96);
+    c.width = 0;
+    c.height = 0;
+
+    if (curItem) {
+        curItem.srcDataUrl = dataUrl;
+        curItem.graded = false;
+        curItem.gradedImageDataUrl = '';
+    }
+    window.OMR_OriginalImageDataUrl = dataUrl;
+
+    let savedOk = false;
+    if (typeof window.ham_26_9_15_ghi_de_file_o_cung === 'function') {
+        const res = await window.ham_26_9_15_ghi_de_file_o_cung(dataUrl, curItem);
+        savedOk = Boolean(res?.ok);
+    }
+
+    if (!savedOk && typeof window.ham_26_9_16_chon_lai_file_de_ghi_de === 'function' && window.showOpenFilePicker) {
+        const askPick = typeof Swal !== 'undefined'
+            ? (await Swal.fire({
+                title: '💾 Lưu phiếu gốc',
+                text: 'Chọn trực tiếp file gốc để ghi đè, hoặc tải xuống đúng tên file gốc.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: '📂 Chọn file ghi đè',
+                cancelButtonText: '⬇️ Tải đúng tên gốc'
+            })).isConfirmed
+            : confirm('Chọn file gốc để ghi đè trực tiếp? (Cancel = Tải xuống đúng tên gốc)');
+
+        if (askPick) {
+            const resPick = await window.ham_26_9_16_chon_lai_file_de_ghi_de(dataUrl, curItem);
+            savedOk = Boolean(resPick?.ok);
+        }
+    }
+
+    if (!savedOk) {
+        const rawName = curItem?.fileName || window.OMR_CurrentImageName || 'phieu_goc';
+        const fileName = /\.[a-zA-Z0-9]{2,5}$/.test(rawName) ? rawName : `${rawName}.jpg`;
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    if (st) {
+        st.strokes = [];
+        st.curStroke = null;
+        window.ham_26_9_22_ve_preview_paint();
+    }
+
+    const status = document.getElementById('omr_camera_status');
+    if (status) {
+        status.innerText = savedOk ? '✅ Đã ghi đè phiếu gốc thành công.' : '💾 Đã xuất phiếu gốc (đúng tên gốc để chép đè).';
+        status.style.background = '#198754';
+    }
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+window.ham_26_9_20_bat_tat_ve_paint = function (forceState = null) {
+    const imgEl = document.getElementById('omr_static_image');
+    const canvas = document.getElementById('omr_canvas_debug');
+    const container = document.getElementById('omr_camera_container');
+    const btn = document.getElementById('btn_ve_moc_paint');
+
+    const isVisible = imgEl && window.getComputedStyle(imgEl).display !== 'none' && imgEl.naturalWidth > 0;
+    const nextActive = typeof forceState === 'boolean' ? forceState : !window.OMR_PaintState.active;
+
+    if (nextActive && !isVisible) {
+        alert('Vui lòng tải ảnh hoặc chụp phiếu trước khi vẽ mốc định vị!');
+        return;
+    }
+
+    if (nextActive) {
+        if (window.OMR_IsPicking && typeof window.ham_26_7_bat_dau_do_4_goc === 'function') window.ham_26_7_bat_dau_do_4_goc();
+        if (window.OMR_IsCropping && typeof window.ham_26_8_7_bat_tat_crop_phieu === 'function') window.ham_26_8_7_bat_tat_crop_phieu(false);
+        window.OMR_IsEditingBubbles = false;
+        if (typeof window.ham_26_9_1_cap_nhat_nut_che_do === 'function') window.ham_26_9_1_cap_nhat_nut_che_do();
+    }
+
+    window.OMR_PaintState.active = nextActive;
+    window.OMR_PaintState.drawing = false;
+    window.OMR_PaintState.strokes = [];
+    window.OMR_PaintState.curStroke = null;
+
+    if (btn) {
+        btn.innerText = nextActive ? '✅ Đang vẽ' : '🖌️ Vẽ';
+        btn.style.background = nextActive ? '#198754' : '#0f766e';
+    }
+    if (container) container.style.cursor = nextActive ? 'crosshair' : 'grab';
+    if (canvas) canvas.style.pointerEvents = nextActive ? 'auto' : 'none';
+
+    window.ham_26_9_23_hien_thanh_paint(nextActive);
+
+    if (nextActive) {
+        window.ham_26_9_22_ve_preview_paint();
+        if (canvas && !canvas.dataset.paintBound) {
+            canvas.dataset.paintBound = '1';
+
+            canvas.addEventListener('pointerdown', (e) => {
+                const st = window.OMR_PaintState;
+                if (!st.active || e.button !== 0) return;
+                const pt = window.ham_26_9_21_doi_toa_do_client_sang_anh(e.clientX, e.clientY, imgEl);
+                if (!pt) return;
+                e.preventDefault();
+                e.stopPropagation();
+                try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
+
+                const scaleRef = (imgEl.naturalWidth || 1552) / 1552;
+                st.drawing = true;
+                st.curStroke = {
+                    color: st.color || '#000000',
+                    widthPx: Math.max(2, (st.sizeRef || 12) * scaleRef * 0.7),
+                    pts: [pt]
+                };
+                window.ham_26_9_22_ve_preview_paint();
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                const st = window.OMR_PaintState;
+                if (!st.active || !st.drawing || !st.curStroke) return;
+                const pt = window.ham_26_9_21_doi_toa_do_client_sang_anh(e.clientX, e.clientY, imgEl);
+                if (!pt) return;
+                e.preventDefault();
+                e.stopPropagation();
+                st.curStroke.pts.push(pt);
+                window.ham_26_9_22_ve_preview_paint();
+            });
+
+            const finishStroke = () => {
+                const st = window.OMR_PaintState;
+                if (!st.drawing) return;
+                st.drawing = false;
+                if (st.curStroke && st.curStroke.pts.length > 0) {
+                    st.strokes.push(st.curStroke);
+                }
+                st.curStroke = null;
+                window.ham_26_9_22_ve_preview_paint();
+            };
+
+            canvas.addEventListener('pointerup', finishStroke);
+            canvas.addEventListener('pointercancel', finishStroke);
+        }
+    } else if (canvas && canvas.width && canvas.height) {
+        canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+};
+// 👇 ĐẶT ĐẾN ĐÂY
 
 
 
@@ -5021,6 +5771,12 @@ window.ham_26_10_9_cham_tat_ca_phieu = async function (btnEl = null, forceRescan
         }
 
         window.OMR_BatchAuditRows = rows;
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        if (typeof window.ham_26_10_18a_ra_soat_loi_va_lop === 'function') {
+            window.ham_26_10_18a_ra_soat_loi_va_lop(rows, items, keySet);
+        }
+        // 👇 ĐẶT ĐẾN ĐÂY
+
         window.ham_26_10_18_render_bang_kiem_tra_sbd_made();
 
         window.ham_26_10_8_sort_lo_theo_sbd({ keepActive: true });
@@ -5144,7 +5900,64 @@ window.ham_26_10_10_luu_anh_phieu_da_cham_hien_tai = function () {
     }
 };
 
+// vài dòng code định vị đang có (ngay sau ham_26_10_10_luu_anh_phieu_da_cham_hien_tai - KHOI-26-QuetOMR_3.js)
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_26_10_10a_luu_1_anh_goc_co_ten = function () {
+    const curItem = window.OMR_BatchItems?.[window.OMR_BatchIndex] || null;
+    const origUrl = typeof window.ham_26_10_16_lay_anh_goc_dataurl === 'function'
+        ? window.ham_26_10_16_lay_anh_goc_dataurl(curItem)
+        : '';
+    if (!origUrl) {
+        alert('Chưa có ảnh gốc của phiếu đang hiển thị để lưu!');
+        return;
+    }
 
+    const origName = typeof window.ham_26_10_15_tao_ten_file_anh_goc === 'function'
+        ? window.ham_26_10_15_tao_ten_file_anh_goc(curItem)
+        : `_Goc_${curItem?.fileName || window.OMR_CurrentImageName || 'phieu_omr'}.jpg`;
+
+    const a = document.createElement('a');
+    a.href = origUrl;
+    a.download = origName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    const status = document.getElementById('omr_camera_status');
+    if (status) {
+        status.innerText = `💾 Đã lưu ảnh gốc: ${origName}`;
+        status.style.background = '#198754';
+    }
+};
+
+window.ham_26_10_10b_luu_1_phieu_cham = function () {
+    const gradedUrl = typeof window.ham_26_10_3_xuat_anh_da_cham_dataurl === 'function'
+        ? window.ham_26_10_3_xuat_anh_da_cham_dataurl()
+        : '';
+    if (!gradedUrl) {
+        alert('Chưa có ảnh phiếu đã chấm để lưu!');
+        return;
+    }
+
+    const curItem = window.OMR_BatchItems?.[window.OMR_BatchIndex] || null;
+    const gradedName = typeof window.ham_26_10_2_tao_ten_file_phieu === 'function'
+        ? window.ham_26_10_2_tao_ten_file_phieu(curItem)
+        : `${curItem?.baseName || window.OMR_CurrentImageName || 'phieu_omr'}_cham.jpg`;
+
+    const a = document.createElement('a');
+    a.href = gradedUrl;
+    a.download = gradedName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    const status = document.getElementById('omr_camera_status');
+    if (status) {
+        status.innerText = `💾 Đã lưu phiếu chấm: ${gradedName}`;
+        status.style.background = '#198754';
+    }
+};
+// 👇 ĐẶT ĐẾN ĐÂY
 
 
 window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function (btnEl = null) {
@@ -5230,6 +6043,12 @@ window.ham_26_10_11_tai_tat_ca_anh_da_cham = async function (btnEl = null) {
     };
 
     const choVeXongVaXuatAnh = async (item) => {
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        if (cheDoCham === 'reuse' && item?.graded && item?.gradedImageDataUrl) {
+            return item.gradedImageDataUrl;
+        }
+        // 👇 ĐẶT ĐẾN ĐÂY
+
         if (typeof window.ham_26_6_cham_diem === 'function') {
             window.ham_26_6_cham_diem({ silentNoKey: true });
         }
@@ -5977,6 +6796,510 @@ window.ham_26_10_18b_sap_xep_bang_kiem_tra = function (key) {
     window.ham_26_10_18_render_bang_kiem_tra_sbd_made();
 };
 
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.OMR_BatchAuditClassFilter = window.OMR_BatchAuditClassFilter || 'ALL';
+
+window.ham_26_10_18c_chon_loc_lop_audit = function (lopKey) {
+    window.OMR_BatchAuditClassFilter = lopKey || 'ALL';
+    if (typeof window.ham_26_10_18_render_bang_kiem_tra_sbd_made === 'function') {
+        window.ham_26_10_18_render_bang_kiem_tra_sbd_made();
+    }
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.OMR_ClassMissingWarnings = [];
+
+window.ham_26_10_18a_ra_soat_loi_va_lop = function (rows = [], items = [], keySet = null) {
+    const listRows = Array.isArray(rows) ? rows : [];
+    const task = window.OMR_CurrentTask || {};
+    const validKeys = keySet instanceof Set
+        ? keySet
+        : new Set((window.OMR_CurrentKeys || []).map(k => String(k.ma_de || '').trim()).filter(Boolean));
+
+    const normSbd = (s) => String(s || '').trim().replace(/^0+/, '');
+
+    // Đếm tần suất SBD hợp lệ (không rỗng, không chứa ?/!) để bắt trùng
+    const sbdCountMap = new Map();
+    const daNopNormSet = new Set();
+
+    listRows.forEach((r) => {
+        const sbd = String(r.sbd || '').trim();
+        if (!sbd || /[?!]/.test(sbd)) return;
+        const k = normSbd(sbd) || sbd;
+        sbdCountMap.set(k, (sbdCountMap.get(k) || 0) + 1);
+        daNopNormSet.add(k);
+    });
+
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: thống kê số phiếu trùng SBD theo từng lớp (chuẩn hóa tên lớp)
+    const dupCountByClass = new Map();
+    let dupUnknownCount = 0;
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+
+
+    // Rà soát từng phiếu đã quét: Mã đề không có thực, SBD không có thực, SBD trùng
+    listRows.forEach((r) => {
+        const sbd = String(r.sbd || '').trim();
+        const maDe = String(r.maDe || '').trim();
+        const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+            ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbd)
+            : { matched: false, hoTen: '', lop: '' };
+
+        const loi = [];
+        const sbdHopLe = Boolean(sbd && !/[?!]/.test(sbd));
+        const maDeHopLe = Boolean(maDe && !/[?!]/.test(maDe));
+
+
+
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        let isDupSbd = false;
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        if (!sbdHopLe) {
+            loi.push('SBD không có thực');
+        } else if (!infoHs.matched) {
+            loi.push(`SBD không có thực (${sbd})`);
+        }
+
+        if (!maDeHopLe) {
+            loi.push('Mã đề không có thực');
+        } else if (validKeys.size > 0 && !validKeys.has(maDe)) {
+            loi.push(`Mã đề không có thực (${maDe})`);
+        }
+
+        if (sbdHopLe) {
+            const k = normSbd(sbd) || sbd;
+            if ((sbdCountMap.get(k) || 0) > 1) {
+
+
+                // 👇 ĐẶT NGAY TẠI ĐÂY
+                isDupSbd = true;
+                const lopKey = String(r.lop || infoHs.lop || '').trim();
+                if (lopKey) dupCountByClass.set(lopKey, (dupCountByClass.get(lopKey) || 0) + 1);
+                else dupUnknownCount++;
+                // 👇 ĐẶT ĐẾN ĐÂY
+
+
+                loi.push(`SBD bị trùng (${sbd})`);
+            }
+        }
+
+        r.canhBao = loi;
+        r.lyDo = loi.join(', ');
+        r.hasError = loi.length > 0;
+        r.hasWarning = loi.length > 0;
+        r.hasQ = /[?!]/.test(sbd) || /[?!]/.test(maDe);
+
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        r.isDupSbd = isDupSbd;
+        r.trangThai = isDupSbd ? 'Trùng SBD' : 'Có bài';
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        r.isMissing = false;
+    });
+
+    // Thống kê từng lớp theo danh_sach_lop giao bài & thêm dòng HS chưa nộp vào bảng
+    const dsLopGiao = Array.isArray(task.danh_sach_lop)
+        ? task.danh_sach_lop.filter(m => m && m !== 'VANG_LAI')
+        : [];
+
+    const mapTenLop = new Map();
+    if (Array.isArray(window.tempDsLop)) {
+        window.tempDsLop.forEach((l) => {
+            const ma = String(l.ma_lop || l.ma || l.id || '').trim();
+            if (ma) mapTenLop.set(ma, String(l.ten_lop || l.ten || ma).trim());
+        });
+    }
+
+    const dsHsNguon = Array.isArray(task.danh_sach_hoc_sinh) && task.danh_sach_hoc_sinh.length > 0
+        ? task.danh_sach_hoc_sinh
+        : (Array.isArray(window.OMR_StudentList) ? window.OMR_StudentList : []);
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: fallback lấy lớp từ danh sách HS nếu nhiệm vụ thiếu danh_sach_lop
+    const dsLopHieuLuc = dsLopGiao.length > 0
+        ? dsLopGiao
+        : [...new Set(dsHsNguon.map(hs => String(hs?.ma_lop || hs?.lop || '').trim()).filter(Boolean))];
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+
+    const classWarnings = [];
+    const seenMissingNorm = new Set();
+    let nextStt = listRows.length + 1;
+
+    dsLopGiao.forEach((maLop) => {
+        const tenLop = mapTenLop.get(maLop) || maLop;
+        const hsLop = dsHsNguon.filter((hs) => {
+            const maHsLop = String(hs?.ma_lop || '').trim();
+            const tenHsLop = String(hs?.lop || '').trim();
+            return maHsLop === maLop || tenHsLop === tenLop || tenHsLop === maLop;
+        });
+
+        const chuaNopHs = hsLop.filter((hs) => {
+            const maSbd = String(hs?.sbd || '').trim();
+            if (!maSbd) return false;
+            const k = normSbd(maSbd) || maSbd;
+            return !daNopNormSet.has(k);
+        });
+
+        const tongHs = hsLop.length;
+        const soChuaNop = chuaNopHs.length;
+        const soCoBai = Math.max(0, tongHs - soChuaNop);
+
+        classWarnings.push({
+            maLop,
+            tenLop,
+            tongHs,
+            soCoBai,
+            soChuaNop,
+            // 👇 ĐẶT NGAY TẠI ĐÂY
+            soTrungSbd: dupCountByClass.get(tenLop) || 0
+            // 👇 ĐẶT ĐẾN ĐÂY
+        });
+
+        chuaNopHs.forEach((hs) => {
+            const sbd = String(hs?.sbd || '').trim();
+            const k = normSbd(sbd) || sbd;
+            if (seenMissingNorm.has(k)) return;
+            seenMissingNorm.add(k);
+
+            listRows.push({
+                index: -1,
+                _batchUid: '',
+                fileName: '',
+                stt: nextStt++,
+                sbd,
+                hoTen: String(hs?.ho_ten || hs?.ten || '').trim(),
+                lop: tenLop,
+                maDe: '---',
+                diem: '-.-',
+                trangThai: 'Không có bài',
+                isMissing: true,
+                hasError: false,
+                hasWarning: false,
+                hasQ: false,
+                canhBao: [],
+                lyDo: ''
+            });
+        });
+    });
+
+    window.OMR_ClassMissingWarnings = classWarnings;
+    window.OMR_BatchAuditRows = listRows;
+    return { rows: listRows, classWarnings };
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+
+
+// window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
+//     const summary = document.getElementById('omr_sbd_made_check_summary');
+//     const body = document.getElementById('omr_sbd_made_check_body');
+//     if (!body) return;
+
+//     const escapeHtml = (str) => String(str ?? '')
+//         .replace(/&/g, '&amp;')
+//         .replace(/</g, '&lt;')
+//         .replace(/>/g, '&gt;')
+//         .replace(/"/g, '&quot;');
+
+//     const rawRows = Array.isArray(window.OMR_BatchAuditRows) ? window.OMR_BatchAuditRows : [];
+//     const scannedRows = rawRows.filter(r => !r.isMissing);
+//     const classWarnings = Array.isArray(window.OMR_ClassMissingWarnings) ? window.OMR_ClassMissingWarnings : [];
+
+//     // Gom danh sách phiếu trùng SBD & hỗ trợ chip lọc nhanh theo lớp
+//     const dupRows = scannedRows.filter(r => Boolean(r.isDupSbd || /trùng sbd/i.test(String(r.lyDo || ''))));
+//     const filterBar = document.getElementById('omr_sbd_made_class_filter_bar');
+//     const normLop = (s) => String(s || '').trim();
+//     const knownClasses = new Set(classWarnings.map(cw => normLop(cw.tenLop)).filter(Boolean));
+//     const unknownClassRows = scannedRows.filter(r => !normLop(r.lop) || (knownClasses.size > 0 && !knownClasses.has(normLop(r.lop))));
+
+//     let activeFilter = window.OMR_BatchAuditClassFilter || 'ALL';
+//     if (
+//         activeFilter !== 'ALL' &&
+//         activeFilter !== '__UNKNOWN__' &&
+//         activeFilter !== '__DUP_SBD__' &&
+//         !knownClasses.has(activeFilter)
+//     ) {
+//         activeFilter = 'ALL';
+//         window.OMR_BatchAuditClassFilter = 'ALL';
+//     }
+
+//     if (filterBar) {
+//         const chips = [
+//             { key: 'ALL', label: `Tất cả (${scannedRows.length})` },
+//             ...classWarnings.map(cw => ({
+//                 key: normLop(cw.tenLop),
+//                 label: `🏫 ${normLop(cw.tenLop)} (${cw.soCoBai}/${cw.tongHs})`
+//             }))
+//         ];
+//         if (dupRows.length > 0) {
+//             chips.push({ key: '__DUP_SBD__', label: `🔁 Trùng SBD (${dupRows.length})` });
+//         }
+//         if (unknownClassRows.length > 0) {
+//             chips.push({ key: '__UNKNOWN__', label: `⚠️ Chưa rõ lớp (${unknownClassRows.length})` });
+//         }
+
+//         if (chips.length > 1) {
+//             filterBar.style.display = 'flex';
+//             filterBar.innerHTML = chips.map((ch) => {
+//                 const isActive = ch.key === activeFilter;
+//                 const encodedKey = encodeURIComponent(ch.key);
+//                 return `
+//                     <button type="button"
+//                         onclick="window.ham_26_10_18c_chon_loc_lop_audit(decodeURIComponent('${encodedKey}'))"
+//                         style="padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${isActive ? '#0f766e' : '#94a3b8'}; background:${isActive ? '#0f766e' : '#ffffff'}; color:${isActive ? '#ffffff' : '#0f172a'};">
+//                         ${escapeHtml(ch.label)}
+//                     </button>
+//                 `;
+//             }).join('');
+//         } else {
+//             filterBar.style.display = 'none';
+//             filterBar.innerHTML = '';
+//         }
+//     }
+
+//     const filteredClassWarnings = activeFilter === 'ALL'
+//         ? classWarnings
+//         : ((activeFilter === '__UNKNOWN__' || activeFilter === '__DUP_SBD__')
+//             ? []
+//             : classWarnings.filter(cw => normLop(cw.tenLop) === activeFilter));
+
+//     const scopedRawRows = activeFilter === 'ALL'
+//         ? rawRows
+//         : (activeFilter === '__DUP_SBD__'
+//             ? dupRows
+//             : (activeFilter === '__UNKNOWN__'
+//                 ? unknownClassRows
+//                 : rawRows.filter(r => normLop(r.lop) === activeFilter)));
+
+//     const getWarningText = (r) => {
+//         if (Array.isArray(r.canhBao) && r.canhBao.length > 0) {
+//             return r.canhBao.join(' | ');
+//         }
+//         return String(r.lyDo || '').trim();
+//     };
+
+//     const scopedScannedRows = scopedRawRows.filter(r => !r.isMissing);
+//     const errRows = scopedScannedRows.filter(r => r.hasError || r.hasWarning || Boolean(getWarningText(r)));
+//     const qCount = errRows.filter(r => r.hasQ || /\?/.test(getWarningText(r))).length;
+//     const sbdErrCount = errRows.filter(r => /sbd/i.test(getWarningText(r))).length;
+//     const maDeErrCount = errRows.filter(r => /(mã đề|ma de|sai key)/i.test(getWarningText(r))).length;
+
+//     if (summary) {
+//         const parts = [`📊 Kết quả chấm 1 lượt: ${scopedScannedRows.length} phiếu`, `Cần rà: ${errRows.length}`];
+//         if (qCount > 0) parts.push(`❓ Có ?: ${qCount}`);
+//         if (sbdErrCount > 0) parts.push(`🆔 SBD: ${sbdErrCount}`);
+//         if (dupRows.length > 0) parts.push(`🔁 Trùng SBD: ${dupRows.length}`);
+//         if (maDeErrCount > 0) parts.push(`🔑 Mã đề: ${maDeErrCount}`);
+//         summary.innerHTML = parts.join(' &nbsp;|&nbsp; ');
+//     }
+
+//     const classStatsRowHtml = filteredClassWarnings.length > 0
+//         ? `
+//             <tr style="background:#fffbeb; border-bottom:2px solid #fde68a;">
+//                 <td colspan="9" style="padding:7px 10px; font-size:12px; line-height:1.55;">
+//                     ${filteredClassWarnings.map((cw) => {
+//             const dupNote = (cw.soTrungSbd || 0) > 0
+//                 ? ` · <span style="color:#b91c1c; font-weight:800;">Trùng SBD: ${cw.soTrungSbd} phiếu</span>`
+//                 : '';
+//             return `<div>Lớp 🏫 <b>${escapeHtml(cw.tenLop)}</b> : Có bài ${cw.soCoBai}/${cw.tongHs}; Không có bài: ${cw.soChuaNop}/${cw.tongHs}${dupNote}</div>`;
+//         }).join('')}
+//                 </td>
+//             </tr>
+//         `
+//         : '';
+
+//     if (scopedRawRows.length === 0) {
+//         body.innerHTML = `
+//             <table style="width:100%; border-collapse:collapse; font-size:13px;">
+//                 <tbody>${classStatsRowHtml}<tr><td style="padding:12px; color:#64748b;">Chưa có dữ liệu.</td></tr></tbody>
+//             </table>
+//         `;
+//         return;
+//     }
+
+//     const sortCfg = window.OMR_BatchAuditSort || { key: 'stt', dir: 'asc' };
+//     const dirMul = sortCfg.dir === 'desc' ? -1 : 1;
+
+//     const parseNum = (v) => {
+//         const s = String(v ?? '').trim().replace(',', '.');
+//         if (!s || s === '-.-' || /[?!]/.test(s)) return null;
+//         const n = Number(s);
+//         return Number.isFinite(n) ? n : null;
+//     };
+
+//     const rows = [...scopedRawRows].sort((a, b) => {
+//         let cmp = 0;
+//         switch (sortCfg.key) {
+//             case 'stt':
+//                 cmp = (Number(a.stt) || 0) - (Number(b.stt) || 0);
+//                 break;
+//             case 'diem': {
+//                 const na = parseNum(a.diem);
+//                 const nb = parseNum(b.diem);
+//                 if (na === null && nb === null) cmp = 0;
+//                 else if (na === null) return 1;
+//                 else if (nb === null) return -1;
+//                 else cmp = na - nb;
+//                 break;
+//             }
+//             case 'trangThai': {
+//                 const sa = String(a.trangThai || (a.isMissing ? 'Không có bài' : (a.isDupSbd ? 'Trùng SBD' : 'Có bài'))).trim();
+//                 const sb = String(b.trangThai || (b.isMissing ? 'Không có bài' : (b.isDupSbd ? 'Trùng SBD' : 'Có bài'))).trim();
+//                 cmp = sa.localeCompare(sb, 'vi', { sensitivity: 'base' });
+//                 break;
+//             }
+//             case 'canhBao': {
+//                 const wa = getWarningText(a);
+//                 const wb = getWarningText(b);
+//                 if (!wa && !wb) cmp = 0;
+//                 else if (!wa) return 1;
+//                 else if (!wb) return -1;
+//                 else cmp = wa.localeCompare(wb, 'vi', { sensitivity: 'base' });
+//                 break;
+//             }
+//             case 'sbd':
+//             case 'maDe': {
+//                 const sa = String(a[sortCfg.key] ?? '').trim();
+//                 const sb = String(b[sortCfg.key] ?? '').trim();
+//                 const errA = !sa || /[?!]/.test(sa);
+//                 const errB = !sb || /[?!]/.test(sb);
+//                 if (errA && errB) cmp = 0;
+//                 else if (errA) return 1;
+//                 else if (errB) return -1;
+//                 else cmp = sa.localeCompare(sb, 'vi', { numeric: true, sensitivity: 'base' });
+//                 break;
+//             }
+//             case 'hoTen':
+//             case 'lop': {
+//                 const sa = String(a[sortCfg.key] ?? '').trim();
+//                 const sb = String(b[sortCfg.key] ?? '').trim();
+//                 if (!sa && !sb) cmp = 0;
+//                 else if (!sa) return 1;
+//                 else if (!sb) return -1;
+//                 else cmp = sa.localeCompare(sb, 'vi', { sensitivity: 'base' });
+//                 break;
+//             }
+//             default:
+//                 cmp = (Number(a.stt) || 0) - (Number(b.stt) || 0);
+//         }
+
+//         if (cmp === 0) cmp = (Number(a.stt) || 0) - (Number(b.stt) || 0);
+//         return cmp * dirMul;
+//     });
+
+//     const renderSortTh = (key, label, width, align = 'center') => {
+//         const active = sortCfg.key === key;
+//         const icon = active ? (sortCfg.dir === 'asc' ? '▲' : '▼') : '⇅';
+//         const color = active ? '#0f766e' : '#334155';
+//         const justify = align === 'left' ? 'flex-start' : 'center';
+//         return `
+//             <th style="padding:4px; ${width ? `width:${width};` : ''} text-align:${align};">
+//                 <button type="button" onclick="window.ham_26_10_18b_sap_xep_bang_kiem_tra('${key}')"
+//                     title="Sắp xếp theo ${label}"
+//                     style="width:100%; display:flex; align-items:center; justify-content:${justify}; gap:4px; padding:4px 6px; background:${active ? '#ccfbf1' : 'transparent'}; color:${color}; border:none; border-radius:4px; font-weight:800; font-size:12px; cursor:pointer;">
+//                     <span>${label}</span>
+//                     <span style="font-size:10px; opacity:${active ? '1' : '0.55'};">${icon}</span>
+//                 </button>
+//             </th>
+//         `;
+//     };
+
+//     const trHtml = rows.map((r) => {
+//         if (r.isMissing) {
+//             return `
+//                 <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0; border-left:4px solid #94a3b8;">
+//                     <td style="padding:7px 8px; text-align:center; font-weight:800; color:#64748b;">${r.stt}</td>
+//                     <td style="padding:7px 8px; text-align:center; font-weight:700; color:#334155;">${escapeHtml(r.sbd || '---')}</td>
+//                     <td style="padding:7px 8px; color:#334155;">${escapeHtml(r.hoTen || 'Chưa rõ tên')}</td>
+//                     <td style="padding:7px 8px; text-align:center;">${escapeHtml(r.lop || '---')}</td>
+//                     <td style="padding:7px 8px; text-align:center; color:#94a3b8;">---</td>
+//                     <td style="padding:7px 8px; text-align:center; color:#94a3b8;">-.-</td>
+//                     <td style="padding:7px 8px; text-align:center;"><span style="padding:2px 7px; border-radius:4px; background:#e2e8f0; color:#475569; font-size:11px; font-weight:800;">Không có bài</span></td>
+//                     <td style="padding:7px 8px; color:#64748b; font-size:11px;">Chưa nộp</td>
+//                     <td style="padding:7px 8px; text-align:center; color:#94a3b8;">—</td>
+//                 </tr>
+//             `;
+//         }
+
+//         const warnText = getWarningText(r);
+//         const hasErr = Boolean(r.hasError || r.hasWarning || warnText);
+
+//         const sbdErr = !r.sbd || /[?!]/.test(r.sbd) || /sbd/i.test(warnText);
+//         const maDeErr = !r.maDe || /[?!]/.test(r.maDe) || /(mã đề|ma de|sai key)/i.test(warnText);
+//         const hasQuestionMark = Boolean(r.hasQ || /\?/.test(warnText));
+
+//         const bg = hasErr ? (hasQuestionMark ? '#fffbeb' : '#fef2f2') : '#ffffff';
+//         const borderLeft = hasErr ? (hasQuestionMark ? '4px solid #f59e0b' : '4px solid #dc3545') : '4px solid #16a34a';
+
+//         const sbdStyle = sbdErr ? 'color:#dc3545;font-weight:900;' : 'color:#0f172a;font-weight:700;';
+//         const madeStyle = maDeErr ? 'color:#dc3545;font-weight:900;' : 'color:#0056b3;font-weight:700;';
+
+//         const tags = warnText
+//             ? warnText.split(/\s*\|\s*|,/).map(s => s.trim()).filter(Boolean)
+//             : [];
+
+//         const canhBaoHtml = tags.length > 0
+//             ? `<div style="display:flex; flex-wrap:wrap; gap:3px;">${tags.map(t => {
+//                 const isQ = /\?/.test(t);
+//                 const tagBg = isQ ? '#fef08a' : '#fee2e2';
+//                 const tagFg = isQ ? '#92400e' : '#b91c1c';
+//                 const tagBd = isQ ? '#f59e0b' : '#fca5a5';
+//                 return `<span style="padding:1px 6px; border-radius:4px; background:${tagBg}; color:${tagFg}; border:1px solid ${tagBd}; font-size:10px; font-weight:800;">⚠️ ${escapeHtml(t)}</span>`;
+//             }).join('')}</div>`
+//             : `<span style="color:#16a34a; font-size:11px; font-weight:700;">✅ Hợp lệ</span>`;
+
+//         const trangThaiHtml = r.isDupSbd
+//             ? '<span style="padding:2px 7px; border-radius:4px; background:#fee2e2; color:#991b1b; font-size:11px; font-weight:800;">Trùng SBD</span>'
+//             : '<span style="padding:2px 7px; border-radius:4px; background:#dcfce7; color:#166534; font-size:11px; font-weight:800;">Có bài</span>';
+
+//         return `
+//             <tr style="background:${bg}; border-bottom:1px solid #e2e8f0; border-left:${borderLeft};">
+//                 <td style="padding:7px 8px; text-align:center; font-weight:800;">${r.stt}</td>
+//                 <td style="padding:7px 8px; text-align:center; ${sbdStyle}">${escapeHtml(r.sbd || '---')}</td>
+//                 <td style="padding:7px 8px;">${r.hoTen ? escapeHtml(r.hoTen) : '<span style="color:#dc3545;font-weight:700;">Chưa rõ tên</span>'}</td>
+//                 <td style="padding:7px 8px; text-align:center;">${escapeHtml(r.lop || '---')}</td>
+//                 <td style="padding:7px 8px; text-align:center; ${madeStyle}">${escapeHtml(r.maDe || '---')}</td>
+//                 <td style="padding:7px 8px; text-align:center; font-weight:900; color:#15803d;">${escapeHtml(r.diem)}</td>
+//                 <td style="padding:7px 8px; text-align:center;">${trangThaiHtml}</td>
+//                 <td style="padding:7px 8px;">${canhBaoHtml}</td>
+//                 <td style="padding:7px 8px; text-align:center;">
+//                     <button type="button"
+//                         data-idx="${r.index}"
+//                         data-uid="${escapeHtml(r._batchUid || '')}"
+//                         data-file="${escapeHtml(r.fileName || '')}"
+//                         data-sbd="${escapeHtml(r.sbd || '')}"
+//                         onclick="window.ham_26_12_mo_dung_phieu_audit(this)"
+//                         style="padding:4px 10px; background:#0284c7; color:#fff; border:none; border-radius:4px; font-weight:700; font-size:12px; cursor:pointer;">
+//                         👁️ Xem
+//                     </button>
+//                 </td>
+//             </tr>
+//         `;
+//     }).join('');
+
+//     body.innerHTML = `
+//         <table style="width:100%; border-collapse:collapse; font-size:13px;">
+//             <thead style="position:sticky; top:0; background:#f1f5f9; border-bottom:2px solid #cbd5e1; z-index:1;">
+//                 ${classStatsRowHtml}
+//                 <tr>
+//                     ${renderSortTh('stt', 'STT', '64px', 'center')}
+//                     ${renderSortTh('sbd', 'SBD', '104px', 'center')}
+//                     ${renderSortTh('hoTen', 'Họ tên', '170px', 'left')}
+//                     ${renderSortTh('lop', 'Lớp', '88px', 'center')}
+//                     ${renderSortTh('maDe', 'Mã đề', '92px', 'center')}
+//                     ${renderSortTh('diem', 'Điểm', '78px', 'center')}
+//                     ${renderSortTh('trangThai', 'Trạng thái', '114px', 'center')}
+//                     ${renderSortTh('canhBao', 'Cảnh báo', '', 'left')}
+//                     <th style="padding:8px; width:82px; text-align:center;">Thao tác</th>
+//                 </tr>
+//             </thead>
+//             <tbody>${trHtml}</tbody>
+//         </table>
+//     `;
+// };
 
 
 window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
@@ -5984,13 +7307,88 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
     const body = document.getElementById('omr_sbd_made_check_body');
     if (!body) return;
 
-    const rawRows = Array.isArray(window.OMR_BatchAuditRows) ? window.OMR_BatchAuditRows : [];
-
     const escapeHtml = (str) => String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+
+    const rawRows = Array.isArray(window.OMR_BatchAuditRows) ? window.OMR_BatchAuditRows : [];
+    const scannedRows = rawRows.filter(r => !r.isMissing);
+    const missingRows = rawRows.filter(r => Boolean(r?.isMissing));
+    const classWarnings = Array.isArray(window.OMR_ClassMissingWarnings) ? window.OMR_ClassMissingWarnings : [];
+
+    // Gom danh sách phiếu trùng SBD & hỗ trợ chip lọc nhanh theo lớp
+    const dupRows = scannedRows.filter(r => Boolean(r.isDupSbd || /trùng sbd/i.test(String(r.lyDo || ''))));
+    const filterBar = document.getElementById('omr_sbd_made_class_filter_bar');
+    const normLop = (s) => String(s || '').trim();
+    const knownClasses = new Set(classWarnings.map(cw => normLop(cw.tenLop)).filter(Boolean));
+    const unknownClassRows = scannedRows.filter(r => !normLop(r.lop) || (knownClasses.size > 0 && !knownClasses.has(normLop(r.lop))));
+
+    let activeFilter = window.OMR_BatchAuditClassFilter || 'ALL';
+    if (
+        activeFilter !== 'ALL' &&
+        activeFilter !== '__UNKNOWN__' &&
+        activeFilter !== '__DUP_SBD__' &&
+        activeFilter !== '__MISSING__' &&
+        !knownClasses.has(activeFilter)
+    ) {
+        activeFilter = 'ALL';
+        window.OMR_BatchAuditClassFilter = 'ALL';
+    }
+
+    if (filterBar) {
+        const chips = [
+            { key: 'ALL', label: `Tất cả (${scannedRows.length})` },
+            ...classWarnings.map(cw => ({
+                key: normLop(cw.tenLop),
+                label: `🏫 ${normLop(cw.tenLop)} (${cw.soCoBai}/${cw.tongHs})`
+            }))
+        ];
+        if (missingRows.length > 0) {
+            chips.push({ key: '__MISSING__', label: `📭 Chưa nộp (${missingRows.length})` });
+        }
+        if (dupRows.length > 0) {
+            chips.push({ key: '__DUP_SBD__', label: `🔁 Trùng SBD (${dupRows.length})` });
+        }
+        if (unknownClassRows.length > 0) {
+            chips.push({ key: '__UNKNOWN__', label: `⚠️ Chưa rõ lớp (${unknownClassRows.length})` });
+        }
+
+        if (chips.length > 1) {
+            filterBar.style.display = 'flex';
+            filterBar.innerHTML = chips.map((ch) => {
+                const isActive = ch.key === activeFilter;
+                const encodedKey = encodeURIComponent(ch.key);
+                return `
+                    <button type="button"
+                        onclick="window.ham_26_10_18c_chon_loc_lop_audit(decodeURIComponent('${encodedKey}'))"
+                        style="padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${isActive ? '#0f766e' : '#94a3b8'}; background:${isActive ? '#0f766e' : '#ffffff'}; color:${isActive ? '#ffffff' : '#0f172a'};">
+                        ${escapeHtml(ch.label)}
+                    </button>
+                `;
+            }).join('');
+        } else {
+            filterBar.style.display = 'none';
+            filterBar.innerHTML = '';
+        }
+    }
+
+    const filteredClassWarnings = activeFilter === 'ALL'
+        ? classWarnings
+        : ((activeFilter === '__UNKNOWN__' || activeFilter === '__DUP_SBD__' || activeFilter === '__MISSING__')
+            ? []
+            : classWarnings.filter(cw => normLop(cw.tenLop) === activeFilter));
+
+    const scopedRawRows = activeFilter === 'ALL'
+        ? rawRows
+        : (activeFilter === '__MISSING__'
+            ? missingRows
+            : (activeFilter === '__DUP_SBD__'
+                ? dupRows
+                : (activeFilter === '__UNKNOWN__'
+                    ? unknownClassRows
+                    : rawRows.filter(r => normLop(r.lop) === activeFilter))));
 
     const getWarningText = (r) => {
         if (Array.isArray(r.canhBao) && r.canhBao.length > 0) {
@@ -5999,21 +7397,43 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
         return String(r.lyDo || '').trim();
     };
 
-    const errRows = rawRows.filter(r => r.hasError || r.hasWarning || Boolean(getWarningText(r)));
+    const scopedScannedRows = scopedRawRows.filter(r => !r.isMissing);
+    const errRows = scopedScannedRows.filter(r => r.hasError || r.hasWarning || Boolean(getWarningText(r)));
     const qCount = errRows.filter(r => r.hasQ || /\?/.test(getWarningText(r))).length;
     const sbdErrCount = errRows.filter(r => /sbd/i.test(getWarningText(r))).length;
     const maDeErrCount = errRows.filter(r => /(mã đề|ma de|sai key)/i.test(getWarningText(r))).length;
 
     if (summary) {
-        const parts = [`📊 Kết quả chấm 1 lượt: ${rawRows.length} phiếu`, `Cần rà: ${errRows.length}`];
+        const parts = [`📊 Kết quả chấm 1 lượt: ${scopedScannedRows.length} phiếu`, `Cần rà: ${errRows.length}`];
+        if (missingRows.length > 0) parts.push(`📭 Chưa nộp: ${missingRows.length}`);
         if (qCount > 0) parts.push(`❓ Có ?: ${qCount}`);
         if (sbdErrCount > 0) parts.push(`🆔 SBD: ${sbdErrCount}`);
+        if (dupRows.length > 0) parts.push(`🔁 Trùng SBD: ${dupRows.length}`);
         if (maDeErrCount > 0) parts.push(`🔑 Mã đề: ${maDeErrCount}`);
         summary.innerHTML = parts.join(' &nbsp;|&nbsp; ');
     }
 
-    if (rawRows.length === 0) {
-        body.innerHTML = `<div style="padding:12px; color:#64748b;">Chưa có dữ liệu.</div>`;
+    const classStatsRowHtml = filteredClassWarnings.length > 0
+        ? `
+            <tr style="background:#fffbeb; border-bottom:2px solid #fde68a;">
+                <td colspan="9" style="padding:7px 10px; font-size:12px; line-height:1.55;">
+                    ${filteredClassWarnings.map((cw) => {
+            const dupNote = (cw.soTrungSbd || 0) > 0
+                ? ` · <span style="color:#b91c1c; font-weight:800;">Trùng SBD: ${cw.soTrungSbd} phiếu</span>`
+                : '';
+            return `<div>Lớp 🏫 <b>${escapeHtml(cw.tenLop)}</b> : Có bài ${cw.soCoBai}/${cw.tongHs}; Không có bài: ${cw.soChuaNop}/${cw.tongHs}${dupNote}</div>`;
+        }).join('')}
+                </td>
+            </tr>
+        `
+        : '';
+
+    if (scopedRawRows.length === 0) {
+        body.innerHTML = `
+            <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                <tbody>${classStatsRowHtml}<tr><td style="padding:12px; color:#64748b;">Chưa có dữ liệu.</td></tr></tbody>
+            </table>
+        `;
         return;
     }
 
@@ -6027,7 +7447,7 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
         return Number.isFinite(n) ? n : null;
     };
 
-    const rows = [...rawRows].sort((a, b) => {
+    const rows = [...scopedRawRows].sort((a, b) => {
         let cmp = 0;
         switch (sortCfg.key) {
             case 'stt':
@@ -6040,6 +7460,12 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
                 else if (na === null) return 1;
                 else if (nb === null) return -1;
                 else cmp = na - nb;
+                break;
+            }
+            case 'trangThai': {
+                const sa = String(a.trangThai || (a.isMissing ? 'Không có bài' : (a.isDupSbd ? 'Trùng SBD' : 'Có bài'))).trim();
+                const sb = String(b.trangThai || (b.isMissing ? 'Không có bài' : (b.isDupSbd ? 'Trùng SBD' : 'Có bài'))).trim();
+                cmp = sa.localeCompare(sb, 'vi', { sensitivity: 'base' });
                 break;
             }
             case 'canhBao': {
@@ -6099,11 +7525,27 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
     };
 
     const trHtml = rows.map((r) => {
+        if (r.isMissing) {
+            return `
+                <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0; border-left:4px solid #94a3b8;">
+                    <td style="padding:7px 8px; text-align:center; font-weight:800; color:#64748b;">${r.stt}</td>
+                    <td style="padding:7px 8px; text-align:center; font-weight:700; color:#334155;">${escapeHtml(r.sbd || '---')}</td>
+                    <td style="padding:7px 8px; color:#334155;">${escapeHtml(r.hoTen || 'Chưa rõ tên')}</td>
+                    <td style="padding:7px 8px; text-align:center;">${escapeHtml(r.lop || '---')}</td>
+                    <td style="padding:7px 8px; text-align:center; color:#94a3b8;">---</td>
+                    <td style="padding:7px 8px; text-align:center; color:#94a3b8;">-.-</td>
+                    <td style="padding:7px 8px; text-align:center;"><span style="padding:2px 7px; border-radius:4px; background:#e2e8f0; color:#475569; font-size:11px; font-weight:800;">Không có bài</span></td>
+                    <td style="padding:7px 8px; color:#64748b; font-size:11px;">Chưa nộp</td>
+                    <td style="padding:7px 8px; text-align:center; color:#94a3b8;">—</td>
+                </tr>
+            `;
+        }
+
         const warnText = getWarningText(r);
         const hasErr = Boolean(r.hasError || r.hasWarning || warnText);
 
-        const sbdErr = !r.sbd || /[?!]/.test(r.sbd) || /sai sbd/i.test(warnText);
-        const maDeErr = !r.maDe || /[?!]/.test(r.maDe) || /(sai mã đề|sai key)/i.test(warnText);
+        const sbdErr = !r.sbd || /[?!]/.test(r.sbd) || /sbd/i.test(warnText);
+        const maDeErr = !r.maDe || /[?!]/.test(r.maDe) || /(mã đề|ma de|sai key)/i.test(warnText);
         const hasQuestionMark = Boolean(r.hasQ || /\?/.test(warnText));
 
         const bg = hasErr ? (hasQuestionMark ? '#fffbeb' : '#fef2f2') : '#ffffff';
@@ -6126,23 +7568,9 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
             }).join('')}</div>`
             : `<span style="color:#16a34a; font-size:11px; font-weight:700;">✅ Hợp lệ</span>`;
 
-        // return `
-        //     <tr style="background:${bg}; border-bottom:1px solid #e2e8f0; border-left:${borderLeft};">
-        //         <td style="padding:7px 8px; text-align:center; font-weight:800;">${r.stt}</td>
-        //         <td style="padding:7px 8px; text-align:center; ${sbdStyle}">${escapeHtml(r.sbd || '---')}</td>
-        //         <td style="padding:7px 8px;">${r.hoTen ? escapeHtml(r.hoTen) : '<span style="color:#dc3545;font-weight:700;">Chưa rõ tên</span>'}</td>
-        //         <td style="padding:7px 8px; text-align:center;">${escapeHtml(r.lop || '---')}</td>
-        //         <td style="padding:7px 8px; text-align:center; ${madeStyle}">${escapeHtml(r.maDe || '---')}</td>
-        //         <td style="padding:7px 8px; text-align:center; font-weight:900; color:#15803d;">${escapeHtml(r.diem)}</td>
-        //         <td style="padding:7px 8px;">${canhBaoHtml}</td>
-        //         <td style="padding:7px 8px; text-align:center;">
-        //             <button type="button" onclick="window.ham_26_10_19_xem_va_sua_phieu_sbd_made(${r.index})"
-        //                 style="padding:4px 10px; background:#0284c7; color:#fff; border:none; border-radius:4px; font-weight:700; font-size:12px; cursor:pointer;">
-        //                 👁️ Xem
-        //             </button>
-        //         </td>
-        //     </tr>
-        // `;
+        const trangThaiHtml = r.isDupSbd
+            ? '<span style="padding:2px 7px; border-radius:4px; background:#fee2e2; color:#991b1b; font-size:11px; font-weight:800;">Trùng SBD</span>'
+            : '<span style="padding:2px 7px; border-radius:4px; background:#dcfce7; color:#166534; font-size:11px; font-weight:800;">Có bài</span>';
 
         return `
             <tr style="background:${bg}; border-bottom:1px solid #e2e8f0; border-left:${borderLeft};">
@@ -6152,9 +7580,9 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
                 <td style="padding:7px 8px; text-align:center;">${escapeHtml(r.lop || '---')}</td>
                 <td style="padding:7px 8px; text-align:center; ${madeStyle}">${escapeHtml(r.maDe || '---')}</td>
                 <td style="padding:7px 8px; text-align:center; font-weight:900; color:#15803d;">${escapeHtml(r.diem)}</td>
+                <td style="padding:7px 8px; text-align:center;">${trangThaiHtml}</td>
                 <td style="padding:7px 8px;">${canhBaoHtml}</td>
                 <td style="padding:7px 8px; text-align:center;">
-                   
                     <button type="button"
                         data-idx="${r.index}"
                         data-uid="${escapeHtml(r._batchUid || '')}"
@@ -6164,7 +7592,6 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
                         style="padding:4px 10px; background:#0284c7; color:#fff; border:none; border-radius:4px; font-weight:700; font-size:12px; cursor:pointer;">
                         👁️ Xem
                     </button>
-                   
                 </td>
             </tr>
         `;
@@ -6173,6 +7600,7 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
     body.innerHTML = `
         <table style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead style="position:sticky; top:0; background:#f1f5f9; border-bottom:2px solid #cbd5e1; z-index:1;">
+                ${classStatsRowHtml}
                 <tr>
                     ${renderSortTh('stt', 'STT', '64px', 'center')}
                     ${renderSortTh('sbd', 'SBD', '104px', 'center')}
@@ -6180,6 +7608,7 @@ window.ham_26_10_18_render_bang_kiem_tra_sbd_made = function () {
                     ${renderSortTh('lop', 'Lớp', '88px', 'center')}
                     ${renderSortTh('maDe', 'Mã đề', '92px', 'center')}
                     ${renderSortTh('diem', 'Điểm', '78px', 'center')}
+                    ${renderSortTh('trangThai', 'Trạng thái', '114px', 'center')}
                     ${renderSortTh('canhBao', 'Cảnh báo', '', 'left')}
                     <th style="padding:8px; width:82px; text-align:center;">Thao tác</th>
                 </tr>
@@ -6211,3 +7640,473 @@ window.ham_26_10_19_xem_va_sua_phieu_sbd_made = async function (batchIndex) {
         sbdInput.select();
     }
 };
+
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_26_10_20_xuat_phieu_loi = async function (btnEl = null) {
+    const status = document.getElementById('omr_camera_status');
+    const btn = btnEl || document.getElementById('btn_xuat_phieu_loi');
+    const oldBtnText = btn ? btn.innerText : '';
+    const oldBtnDisabled = btn ? btn.disabled : false;
+
+    const auditRows = Array.isArray(window.OMR_BatchAuditRows) ? window.OMR_BatchAuditRows : [];
+    const items = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems : [];
+
+    const getWarningText = (r) => {
+        if (Array.isArray(r?.canhBao) && r.canhBao.length > 0) return r.canhBao.join(' | ');
+        return String(r?.lyDo || '').trim();
+    };
+
+    const errRows = auditRows.filter(r => r && (r.hasError || r.hasWarning || r.hasQ || Boolean(getWarningText(r))));
+    if (errRows.length === 0) {
+        const msg = '✅ Không có phiếu lỗi / cần rà nào để xuất!';
+        if (typeof Swal !== 'undefined') Swal.fire('Thông báo', msg, 'info');
+        else alert(msg);
+        return;
+    }
+
+    const chuanHoaTenFileGoc = (rawName, dataUrl = '') => {
+        const mimeMatch = String(dataUrl || '').match(/^data:image\/([a-zA-Z0-9+]+);/);
+        const extDefault = (mimeMatch?.[1] || 'jpeg').toLowerCase() === 'png' ? '.png' : '.jpg';
+        const cleaned = String(rawName || '').trim().replace(/[\\/:*?"<>|]+/g, '_');
+        if (!cleaned) return `phieu_loi${extDefault}`;
+        return /\.[a-zA-Z0-9]{2,5}$/.test(cleaned) ? cleaned : `${cleaned}${extDefault}`;
+    };
+
+    const dataUrlToBlob = (dataUrl) => {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const bstr = atob(parts[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) u8arr[n] = bstr.charCodeAt(n);
+        return new Blob([u8arr], { type: mime });
+    };
+
+    const findItemForRow = (row) => {
+        let idx = -1;
+        if (row?._batchUid) idx = items.findIndex(it => it && it._batchUid === row._batchUid);
+        if (idx < 0 && row?.fileName) idx = items.findIndex(it => it && it.fileName === row.fileName);
+        if (idx < 0 && Number.isInteger(row?.index) && row.index >= 0 && row.index < items.length) idx = row.index;
+        return { idx, item: idx >= 0 ? items[idx] : null };
+    };
+
+    const setBtnProg = (txt) => {
+        if (!btn) return;
+        btn.disabled = true;
+        btn.style.opacity = '0.85';
+        btn.innerText = txt;
+    };
+
+    const filesToSave = [];
+    const seenNames = new Set();
+
+    try {
+        for (let i = 0; i < errRows.length; i++) {
+            const r = errRows[i];
+            const { item } = findItemForRow(r);
+            const progTxt = `⏳ Gom phiếu gốc lỗi ${i + 1}/${errRows.length}...`;
+            setBtnProg(progTxt);
+            if (status) status.innerText = progTxt;
+
+            const origUrl = (typeof window.ham_26_10_16_lay_anh_goc_dataurl === 'function' && item)
+                ? window.ham_26_10_16_lay_anh_goc_dataurl(item)
+                : (item?.srcDataUrl || '');
+            if (!origUrl) continue;
+
+            const rawName = item?.fileName || r.fileName || item?.baseName || `phieu_loi_${i + 1}.jpg`;
+            const fileName = chuanHoaTenFileGoc(rawName, origUrl);
+
+            // Tránh ghi đè nhầm nếu trong lô có 2 file trùng tên thật sự
+            if (seenNames.has(fileName.toLowerCase())) continue;
+            seenNames.add(fileName.toLowerCase());
+            filesToSave.push({ fileName, dataUrl: origUrl });
+        }
+
+        if (filesToSave.length === 0) {
+            alert('Không lấy được ảnh gốc của các phiếu lỗi để xuất!');
+            return;
+        }
+
+        const totalFiles = filesToSave.length;
+        let chonThuMuc = false;
+        const hoTroChonThuMuc = typeof window.showDirectoryPicker === 'function';
+
+        if (hoTroChonThuMuc) {
+            if (typeof Swal !== 'undefined') {
+                const ask = await Swal.fire({
+                    title: '⚠️ Xuất phiếu gốc lỗi',
+                    html: `Đã gom <b>${totalFiles}</b> ảnh gốc lỗi (giữ nguyên tên file gốc). Chọn vị trí lưu:`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    showDenyButton: true,
+                    confirmButtonText: '📂 Chọn thư mục lưu',
+                    denyButtonText: '⬇️ Tải về Downloads',
+                    cancelButtonText: 'Hủy',
+                    confirmButtonColor: '#198754',
+                    denyButtonColor: '#0284c7'
+                });
+                if (ask.isDismissed) return;
+                chonThuMuc = ask.isConfirmed;
+            } else {
+                chonThuMuc = confirm(`Xuất ${totalFiles} ảnh gốc lỗi (giữ tên gốc)?\nOK = Chọn thư mục | Cancel = Tải về Downloads`);
+            }
+        }
+
+        if (chonThuMuc && hoTroChonThuMuc) {
+            try {
+                const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                for (let i = 0; i < totalFiles; i++) {
+                    const { fileName, dataUrl } = filesToSave[i];
+                    const msg = `⏳ Đang xuất gốc lỗi ${i + 1}/${totalFiles}...`;
+                    setBtnProg(msg);
+                    if (status) status.innerText = msg;
+
+                    const fh = await dirHandle.getFileHandle(fileName, { create: true });
+                    const wr = await fh.createWritable();
+                    await wr.write(dataUrlToBlob(dataUrl));
+                    await wr.close();
+                }
+                const doneMsg = `✅ Đã xuất ${totalFiles} phiếu gốc lỗi vào "${dirHandle.name}"`;
+                if (status) { status.innerText = doneMsg; status.style.background = '#198754'; }
+                if (typeof Swal !== 'undefined') Swal.fire('Thành công', doneMsg, 'success');
+                else alert(doneMsg);
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        for (let i = 0; i < totalFiles; i++) {
+            const { fileName, dataUrl } = filesToSave[i];
+            const msg = `⏳ Đang tải gốc lỗi ${i + 1}/${totalFiles}...`;
+            setBtnProg(msg);
+            if (status) status.innerText = msg;
+
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            await new Promise(res => setTimeout(res, 200));
+        }
+
+        const dlMsg = `💾 Đã tải ${totalFiles} phiếu gốc lỗi (giữ tên gốc)`;
+        if (status) { status.innerText = dlMsg; status.style.background = '#198754'; }
+    } finally {
+        if (btn) {
+            btn.disabled = oldBtnDisabled;
+            btn.style.opacity = '1';
+            btn.innerText = oldBtnText || '⚠️ Xuất phiếu lỗi';
+        }
+    }
+};
+// 👇 ĐẶT ĐẾN ĐÂY
+// 👇 ĐẶT NGAY TẠI ĐÂY
+window.ham_26_10_11_xuat_lo_anh_theo_loai = async function (mode = 'graded', btnEl = null) {
+    const isOrig = mode === 'orig';
+    const status = document.getElementById('omr_camera_status');
+    const panel = document.getElementById('omr_sbd_made_check_panel');
+    const btn = btnEl || null;
+    const oldBtnText = btn ? btn.innerText : '';
+    const oldBtnDisabled = btn ? btn.disabled : false;
+    const oldBtnOpacity = btn ? btn.style.opacity : '';
+
+    const setBtnProgress = (text) => {
+        if (!btn) return;
+        btn.disabled = true;
+        btn.style.opacity = '0.85';
+        btn.innerText = text;
+    };
+
+    const filesToSave = [];
+    const usedFileNames = new Set();
+    const keys = Array.isArray(window.OMR_CurrentKeys) ? window.OMR_CurrentKeys : [];
+    const keySet = new Set(keys.map(k => String(k.ma_de || '').trim()).filter(Boolean));
+
+    const pushUniqueFile = (fileName, dataUrl) => {
+        if (!dataUrl || !fileName) return;
+        const extIdx = fileName.lastIndexOf('.');
+        const stem = extIdx > 0 ? fileName.slice(0, extIdx) : fileName;
+        const ext = extIdx > 0 ? fileName.slice(extIdx) : '.jpg';
+
+        let finalName = fileName;
+        let idx = 2;
+        while (usedFileNames.has(finalName.toLowerCase())) {
+            finalName = `${stem}_${String(idx).padStart(2, '0')}${ext}`;
+            idx++;
+        }
+        usedFileNames.add(finalName.toLowerCase());
+        filesToSave.push({ fileName: finalName, dataUrl });
+    };
+
+    const taoDongThongKe = (it, idx) => {
+        const isCurrent = (idx === window.OMR_BatchIndex);
+        const sbd = String((isCurrent ? document.getElementById('kq_sbd')?.value : null) ?? it?.sbd ?? '').trim();
+        const maDe = String((isCurrent ? document.getElementById('kq_made')?.value : null) ?? it?.maDe ?? '').trim();
+
+        const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+            ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbd)
+            : { hoTen: '', lop: '', matched: false };
+
+        const hoTen = String(infoHs.hoTen || it?.hoTen || '').trim();
+        const lop = String(infoHs.lop || it?.lop || '').trim();
+        const matched = Boolean(infoHs.matched && hoTen);
+
+        const diemRaw = isCurrent ? (document.getElementById('kq_tong_diem')?.innerText || '').trim() : '';
+        const diemNum = (it?.graded && Number.isFinite(Number(it.tongDiem)))
+            ? Number(it.tongDiem)
+            : (diemRaw && diemRaw !== '-.-' ? parseFloat(diemRaw.replace(',', '.')) : NaN);
+
+        if (it) {
+            it.sbd = sbd;
+            it.maDe = maDe;
+            it.hoTen = hoTen;
+            it.lop = lop;
+            if (Number.isFinite(diemNum)) it.tongDiem = diemNum;
+        }
+
+        const loi = [];
+        if (!sbd || /[?!]/.test(sbd)) loi.push('Lỗi SBD');
+        else if (!matched) loi.push('Chưa khớp HS');
+        if (!maDe || /[?!]/.test(maDe)) loi.push('Lỗi Mã đề');
+        else if (keySet.size > 0 && !keySet.has(maDe)) loi.push('Sai key');
+        if (!Number.isFinite(diemNum)) loi.push('Chưa có điểm');
+
+        return {
+            index: idx,
+            _batchUid: it?._batchUid || '',
+            fileName: it?.fileName || '',
+            stt: idx + 1,
+            sbd,
+            hoTen,
+            lop,
+            maDe,
+            diem: Number.isFinite(diemNum)
+                ? (Math.round(diemNum * 100) / 100).toString().replace('.', ',')
+                : '-.-',
+            hasError: loi.length > 0,
+            lyDo: loi.join(', ')
+        };
+    };
+
+    const choVeXongVaXuatAnh = async (item) => {
+        if (typeof window.ham_26_6_cham_diem === 'function') {
+            window.ham_26_6_cham_diem({ silentNoKey: true });
+        }
+
+        const waitFrameOrTimer = (ms = 50) => new Promise((resolve) => {
+            if (document.hidden) setTimeout(resolve, ms);
+            else requestAnimationFrame(() => resolve());
+        });
+
+        for (let t = 0; t < 20; t++) {
+            await waitFrameOrTimer(60);
+            const detailBox = document.getElementById('kq_chi_tiet_cham');
+            if (detailBox && detailBox.innerText.trim()) break;
+            await new Promise(r => setTimeout(r, 50));
+        }
+        await waitFrameOrTimer(60);
+
+        const detailBox = document.getElementById('kq_chi_tiet_cham');
+        if (item && detailBox && detailBox.innerText.trim()) {
+            item.chiTietText = detailBox.innerText.trim();
+        }
+
+        const freshUrl = typeof window.ham_26_10_3_xuat_anh_da_cham_dataurl === 'function'
+            ? window.ham_26_10_3_xuat_anh_da_cham_dataurl()
+            : '';
+        if (freshUrl && item) item.gradedImageDataUrl = freshUrl;
+        return freshUrl || item?.gradedImageDataUrl || '';
+    };
+
+    const dataUrlToBlob = (dataUrl) => {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const bstr = atob(parts[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) u8arr[n] = bstr.charCodeAt(n);
+        return new Blob([u8arr], { type: mime });
+    };
+
+    const batchItems = Array.isArray(window.OMR_BatchItems) ? window.OMR_BatchItems : [];
+    const savedIdx = window.OMR_BatchIndex;
+    const auditRows = [];
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: xác nhận chấm lại hay dùng kết quả vừa chấm trước khi tải
+    let cheDoCham = 'reuse';
+    if (batchItems.length > 0) {
+        cheDoCham = await window.ham_26_12_hoi_che_do_cham_truoc_tac_vu('Tải');
+        if (cheDoCham === 'cancel') return;
+        if (cheDoCham === 'rescan' && typeof window.ham_26_10_9_cham_tat_ca_phieu === 'function') {
+            setBtnProgress('⏳ Đang chấm lại 1 lượt...');
+            await window.ham_26_10_9_cham_tat_ca_phieu(null, true);
+        }
+    }
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+    try {
+        if (batchItems.length > 0) {
+            const totalItems = batchItems.length;
+            for (let i = 0; i < totalItems; i++) {
+                const it = batchItems[i];
+                const progText = `⏳ Đang chuẩn bị ${i + 1}/${totalItems}...`;
+                setBtnProgress(progText);
+                if (status) status.innerText = progText;
+
+                // 👇 ĐẶT NGAY TẠI ĐÂY: chỉ mở/chấm lại phiếu chưa có graded hoặc khi chọn rescan
+                const canReuseItem = (cheDoCham === 'reuse') && Boolean(it?.graded);
+                if (!isOrig && !canReuseItem && window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+                    await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
+                }
+                // 👇 ĐẶT ĐẾN ĐÂY
+
+
+                // if (!isOrig && window.OMR_BatchIndex !== i && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+                //     await window.ham_26_10_7_hien_thi_va_cham_phieu(i);
+                // }
+
+                if (isOrig) {
+                    const origUrl = typeof window.ham_26_10_16_lay_anh_goc_dataurl === 'function'
+                        ? window.ham_26_10_16_lay_anh_goc_dataurl(it)
+                        : (it?.srcDataUrl || '');
+                    const origName = typeof window.ham_26_10_15_tao_ten_file_anh_goc === 'function'
+                        ? window.ham_26_10_15_tao_ten_file_anh_goc(it, usedFileNames)
+                        : `_Goc_${i + 1}_${it?.fileName || 'phieu.jpg'}`;
+                    if (origUrl) pushUniqueFile(origName, origUrl);
+                } else {
+                    const gradedUrl = await choVeXongVaXuatAnh(it);
+                    const gradedName = typeof window.ham_26_10_2_tao_ten_file_phieu === 'function'
+                        ? window.ham_26_10_2_tao_ten_file_phieu(it, usedFileNames)
+                        : `Cham_${i + 1}_${it?.fileName || 'phieu.jpg'}`;
+                    if (gradedUrl) pushUniqueFile(gradedName, gradedUrl);
+                }
+
+                auditRows.push(taoDongThongKe(it, i));
+            }
+
+            if (!isOrig && savedIdx >= 0 && savedIdx !== window.OMR_BatchIndex && typeof window.ham_26_10_7_hien_thi_va_cham_phieu === 'function') {
+                await window.ham_26_10_7_hien_thi_va_cham_phieu(savedIdx);
+            }
+        } else {
+            const curItem = batchItems[window.OMR_BatchIndex] || null;
+            setBtnProgress('⏳ Đang chuẩn bị 1/1...');
+            if (isOrig) {
+                const origUrl = typeof window.ham_26_10_16_lay_anh_goc_dataurl === 'function'
+                    ? window.ham_26_10_16_lay_anh_goc_dataurl(curItem)
+                    : '';
+                const origName = typeof window.ham_26_10_15_tao_ten_file_anh_goc === 'function'
+                    ? window.ham_26_10_15_tao_ten_file_anh_goc(curItem, usedFileNames)
+                    : '_Goc_phieu.jpg';
+                if (origUrl) pushUniqueFile(origName, origUrl);
+            } else {
+                const gradedUrl = await choVeXongVaXuatAnh(curItem);
+                const gradedName = typeof window.ham_26_10_2_tao_ten_file_phieu === 'function'
+                    ? window.ham_26_10_2_tao_ten_file_phieu(curItem, usedFileNames)
+                    : 'Cham_phieu.jpg';
+                if (gradedUrl) pushUniqueFile(gradedName, gradedUrl);
+            }
+            auditRows.push(taoDongThongKe(curItem || {}, 0));
+        }
+
+        window.OMR_BatchAuditRows = auditRows;
+        if (panel) panel.style.display = 'block';
+        if (typeof window.ham_26_10_18_render_bang_kiem_tra_sbd_made === 'function') {
+            window.ham_26_10_18_render_bang_kiem_tra_sbd_made();
+        }
+
+        if (filesToSave.length === 0) {
+            alert(isOrig ? 'Không có ảnh gốc để tải!' : 'Chưa có ảnh phiếu đã chấm để tải!');
+            return;
+        }
+
+        const totalFiles = filesToSave.length;
+        let chonThuMuc = false;
+        const hoTroChonThuMuc = typeof window.showDirectoryPicker === 'function';
+        const titleTxt = isOrig ? '📁 Chọn thư mục lưu ảnh gốc có tên' : '📁 Chọn thư mục lưu ảnh chấm';
+        const labelTxt = isOrig ? 'ảnh gốc có tên' : 'ảnh chấm';
+
+        if (hoTroChonThuMuc) {
+            if (typeof Swal !== 'undefined') {
+                const ask = await Swal.fire({
+                    title: titleTxt,
+                    html: `Đã chuẩn bị <b>${totalFiles}</b> ${labelTxt}. Chọn thư mục lưu:`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    showDenyButton: true,
+                    confirmButtonText: '📂 Chọn thư mục lưu',
+                    denyButtonText: '⬇️ Tải về Downloads',
+                    cancelButtonText: 'Hủy',
+                    confirmButtonColor: '#198754',
+                    denyButtonColor: '#0284c7'
+                });
+                if (ask.isDismissed) return;
+                chonThuMuc = ask.isConfirmed;
+            } else {
+                chonThuMuc = confirm(`Lưu ${totalFiles} ${labelTxt} vào thư mục tự chọn?\nOK = Chọn thư mục | Cancel = Downloads`);
+            }
+        }
+
+        if (chonThuMuc && hoTroChonThuMuc) {
+            try {
+                const targetDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                for (let i = 0; i < totalFiles; i++) {
+                    const { fileName, dataUrl } = filesToSave[i];
+                    const msg = `⏳ Đang lưu ${labelTxt} ${i + 1}/${totalFiles}...`;
+                    setBtnProgress(msg);
+                    if (status) status.innerText = msg;
+
+                    const fileHandle = await targetDirHandle.getFileHandle(fileName, { create: true });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(dataUrlToBlob(dataUrl));
+                    await writable.close();
+                }
+
+                const doneMsg = `✅ Đã lưu ${totalFiles} ${labelTxt} vào "${targetDirHandle.name}"`;
+                if (status) { status.innerText = doneMsg; status.style.background = '#198754'; }
+                alert(doneMsg);
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        for (let i = 0; i < totalFiles; i++) {
+            const { fileName, dataUrl } = filesToSave[i];
+            const msg = `⏳ Đang tải ${labelTxt} ${i + 1}/${totalFiles}...`;
+            setBtnProgress(msg);
+            if (status) status.innerText = msg;
+
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            await new Promise(r => setTimeout(r, 200));
+        }
+
+        if (status) {
+            status.innerText = `💾 Đã tải ${totalFiles} ${labelTxt} xuống máy`;
+            status.style.background = '#198754';
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = oldBtnDisabled;
+            btn.style.opacity = oldBtnOpacity || '1';
+            btn.innerText = oldBtnText || (isOrig ? '📥 Tải ảnh gốc có tên' : '🗂️ Tải ảnh chấm');
+        }
+    }
+};
+
+window.ham_26_10_11a_tai_tat_ca_anh_goc_co_ten = function (btnEl = null) {
+    return window.ham_26_10_11_xuat_lo_anh_theo_loai('orig', btnEl);
+};
+
+window.ham_26_10_11b_tai_tat_ca_anh_cham = function (btnEl = null) {
+    return window.ham_26_10_11_xuat_lo_anh_theo_loai('graded', btnEl);
+};
+// 👇 ĐẶT ĐẾN ĐÂY

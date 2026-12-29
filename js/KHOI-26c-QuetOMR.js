@@ -1114,8 +1114,25 @@ window.ham_26_12_xu_ly_btn_luu_ket_qua = async function (event) {
                 const sbd = String((i === window.OMR_BatchIndex ? document.getElementById('kq_sbd')?.value : null) ?? cur?.sbd ?? '').trim();
                 const maDe = String((i === window.OMR_BatchIndex ? document.getElementById('kq_made')?.value : null) ?? cur?.maDe ?? cur?.ma_de ?? '').trim();
 
+                // 👇 ĐẶT NGAY TẠI ĐÂY: tra cứu đủ thông tin HS để báo lỗi chi tiết
+                const infoHs = typeof window.ham_26_10_1_tra_cuu_hoc_sinh === 'function'
+                    ? window.ham_26_10_1_tra_cuu_hoc_sinh(sbd)
+                    : { hoTen: '', lop: '', matched: false };
+                const hoTen = String(infoHs?.hoTen || cur?.hoTen || cur?.ho_ten || '').trim();
+                const lop = String(infoHs?.lop || cur?.lop || '').trim();
+                const fileName = String(cur?.fileName || cur?.file_goc_ten || window.OMR_CurrentImageName || '').trim();
+                // 👇 ĐẶT ĐẾN ĐÂY
+
+
                 if (!sbd || /[?!]/.test(sbd)) {
-                    skipped.push({ index: i, sbd, reason: 'Thiếu hoặc lỗi SBD' });
+                    //skipped.push({ index: i, sbd, reason: 'Thiếu hoặc lỗi SBD' });
+                    // 👇 THAY DÒNG skipped.push CŨ BẰNG ĐOẠN NÀY
+                    const reason = !sbd ? 'Thiếu SBD' : 'SBD có dấu ?/! (chưa rõ nét)';
+                    skipped.push({ index: i, sbd, hoTen, lop, fileName, reason });
+                    if (typeof window.ham_26_12_ghi_log_luu_csdl === 'function') {
+                        window.ham_26_12_ghi_log_luu_csdl(`⚠️ [${i + 1}/${danhSachCanLuu.length}] Bỏ qua SBD=${sbd || '(trống)'}${hoTen ? ` - ${hoTen}` : ''}${fileName ? ` [${fileName}]` : ''}: ${reason}`, '#facc15');
+                    }
+                    // 👇 ĐẶT ĐẾN ĐÂY
                     continue;
                 }
 
@@ -1151,8 +1168,18 @@ window.ham_26_12_xu_ly_btn_luu_ket_qua = async function (event) {
                     cur.savedDb = true;
                     savedCount++;
                 } catch (err) {
-                    failed.push({ index: i, sbd, error: err?.message || String(err) });
+                    //failed.push({ index: i, sbd, error: err?.message || String(err) });
+                    //console.error(`[OMR BATCH SAVE #${i + 1}]`, err);
+
+                    const errMsg = err?.message || String(err);
+                    // 👇 THAY DÒNG failed.push CŨ BẰNG ĐOẠN NÀY
+                    failed.push({ index: i, sbd, hoTen, lop, fileName, error: errMsg });
+                    if (typeof window.ham_26_12_ghi_log_luu_csdl === 'function') {
+                        window.ham_26_12_ghi_log_luu_csdl(`❌ [${i + 1}/${danhSachCanLuu.length}] Lỗi SBD=${sbd || '(trống)'}${hoTen ? ` - ${hoTen}` : ''}${fileName ? ` [${fileName}]` : ''}: ${errMsg}`, '#f87171');
+                    }
+                    // 👇 ĐẶT ĐẾN ĐÂY
                     console.error(`[OMR BATCH SAVE #${i + 1}]`, err);
+
                 }
             }
 
@@ -1169,15 +1196,62 @@ window.ham_26_12_xu_ly_btn_luu_ket_qua = async function (event) {
             + (skipped.length ? ` | Bỏ qua ${skipped.length} phiếu lỗi SBD` : '')
             + (failed.length ? ` | Lỗi ${failed.length} HS` : '');
 
+        // 👇 ĐẶT NGAY TẠI ĐÂY: định dạng danh sách lỗi chi tiết cho Swal & log
+        const esc = (v) => String(v ?? '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        const formatErrItems = (arr, getReason) => arr.map((e) => {
+            const sbdTxt = esc(e.sbd || '(trống)');
+            const tenTxt = e.hoTen ? ` - <b>${esc(e.hoTen)}</b>` : ' - <i>Chưa rõ tên</i>';
+            const lopTxt = e.lop ? ` (${esc(e.lop)})` : '';
+            const fileTxt = e.fileName ? ` <span style="color:#64748b;">[${esc(e.fileName)}]</span>` : '';
+            const lyDoTxt = esc(getReason(e));
+            return `<li style="margin:3px 0;">Phiếu #${(e.index ?? 0) + 1} · SBD <code>${sbdTxt}</code>${tenTxt}${lopTxt}${fileTxt}: <span style="color:#b91c1c;font-weight:700;">${lyDoTxt}</span></li>`;
+        }).join('');
+
+        const hasWarning = skipped.length > 0 || failed.length > 0;
+        const detailHtml = !hasWarning
+            ? `<div>${esc(summaryMsg)}</div>`
+            : `
+                <div style="text-align:left; font-size:13px; line-height:1.5;">
+                    <div style="font-weight:700; margin-bottom:8px;">${esc(summaryMsg)}</div>
+                    ${skipped.length ? `
+                        <div style="color:#b45309; font-weight:700; margin-top:6px;">⚠️ Bỏ qua ${skipped.length} phiếu lỗi SBD:</div>
+                        <ul style="margin:4px 0 8px 18px; padding:0; max-height:160px; overflow-y:auto;">
+                            ${formatErrItems(skipped, (e) => e.reason || 'Thiếu hoặc lỗi SBD')}
+                        </ul>
+                    ` : ''}
+                    ${failed.length ? `
+                        <div style="color:#b91c1c; font-weight:700; margin-top:6px;">❌ Lỗi lưu CSDL ${failed.length} HS:</div>
+                        <ul style="margin:4px 0 0 18px; padding:0; max-height:180px; overflow-y:auto;">
+                            ${formatErrItems(failed, (e) => e.error || 'Lỗi không xác định')}
+                        </ul>
+                    ` : ''}
+                </div>
+            `;
+
         if (status) {
             status.innerText = summaryMsg;
-            status.style.background = failed.length === 0 ? '#198754' : '#d97706';
+            status.style.background = hasWarning ? '#d97706' : '#198754';
         }
         if (typeof Swal !== 'undefined') {
-            Swal.fire(failed.length ? 'Hoàn tất có cảnh báo' : 'Thành công', summaryMsg, failed.length ? 'warning' : 'success');
+            Swal.fire({
+                icon: hasWarning ? 'warning' : 'success',
+                title: hasWarning ? 'Hoàn tất có cảnh báo' : 'Thành công',
+                html: detailHtml,
+                width: hasWarning ? '640px' : undefined,
+                confirmButtonText: 'OK'
+            });
         } else {
-            alert(summaryMsg);
+            const plainErrs = [
+                ...skipped.map(e => `[Bỏ qua #${e.index + 1}] SBD=${e.sbd || '(trống)'} - ${e.hoTen || 'Chưa rõ tên'}: ${e.reason}`),
+                ...failed.map(e => `[Lỗi #${e.index + 1}] SBD=${e.sbd || '(trống)'} - ${e.hoTen || 'Chưa rõ tên'}: ${e.error}`)
+            ];
+            alert(plainErrs.length ? `${summaryMsg}\n\n${plainErrs.join('\n')}` : summaryMsg);
         }
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        
     } catch (err) {
         console.error('❌ Lỗi lưu CSDL toàn bộ HS:', err);
         if (status) {

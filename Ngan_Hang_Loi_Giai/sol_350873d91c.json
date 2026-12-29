@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_350873d91c",
+  "dapAn": "C",
+  "loiGiai": "Thay lần lượt tọa độ bốn điểm vào vế trái của bất phương trình $x - 2y < 3$, ta được $4$; $3$; $2$; $4$.\\\\\r\n\t\t\tChỉ có $2 < 3$, nên điểm $(2; 0)$ thuộc miền nghiệm (điểm $(1; -1)$ nằm trên đường biên và bị loại vì bất phương trình nghiêm ngặt).\\\\"
+}

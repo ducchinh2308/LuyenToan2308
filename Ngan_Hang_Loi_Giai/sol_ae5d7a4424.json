@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_ae5d7a4424",
+  "dapAn": "2,6",
+  "loiGiai": "Đặt $P(x; y)$. Khai triển các bình phương khoảng cách, ta được:\\\\\r\n\t\t\t$K = 2(x^2 + y^2) + (x - 6)^2 + y^2 + x^2 + (y - 6)^2 = 4x^2 + 4y^2 - 12x - 12y + 72$.\\\\\r\n\t\t\tHoàn thành bình phương: $K = 4\\left[\\left(x - \\displaystyle \\frac{3}{2}\\right)^2 + \\left(y - \\frac{3}{2}\\right)^2\\right] + 54 = 4PG^2 + 54$, với $G\\left(\\displaystyle \\frac{3}{2}; \\frac{3}{2}\\right)$.\\\\\r\n\t\t\tVì $P$ nằm trên đường thẳng $d$, chi phí $K$ nhỏ nhất khi $P$ là hình chiếu vuông góc của $G$ lên $d$.\\\\\r\n\t\t\tĐường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (2; -1)$, nên điều kiện $\\vec{GP} \\perp \\vec{u}$ tương đương:\\\\\r\n\t\t\t$2\\left(x - \\displaystyle \\frac{3}{2}\\right) - \\left(y - \\frac{3}{2}\\right) = 0 \\Leftrightarrow 2x - y = \\frac{3}{2}$.\\\\\r\n\t\t\tGiải hệ $\\begin{cases} 2x - y = \\displaystyle \\frac{3}{2} \\\\ x + 2y = 10 \\end{cases}$ ta được $P\\left(\\displaystyle \\frac{13}{5}; \\frac{37}{10}\\right)$.\\\\\r\n\t\t\tVậy hoành độ của $P$ để $K$ nhỏ nhất là $\\displaystyle \\frac{13}{5} = 2,6$.\\\\"
+}

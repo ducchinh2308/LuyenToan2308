@@ -1495,6 +1495,12 @@ window.ham_24_5b_luu_tat_ca_dap_an = async function () {
     try {
         Swal.fire({ title: 'Đang lưu đồng loạt...', didOpen: () => Swal.showLoading() });
 
+        // 👇 ĐẶT NGAY TẠI ĐÂY
+        if (typeof window.ham_24_3i_thu_thap_data_tu_ui_vao_ram === 'function') {
+            window.ham_24_3i_thu_thap_data_tu_ui_vao_ram();
+        }
+        // 👇 ĐẶT ĐẾN ĐÂY
+        
         // Chuẩn bị mảng data để Upsert (Bắt buộc phải có cột 'id' để Supabase biết đang Update)
         let dataToSave = window.OMR_CurrentKeys.map(k => ({
             id: k.id,

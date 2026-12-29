@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_4c852f726f",
+  "dapAn": "B",
+  "loiGiai": "Cả hai vectơ đều khác vectơ không. Điều kiện để hai vectơ $\\vec{u}$ và $\\vec{v}$ cùng phương là:\\\\\r\n\t\t\t$m(m - 1) - 2 \\cdot 3 = 0 \\Leftrightarrow m^2 - m - 6 = 0 \\Leftrightarrow (m - 3)(m + 2) = 0 \\Leftrightarrow \\left[\\begin{array}{l} m = 3 \\\\ m = -2. \\end{array}\\right.$\\\\\r\n\t\t\tVậy tập hợp các giá trị của $m$ là $\\{-2; 3\\}$.\\\\"
+}

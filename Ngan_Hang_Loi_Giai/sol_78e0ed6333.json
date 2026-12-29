@@ -1,0 +1,5 @@
+{
+  "maBaoMat": "sol_78e0ed6333",
+  "dapAn": "A",
+  "loiGiai": "Trên trục hoành, đồng thời phải có $0 \\le x \\le 3$; trên trục tung, $0 \\le y \\le 3$.\\\\\r\n\t\t\tHai đường thẳng $x + 2y = 6$ và $2x + y = 6$ cắt nhau tại điểm $(2; 2)$.\\\\\r\n\t\t\tGiao của bốn nửa mặt phẳng là tứ giác có các đỉnh là $(0; 0)$, $(3; 0)$, $(2; 2)$, $(0; 3)$.\\\\"
+}

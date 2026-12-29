@@ -2649,7 +2649,52 @@ window.ham_7a_15_thong_ke_nhiem_vu_trac_nghiem = async function (maNhiemVu, tenN
 
         const fTime = (d) => d ? new Date(d).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : "Không giới hạn";
 
-        window.DataThongKeHienTai = { mangDaLam, mangChưaLam, maNhiemVu, tenNhiemVu, tgMo: fTime(nv.thoi_gian_mo), tgDong: fTime(nv.thoi_gian_dong) };
+        // 👇 ĐẶT NGAY TẠI ĐÂY: gắn tên lớp cho từng HS đã làm & lưu danh sách lớp vào DataThongKeHienTai
+        const mapTenLop = new Map();
+        if (Array.isArray(window.tempDsLop)) {
+            window.tempDsLop.forEach((l) => {
+                const ma = String(l.ma_lop || l.ma || l.id || '').trim();
+                if (ma) mapTenLop.set(ma, String(l.ten_lop || l.ten || l.name || ma).trim());
+            });
+        }
+        const mapHsLop = new Map();
+        dsHocSinhLop.forEach((hs) => {
+            let arrLopHs = [];
+            try {
+                arrLopHs = typeof hs.danh_sach_ma_lop === 'string'
+                    ? JSON.parse(hs.danh_sach_ma_lop)
+                    : (hs.danh_sach_ma_lop || []);
+            } catch (_) { arrLopHs = []; }
+            const maLopChinh = mangMaLop.find(m => arrLopHs.includes(m)) || arrLopHs[0] || '';
+            mapHsLop.set(hs.uid, mapTenLop.get(maLopChinh) || maLopChinh || '');
+        });
+        mangDaLam.forEach((item) => {
+            if (!item.lop) item.lop = mapHsLop.get(item.uid) || '';
+        });
+        // 👇 ĐẶT NGAY TẠI ĐÂY: gắn tên lớp cho từng HS chưa nộp bài
+        mangChưaLam.forEach((item) => {
+            if (!item.lop) item.lop = mapHsLop.get(item.uid) || '';
+        });
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        const dsLopGiaoTen = mangMaLop
+            .filter(m => m && m !== '#LUYEN_TAP_TU_DO#')
+            .map(m => mapTenLop.get(m) || m);
+        // 👇 ĐẶT ĐẾN ĐÂY
+
+        window.DataThongKeHienTai = {
+            mangDaLam,
+            mangChưaLam,
+            maNhiemVu,
+            tenNhiemVu,
+            tgMo: fTime(nv.thoi_gian_mo),
+            tgDong: fTime(nv.thoi_gian_dong),
+            // 👇 ĐẶT NGAY TẠI ĐÂY
+            dsLopGiaoTen
+            // 👇 ĐẶT ĐẾN ĐÂY
+        };
+
+        //window.DataThongKeHienTai = { mangDaLam, mangChưaLam, maNhiemVu, tenNhiemVu, tgMo: fTime(nv.thoi_gian_mo), tgDong: fTime(nv.thoi_gian_dong) };
 
         const diemTrungBinh = mangDaLam.length > 0 ? (tongDiemLop / mangDaLam.length).toFixed(2) : "0.00";
 
@@ -2968,394 +3013,34 @@ async function ham_7a_18_gv_cham_lai_ca_lop_trac_nghiem(maNhiemVu) {
 
 
 
-// // =====================================================================
-// // HÀM SUB 1: HIỂN THỊ DANH SÁCH CHI TIẾT HỌC SINH ĐV LÀM BÀI (TẦNG 2)
-// // =====================================================================
-// window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
-//     const { mangDaLam, maNhiemVu, tenNhiemVu } = window.DataThongKeHienTai;
-//     const opts = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
+// 👇 ĐẶT NGAY TẠI ĐÂY: lọc theo lớp cho nhiệm vụ OMR trong popup Danh sách nộp bài
+window.ham_7a_19_la_nhiem_vu_omr = function (maNhiemVu, tenNhiemVu) {
+    return /\[omr\]|\bomr\b/i.test(String(tenNhiemVu || '')) || /^NV_OMR_/i.test(String(maNhiemVu || ''));
+};
 
-//     // ==========================================
-//     // 1. QUẢN LÝ TRẠNG THÁI SẮP XẾP & TÌM KIẾM
-//     // ==========================================
-//     if (!window.DataThongKeHienTai.sortState) {
-//         window.DataThongKeHienTai.sortState = { cot: 'diem', tangDan: false, tuKhoa: '' };
-//     }
-
-//     if (loaiSort) {
-//         if (window.DataThongKeHienTai.sortState.cot === loaiSort) {
-//             window.DataThongKeHienTai.sortState.tangDan = !window.DataThongKeHienTai.sortState.tangDan;
-//         } else {
-//             window.DataThongKeHienTai.sortState.cot = loaiSort;
-//             window.DataThongKeHienTai.sortState.tangDan = (loaiSort === 'ten') ? true : false;
-//         }
-//     }
-//     const sortState = window.DataThongKeHienTai.sortState;
-
-//     // ==========================================
-//     // 2. TẠO BẢN SAO VÀ TIẾN HÀNH SẮP XẾP
-//     // ==========================================
-//     let mangHienThi = [...mangDaLam];
-
-//     mangHienThi.sort((a, b) => {
-//         if (sortState.cot === 'ten') {
-//             const tenA = (a.ten || "").trim().split(" ").pop();
-//             const tenB = (b.ten || "").trim().split(" ").pop();
-//             return sortState.tangDan ? tenA.localeCompare(tenB, 'vi') : tenB.localeCompare(tenA, 'vi');
-//         } else if (sortState.cot === 'diem') {
-//             const diemA = parseFloat(a.diem) || 0;
-//             const diemB = parseFloat(b.diem) || 0;
-//             return sortState.tangDan ? (diemA - diemB) : (diemB - diemA);
-//         }
-//         return 0;
-//     });
-
-//     const iconTen = sortState.cot === 'ten' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-//     const iconDiem = sortState.cot === 'diem' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-
-//     // ==========================================
-//     // 3. SINH HTML BẢNG DỮ LIỆU
-//     // ==========================================
-//     let htmlBaoCaoTable = '';
-//     if (mangHienThi.length === 0) {
-//         htmlBaoCaoTable = `<tr><td colspan="4" style="text-align:center; color:#999; padding: 20px;">Chưa có học sinh nào nộp bài.</td></tr>`;
-//     } else {
-//         mangHienThi.forEach((hs, index) => {
-//             const gioNop = hs.ngayNop ? new Date(hs.ngayNop).toLocaleString('vi-VN', opts) : 'N/A';
-//             const indexGoc = mangDaLam.indexOf(hs);
-
-//             // Xử lý giữ trạng thái ẩn/hiện nếu đang có từ khóa tìm kiếm
-//             const tuKhoaHienTai = (sortState.tuKhoa || "").toLowerCase();
-//             const tenHS = (hs.ten || "").toLowerCase();
-//             const hienThiDong = tenHS.includes(tuKhoaHienTai) ? "" : "display: none;";
-
-//             htmlBaoCaoTable += `
-//                 <tr class="dong-hoc-sinh" data-ten="${tenHS}" style="border-bottom: 1px solid #e2e8f0; transition: background 0.2s; ${hienThiDong}" onmouseover="this.style.background='#f7fafc'" onmouseout="this.style.background='transparent'">
-//                     <td style="padding: 10px 6px; text-align: center; font-weight: bold; color: #718096;">${index + 1}</td>
-//                     <td style="padding: 10px 6px; text-align: left;">
-//                         <b style="color:#2b6cb0; font-size:14px;">${hs.ten}</b>
-//                         <div style="font-size:11px; color:#718096; margin-top:2px;">SĐT: ${hs.sdt}</div>
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <span style="font-size: 16px; font-weight: 900; color: #e53e3e;">${hs.diem}</span>
-//                         <div style="font-size:10px; color:#a0aec0; margin-top:2px;">${gioNop}</div>
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <button onclick="ham_7a_22_sub_soi_bai_lam_trac_nghiem(${indexGoc})" style="padding: 6px 10px; background: #3182ce; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.2s;">
-//                             👁️ SOI BÀI
-//                         </button>
-//                     </td>
-//                 </tr>
-//             `;
-//         });
-//     }
-
-//     // ==========================================
-//     // 4. VẼ GIAO DIỆN (Thêm Ô Tìm Kiếm)
-//     // ==========================================
-//     Swal.fire({
-//         title: `🟢 DANH SÁCH ĐV NỘP BÀI`,
-//         html: `
-//             <div style="padding: 10px; background: #edf2f7; border-bottom: 1px solid #cbd5e0; border-radius: 6px 6px 0 0;">
-//                 <input type="text" id="input-tim-kiem-hs" placeholder="🔍 Nhập tên học sinh để tìm nhanh..." 
-//                        value="${sortState.tuKhoa}"
-//                        oninput="ham_7a_20_sub_tim_kiem_live_trac_nghiem(this.value)"
-//                        style="width: 100%; padding: 10px 15px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; outline: none; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);">
-//             </div>
-
-//             <div style="height: 350px; overflow-y: auto; background: white; text-align: left;">
-//                 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-//                     <thead style="background: #f7fafc; position: sticky; top: 0; border-bottom: 2px solid #cbd5e0; z-index: 2;">
-//                         <tr>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 35px;">STT</th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('ten')" 
-//                                 style="padding: 10px 6px; color: #4a5568; text-align: left; cursor: pointer; user-select: none;" title="Bấm để sắp xếp">
-//                                 Học sinh ${iconTen}
-//                             </th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('diem')" 
-//                                 style="padding: 10px 6px; text-align: center; color: #4a5568; width: 100px; cursor: pointer; user-select: none;" title="Bấm để sắp xếp">
-//                                 Điểm Số ${iconDiem}
-//                             </th>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 75px;">Bài làm</th>
-//                         </tr>
-//                     </thead>
-//                     <tbody id="tbody-danh-sach-da-lam">
-//                         ${htmlBaoCaoTable}
-//                     </tbody>
-//                 </table>
-//             </div>
-//         `,
-//         showCancelButton: true,
-//         confirmButtonText: '⬅️ Quay lại tổng quan',
-//         cancelButtonText: 'Đóng hẳn',
-//         confirmButtonColor: '#3182ce',
-//         cancelButtonColor: '#718096',
-//         width: '500px',
-//         didOpen: () => {
-//             // Tự động focus vào ô tìm kiếm nếu đang gõ dở
-//             if (sortState.tuKhoa) {
-//                 const input = document.getElementById('input-tim-kiem-hs');
-//                 input.focus();
-//                 input.setSelectionRange(input.value.length, input.value.length);
-//             }
-//         }
-//     }).then((result) => {
-//         if (result.isConfirmed) ham_7a_15_thong_ke_nhiem_vu_trac_nghiem(maNhiemVu, tenNhiemVu);
-//     });
-// };
-
-
-// // =====================================================================
-// // HÀM SUB 1: HIỂN THỊ DANH SÁCH CHI TIẾT HỌC SINH ĐV LÀM BÀI (TẦNG 2)
-// // =====================================================================
-// window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
-//     const { mangDaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
-//     const opts = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
-
-//     if (!window.DataThongKeHienTai.sortState) {
-//         window.DataThongKeHienTai.sortState = { cot: 'diem', tangDan: false, tuKhoa: '' };
-//     }
-
-//     if (loaiSort) {
-//         if (window.DataThongKeHienTai.sortState.cot === loaiSort) {
-//             window.DataThongKeHienTai.sortState.tangDan = !window.DataThongKeHienTai.sortState.tangDan;
-//         } else {
-//             window.DataThongKeHienTai.sortState.cot = loaiSort;
-//             window.DataThongKeHienTai.sortState.tangDan = (loaiSort === 'ten') ? true : false;
-//         }
-//     }
-//     const sortState = window.DataThongKeHienTai.sortState;
-
-//     let mangHienThi = [...mangDaLam];
-
-//     mangHienThi.sort((a, b) => {
-//         if (sortState.cot === 'ten') {
-//             const tenA = (a.ten || "").trim().split(" ").pop();
-//             const tenB = (b.ten || "").trim().split(" ").pop();
-//             return sortState.tangDan ? tenA.localeCompare(tenB, 'vi') : tenB.localeCompare(tenA, 'vi');
-//         } else if (sortState.cot === 'diem') {
-//             const diemA = parseFloat(a.diem) || 0;
-//             const diemB = parseFloat(b.diem) || 0;
-//             return sortState.tangDan ? (diemA - diemB) : (diemB - diemA);
-//         }
-//         return 0;
-//     });
-
-//     const iconTen = sortState.cot === 'ten' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-//     const iconDiem = sortState.cot === 'diem' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-
-//     let htmlBaoCaoTable = '';
-//     if (mangHienThi.length === 0) {
-//         htmlBaoCaoTable = `<tr><td colspan="4" style="text-align:center; color:#999; padding: 20px;">Chưa có học sinh nào nộp bài.</td></tr>`;
-//     } else {
-//         mangHienThi.forEach((hs, index) => {
-//             const gioNop = hs.ngayNop ? new Date(hs.ngayNop).toLocaleString('vi-VN', opts) : 'N/A';
-//             const indexGoc = mangDaLam.indexOf(hs);
-
-//             const tuKhoaHienTai = (sortState.tuKhoa || "").toLowerCase();
-//             const tenHS = (hs.ten || "").toLowerCase();
-//             const hienThiDong = tenHS.includes(tuKhoaHienTai) ? "" : "display: none;";
-
-//             htmlBaoCaoTable += `
-//                 <tr class="dong-hoc-sinh" data-ten="${tenHS}" style="border-bottom: 1px solid #e2e8f0; transition: background 0.2s; ${hienThiDong}" onmouseover="this.style.background='#f7fafc'" onmouseout="this.style.background='transparent'">
-//                     <td style="padding: 10px 6px; text-align: center; font-weight: bold; color: #718096;">${index + 1}</td>
-//                     <td style="padding: 10px 6px; text-align: left;">
-//                         <b style="color:#2b6cb0; font-size:14px;">${hs.ten}</b>
-//                         <div style="font-size:11px; color:#718096; margin-top:2px;">Tên ĐN: ${hs.sdt}</div>
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <span style="font-size: 16px; font-weight: 900; color: #e53e3e;">${hs.diem}</span>
-//                         <div style="font-size:10px; color:#a0aec0; margin-top:2px;">${gioNop}</div>
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <button onclick="ham_7a_22_sub_soi_bai_lam_trac_nghiem(${indexGoc})" style="padding: 6px 10px; background: #3182ce; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.2s;">
-//                             👁️ SOI BÀI
-//                         </button>
-//                     </td>
-//                 </tr>
-//             `;
-//         });
-//     }
-
-//     Swal.fire({
-//         title: `🟢 DANH SÁCH ĐV NỘP BÀI`,
-//         html: `
-//             <div style="text-align: left; margin-bottom: 10px;">
-//                 <div style="font-size: 14px; color: #0056b3; font-weight: bold; margin-bottom: 10px;">
-//                     📊 TIẾN ĐỘ: ${tenNhiemVu}
-//                 </div>
-//                 <div style="font-size: 12px; color: #495057; margin-bottom: 15px; padding-bottom: 10px; display: flex; flex-direction: column; gap: 4px;">
-//                     <span>🟢 <b>Giao bài:</b> ${tgMo}</span>
-//                     <span>🔴 <b>Hạn chót:</b> ${tgDong}</span>
-//                 </div>
-//             </div>
-
-//             <div style="padding: 10px; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 6px 6px 0 0;">
-//                 <input type="text" id="input-tim-kiem-hs" placeholder="🔍 Nhập tên học sinh để tìm nhanh..." 
-//                        value="${sortState.tuKhoa}"
-//                        oninput="ham_7a_20_sub_tim_kiem_live_trac_nghiem(this.value)"
-//                        style="width: 100%; padding: 10px 15px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; outline: none; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); box-sizing: border-box;">
-//             </div>
-
-//             <div style="height: 350px; overflow-y: auto; background: white; text-align: left;">
-//                 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-//                     <thead style="background: #f7fafc; position: sticky; top: 0; border-bottom: 2px solid #cbd5e0; z-index: 2;">
-//                         <tr>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 35px;">STT</th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('ten')" 
-//                                 style="padding: 10px 6px; color: #4a5568; text-align: left; cursor: pointer; user-select: none;" title="Bấm để sắp xếp">
-//                                 Học sinh ${iconTen}
-//                             </th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('diem')" 
-//                                 style="padding: 10px 6px; text-align: center; color: #4a5568; width: 100px; cursor: pointer; user-select: none;" title="Bấm để sắp xếp">
-//                                 Điểm Số ${iconDiem}
-//                             </th>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 75px;">Bài làm</th>
-//                         </tr>
-//                     </thead>
-//                     <tbody id="tbody-danh-sach-da-lam">
-//                         ${htmlBaoCaoTable}
-//                     </tbody>
-//                 </table>
-//             </div>
-//         `,
-//         showCancelButton: true,
-//         confirmButtonText: '⬅️ Quay lại tổng quan',
-//         cancelButtonText: 'Đóng hẳn',
-//         confirmButtonColor: '#3182ce',
-//         cancelButtonColor: '#718096',
-//         width: '500px',
-//         didOpen: () => {
-//             if (sortState.tuKhoa) {
-//                 const input = document.getElementById('input-tim-kiem-hs');
-//                 if (input) {
-//                     input.focus();
-//                     input.setSelectionRange(input.value.length, input.value.length);
-//                 }
-//             }
-//         }
-//     }).then((result) => {
-//         if (result.isConfirmed) ham_7a_15_thong_ke_nhiem_vu_trac_nghiem(maNhiemVu, tenNhiemVu);
-//     });
-// };
-
-
-// // =====================================================================
-// // HÀM SUB 1: HIỂN THỊ DANH SÁCH CHI TIẾT HỌC SINH (CÓ BẬT ĐÈN CẢNH BÁO GIAN LẬN)
-// // =====================================================================
-// window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
-//     const { mangDaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
-//     const opts = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
-
-//     if (!window.DataThongKeHienTai.sortState) window.DataThongKeHienTai.sortState = { cot: 'diem', tangDan: false, tuKhoa: '' };
-//     if (loaiSort) {
-//         if (window.DataThongKeHienTai.sortState.cot === loaiSort) window.DataThongKeHienTai.sortState.tangDan = !window.DataThongKeHienTai.sortState.tangDan;
-//         else { window.DataThongKeHienTai.sortState.cot = loaiSort; window.DataThongKeHienTai.sortState.tangDan = (loaiSort === 'ten') ? true : false; }
-//     }
-//     const sortState = window.DataThongKeHienTai.sortState;
-//     let mangHienThi = [...mangDaLam];
-
-//     mangHienThi.sort((a, b) => {
-//         if (sortState.cot === 'ten') {
-//             const tenA = (a.ten || "").trim().split(" ").pop();
-//             const tenB = (b.ten || "").trim().split(" ").pop();
-//             return sortState.tangDan ? tenA.localeCompare(tenB, 'vi') : tenB.localeCompare(tenA, 'vi');
-//         } else if (sortState.cot === 'diem') {
-//             const diemA = parseFloat(a.diem) || 0;
-//             const diemB = parseFloat(b.diem) || 0;
-//             return sortState.tangDan ? (diemA - diemB) : (diemB - diemA);
-//         }
-//         return 0;
-//     });
-
-//     const iconTen = sortState.cot === 'ten' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-//     const iconDiem = sortState.cot === 'diem' ? (sortState.tangDan ? '🔼' : '🔽') : '<span style="color:#cbd5e0">↕️</span>';
-
-//     let htmlBaoCaoTable = '';
-//     if (mangHienThi.length === 0) {
-//         htmlBaoCaoTable = `<tr><td colspan="4" style="text-align:center; color:#999; padding: 20px;">Chưa có học sinh nào nộp bài.</td></tr>`;
-//     } else {
-//         mangHienThi.forEach((hs, index) => {
-//             const gioNop = hs.ngayNop ? new Date(hs.ngayNop).toLocaleString('vi-VN', opts) : 'N/A';
-//             const indexGoc = mangDaLam.indexOf(hs);
-//             const tuKhoaHienTai = (sortState.tuKhoa || "").toLowerCase();
-//             const tenHS = (hs.ten || "").toLowerCase();
-//             const hienThiDong = tenHS.includes(tuKhoaHienTai) ? "" : "display: none;";
-
-//             // 🌟 CẮM CỜ CẢNH BÁO NẾU CÓ CHUỖI VI PHẠM
-//             let warningFlag = '';
-//             if (hs.thoiGianLamBai && hs.thoiGianLamBai.includes('CẢNH BÁO')) {
-//                 let match = hs.thoiGianLamBai.match(/Rời màn hình (\d+) lần/);
-//                 let txtWarn = match ? `Chuyển tab ${match[1]} lần` : `Dấu hiệu gian lận`;
-//                 warningFlag = `<div style="color: #c53030; font-size: 10px; font-weight: bold; background: #fff5f5; padding: 2px 6px; border-radius: 4px; border: 1px solid #feb2b2; display: inline-block; margin-top: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);" title="${hs.thoiGianLamBai}">🚩 ${txtWarn}</div>`;
-//             }
-
-//             htmlBaoCaoTable += `
-//                 <tr class="dong-hoc-sinh" data-ten="${tenHS}" style="border-bottom: 1px solid #e2e8f0; transition: background 0.2s; ${hienThiDong}" onmouseover="this.style.background='#f7fafc'" onmouseout="this.style.background='transparent'">
-//                     <td style="padding: 10px 6px; text-align: center; font-weight: bold; color: #718096;">${index + 1}</td>
-//                     <td style="padding: 10px 6px; text-align: left;">
-//                         <b style="color:#2b6cb0; font-size:14px;">${hs.ten}</b>
-//                         <div style="font-size:11px; color:#718096; margin-top:2px;">Tên ĐN: ${hs.sdt}</div>
-//                         ${warningFlag}
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <span style="font-size: 16px; font-weight: 900; color: #e53e3e;">${hs.diem}</span>
-//                         <div style="font-size:10px; color:#a0aec0; margin-top:2px;">${gioNop}</div>
-//                     </td>
-//                     <td style="padding: 10px 6px; text-align: center;">
-//                         <button onclick="ham_7a_22_sub_soi_bai_lam_trac_nghiem(${indexGoc})" style="padding: 6px 10px; background: #3182ce; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.2s;">
-//                             👁️ SOI BÀI
-//                         </button>
-//                     </td>
-//                 </tr>
-//             `;
-//         });
-//     }
-
-//     Swal.fire({
-//         title: `🟢 DANH SÁCH ĐV NỘP BÀI`,
-//         html: `
-//             <div style="text-align: left; margin-bottom: 10px;">
-//                 <div style="font-size: 14px; color: #0056b3; font-weight: bold; margin-bottom: 10px;">📊 TIẾN ĐỘ: ${tenNhiemVu}</div>
-//                 <div style="font-size: 12px; color: #495057; margin-bottom: 15px; padding-bottom: 10px; display: flex; flex-direction: column; gap: 4px;">
-//                     <span>🟢 <b>Giao bài:</b> ${tgMo}</span>
-//                     <span>🔴 <b>Hạn chót:</b> ${tgDong}</span>
-//                 </div>
-//             </div>
-//             <div style="padding: 10px; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 6px 6px 0 0;">
-//                 <input type="text" id="input-tim-kiem-hs" placeholder="🔍 Nhập tên học sinh để tìm nhanh..." 
-//                        value="${sortState.tuKhoa}" oninput="ham_7a_20_sub_tim_kiem_live_trac_nghiem(this.value)"
-//                        style="width: 100%; padding: 10px 15px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; outline: none; box-sizing: border-box;">
-//             </div>
-//             <div style="height: 350px; overflow-y: auto; background: white; text-align: left;">
-//                 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-//                     <thead style="background: #f7fafc; position: sticky; top: 0; border-bottom: 2px solid #cbd5e0; z-index: 2;">
-//                         <tr>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 35px;">STT</th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('ten')" style="padding: 10px 6px; color: #4a5568; text-align: left; cursor: pointer;">Học sinh ${iconTen}</th>
-//                             <th onclick="ham_7a_19_sub_danh_sach_da_lam_trac_nghiem('diem')" style="padding: 10px 6px; text-align: center; color: #4a5568; width: 100px; cursor: pointer;">Điểm Số ${iconDiem}</th>
-//                             <th style="padding: 10px 6px; text-align: center; color: #4a5568; width: 75px;">Bài làm</th>
-//                         </tr>
-//                     </thead>
-//                     <tbody id="tbody-danh-sach-da-lam">${htmlBaoCaoTable}</tbody>
-//                 </table>
-//             </div>
-//         `,
-//         showCancelButton: true, confirmButtonText: '⬅️ Quay lại tổng quan', cancelButtonText: 'Đóng hẳn',
-//         confirmButtonColor: '#3182ce', cancelButtonColor: '#718096', width: '500px',
-//         didOpen: () => {
-//             if (sortState.tuKhoa) { const input = document.getElementById('input-tim-kiem-hs'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
-//         }
-//     }).then((result) => { if (result.isConfirmed) ham_7a_15_thong_ke_nhiem_vu_trac_nghiem(maNhiemVu, tenNhiemVu); });
-// };
-
+window.ham_7a_19_chon_loc_lop = function (lopKey) {
+    if (!window.DataThongKeHienTai) return;
+    window.DataThongKeHienTai.lopFilter = lopKey || 'TAT_CA';
+    window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem();
+};
+// 👇 ĐẶT ĐẾN ĐÂY
 
 
 // =====================================================================
 // HÀM SUB 1: HIỂN THỊ DANH SÁCH CHI TIẾT HỌC SINH (KÈM NÚT SỬA ĐIỂM)
 // =====================================================================
 window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
-    const { mangDaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
+    //const { mangDaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
+    // 👇 THAY DÒNG DESTRUCTURE CŨ BẰNG ĐOẠN NÀY
+    const {
+        mangDaLam = [],
+        maNhiemVu = '',
+        tenNhiemVu = '',
+        tgMo = 'Không giới hạn',
+        tgDong = 'Không giới hạn',
+        dsLopGiaoTen = []
+    } = window.DataThongKeHienTai || {};
+    // 👇 ĐẾN ĐÂY
     const opts = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
 
     if (!window.DataThongKeHienTai.sortState) window.DataThongKeHienTai.sortState = { cot: 'diem', tangDan: false, tuKhoa: '' };
@@ -3364,7 +3049,46 @@ window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
         else { window.DataThongKeHienTai.sortState.cot = loaiSort; window.DataThongKeHienTai.sortState.tangDan = (loaiSort === 'ten') ? true : false; }
     }
     const sortState = window.DataThongKeHienTai.sortState;
-    let mangHienThi = [...mangDaLam];
+    // 👇 ĐẶT NGAY TẠI ĐÂY: tạo nút lọc lớp nếu là nhiệm vụ OMR & lọc mangHienThi
+    const isOmrTask = window.ham_7a_19_la_nhiem_vu_omr(maNhiemVu, tenNhiemVu);
+    const normLop = (s) => String(s || '').trim();
+    const lopCountMap = new Map();
+    (Array.isArray(dsLopGiaoTen) ? dsLopGiaoTen : []).forEach((lop) => {
+        const k = normLop(lop);
+        if (k && !lopCountMap.has(k)) lopCountMap.set(k, 0);
+    });
+    (mangDaLam || []).forEach((hs) => {
+        const k = normLop(hs?.lop);
+        if (k) lopCountMap.set(k, (lopCountMap.get(k) || 0) + 1);
+    });
+
+    const activeLopFilter = isOmrTask ? (window.DataThongKeHienTai.lopFilter || 'TAT_CA') : 'TAT_CA';
+    let htmlLocLopOmr = '';
+    if (isOmrTask && lopCountMap.size > 0) {
+        const dsNut = [
+            { key: 'TAT_CA', label: `Tất cả (${(mangDaLam || []).length})` },
+            ...[...lopCountMap.entries()].map(([lop, cnt]) => ({
+                key: lop,
+                label: `Lớp ${lop} (${cnt})`
+            }))
+        ];
+        htmlLocLopOmr = `
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; padding:6px 8px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:6px;">
+                ${dsNut.map((n) => {
+            const active = activeLopFilter === n.key;
+            const enc = encodeURIComponent(n.key);
+            return `<button type="button" onclick="window.ham_7a_19_chon_loc_lop(decodeURIComponent('${enc}'))" style="padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${active ? '#0f766e' : '#94a3b8'}; background:${active ? '#0f766e' : '#fff'}; color:${active ? '#fff' : '#0f172a'};">${n.label}</button>`;
+        }).join('')}
+            </div>
+        `;
+    }
+
+    let mangHienThi = (activeLopFilter === 'TAT_CA')
+        ? [...mangDaLam]
+        : mangDaLam.filter(hs => normLop(hs?.lop) === activeLopFilter);
+    // 👇 ĐẶT ĐẾN ĐÂY
+
+    //let mangHienThi = [...mangDaLam];
 
     mangHienThi.sort((a, b) => {
         if (sortState.cot === 'ten') {
@@ -3436,6 +3160,7 @@ window.ham_7a_19_sub_danh_sach_da_lam_trac_nghiem = function (loaiSort = null) {
                     <span>🔴 <b>Hạn chót:</b> ${tgDong}</span>
                 </div>
             </div>
+            ${htmlLocLopOmr}
             <div style="padding: 10px; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 6px 6px 0 0;">
                 <input type="text" id="input-tim-kiem-hs" placeholder="🔍 Nhập tên học sinh để tìm nhanh..." 
                        value="${sortState.tuKhoa}" oninput="ham_7a_20_sub_tim_kiem_live_trac_nghiem(this.value)"
@@ -3605,30 +3330,96 @@ window.ham_7a_20_sub_tim_kiem_live_trac_nghiem = function (tuKhoa) {
 //     });
 // };
 
-
+// 👇 ĐẶT NGAY TẠI ĐÂY: lọc theo lớp cho nhiệm vụ OMR trong popup Danh sách chưa nộp bài
+window.ham_7a_21_chon_loc_lop = function (lopKey) {
+    if (!window.DataThongKeHienTai) return;
+    window.DataThongKeHienTai.lopFilterChuaLam = lopKey || 'TAT_CA';
+    window.ham_7a_21_sub_danh_sach_chua_lam_trac_nghiem();
+};
+// 👇 ĐẶT ĐẾN ĐÂY
 // =====================================================================
 // HÀM SUB 2: HIỂN THỊ DANH SÁCH HỌC SINH CHƯA NỘP BÀI (KÈM NÚT NHẬP ĐIỂM GIẤY)
 // =====================================================================
 window.ham_7a_21_sub_danh_sach_chua_lam_trac_nghiem = function () {
-    const { mangChưaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
+    //const { mangChưaLam, maNhiemVu, tenNhiemVu, tgMo, tgDong } = window.DataThongKeHienTai;
+
+    // 👇 THAY DÒNG DESTRUCTURE CŨ BẰNG ĐOẠN NÀY
+    const {
+        mangChưaLam = [],
+        maNhiemVu = '',
+        tenNhiemVu = '',
+        tgMo = 'Không giới hạn',
+        tgDong = 'Không giới hạn',
+        dsLopGiaoTen = []
+    } = window.DataThongKeHienTai || {};
+    // 👇 ĐẾN ĐÂY
+
+
+    // 👇 ĐẶT NGAY TẠI ĐÂY: tạo dải chip lọc lớp nếu là nhiệm vụ OMR & lọc danh sách chưa nộp
+    const isOmrTask = typeof window.ham_7a_19_la_nhiem_vu_omr === 'function'
+        ? window.ham_7a_19_la_nhiem_vu_omr(maNhiemVu, tenNhiemVu)
+        : (/\[omr\]|\bomr\b/i.test(String(tenNhiemVu || '')) || /^NV_OMR_/i.test(String(maNhiemVu || '')));
+
+    const normLop = (s) => String(s || '').trim();
+    const lopCountMap = new Map();
+    (Array.isArray(dsLopGiaoTen) ? dsLopGiaoTen : []).forEach((lop) => {
+        const k = normLop(lop);
+        if (k && !lopCountMap.has(k)) lopCountMap.set(k, 0);
+    });
+    (mangChưaLam || []).forEach((hs) => {
+        const k = normLop(hs?.lop);
+        if (k) lopCountMap.set(k, (lopCountMap.get(k) || 0) + 1);
+    });
+
+    const activeLopFilter = isOmrTask
+        ? (window.DataThongKeHienTai?.lopFilterChuaLam || 'TAT_CA')
+        : 'TAT_CA';
+
+    let htmlLocLopChuaLam = '';
+    if (isOmrTask && lopCountMap.size > 0) {
+        const dsNut = [
+            { key: 'TAT_CA', label: `Tất cả (${(mangChưaLam || []).length})` },
+            ...[...lopCountMap.entries()].map(([lop, cnt]) => ({
+                key: lop,
+                label: `Lớp ${lop} (${cnt})`
+            }))
+        ];
+        htmlLocLopChuaLam = `
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; padding:6px 8px; background:#fef2f2; border:1px solid #fecaca; border-radius:6px;">
+                ${dsNut.map((n) => {
+            const active = activeLopFilter === n.key;
+            const enc = encodeURIComponent(n.key);
+            return `<button type="button" onclick="window.ham_7a_21_chon_loc_lop(decodeURIComponent('${enc}'))" style="padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${active ? '#dc2626' : '#fca5a5'}; background:${active ? '#dc2626' : '#fff'}; color:${active ? '#fff' : '#7f1d1d'};">${n.label}</button>`;
+        }).join('')}
+            </div>
+        `;
+    }
+
+    const mangHienThi = (activeLopFilter === 'TAT_CA')
+        ? [...mangChưaLam]
+        : mangChưaLam.filter(hs => normLop(hs?.lop) === activeLopFilter);
+    // 👇 ĐẶT ĐẾN ĐÂY
+
 
     let htmlChuaLamTable = '';
-    if (mangChưaLam.length === 0) {
-        htmlChuaLamTable = `<tr><td colspan="4" style="text-align:center; color:#2d3748; padding: 20px; font-weight:bold; background:#f0fff4;">🎉 100% học sinh đã hoàn thành bài!</td></tr>`;
+    // 👇 ĐỔI mangChưaLam -> mangHienThi Ở CẢ 2 CHỖ DƯỚI ĐÂY
+    if (mangHienThi.length === 0) {
+        htmlChuaLamTable = `<tr><td colspan="4" style="text-align:center; color:#2d3748; padding: 20px; font-weight:bold; background:#f0fff4;">🎉 Không có học sinh chưa nộp trong phạm vi đang chọn!</td></tr>`;
     } else {
-        mangChưaLam.forEach((hs, index) => {
+        mangHienThi.forEach((hs, index) => {
             htmlChuaLamTable += `
                 <tr style="border-bottom: 1px solid #edf2f7;">
                     <td style="padding: 10px 8px; text-align: center; font-weight: bold; color: #718096;">${index + 1}</td>
                     <td style="padding: 10px 8px; font-weight: bold; color: #4a5568;">${hs.ten}</td>
                     <td style="padding: 10px 8px; text-align: center; color: #e53e3e; font-weight: bold;">${hs.sdt}</td>
                     <td style="padding: 10px 8px; text-align: center;">
-                        <button onclick="ham_7a_26_nhap_diem_giay('${hs.uid}', '${hs.ten.replace(/'/g, "\\'")}', null, '')" style="padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; box-shadow:0 1px 2px rgba(0,0,0,0.1);">📝 Nhập điểm (Giấy)</button>
+                        <button onclick="ham_7a_26_nhap_diem_giay('${hs.uid}', '${String(hs.ten || '').replace(/'/g, "\\'")}', null, '')" style="padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer; box-shadow:0 1px 2px rgba(0,0,0,0.1);">📝 Nhập điểm (Giấy)</button>
                     </td>
                 </tr>
             `;
         });
     }
+    // 👇 ĐẾN ĐÂY
 
     Swal.fire({
         title: `🔴 DANH SÁCH CHƯA NỘP BÀI`,
@@ -3642,7 +3433,7 @@ window.ham_7a_21_sub_danh_sach_chua_lam_trac_nghiem = function () {
                     <span>🔴 <b>Hạn chót:</b> ${tgDong}</span>
                 </div>
             </div>
-
+            ${htmlLocLopChuaLam}
             <div style="max-height: 400px; overflow-y: auto; background: white;">
                 <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
                     <thead style="background: #fff5f5; position: sticky; top: 0; border-bottom: 2px solid #fed7d7; z-index: 1;">
